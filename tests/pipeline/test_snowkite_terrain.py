@@ -603,6 +603,17 @@ def test_trace_component_keeps_rings_short_and_disc_cuts_a_big_lake():
     assert bay["pixels"] < wavy.sum() / 3 and max(p[0] for p in bay["ring"]) <= 71
 
 
+def test_opened_cuts_a_narrow_channel():
+    mask = np.zeros((30, 60), bool)
+    mask[5:25, 5:25] = True                              # a lake
+    mask[14:16, 25:35] = True                            # a channel two pixels wide
+    mask[2:28, 35:58] = True                             # a much larger lake
+    assert st.label_patches(mask)[1] == 1
+    wide = st.opened(mask, 2)
+    assert st.label_patches(wide)[1] == 2 and wide[10, 10] and wide[10, 45] and not wide[14, 30]
+    assert wide[5:25, 5:25].all() and wide.sum() == 400 + 26 * 23
+
+
 def test_zone_outline_gives_none_without_a_usable_point():
     assert st.zone_outline({"id": "a", "kind": "lake"})["method"] == "none"
     region = st.zone_outline({"id": "b", "kind": "plateau", "location": {"lat": 39.6, "lon": -111.4, "precision": "region"}})
@@ -620,7 +631,8 @@ def test_zone_outline_traces_a_lake_from_the_land_cover(monkeypatch):
         return shares
 
     monkeypatch.setattr(st, "cover_shares", cover)
-    rec = st.zone_outline({"id": "x", "kind": "reservoir", "location": {"lat": 45.0, "lon": -100.0, "precision": "area"}})
+    rec = st.zone_outline({"id": "x", "kind": "other", "surface": ["frozen_lake"],
+                           "location": {"lat": 45.0, "lon": -100.0, "precision": "area"}})
     px = st.pixel_m(45.0, 11)
     assert rec["method"] == "lake" and len(rec["rings"]) == 1 and len(rec["rings"][0]) == 4
     assert rec["acres"] == round(40 * 60 * px * px / st.ACRE_M2)

@@ -78,8 +78,10 @@ Commands::
 
 Zone outlines (docs/map/SNOWKITE.md, "Zone outlines"). A lake, reservoir or river zone gets the WorldCover water
 body at its point or the nearest within 10 km, read at 40 m on pixels of about 55 m, cut at 25 km from the point
-when the water is larger than that (a bay of a big lake). Any other zone gets the connected open ground under 25
-degrees at its point or the nearest of 40 acres, cut at 8 km from the point. Rings keep at most 60 points; holes
+when the water is larger than that (a bay of a big lake); a channel narrower than about 150 m does not join two
+water bodies. A zone whose only surfaces are frozen lake or river counts as a water zone whatever its kind. Any
+other zone gets the connected open ground under 25 degrees at its point or the nearest of 40 acres within 3 km,
+cut at 8 km from the point. Rings keep at most 60 points; holes
 and islands are dropped. A zone with no point, or a point that stands for a region, gets no outline.
 """
 
@@ -253,6 +255,11 @@ SNOWKITE_TERRAIN: dict[str, Any] = {
     # --- zone outlines (docs/map/SNOWKITE.md, "Zone outlines")
     "outlines": {
         "lake_kinds": ["lake", "reservoir", "river"],
+        "water_surfaces": ["frozen_lake", "frozen_river"],   # a zone whose only surfaces are these is a water zone
+        # A channel narrower than about 150 m does not join two water bodies (Muskegon Lake and Lake Michigan):
+        # the water mask is opened by this many pixels before the body at the point is picked.
+        "channel_px": 1,
+        "open_search_km": 3.0,             # open ground farther than this from an area point is another place
         "lake_zoom": 11, "lake_worldcover_level": 2,   # 40 m land cover on pixels of about 55 m: near full resolution
         "lake_search_km": 10.0,            # a lake point may sit on the shore or in a town beside the water
         "lake_reach_km": 25.0,             # a huge lake is cut to the bay or basin within this distance of the point
@@ -2254,6 +2261,12 @@ def disc(shape: tuple[int, int], row: float, col: float, radius: float) -> Any:
     return (rr - row) ** 2 + (cc - col) ** 2 <= radius * radius
 
 
+def opened(mask: Any, radius: int) -> Any:
+    """Morphological opening by a square of (2 radius + 1) pixels: necks and specks narrower than that go."""
+    mask = np.asarray(mask, dtype=bool)
+    return grow(~grow(~mask, radius), radius) & mask
+
+
 def trace_component(mask: Any, row: int, col: int, search_px: float, max_points: int, min_pixels: int = 1) -> Optional[dict]:
     """The connected area of ``mask`` that contains (row, col), or the nearest one of at least ``min_pixels``
     within ``search_px``: its outer ring as pixel corner points (x, y) simplified to ``max_points`` (holes and
@@ -2293,7 +2306,8 @@ def zone_outline(zone: dict, cfg: Optional[dict] = None, detail: bool = False) -
         return {"method": "none", "rings": [], "acres": None,
                 "note": "The map point stands for a broad region (a town or a range), so no outline is traced."}
     lat, lon = float(loc["lat"]), float(loc["lon"])
-    lake = zone.get("kind") in o["lake_kinds"]
+    surfaces = zone.get("surface") or []
+    lake = zone.get("kind") in o["lake_kinds"] or (bool(surfaces) and all(x in o["water_surfaces"] for x in surfaces))
     z = o["lake_zoom"] if lake else zoom_for(lat, c)
     px = pixel_m(lat, z)
     reach_km = o["lake_reach_km"] if lake else o["open_reach_km"]
@@ -2312,12 +2326,23 @@ def zone_outline(zone: dict, cfg: Optional[dict] = None, detail: bool = False) -
         cover = cover_shares(z, x0, y0, cx + half + 1, cy + half + 1, c["worldcover_level"])
         g = ground(elev, cover, px, True, c, True, open_water_mask(elev, z, x0, y0, c))
         mask = g["kiteable"]
-        search, min_pixels = radius, int(math.ceil(c["min_patch_acres"] * ACRE_M2 / (px * px)))
+        search, min_pixels = o["open_search_km"] * 1000 / px, int(math.ceil(c["min_patch_acres"] * ACRE_M2 / (px * px)))
         layers = {"water": g["water"], "tree": g["tree"], "open": mask}
     inside = disc(mask.shape, half, half, radius)
-    found = trace_component(mask & inside, half, half, search, o["max_points"], min_pixels)
+    found = None
+    if lake:   # the body at the point with its arms, without the other bodies that hang on it by a narrow channel
+        wide = opened(mask, o["channel_px"]) & inside
+        core = trace_component(wide, half, half, search, o["max_points"], min_pixels)
+        if core is not None:
+            body = mask & inside & ~(wide & ~core["mask"])
+            rr, cc = np.nonzero(core["mask"])
+            found = trace_component(body, int(rr[0]), int(cc[0]), 0, o["max_points"])
+            found["distance_px"] = core["distance_px"]
     if found is None:
-        what = f"water within {o['lake_search_km']:g} km" if lake else f"open ground of {c['min_patch_acres']:g} acres within {reach_km:g} km"
+        found = trace_component(mask & inside, half, half, search, o["max_points"], min_pixels)
+    if found is None:
+        what = (f"water within {o['lake_search_km']:g} km" if lake
+                else f"open ground of {c['min_patch_acres']:g} acres within {o['open_search_km']:g} km")
         out = {"method": "none", "rings": [], "acres": None, "note": f"No {what} of the map point in the land cover data."}
     else:
         rr, cc = np.nonzero(found["mask"])
