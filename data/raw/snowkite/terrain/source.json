@@ -6,7 +6,7 @@
       "title": "Terrain Tiles on AWS (Mapzen terrarium elevation tiles)",
       "accessed_date": "2026-11-28",
       "license": "public domain (US sources), attribution in the note",
-      "note": "Heights from the terrarium tiles at zoom 10 (zoom 9 north of 56 N), https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png. In the United States the tiles are built from USGS 3DEP (formerly NED), SRTM and GMTED2010 (courtesy of the U.S. Geological Survey) and NOAA ETOPO1, all public domain; ArcticDEM data were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691 and 1542736."
+      "note": "Heights from the terrarium tiles at zoom 10 (zoom 9 north of 56 N) and zoom 7 for the surroundings, https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png. In the United States the tiles are built from USGS 3DEP (formerly NED), SRTM and GMTED2010 (courtesy of the U.S. Geological Survey) and NOAA ETOPO1, all public domain; ArcticDEM data were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691 and 1542736."
     },
     {
       "id": "esa-worldcover-2021",
@@ -19,15 +19,45 @@
     {
       "id": "era5-arco-surface",
       "url": "https://cloud.google.com/storage/docs/public-datasets/era5",
-      "title": "ERA5 surface extract (data/raw/climate/era5_surface)",
+      "title": "ERA5 monthly surface extract (data/raw/climate/era5_surface/us_cells_monthly.json)",
       "accessed_date": "2026-11-28",
       "license": "Copernicus licence (CC BY 4.0 compatible); attribution required",
-      "note": "Wind, snow and lake ice per 0.25 degree cell; picks the cells and gives each patch its wind."
+      "note": "10 m wind, gust, snow, lake ice and thaw days per 0.25 degree cell and month."
+    },
+    {
+      "id": "era5-arco-levels",
+      "url": "https://cloud.google.com/storage/docs/public-datasets/era5",
+      "title": "ERA5 free air wind extract (data/raw/climate/era5_levels/us_high_cells_monthly.json)",
+      "accessed_date": "2026-11-28",
+      "license": "Copernicus licence (CC BY 4.0 compatible); attribution required",
+      "note": "Wind at 850 to 600 hPa over cells with ground at 1,200 m or more; blended into exposed patches."
+    },
+    {
+      "id": "natural-earth-10m",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+      "title": "Natural Earth 10 m cultural vectors: North America roads, populated places, airports",
+      "accessed_date": "2026-11-28",
+      "license": "public domain",
+      "note": "Made with Natural Earth. Read from https://naturalearth.s3.amazonaws.com/10m_cultural/<layer>.zip. Road distance is to the nearest numbered highway (Interstate, Federal or State class, paved). Winter plowing is assumed for that class and never checked; seasonal closures are unknown to this layer."
     }
   ],
-  "not_used": "Hansen Global Forest Change tree cover 2000 (CC BY 4.0, Hansen et al. 2013, Science 342:850) was considered for canopy percent. WorldCover was chosen because its overviews give 80 m land cover in one small request per 3 degree file, it is from 2021, and it also maps water, built and permanent ice.",
+  "not_used": "Hansen Global Forest Change tree cover 2000 (CC BY 4.0, Hansen et al. 2013, Science 342:850) was considered for canopy percent; WorldCover overviews are far cheaper to read and newer. US Census TIGER roads, Geofabrik OpenStreetMap extracts and the Natural Earth CDN were not reachable from the build network; the Natural Earth S3 bucket was.",
+  "known_gaps": [
+    "Great Lakes bays that freeze (Green Bay, Chequamegon Bay, Saginaw Bay, Keweenaw Bay, Bays de Noc) are excluded with the open lake.",
+    "Low hills under 1,200 m have no free air wind and keep the 10 m wind however exposed.",
+    "Land rules (wilderness, closures) are not applied here."
+  ],
   "confidence": "estimated",
   "as_of": "2026-11-28",
+  "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
   "model": {
     "usable_wind_ms": [
       3.0,
@@ -38,7 +68,115 @@
     "min_snow_day_share": 0.6,
     "min_lake_ice_m": 0.2,
     "min_ice_day_share": 0.6,
-    "default_cells": 400,
+    "lake_cell_cover_pct": 30.0,
+    "neighbour_km": 50.0,
+    "high_terrain_m": {
+      "lower48": 1800.0,
+      "alaska": 1200.0
+    },
+    "snow_at_height": {
+      "min_above_model_m": 150.0,
+      "lapse_c_per_km": 6.5,
+      "cold_c": -2.0,
+      "min_cell_share": 0.2,
+      "share": 0.85
+    },
+    "ideal_wind_ms": [
+      4.5,
+      8.9
+    ],
+    "exposure": {
+      "near_km": 10.0,
+      "far_km": 25.0,
+      "full_standing_m": 300.0,
+      "shelter_reach_km": 10.0,
+      "shelter_zero_tan": 0.05,
+      "shelter_full_tan": 0.1,
+      "bands_m": [
+        100.0,
+        200.0
+      ],
+      "drag_factor": 0.65,
+      "exposed_gust_ratio": 1.4,
+      "min_levels_terrain_m": 1200.0
+    },
+    "min_season_months": 2,
+    "zone_gap_m": 300.0,
+    "zone_block_cells": 2,
+    "face": {
+      "min_acres": 40.0
+    },
+    "access": {
+      "highway_classes": [
+        "Interstate",
+        "Federal",
+        "State"
+      ],
+      "paved_types": [
+        "Freeway",
+        "Tollway",
+        "Primary",
+        "Secondary",
+        "Other Paved"
+      ],
+      "full_km": 1.0,
+      "zero_km": 100.0,
+      "grid_step_px": 8
+    },
+    "score": {
+      "wind": {
+        "usable": 21.0,
+        "usable_full_at": 1.3,
+        "gust": 7.0,
+        "gust_full": 1.5,
+        "gust_zero": 2.0,
+        "direction": 7.0,
+        "direction_zero": 0.25,
+        "direction_full": 0.6
+      },
+      "surface": {
+        "persistence": 8.0,
+        "type": 6.0,
+        "reliability": 6.0,
+        "core_months": [
+          12,
+          1,
+          2,
+          3
+        ],
+        "type_value": {
+          "lake_ice": 1.0,
+          "glacier": 0.9,
+          "grass": 0.8,
+          "bare": 0.8,
+          "moss": 0.8,
+          "wetland": 0.8,
+          "crop": 0.7,
+          "shrub": 0.5
+        }
+      },
+      "terrain": {
+        "area": 10.0,
+        "full_low_angle_acres": 988.0,
+        "obstacles": 6.0,
+        "shadow_zero": 0.3,
+        "avalanche": 4.0,
+        "runout_zero": 0.1
+      },
+      "access": 15.0,
+      "season": {
+        "points": 10.0,
+        "full_months": 4
+      },
+      "gates": {
+        "min_acres": 160.0,
+        "max_runout_share": 0.25
+      },
+      "tiers": {
+        "outstanding": 0.1,
+        "good": 0.35
+      }
+    },
     "zoom_low_lat": 10,
     "zoom_high_lat": 9,
     "zoom_split_lat": 56.0,
@@ -102,47 +240,80 @@
       "calibration_area_m2": 10.5,
       "range": 0.15,
       "lift_coefficient": 1.0,
-      "traverse_factor": 0.5
+      "traverse_factor": 0.5,
+      "min_m2": 4.0,
+      "max_m2": 15.0
     },
-    "max_patches_per_cell": 3,
-    "max_patches_per_region": 1000,
+    "max_groups_per_region": 400,
+    "max_members_listed": 3,
+    "max_patches_per_region": 350,
     "max_outline_points": 40
   },
   "regions": {
     "alaska": {
-      "file": "patches_alaska.json",
-      "patches_found": 11173,
-      "after_cell_cap": 2172,
-      "patches_kept": 1000,
-      "bytes": 1218123
+      "groups": "groups_alaska.json",
+      "zones_found": 12735,
+      "zones_kept": 400,
+      "tiers": {
+        "outstanding": 385,
+        "good": 1215
+      },
+      "groups_bytes": 645753,
+      "patches": "patches_alaska.json",
+      "patches_kept": 350,
+      "patches_bytes": 470997
     },
     "midwest": {
-      "file": "patches_midwest.json",
-      "patches_found": 18700,
-      "after_cell_cap": 3136,
-      "patches_kept": 1000,
-      "bytes": 1409526
+      "groups": "groups_midwest.json",
+      "zones_found": 9414,
+      "zones_kept": 699,
+      "tiers": {
+        "outstanding": 699,
+        "good": 1127
+      },
+      "groups_bytes": 1100605,
+      "patches": "patches_midwest.json",
+      "patches_kept": 350,
+      "patches_bytes": 468283
     },
     "northeast": {
-      "file": "patches_northeast.json",
-      "patches_found": 2841,
-      "after_cell_cap": 531,
-      "patches_kept": 531,
-      "bytes": 679256
+      "groups": "groups_northeast.json",
+      "zones_found": 2866,
+      "zones_kept": 400,
+      "tiers": {
+        "outstanding": 19,
+        "good": 169
+      },
+      "groups_bytes": 621003,
+      "patches": "patches_northeast.json",
+      "patches_kept": 350,
+      "patches_bytes": 460925
     },
     "pacific": {
-      "file": "patches_pacific.json",
-      "patches_found": 8,
-      "after_cell_cap": 6,
-      "patches_kept": 6,
-      "bytes": 6346
+      "groups": "groups_pacific.json",
+      "zones_found": 1297,
+      "zones_kept": 400,
+      "tiers": {
+        "outstanding": 7,
+        "good": 83
+      },
+      "groups_bytes": 727516,
+      "patches": "patches_pacific.json",
+      "patches_kept": 350,
+      "patches_bytes": 456810
     },
     "rockies": {
-      "file": "patches_rockies.json",
-      "patches_found": 2540,
-      "after_cell_cap": 803,
-      "patches_kept": 803,
-      "bytes": 993458
+      "groups": "groups_rockies.json",
+      "zones_found": 8496,
+      "zones_kept": 400,
+      "tiers": {
+        "outstanding": 275,
+        "good": 867
+      },
+      "groups_bytes": 718014,
+      "patches": "patches_rockies.json",
+      "patches_kept": 350,
+      "patches_bytes": 467414
     }
   }
 }

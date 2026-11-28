@@ -34,3 +34,6 @@ data/raw/climate/era5_jet/download/
 data/raw/climate/era5_surface/download/
 # Snowkite terrain patches are committed; the terrain tile and land cover downloads are not.
 data/raw/snowkite/terrain/download/
+# The ERA5 free air wind extract for the snowkite scores is committed; its per season partial downloads are not.
+!data/raw/climate/era5_levels/
+data/raw/climate/era5_levels/download/
