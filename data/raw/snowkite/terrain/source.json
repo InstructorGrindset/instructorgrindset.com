@@ -45,6 +45,8 @@
   "known_gaps": [
     "Great Lakes bays that freeze (Green Bay, Chequamegon Bay, Saginaw Bay, Keweenaw Bay, Bays de Noc) are excluded with the open lake.",
     "Low hills under 1,200 m have no free air wind and keep the 10 m wind however exposed.",
+    "Lakes under 30 m in coastal cells are dropped with the sea.",
+    "Gap and outflow winds (Thompson Pass) and basin floors where ERA5 reads calm are missed.",
     "Land rules (wilderness, closures) are not applied here."
   ],
   "confidence": "estimated",
@@ -200,6 +202,10 @@
         "Ontario": 75.0
       }
     },
+    "sea": {
+      "min_cell_share_pct": 5.0,
+      "max_elev_m": 30.0
+    },
     "max_kite_slope_deg": 25.0,
     "slope_classes_deg": [
       3.0,
@@ -252,39 +258,39 @@
   "regions": {
     "alaska": {
       "groups": "groups_alaska.json",
-      "zones_found": 12735,
+      "zones_found": 11984,
       "zones_kept": 400,
       "tiers": {
-        "outstanding": 385,
-        "good": 1215
+        "outstanding": 288,
+        "good": 1104
       },
-      "groups_bytes": 645753,
+      "groups_bytes": 640991,
       "patches": "patches_alaska.json",
       "patches_kept": 350,
-      "patches_bytes": 470997
+      "patches_bytes": 466317
     },
     "midwest": {
       "groups": "groups_midwest.json",
       "zones_found": 9414,
-      "zones_kept": 699,
+      "zones_kept": 745,
       "tiers": {
-        "outstanding": 699,
-        "good": 1127
+        "outstanding": 745,
+        "good": 1118
       },
-      "groups_bytes": 1100605,
+      "groups_bytes": 1171194,
       "patches": "patches_midwest.json",
       "patches_kept": 350,
       "patches_bytes": 468283
     },
     "northeast": {
       "groups": "groups_northeast.json",
-      "zones_found": 2866,
+      "zones_found": 2835,
       "zones_kept": 400,
       "tiers": {
-        "outstanding": 19,
-        "good": 169
+        "outstanding": 21,
+        "good": 174
       },
-      "groups_bytes": 621003,
+      "groups_bytes": 621031,
       "patches": "patches_northeast.json",
       "patches_kept": 350,
       "patches_bytes": 460925
@@ -294,10 +300,10 @@
       "zones_found": 1297,
       "zones_kept": 400,
       "tiers": {
-        "outstanding": 7,
-        "good": 83
+        "outstanding": 9,
+        "good": 84
       },
-      "groups_bytes": 727516,
+      "groups_bytes": 727536,
       "patches": "patches_pacific.json",
       "patches_kept": 350,
       "patches_bytes": 456810
@@ -307,10 +313,10 @@
       "zones_found": 8496,
       "zones_kept": 400,
       "tiers": {
-        "outstanding": 275,
-        "good": 867
+        "outstanding": 290,
+        "good": 901
       },
-      "groups_bytes": 718014,
+      "groups_bytes": 718119,
       "patches": "patches_rockies.json",
       "patches_kept": 350,
       "patches_bytes": 467414

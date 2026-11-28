@@ -567,3 +567,63 @@ def test_union_touching_joins_patches_across_cells():
                {"_border": ["v10:500:9"]}, {}]
     assert st.union_touching(patches) == [0, 0, 0, 3, 4]
     assert st.union_touching(patches, lambda a, b: a is not patches[1] and b is not patches[1]) == [0, 1, 2, 3, 4]
+
+
+# ------------------------------------------------------------------ zone outlines
+def test_trace_component_takes_the_area_at_the_point_or_the_nearest():
+    mask = np.zeros((40, 60), bool)
+    mask[5:15, 5:25] = True                              # a lake of 200 pixels
+    mask[8:11, 10:13] = False                            # with an island
+    mask[30:33, 50:53] = True                            # a pond of 9 pixels
+    lake = st.trace_component(mask, 6, 6, 5, 60)
+    assert lake["pixels"] == 191 and lake["distance_px"] == 0.0
+    assert sorted(lake["ring"]) == [(5.0, 5.0), (5.0, 15.0), (25.0, 5.0), (25.0, 15.0)]      # the island leaves no ring
+    assert lake["mask"].sum() == 191 and not lake["mask"][31, 51]
+    shore = st.trace_component(mask, 20, 10, 10, 60)     # a point on the shore, 6 pixels south of the water
+    assert shore["pixels"] == 191 and shore["distance_px"] == pytest.approx(6.0)
+    assert st.trace_component(mask, 20, 10, 5, 60) is None                                   # out of reach
+    pond = st.trace_component(mask, 29, 49, 10, 60)
+    assert pond["pixels"] == 9 and pond["distance_px"] == pytest.approx(math.sqrt(2))
+    big_only = st.trace_component(mask, 29, 49, 60, 60, min_pixels=40)                       # the pond is too small
+    assert big_only["pixels"] == 191
+    assert st.trace_component(mask, 31, 51, 3, 60, min_pixels=40) is None                    # at the pond, lake out of reach
+    assert st.trace_component(np.zeros((5, 5), bool), 2, 2, 10, 60) is None
+
+
+def test_trace_component_keeps_rings_short_and_disc_cuts_a_big_lake():
+    rr, cc = np.mgrid[0:200, 0:200]
+    wavy = (rr - 100) ** 2 + (cc - 100) ** 2 <= (70 + 8 * np.sin(np.arctan2(rr - 100, cc - 100) * 9)) ** 2
+    traced = st.trace_component(wavy, 100, 100, 5, 60)
+    assert 20 <= len(traced["ring"]) <= 60 and traced["pixels"] == wavy.sum()
+    xs, ys = [p[0] for p in traced["ring"]], [p[1] for p in traced["ring"]]
+    assert 20 <= min(xs) < 40 and 160 < max(xs) <= 180 and 20 <= min(ys) < 40 and 160 < max(ys) <= 180
+    cut = st.disc(wavy.shape, 100, 40, 30)               # a point near the west shore, reach 30 pixels
+    assert cut[100, 40] and cut[100, 70] and not cut[100, 71] and cut.sum() == pytest.approx(math.pi * 900, rel=0.02)
+    bay = st.trace_component(wavy & cut, 100, 40, 5, 60)
+    assert bay["pixels"] < wavy.sum() / 3 and max(p[0] for p in bay["ring"]) <= 71
+
+
+def test_zone_outline_gives_none_without_a_usable_point():
+    assert st.zone_outline({"id": "a", "kind": "lake"})["method"] == "none"
+    region = st.zone_outline({"id": "b", "kind": "plateau", "location": {"lat": 39.6, "lon": -111.4, "precision": "region"}})
+    assert region == {"method": "none", "rings": [], "acres": None,
+                      "note": "The map point stands for a broad region (a town or a range), so no outline is traced."}
+
+
+def test_zone_outline_traces_a_lake_from_the_land_cover(monkeypatch):
+    def cover(z, x0, y0, x1, y1, level):
+        shares = np.zeros((y1 - y0, x1 - x0, len(st.COVER_NAMES)), np.float32)
+        shares[:, :, st.COVER_NAMES.index("grass")] = 1.0
+        h, w = shares.shape[:2]
+        shares[h // 2 - 20:h // 2 + 20, w // 2 + 10:w // 2 + 70] = 0     # a lake 10 pixels east of the point
+        shares[h // 2 - 20:h // 2 + 20, w // 2 + 10:w // 2 + 70, st.WATER] = 1.0
+        return shares
+
+    monkeypatch.setattr(st, "cover_shares", cover)
+    rec = st.zone_outline({"id": "x", "kind": "reservoir", "location": {"lat": 45.0, "lon": -100.0, "precision": "area"}})
+    px = st.pixel_m(45.0, 11)
+    assert rec["method"] == "lake" and len(rec["rings"]) == 1 and len(rec["rings"][0]) == 4
+    assert rec["acres"] == round(40 * 60 * px * px / st.ACRE_M2)
+    assert rec["note"].startswith("Nearest water body, 0.5 km from the map point") and "islands" in rec["note"]
+    lons = [p[0] for p in rec["rings"][0]]
+    assert min(lons) > -100.0 and max(lons) - min(lons) == pytest.approx(60 * 360 / (256 << 11), abs=1e-4)

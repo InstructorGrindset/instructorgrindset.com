@@ -66,13 +66,21 @@ Commands::
 
     python -m pipeline.snowkite_terrain fetch [--cells all|N] [--workers 4]
     python -m pipeline.snowkite_terrain calibrate            # the established zones through the model
+    python -m pipeline.snowkite_terrain outlines             # zone_outlines.json for the established zones
+    python -m pipeline.snowkite_terrain outline-quicklook --zone mille-lacs-lake-mn --out /tmp/x.png
     python -m pipeline.snowkite_terrain quicklook --lat 41.8 --lon -107.9 --out /tmp/x.png [--half 0.2]
     python -m pipeline.snowkite_terrain summary
 
 ``fetch`` needs numpy; the build does not import this module's raster code. Downloads are cached under
 ``data/raw/snowkite/terrain/download/`` (gitignored). The committed extract in ``data/raw/snowkite/terrain/`` is
 ``groups_<region>.json``, ``patches_<region>.json``, ``cells_processed.json``, ``cell_elevation.json``,
-``calibration.json`` and ``source.json``.
+``calibration.json``, ``zone_outlines.json`` and ``source.json``.
+
+Zone outlines (docs/map/SNOWKITE.md, "Zone outlines"). A lake, reservoir or river zone gets the WorldCover water
+body at its point or the nearest within 10 km, read at 40 m on pixels of about 55 m, cut at 25 km from the point
+when the water is larger than that (a bay of a big lake). Any other zone gets the connected open ground under 25
+degrees at its point or the nearest of 40 acres, cut at 8 km from the point. Rings keep at most 60 points; holes
+and islands are dropped. A zone with no point, or a point that stands for a region, gets no outline.
 """
 
 from __future__ import annotations
@@ -241,6 +249,15 @@ SNOWKITE_TERRAIN: dict[str, Any] = {
         "lift_coefficient": 1.0,            # lumped, only used to express the calibration as a pull
         "traverse_factor": 0.5,             # a rider climbs across the slope: half the fall line gradient
         "min_m2": 4.0, "max_m2": 15.0,      # the quiver riders actually fly on snow; outside it a note replaces a number
+    },
+    # --- zone outlines (docs/map/SNOWKITE.md, "Zone outlines")
+    "outlines": {
+        "lake_kinds": ["lake", "reservoir", "river"],
+        "lake_zoom": 11, "lake_worldcover_level": 2,   # 40 m land cover on pixels of about 55 m: near full resolution
+        "lake_search_km": 10.0,            # a lake point may sit on the shore or in a town beside the water
+        "lake_reach_km": 25.0,             # a huge lake is cut to the bay or basin within this distance of the point
+        "open_reach_km": 8.0,              # open ground is cut here so a prairie zone does not become a whole basin
+        "max_points": 60,
     },
     # --- 6. output
     "max_groups_per_region": 400,          # zones kept per region, best score first; every outstanding zone is kept
@@ -2227,6 +2244,169 @@ def quicklook(lat: float, lon: float, half: float, out: Path, cfg: Optional[dict
             "patches": sorted(res["patches"], key=lambda p: -p["acres"])}
 
 
+# ============================================================================ zone outlines
+ZONE_OUTLINES = OUT_DIR / "zone_outlines.json"
+
+
+def disc(shape: tuple[int, int], row: float, col: float, radius: float) -> Any:
+    """Boolean grid: pixels whose centers lie within ``radius`` pixels of (row, col)."""
+    rr, cc = np.ogrid[0:shape[0], 0:shape[1]]
+    return (rr - row) ** 2 + (cc - col) ** 2 <= radius * radius
+
+
+def trace_component(mask: Any, row: int, col: int, search_px: float, max_points: int, min_pixels: int = 1) -> Optional[dict]:
+    """The connected area of ``mask`` that contains (row, col), or the nearest one of at least ``min_pixels``
+    within ``search_px``: its outer ring as pixel corner points (x, y) simplified to ``max_points`` (holes and
+    islands dropped), its pixel count, its distance from the point in pixels and its own mask. None when no
+    area lies in reach."""
+    labels, count = label_patches(mask)
+    if not count:
+        return None
+    sizes = np.bincount(labels.ravel(), minlength=count + 1)
+    inside = 0 <= row < labels.shape[0] and 0 <= col < labels.shape[1]
+    k, dist = (int(labels[row, col]), 0.0) if inside else (0, 0.0)
+    if not k or sizes[k] < min_pixels:
+        rr, cc = np.nonzero((labels > 0) & (sizes[labels] >= min_pixels))
+        if not len(rr):
+            return None
+        d = np.hypot(rr - row, cc - col)
+        nearest = int(np.argmin(d))
+        k, dist = int(labels[rr[nearest], cc[nearest]]), float(d[nearest])
+        if dist > search_px:
+            return None
+    sel = labels == k
+    rr, cc = np.nonzero(sel)
+    r0, c0 = int(rr.min()), int(cc.min())
+    ring = simplify_ring(outline(sel[r0:rr.max() + 1, c0:cc.max() + 1]), max_points)
+    return {"ring": [(x + c0, y + r0) for x, y in ring], "pixels": int(sizes[k]), "distance_px": dist, "mask": sel}
+
+
+def zone_outline(zone: dict, cfg: Optional[dict] = None, detail: bool = False) -> dict:
+    """The outline record of one established zone (method, rings, acres, note). ``detail`` adds the window
+    layers for a quicklook."""
+    c = cfg or SNOWKITE_TERRAIN
+    o = c["outlines"]
+    loc = zone.get("location") or {}
+    if loc.get("lat") is None or loc.get("lon") is None:
+        return {"method": "none", "rings": [], "acres": None, "note": "The zone has no map point."}
+    if loc.get("precision") == "region":
+        return {"method": "none", "rings": [], "acres": None,
+                "note": "The map point stands for a broad region (a town or a range), so no outline is traced."}
+    lat, lon = float(loc["lat"]), float(loc["lon"])
+    lake = zone.get("kind") in o["lake_kinds"]
+    z = o["lake_zoom"] if lake else zoom_for(lat, c)
+    px = pixel_m(lat, z)
+    reach_km = o["lake_reach_km"] if lake else o["open_reach_km"]
+    radius = reach_km * 1000 / px
+    half = int(math.ceil(radius)) + 2
+    cx, cy = int(px_x(lon, z)), int(px_y(lat, z))
+    x0, y0 = cx - half, cy - half
+    layers: dict[str, Any] = {}
+    if lake:
+        cover = cover_shares(z, x0, y0, cx + half + 1, cy + half + 1, o["lake_worldcover_level"])
+        mask = cover[:, :, WATER] >= c["water_pixel_share"]
+        search, min_pixels = o["lake_search_km"] * 1000 / px, 1
+        layers = {"water": mask, "tree": cover[:, :, TREE] >= c["tree_obstacle_share"]}
+    else:
+        elev = elevation_window(z, x0, y0, cx + half + 1, cy + half + 1)
+        cover = cover_shares(z, x0, y0, cx + half + 1, cy + half + 1, c["worldcover_level"])
+        g = ground(elev, cover, px, True, c, True, open_water_mask(elev, z, x0, y0, c))
+        mask = g["kiteable"]
+        search, min_pixels = radius, int(math.ceil(c["min_patch_acres"] * ACRE_M2 / (px * px)))
+        layers = {"water": g["water"], "tree": g["tree"], "open": mask}
+    inside = disc(mask.shape, half, half, radius)
+    found = trace_component(mask & inside, half, half, search, o["max_points"], min_pixels)
+    if found is None:
+        what = f"water within {o['lake_search_km']:g} km" if lake else f"open ground of {c['min_patch_acres']:g} acres within {reach_km:g} km"
+        out = {"method": "none", "rings": [], "acres": None, "note": f"No {what} of the map point in the land cover data."}
+    else:
+        rr, cc = np.nonzero(found["mask"])
+        cut = bool((np.hypot(rr - half, cc - half) >= radius - 1.5).any())
+        acres = found["pixels"] * px * px / ACRE_M2
+        ring = [[round(lon_of_px(x + x0, z), 5), round(lat_of_px(y + y0, z), 5)] for x, y in found["ring"]]
+        away = found["distance_px"] * px / 1000
+        if lake:
+            note = "Water body at the map point" if away < 0.05 else f"Nearest water body, {away:.1f} km from the map point"
+            note += (f"; a larger water body, so only the bay or basin within {reach_km:g} km of the point is outlined."
+                     if cut else "; islands are left out.")
+        else:
+            note = (f"Open ground under {c['max_kite_slope_deg']:g} degrees "
+                    + ("at the map point" if away < 0.05 else f"nearest the map point ({away:.1f} km away)")
+                    + (f", cut at {reach_km:g} km from the point: the open ground continues beyond." if cut
+                       else f", all of it within {reach_km:g} km of the point."))
+        out = {"method": "lake" if lake else "open_patch", "rings": [ring], "acres": round(acres), "note": note}
+        layers["ring_px"] = found["ring"]
+    if detail:
+        out["_layers"] = {**layers, "center": half, "px_m": px}
+    return out
+
+
+def read_zones() -> list[dict]:
+    """Every zone of data/raw/snowkite/zones_*.yaml, in file order."""
+    import yaml  # noqa: PLC0415
+
+    zones = []
+    for path in sorted(ROOT.glob(ZONES_GLOB)):
+        zones += (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("zones") or []
+    return zones
+
+
+def outlines(cfg: Optional[dict] = None, log: Any = print) -> dict:
+    """Trace every established zone and write ``zone_outlines.json`` (cheap to rerun: downloads are cached)."""
+    c = cfg or SNOWKITE_TERRAIN
+    out, counts = {}, {}
+    for zone in read_zones():
+        rec = zone_outline(zone, c)
+        out[zone["id"]] = rec
+        counts[rec["method"]] = counts.get(rec["method"], 0) + 1
+        log(f"{zone['id']}: {rec['method']} {rec['acres'] or ''}")
+    body = {"source_ids": ["esa-worldcover-2021", "aws-terrain-tiles"], "as_of": dt.date.today().isoformat(),
+            "confidence": "estimated",
+            "note": "Outlines traced from land cover and elevation data by pipeline/snowkite_terrain.py (command outlines). "
+                    "lake: the WorldCover water body at or nearest the zone point; open_patch: the connected open ground "
+                    "under 25 degrees at or nearest the point, cut at a reach; none: no outline.",
+            "counts": counts, "outlines": out}
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    ZONE_OUTLINES.write_text(json.dumps(body, separators=(",", ":")) + "\n", encoding="utf-8")
+    log(f"wrote {ZONE_OUTLINES.name}: {counts}")
+    return body
+
+
+def draw_line(img: Any, x0: float, y0: float, x1: float, y1: float, colour: tuple[int, int, int]) -> None:
+    n = int(max(abs(x1 - x0), abs(y1 - y0))) + 1
+    xs = np.clip(np.round(np.linspace(x0, x1, n)).astype(int), 0, img.shape[1] - 1)
+    ys = np.clip(np.round(np.linspace(y0, y1, n)).astype(int), 0, img.shape[0] - 1)
+    img[ys, xs] = colour
+
+
+def outline_quicklook(zone_id: str, out: Path, cfg: Optional[dict] = None, max_side: int = 1100) -> dict:
+    """Render a zone's window and its traced ring (red) with the zone point (black cross) to a PNG."""
+    zone = next(zn for zn in read_zones() if zn["id"] == zone_id)
+    rec = zone_outline(zone, cfg, detail=True)
+    layers = rec.pop("_layers", None)
+    if layers is None:
+        return rec
+    water = layers["water"]
+    step = max(1, -(-max(water.shape) // max_side))
+    img = np.empty(water.shape + (3,), np.uint8)
+    img[:] = (205, 205, 195)
+    if "open" in layers:
+        img[layers["open"]] = (235, 240, 245)
+    img[layers["tree"]] = (70, 120, 80)
+    img[water] = (120, 165, 225)
+    img = img[::step, ::step].copy()
+    ring = layers.get("ring_px") or []
+    for (ax, ay), (bx, by) in zip(ring, ring[1:] + ring[:1]):
+        draw_line(img, ax / step, ay / step, bx / step, by / step, (220, 20, 20))
+    k = layers["center"] / step
+    draw_line(img, k - 6, k, k + 6, k, (0, 0, 0))
+    draw_line(img, k, k - 6, k, k + 6, (0, 0, 0))
+    h, w = img.shape[:2]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(png.encode_rgba(w, h, np.dstack([img, np.full((h, w), 255, np.uint8)]).tobytes()))
+    return rec
+
+
 def summary() -> None:
     src = json.loads((OUT_DIR / "source.json").read_text(encoding="utf-8"))
     for region, meta in src["regions"].items():
@@ -2241,6 +2421,10 @@ def main(argv: Optional[list[str]] = None) -> int:
     f.add_argument("--workers", type=int, default=4)
     sub.add_parser("calibrate")
     sub.add_parser("cell-elevation")
+    sub.add_parser("outlines")
+    oq = sub.add_parser("outline-quicklook")
+    oq.add_argument("--zone", required=True)
+    oq.add_argument("--out", type=Path, required=True)
     q = sub.add_parser("quicklook")
     q.add_argument("--lat", type=float, required=True)
     q.add_argument("--lon", type=float, required=True)
@@ -2258,6 +2442,10 @@ def main(argv: Optional[list[str]] = None) -> int:
         calibrate()
     elif args.cmd == "cell-elevation":
         cell_elevation(json.loads(ERA5_EXTRACT.read_text(encoding="utf-8")))
+    elif args.cmd == "outlines":
+        outlines()
+    elif args.cmd == "outline-quicklook":
+        print(json.dumps({k: v for k, v in outline_quicklook(args.zone, args.out).items() if k != "rings"}))
     elif args.cmd == "quicklook":
         res = quicklook(args.lat, args.lon, args.half, args.out)
         print(json.dumps({"cell": res["cell"], "open_share": round(res["open_share"], 3), "px_m": round(res["px_m"], 1),
