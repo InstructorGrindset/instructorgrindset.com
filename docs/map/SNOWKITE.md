@@ -76,3 +76,24 @@ Written when those phases start, after `docs/map/snowkite-criteria.md` fixes wha
 Every threshold and weight lives in `config/definitions.yaml` `snowkite`; wind comes from ERA5 10 m winds computed
 for each zone (a computed value, `confidence: estimated`); snow from SNOTEL and NOAA normals already in
 `data/raw`; terrain from the Terrain Tiles extract; access from sourced research.
+
+## Zone outlines (owner request 2026-11-28: "Outline the zones")
+
+A zone draws as its outline on the map, with its mark at the center, once an outline exists.
+
+* Raw file: `data/raw/snowkite/terrain/zone_outlines.json`, written by `python -m pipeline.snowkite_terrain outlines`
+  from the land cover and elevation data that module already reads:
+  `{"source_ids": [...], "as_of": "...", "confidence": "estimated", "outlines": {"<zone id>": {"method": "lake" |
+  "open_patch" | "none", "rings": [[[lon, lat], ...]], "acres": 12345, "note": "..."}}}`.
+  * `lake`: the water body at or nearest the zone point (for lake, reservoir and river zones), at most 60 points a
+    ring, largest ring first; islands are dropped.
+  * `open_patch`: the connected open, low angle ground (the kiteable mask) containing or nearest the zone point,
+    cut at a sensible reach around the point so a prairie zone does not become a whole basin; the note says the reach.
+  * `none`: no point, a `region` precision point, or nothing found within the search reach; the zone keeps its mark.
+* An outline is computed from data, so it carries `confidence: estimated` and the panel says "Outline traced from
+  land cover and elevation data".
+* Build: `pipeline/snowkite.py` reads the file when present and adds `outline: {method, rings, acres, source_ids,
+  as_of, confidence}` to the zone in `data/build/snowkite.json`. A zone id in the file that matches no zone warns.
+* Map: outlines draw as a thin line in the zone's surface color with a faint fill, under the zone marks, from the
+  zoom where they are a few pixels wide; the fill fades out at close zoom like the jet stream band. Clicking inside
+  an outline opens the zone. The same drawing is reused for ideal zone groups in phase 25.
