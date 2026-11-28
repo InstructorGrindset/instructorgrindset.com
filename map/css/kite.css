@@ -113,3 +113,20 @@ body.events-mode .map-legend .ml-kite-row { display: none; }
   .map-legend .ml-kite-row { display: contents; }
   .map-legend .ml-items.ml-kite { order: -1; flex-wrap: nowrap; flex-shrink: 0; max-width: none; margin-right: 6px; }
 }
+
+/* ── Zone outlines and video pins ── */
+.kite-pin-swatch {
+  display: inline-block; flex-shrink: 0; width: 10px; height: 10px; margin: 0 1px; background: var(--c);
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+}
+.kite-pin-swatch.is-none { background: transparent; border: 1.5px solid var(--wm-dim); }
+.kite-video-toggle .lp-opt { padding-top: .35rem; }
+.kite-videos { margin-top: .5rem; }
+.kite-video-list { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .55rem; }
+.kite-video { display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; align-items: start; }
+.kite-video .kite-pin-swatch { margin-top: .4rem; }
+.kite-video-body { min-width: 0; }
+.kite-video-body .fact-meta { margin: .15rem 0 0; }
+.kite-video-link { overflow-wrap: anywhere; font-size: .9rem; }
+.kite-origin { margin-top: .6rem; }
+.kite-outline-fact .fact-note { display: block; }

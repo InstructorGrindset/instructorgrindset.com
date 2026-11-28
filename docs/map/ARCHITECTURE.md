@@ -810,6 +810,31 @@ Zones sort by state name, then name. `report` is written only when its status is
 the drafts, which never reach the file. `events` holds every snowkite event at a mapped venue plus any event a zone
 lists. Sources join `sources.json`.
 
+### Zone outlines and video pins (2026-11-28)
+* Outlines: `pipeline/snowkite.py` `load_outlines` reads `data/raw/snowkite/terrain/zone_outlines.json` when present
+  (`OutlinesFile` in `pipeline/schemas/snowkite.py`: methods lake, open_patch and none; rings of [lon, lat] inside the
+  zone's box, at most `snowkite.outlines.max_points` (60) a ring and `max_rings` (12); acres above zero; the cited
+  terrain sources, which it registers from `terrain/source.json` the way every raw file registers its own, the
+  license joining the note). `outline: { method, rings (closed), acres, source_ids, as_of, confidence, note? }` joins
+  the zone. A missing file is nothing; an id matching no zone warns; method none draws no outline.
+* Videos: `data/raw/snowkite/videos_*.yaml` (`VideosBatch`): a YouTube watch URL whose id matches `yt-<id>`, a title as
+  shown (no channel, person or other key), place, state, optional zone id and location (a cited block), year. The build
+  resolves each video's point: its own, else its zone's, else none, as `point_from` and `point`, and writes `videos`,
+  `video: { color, label }` and the counts. Config `snowkite.video` holds the pink (`#ff1493`, 9.9 OKLab from the
+  nearest map color; a test checks every color in the config and the map styles), limits and title words.
+* Map: `drawOutlineSet(map, id, featureCollection, style)` in `kite.js` draws any outline set: a faint fill that fades
+  out between zooms 8 and 11, a thin line from zoom 5, a stronger fill and line for the selected feature. The zone
+  outlines use it under the zone marks and above the basemap; a second set (ideal zone groups) passes its own
+  features and style. A click inside an outline opens the zone through `map.js` `setLowPick`, after the resort dots
+  and the kite marks. Opening a zone fits the camera to its outline (`camera.js` through `index.kite.boundsOf`). The
+  report's Outline row gives the acres, "Outline traced from land cover and elevation data", the note, confidence, date
+  and sources. The 2D picture draws the outlines and pins under the `kite` overlay tag.
+* Pins: one pink pin per point (`pinKey`, `groupPins`) with a count tag from two videos, above the zone marks. A
+  click opens `?kpin=<lat>_<lon>` (level `kite`, `pinId`): the videos at that place, each a link that opens YouTube in
+  a new tab (`target="_blank"`, `rel="noopener noreferrer"`); the map embeds no player and requests nothing from
+  YouTube. A zone report lists its videos. The Snowkite box has a Videos checkbox (on with the layer), a Video places
+  list that reaches every pin from the keyboard and a list of the videos with no point.
+
 ### UI (`map/js/kite.js`, `map/css/kite.css`, `map/js/app.js`)
 * Layers panel: a closed Snowkite box (`#kite-box`, also in the phone sheet) with one checkbox, off by default. Turning
   it on opens the box: Find a zone (name or state), Surface checkboxes, Months you can kite chips, Show every zone, a

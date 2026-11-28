@@ -514,7 +514,7 @@ async function main() {
     return kiteApi.ready;
   }).then((api) => {
     if (mapCtl) api.attachMap(mapCtl);
-    if (mapCtl) mapCtl.setExtraPick(null);
+    if (mapCtl) { mapCtl.setExtraPick(null); mapCtl.setLowPick(null); }
     if (api.model && api.model.error) throw new Error(`snowkite ${api.model.error}`);
     fillAll();
     return api;
@@ -906,6 +906,7 @@ async function main() {
           if (target.kind === 'venue') { router.go({ level: 'events', venueId: target.id }); return; }
           if (target.kind === 'zone') { router.go({ level: 'kite', zoneId: target.id }); return; }
           if (target.kind === 'kevent') { router.go({ level: 'kite', kiteEventId: target.id }); return; }
+          if (target.kind === 'kpin') { router.go({ level: 'kite', pinId: target.id }); return; }
           if (target.kind === 'state') {
             if (cur.stateCode === target.id && cur.level === 'state') return;
             router.go({ level: 'state', stateCode: target.id });

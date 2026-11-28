@@ -4310,8 +4310,13 @@ async function kiteChecks(browser, base, stubBase) {
   check((await mapZones()).zones.length === 6, `January keeps 6 zones with months listed (${(await mapZones()).zones.length})`);
   await page.locator('.kite-reset').click();
 
-  // 4. A click on a zone mark opens its report in the side panel.
-  await clickMapAt(page, FLAT);
+  // 4. A click on a zone mark opens its report in the side panel (a video pin stands at the same point, above it, so the
+  // click lands on the mark's lower half).
+  const clickBelow = async (ll, dy = 12) => {
+    const pt = await page.evaluate((x) => { const m = window.__careerMap.mapCtl.map; const p = m.project(x); const r = m.getContainer().getBoundingClientRect(); return { x: r.left + p.x, y: r.top + p.y }; }, ll);
+    await page.mouse.click(pt.x, pt.y + dy);
+  };
+  await clickBelow(FLAT);
   await page.waitForFunction(() => new URL(location.href).searchParams.get('zone') === 'fixture-flat-lake-mn', null, { timeout: 8000 }).catch(() => {});
   check(new URL(page.url()).searchParams.get('zone') === 'fixture-flat-lake-mn' && new URL(page.url()).searchParams.get('kite') === '1', 'clicking a mark opens the zone (?zone=)');
   check(await heading(page) === 'Fixture Flat Lake', 'the panel heading is the zone name');
@@ -4346,6 +4351,91 @@ async function kiteChecks(browser, base, stubBase) {
   await axeCheck(page, 'snowkite zone report');
   await w.assertClean();
 
+  // 4b. The zone outline: drawn under the marks, stronger when selected, named in the report; the camera fits it.
+  const outl = await page.evaluate(() => {
+    const m = window.__careerMap.mapCtl.map;
+    const k = window.__careerMap.kite;
+    const order = m.getStyle().layers.map((l) => l.id);
+    const root = document.getElementById('panel-content');
+    const row = root.querySelector('.kite-outline-fact');
+    return { drawn: k.drawn.outlines, order, sel: JSON.stringify(m.getFilter('kite-outlines-sel-line')), rendered: m.queryRenderedFeatures({ layers: ['kite-outlines-line'] }).length,
+      row: row ? row.textContent.replace(/\s+/g, ' ').trim() : null, links: row ? [...row.querySelectorAll('a')].map((a) => a.getAttribute('href')) : [],
+      badge: row && row.querySelector('.badge') ? row.querySelector('.badge').textContent : null,
+      b: m.getBounds().toArray(), zoom: m.getZoom(), center: m.getCenter().toArray() };
+  });
+  check(outl.drawn.join() === 'fixture-alpine-bowl-ut,fixture-flat-lake-mn,fixture-glacier-field-ak', `3 outlines on the map: lake, open patch and Alaska (${outl.drawn})`);
+  check(outl.order.indexOf('kite-outlines-fill') > outl.order.indexOf('states-fill') && outl.order.indexOf('kite-outlines-line') < outl.order.indexOf('kite-zones-soft')
+    && outl.order.indexOf('kite-outlines-sel-line') < outl.order.indexOf('kite-zones') && outl.order.indexOf('kite-outlines-sel-line') < outl.order.indexOf('resorts-glow'), 'outlines sit above the basemap and under the zone marks and the resort dots');
+  check(outl.sel === JSON.stringify(['==', ['get', 'id'], 'fixture-flat-lake-mn']) && outl.rendered > 0, 'the selected zone gets the stronger outline layers and the lines render');
+  check(/^OutlineAbout 42,500 acres/.test(outl.row || '') && /Outline traced from land cover and elevation data\./.test(outl.row) && /The lake at the zone point, islands dropped\./.test(outl.row)
+    && /Last verified Nov 28, 2026/.test(outl.row) && outl.badge === 'Estimated' && outl.links.join() === 'https://example.com/fixture/landcover,https://example.com/fixture/elevation',
+  `the report names the acres, how the outline was traced, its confidence, date and both sources (${outl.row})`);
+  check(outl.b[0][0] <= -93.8 && outl.b[1][0] >= -93.38 && outl.b[0][1] <= 46.08 && outl.b[1][1] >= 46.34 && outl.zoom >= 7 && outl.zoom <= 12 && Math.abs(outl.center[0] + 93.59) < 0.1,
+    `opening a zone fits the camera to its outline (zoom ${outl.zoom.toFixed(1)}, bounds ${JSON.stringify(outl.b)})`);
+  await shot(page, 'kite-desktop-outline.png');
+  // A click inside the outline, away from every mark, opens the zone; from another view first.
+  await page.evaluate(() => window.__careerMap.router.go({ level: 'national' }));
+  await page.waitForFunction(() => !new URL(location.href).searchParams.has('zone'), null, { timeout: 5000 });
+  await page.evaluate(() => window.__careerMap.mapCtl.map.jumpTo({ center: [-93.6, 46.2], zoom: 8 }));
+  await mapIdle(page);
+  await clickMapAt(page, [-93.7, 46.17]);
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('zone') === 'fixture-flat-lake-mn', null, { timeout: 8000 }).catch(() => {});
+  check(new URL(page.url()).searchParams.get('zone') === 'fixture-flat-lake-mn', 'a click inside a zone outline opens the zone');
+
+  // 4c. Video pins: pink, a count at a shared place; a card with links to YouTube and nothing loaded from it.
+  const pins = await page.evaluate(() => {
+    const m = window.__careerMap.mapCtl.map;
+    const k = window.__careerMap.kite;
+    return { drawn: k.drawn.pins, vis: m.getLayoutProperty('kite-videos', 'visibility'), order: m.getStyle().layers.map((l) => l.id),
+      legend: [...document.querySelectorAll('.map-legend .ml-kite li')].map((li) => li.textContent),
+      color: getComputedStyle(document.querySelector('.ml-kite .kite-pin-swatch')).getPropertyValue('--c').trim() };
+  });
+  check(pins.drawn.join() === '40.6900_-111.1700,46.2000_-93.6000,47.4500_-121.1000' && pins.vis === 'visible', `3 video pins (the sixth video has no point): ${pins.drawn}`);
+  check(pins.order.indexOf('kite-videos') > pins.order.indexOf('kite-zones') && pins.order.indexOf('kite-videos') < pins.order.indexOf('resorts-glow'), 'pins draw above the zone marks and under the resort dots');
+  check(pins.legend.includes('Video') && pins.color === '#ff1493', `the legend names the pink pin (${pins.legend.join(', ')} ${pins.color})`);
+  await page.evaluate(() => window.__careerMap.mapCtl.map.jumpTo({ center: [-121.1, 47.45], zoom: 6 }));
+  await mapIdle(page);
+  await clickBelow([-121.1, 47.45], -12);
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('kpin') === '47.4500_-121.1000', null, { timeout: 8000 }).catch(() => {});
+  check(new URL(page.url()).searchParams.get('kpin') === '47.4500_-121.1000' && new URL(page.url()).searchParams.get('kite') === '1', 'clicking a pin opens its card (?kpin=)');
+  check(await heading(page) === 'Videos at Fixture Windy Pass', 'the card is headed by the place');
+  const card = await page.evaluate(() => ({
+    links: [...document.querySelectorAll('#panel-content .kite-video-link')].map((a) => ({ href: a.href, target: a.target, rel: a.rel, label: a.getAttribute('aria-label') })),
+    meta: [...document.querySelectorAll('#panel-content .kite-video .fact-meta')].map((p) => p.textContent.replace(/\s+/g, ' ').trim()),
+    frames: document.querySelectorAll('iframe, video, embed, object').length, eyebrow: document.querySelector('#panel-content .eyebrow').textContent,
+    origin: document.querySelector('.kite-origin').textContent, count: document.querySelectorAll('.kite-video').length }));
+  check(card.count === 2 && card.links.every((l) => /^https:\/\/www\.youtube\.com\/watch\?v=FixtureVid[34]$/.test(l.href) && l.target === '_blank' && /noopener/.test(l.rel) && /opens YouTube in a new tab/.test(l.label)),
+    `the card lists both videos with links that open YouTube in a new tab (${JSON.stringify(card.links.map((l) => l.href))})`);
+  check(card.meta.some((m) => m === '2019 · Fixture Windy Pass') && card.meta.some((m) => /Estimated Found in a YouTube search on Nov 28, 2026/.test(m)), `each video shows its year, place, badge and date (${card.meta})`);
+  check(card.frames === 0 && card.eyebrow === '2 snowkite videos' && /from Synthetic fixture: windy pass reference/.test(card.origin), `no player on the page; the pin's source is named (${card.origin})`);
+  check(w.requests.filter((u) => /youtube|ytimg|googlevideo/.test(u)).length === 0, 'the map requests nothing from YouTube');
+  await shot(page, 'kite-desktop-pin-card.png');
+  await axeCheck(page, 'snowkite video pin card');
+  // The shared place shows its count; the zone report lists its videos.
+  await page.evaluate(() => window.__careerMap.router.go({ level: 'kite', zoneId: 'fixture-flat-lake-mn' }));
+  await page.waitForFunction(() => document.querySelector('#panel-content .kite-video-list'), null, { timeout: 8000 });
+  const zv = await page.evaluate(() => ({ n: document.querySelectorAll('#panel-content .kite-video').length, titles: [...document.querySelectorAll('#panel-content .kite-video-link')].map((a) => a.textContent),
+    h3: [...document.querySelectorAll('#panel-content h3')].map((x) => x.textContent) }));
+  check(zv.n === 2 && zv.h3.includes('Videos here') && zv.titles[0].startsWith('Fixture'), `the zone report lists the zone's videos (${zv.titles.length})`);
+  await mapIdle(page);
+  const cnt = await page.evaluate(() => { const m = window.__careerMap.mapCtl.map; return { has: m.hasImage('kvc-2'), n: m.queryRenderedFeatures({ layers: ['kite-videos-count'] }).map((f) => f.properties.count) }; });
+  check(cnt.has && cnt.n.every((x) => x === 2), 'a place with two videos gets a count tag');
+  // The Videos checkbox turns the pins off and on.
+  await page.locator('label[for="kite-videos-toggle"]').click();
+  check((await mapZones()).vis.join() === 'visible,visible' && await page.evaluate(() => window.__careerMap.kite.drawn.pins.length) === 0
+    && !(await page.evaluate(() => [...document.querySelectorAll('.map-legend .ml-kite li')].some((li) => li.textContent === 'Video'))), 'the Videos checkbox turns the pins and their legend item off');
+  await page.locator('label[for="kite-videos-toggle"]').click();
+  check(await page.evaluate(() => window.__careerMap.kite.drawn.pins.length) === 3, 'and on again');
+  // From the keyboard: the Video places list reaches a pin card; videos with no point link straight to YouTube.
+  await page.locator('.kite-videos-box summary', { hasText: 'Video places' }).click();
+  await page.locator('li[data-kpin="46.2000_-93.6000"] a').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('kpin') === '46.2000_-93.6000', null, { timeout: 8000 });
+  check(await heading(page) === 'Videos at Fixture Flat Lake' && await page.evaluate(() => document.activeElement.id) === 'panel-heading', 'a pin opens from the keyboard');
+  const loose = await page.evaluate(() => { const d = [...document.querySelectorAll('.kite-videos-box')].find((x) => /without a map point/.test(x.textContent)); const a = d && d.querySelector('a'); return a ? { href: a.href, target: a.target, n: d.querySelectorAll('li').length } : null; });
+  check(loose && loose.n === 1 && loose.target === '_blank' && /FixtureVid6$/.test(loose.href), 'a video with no map point is listed with its YouTube link');
+  await w.assertClean();
+
   // 5. A draft summary never renders; missing facts say so; no map point means no marker.
   await page.goto(`${base}/map/${Q}&zone=fixture-high-plateau-co`);
   await ready(page, { start: false });
@@ -4363,6 +4453,16 @@ async function kiteChecks(browser, base, stubBase) {
   await page.waitForFunction(() => window.__careerMap.mapCtl.map.getLayer('kite-zones'), null, { timeout: 15000 });
   await mapIdle(page);
   check(await page.evaluate(() => window.__careerMap.mapCtl.map.getFilter('kite-zones-halo')[2]) === 'fixture-high-plateau-co', 'the selected zone is ringed on the map');
+
+  // 5b. The 2D picture before the map starts draws the outline and the pins.
+  await page.goto(`${base}/map/${Q}&zone=fixture-flat-lake-mn`);
+  await ready(page, { start: false });
+  await page.waitForFunction(() => window.__careerMap.kite && window.__careerMap.kite.loaded && document.querySelector('.map-preview [data-outline]'), null, { timeout: 20000 });
+  const pic = await page.evaluate(() => { const o = document.querySelector('.map-preview [data-outline="fixture-flat-lake-mn"]'); return { outline: document.querySelectorAll('.map-preview [data-outline="fixture-flat-lake-mn"]').length, pins: document.querySelectorAll('.map-preview [data-pin]').length,
+    stroke: o.getAttribute('stroke'), fill: o.getAttribute('fill'), width: o.getAttribute('stroke-width'), pinFill: document.querySelector('.map-preview [data-pin]').getAttribute('fill') }; });
+  check(pic.outline === 1 && pic.pins >= 1 && pic.stroke === '#5ee1ff' && pic.width === '2.6' && pic.pinFill === '#ff1493', `the picture before the click draws the selected outline in its surface color and the pink pin (${JSON.stringify(pic)})`);
+  await shot(page, 'kite-desktop-picture.png');
+  await w.assertClean();
 
   // 6. An event with no zone opens its own card; Back returns to the layer.
   await page.goto(`${base}/map/${Q}&kite=1`);
@@ -4409,9 +4509,13 @@ async function kiteChecks(browser, base, stubBase) {
     const order = [11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     return [m.formatMonths([12, 1, 2, 3], order), m.formatMonths([11, 12, 1, 2, 3, 4], order), m.formatMonths([1, 3], order), m.formatMonths([2], order),
       m.formatMonths([10, 11], order), m.formatMonths([12, 1], order), m.whenText({ program: true }, '2026/27'),
-      m.matchesZone({ name: 'A Lake', state: 'MN', surface: [], months: null }, { surfaces: new Set(['none']), months: new Set(), query: 'minn' }, () => 'Minnesota')];
+      m.matchesZone({ name: 'A Lake', state: 'MN', surface: [], months: null }, { surfaces: new Set(['none']), months: new Set(), query: 'minn' }, () => 'Minnesota'),
+      m.pointInRings(0.5, 0.5, [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]]), m.pointInRings(1.5, 0.5, [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]]),
+      m.pointInRings(5.5, 5.5, [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]], [[5, 5], [6, 5], [6, 6], [5, 6], [5, 5]]]), JSON.stringify(m.ringsBounds([[[0, 1], [4, 2], [3, 9]]])),
+      JSON.stringify(m.outlineFrame([[[0, 0], [10, 0], [10, 10], [0, 0]]]).b), m.pinKey({ lat: 46.2, lon: -93.6 }), m.pinPlace({ videos: [{ place: 'A' }, { place: 'B' }, { place: 'A' }] }),
+      m.pinPlace({ videos: [{ place: 'A' }, { place: 'B' }, { place: 'C' }] }), JSON.stringify(m.groupPins([{ id: 'a', point: { lat: 1, lon: 2, precision: 'spot' } }, { id: 'b', point: { lat: 1, lon: 2, precision: 'spot' } }, { id: 'c' }]).map((p) => [p.id, p.videos.length]))];
   });
-  check(JSON.stringify(tr) === JSON.stringify(['Dec to Mar', 'Nov to Apr', 'Jan, Mar', 'Feb', 'Nov, Oct', 'Dec and Jan', 'Runs all season', true]), `transforms (${JSON.stringify(tr)})`);
+  check(JSON.stringify(tr) === JSON.stringify(['Dec to Mar', 'Nov to Apr', 'Jan, Mar', 'Feb', 'Nov, Oct', 'Dec and Jan', 'Runs all season', true, true, false, true, '[0,1,4,9]', '[[-1.2,-1.2],[11.2,11.2]]', '46.2000_-93.6000', 'A and 1 more place', 'A and 2 more places', '[["1.0000_2.0000",2]]']), `transforms (${JSON.stringify(tr)})`);
   await ctx.close();
 
   // 10. Phones: the box is in the layers sheet; a zone opens in the sheet.
@@ -4455,6 +4559,9 @@ async function realKiteChecks(browser, base) {
     drawn: window.__careerMap.kite.drawn.zones.length, events: window.__careerMap.kite.drawn.events.length }));
   check(real.n === file.zones.length && real.drawn === mapped, `real: every zone loads (${real.n}) and every zone with a point is drawn (${real.drawn} of ${mapped})`);
   check(real.events === file.events.length, `real: every snowkite event is drawn (${real.events})`);
+  const pinned = new Set((file.videos || []).filter((v) => v.point).map((v) => `${v.point.lat.toFixed(4)}_${v.point.lon.toFixed(4)}`)).size;
+  const more = await page.evaluate(() => ({ outlines: window.__careerMap.kite.drawn.outlines.length, pins: window.__careerMap.kite.drawn.pins.length }));
+  check(more.outlines === file.zones.filter((z) => z.outline).length && more.pins === pinned, `real: every outline (${more.outlines}) and every video pin (${more.pins}) is drawn`);
   check(!(await page.evaluate(() => /MUST NEVER|DRAFT/.test(document.body.textContent))), 'real: no draft text on the page');
   await page.locator('.kite-state-box summary').first().click();   // states open on their own only for a short list
   await page.locator('.kite-zone-link').first().click();

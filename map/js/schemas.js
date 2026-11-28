@@ -273,6 +273,23 @@ const SKZone = z.object({
   website: opt(SUrl),
   events: strList,
   report: opt(z.object({ summary: z.string().min(1), source_ids: z.array(Slug).min(1) })),
+  // Zone outlines (docs/map/SNOWKITE.md "Zone outlines"): rings of [lon, lat], traced from land cover and elevation data.
+  outline: opt(z.object({
+    method: z.enum(['lake', 'open_patch']),
+    rings: z.array(z.array(z.tuple([z.number().min(-180).max(180), SkLat])).min(4)).min(1),
+    acres: z.number().positive(), source_ids: z.array(Slug).min(1), as_of: IsoDate, confidence: Confidence, note: z.string().nullish(),
+  })),
+});
+// A YouTube video with its resolved point (the map links to it; nothing loads from YouTube).
+const SKVideo = z.object({
+  id: z.string().regex(/^yt-[A-Za-z0-9_-]{11}$/),
+  url: z.string().regex(/^https:\/\/(www\.)?youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/),
+  title: z.string().min(1), place: z.string().min(1), state: z.string().length(2),
+  zone_id: opt(Slug), year: opt(z.number().int()),
+  point_from: z.enum(['video', 'zone', 'none']),
+  point: opt(z.object({ lat: SkLat, lon: z.number().min(-180).max(180), precision: z.enum(['spot', 'area', 'region']),
+    source_id: opt(Slug), as_of: opt(IsoDate), confidence: opt(Confidence) })),
+  accessed_date: IsoDate, confidence: Confidence, note: z.string().nullish(),
 });
 const SKEvent = z.object({
   id: Slug, name: z.string().min(1), discipline: z.string(),
@@ -297,6 +314,8 @@ export const SnowkiteFile = z.object({
   states: z.record(z.string(), z.string()).nullish().transform((v) => v ?? {}),
   zones: keepValid(SKZone),
   events: keepValid(SKEvent),
+  video: opt(z.object({ color: z.string().regex(/^#[0-9a-fA-F]{6}$/), label: z.string().min(1) })),
+  videos: keepValid(SKVideo),
   summaries_waiting: z.number().int().nullish().transform((v) => v ?? 0),
 });
 

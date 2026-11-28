@@ -8,11 +8,12 @@ another file or the build (unique ids across files, event ids, sources used).
 from __future__ import annotations
 
 import datetime as dt
-from typing import Literal, Optional
+import re
+from typing import Any, Literal, Optional
 
 from pydantic import Field, ValidationInfo, field_validator, model_validator
 
-from .common import Slug, Source, StateCode, StrictModel, check_source_ref
+from .common import Confidence, Slug, Source, StateCode, StrictModel, check_source_ref
 from .events import Cited, SourcedText, SourcedUrl, _clean, _null_values
 
 ZoneKind = Literal["lake", "reservoir", "plateau", "valley", "glacier", "prairie", "dunes", "alpine_basin", "river",
@@ -182,6 +183,129 @@ class ZonesBatch(StrictModel):
     zones: list[ZoneIn] = Field(default_factory=list)
 
     @field_validator("zones", mode="before")
+    @classmethod
+    def _lists(cls, v):
+        return [] if v is None else v
+
+
+OutlineMethod = Literal["lake", "open_patch", "none"]
+
+
+class OutlineIn(StrictModel):
+    """One zone's outline in data/raw/snowkite/terrain/zone_outlines.json: rings of [lon, lat] traced from land cover
+    and elevation data (`none`: nothing traced, the zone keeps its mark). Point and ring limits and the coordinate
+    boxes are config (snowkite.outlines, snowkite.regions), checked by pipeline/snowkite.py."""
+
+    method: OutlineMethod
+    rings: list[list[tuple[float, float]]] = Field(default_factory=list)
+    acres: Optional[float] = Field(default=None, gt=0)
+    note: Optional[str] = None
+
+    @field_validator("rings", mode="before")
+    @classmethod
+    def _rings(cls, v):
+        return [] if v is None else v
+
+    @field_validator("note")
+    @classmethod
+    def _note(cls, v: Optional[str]) -> Optional[str]:
+        return _clean(v)
+
+    @model_validator(mode="after")
+    def _shape(self) -> "OutlineIn":
+        if self.method == "none":
+            if self.rings or self.acres is not None:
+                raise ValueError("method none has no rings and no acres")
+            return self
+        if not self.rings:
+            raise ValueError(f"method {self.method} needs at least one ring")
+        if self.acres is None:
+            raise ValueError(f"method {self.method} needs acres")
+        for i, ring in enumerate(self.rings):
+            if len(ring) < 3:
+                raise ValueError(f"ring {i} has {len(ring)} points; a ring needs 3 or more")
+        return self
+
+
+class OutlinesFile(StrictModel):
+    source_ids: list[Slug] = Field(min_length=1)
+    as_of: dt.date
+    confidence: Literal["estimated"]
+    note: Optional[str] = None            # the generator's own notes on the run; not shown
+    counts: Optional[dict[str, Any]] = None   # the generator's counts; not shown
+    outlines: dict[Slug, OutlineIn] = Field(default_factory=dict)
+
+    @field_validator("source_ids")
+    @classmethod
+    def _sources(cls, v: list[str], info: ValidationInfo) -> list[str]:
+        for s in v:
+            check_source_ref(s, info)
+        if len(set(v)) != len(v):
+            raise ValueError("a source is listed twice")
+        return v
+
+
+# ---------------------------------------------------------------- videos (data/raw/snowkite/videos_<lane>.yaml)
+
+VIDEO_ID_RE = r"[A-Za-z0-9_-]{11}"
+
+
+class VideoLocation(Location):
+    """The point of the place a video names, from a source (Wikipedia coordinates), never guessed."""
+
+
+class VideoIn(StrictModel):
+    """One YouTube video found by the scan. Titles are kept as shown; no channel or person is recorded (an unknown
+    key such as `channel` is an error). The map shows a pin and a link, never a player."""
+
+    id: str = Field(pattern=rf"^yt-{VIDEO_ID_RE}$")
+    url: str
+    title: str = Field(min_length=1)
+    place: str = Field(min_length=1)
+    state: StateCode
+    zone_id: Optional[Slug] = None
+    location: Optional[VideoLocation] = None
+    year: Optional[int] = Field(default=None, ge=1995, le=2035)
+    accessed_date: dt.date
+    confidence: Confidence = "estimated"
+    note: Optional[str] = None
+
+    @field_validator("title", "place", "note")
+    @classmethod
+    def _text(cls, v: Optional[str]) -> Optional[str]:
+        return _clean(v)
+
+    @field_validator("url")
+    @classmethod
+    def _watch_url(cls, v: str) -> str:
+        v = (v or "").strip()
+        if not re.fullmatch(rf"https://(www\.)?youtube\.com/watch\?v={VIDEO_ID_RE}", v):
+            raise ValueError("url must be https://www.youtube.com/watch?v=<11 character video id> and nothing else")
+        return v
+
+    @model_validator(mode="before")
+    @classmethod
+    def _empty(cls, data):
+        if isinstance(data, dict) and isinstance(data.get("location"), dict) and data["location"].get("lat") is None \
+                and data["location"].get("lon") is None:
+            data = dict(data)
+            data["location"] = None
+        return data
+
+    @model_validator(mode="after")
+    def _id_matches(self) -> "VideoIn":
+        if self.url.rsplit("v=", 1)[-1] != self.id[3:]:
+            raise ValueError(f"id {self.id} does not match the video id in the url")
+        return self
+
+
+class VideosBatch(StrictModel):
+    batch: str = Field(pattern=r"^snowkite-videos-[a-z0-9]+(?:[-_][a-z0-9]+)*$")
+    researched_date: dt.date
+    sources: list[Source] = Field(default_factory=list)
+    videos: list[VideoIn] = Field(default_factory=list)
+
+    @field_validator("videos", mode="before")
     @classmethod
     def _lists(cls, v):
         return [] if v is None else v

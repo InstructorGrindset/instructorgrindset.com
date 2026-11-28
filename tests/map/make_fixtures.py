@@ -714,6 +714,8 @@ def snowkite_fixture(resorts, cfg):
         (tmp / "snowkite").mkdir()
         shutil.copy(here / "snowkite_events_fixture.yaml", tmp / "events" / "snowkite.yaml")
         shutil.copy(here / "snowkite_fixture.yaml", tmp / "snowkite" / "zones_fixture.yaml")
+        shutil.copy(here / "snowkite_videos_fixture.yaml", tmp / "snowkite" / "videos_fixture.yaml")
+        shutil.copytree(here / "snowkite_terrain_fixture", tmp / "snowkite" / "terrain")
         places = {r["id"]: ev.ResortPlace(r["name"], r["state"], r["lat"], r["lon"], r["location_source_id"]) for r in resorts}
         registry = SourceRegistry()
         edata, e1, _ = ev.load_events(tmp, registry, places, cfg.definitions.events)

@@ -169,11 +169,22 @@ function kiteLink() {
   return '/map/?data=/tests/map/fixtures/&zone=fixture-flat-lake-mn';
 }
 
+/** A video pin link: the real build's first pin, else the synthetic fixture's. */
+function kitePinLink() {
+  try {
+    const k = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'build', 'snowkite.json'), 'utf8'));
+    const v = (k.videos || []).find((x) => x.point);
+    if (v) return `/map/?kpin=${v.point.lat.toFixed(4)}_${v.point.lon.toFixed(4)}`;
+  } catch { /* no build */ }
+  return '/map/?data=/tests/map/fixtures/&kpin=46.2000_-93.6000';
+}
+
 async function axe(browser, base) {
   const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js', { paths: [HERE] }), 'utf8');
   const venue = eventsVenue();
   const jet = jetLink();
   const kite = kiteLink();
+  const kitePin = kitePinLink();
   const cases = [
     { label: 'national map, before the map starts', url: '/map/', waiting: true },
     { label: 'national map', url: '/map/' },
@@ -203,6 +214,8 @@ async function axe(browser, base) {
     { label: 'jet stream card open, before the map starts', url: jet, jet: true, waiting: true },
     { label: 'jet stream card open in the layers sheet, phone', url: jet, jet: true, phone: true, layers: true },
     { label: `snowkite zone report and box open (${kite})`, url: kite, kite: true },
+    { label: `snowkite video pin card (${kitePin})`, url: kitePin, kite: true },
+    { label: 'snowkite video pin card, phone', url: kitePin, kite: true, phone: true },
     { label: 'snowkite zone report, before the map starts', url: kite, kite: true, waiting: true },
     { label: 'snowkite zone report in the layers sheet, phone', url: kite, kite: true, phone: true, layers: true },
     { label: 'snowkite zone report, phone', url: kite, kite: true, phone: true },
@@ -231,7 +244,7 @@ async function axe(browser, base) {
       await page.waitForTimeout(500);
     }
     if (c.kite) {
-      await page.waitForFunction(() => window.__careerMap.kite && window.__careerMap.kite.loaded && document.querySelector('#panel-content .kite-facts'), null, { timeout: 30000 });
+      await page.waitForFunction(() => window.__careerMap.kite && window.__careerMap.kite.loaded && document.querySelector('#panel-content .kite-facts, #panel-content .kite-video-list'), null, { timeout: 30000 });
       await page.waitForTimeout(500);
       if (!(await page.evaluate(() => document.getElementById('kite-box').open))) {
         if (c.layers) { /* the sheet opens below */ } else if (await page.locator('#kite-box > summary').isVisible()) await page.locator('#kite-box > summary').click();

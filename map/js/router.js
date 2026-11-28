@@ -3,7 +3,7 @@
 // Overlay state that holds across views rides along in the address bar: ?jet=<layer>,<layer> (the jet stream paths
 // on, the active one last; docs/map/JETSTREAM.md). Links in the page leave it out; the router adds it to every
 // history entry, so the Link button and the address bar carry it. ?kite=1 turns the Snowkite layer on (docs/map/
-// SNOWKITE.md); ?zone=<id> shows one zone's report and ?kevent=<id> one snowkite event (level 'kite' at /map/), and
+// SNOWKITE.md); ?zone=<id> shows one zone's report, ?kevent=<id> one snowkite event and ?kpin=<lat>_<lon> the videos at one pin (level 'kite' at /map/), and
 // both imply the layer.
 import { config } from './config.js';
 
@@ -11,6 +11,7 @@ import { config } from './config.js';
 export const EVENTS_SEGMENT = 'events';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const PIN = /^-?\d{1,3}\.\d{4}_-?\d{1,3}\.\d{4}$/;
 
 export function parsePath(pathname) {
   let p = pathname;
@@ -28,7 +29,7 @@ export function parsePath(pathname) {
  */
 export function resolve(index, segments, search = '') {
   const [s, c, r] = segments;
-  const view = { level: 'national', stateCode: null, clusterId: null, resortId: null, compare: [], venueId: null, eventId: null, zoneId: null, kiteEventId: null, fellBack: false };
+  const view = { level: 'national', stateCode: null, clusterId: null, resortId: null, compare: [], venueId: null, eventId: null, zoneId: null, kiteEventId: null, pinId: null, fellBack: false };
   if (segments.length > 3) view.fellBack = true;
   if (!s) {
     // The Snowkite layer's zone report or event card: the national path with ?zone= or ?kevent=. The ids are shape
@@ -37,7 +38,10 @@ export function resolve(index, segments, search = '') {
     const slug = (k) => { const v = (q.get(k) || '').trim().toLowerCase(); return SLUG.test(v) ? v : null; };
     const zoneId = slug('zone');
     const kiteEventId = zoneId ? null : slug('kevent');
-    if (zoneId || kiteEventId) { view.level = 'kite'; view.zoneId = zoneId; view.kiteEventId = kiteEventId; }
+    // A video pin: ?kpin=<lat>_<lon>, the pin's point to 4 decimals (-93.6000_46.2000 style, lat first).
+    const pin = (q.get('kpin') || '').trim();
+    const pinId = zoneId || kiteEventId || !PIN.test(pin) ? null : pin;
+    if (zoneId || kiteEventId || pinId) { view.level = 'kite'; view.zoneId = zoneId; view.kiteEventId = kiteEventId; view.pinId = pinId; }
     return view;
   }
   if (s === EVENTS_SEGMENT) {
@@ -108,6 +112,7 @@ export function hrefFor(view) {
   if (view.level === 'kite') {
     if (view.zoneId) q.set('zone', view.zoneId);
     else if (view.kiteEventId) q.set('kevent', view.kiteEventId);
+    else if (view.pinId) q.set('kpin', view.pinId);
   }
   const qs = q.toString().replace(/%2C/g, ',').replace(/%2F/g, '/');
   return pathFor(view) + (qs ? `?${qs}` : '');
@@ -133,7 +138,7 @@ export function setKiteOn(on) { kiteParam = Boolean(on); }
 export function parseKite(search) {
   try {
     const q = new URLSearchParams(search);
-    return q.get('kite') === '1' || q.has('zone') || q.has('kevent');
+    return q.get('kite') === '1' || q.has('zone') || q.has('kevent') || q.has('kpin');
   } catch { return false; }
 }
 
@@ -150,7 +155,8 @@ export function sameView(a, b) {
   return a && b && a.level === b.level && a.stateCode === b.stateCode && a.clusterId === b.clusterId
     && a.resortId === b.resortId && (a.compare || []).join() === (b.compare || []).join()
     && (a.venueId || null) === (b.venueId || null) && (a.eventId || null) === (b.eventId || null)
-    && (a.zoneId || null) === (b.zoneId || null) && (a.kiteEventId || null) === (b.kiteEventId || null);
+    && (a.zoneId || null) === (b.zoneId || null) && (a.kiteEventId || null) === (b.kiteEventId || null)
+    && (a.pinId || null) === (b.pinId || null);
 }
 
 export function createRouter(index, onChange) {

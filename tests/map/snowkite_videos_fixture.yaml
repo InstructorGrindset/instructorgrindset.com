@@ -1,0 +1,63 @@
+# SYNTHETIC TEST FIXTURE for the map's video pins (tests only; never copied to data/). Fictional videos, titles and
+# places; the ids are made up (they are not real YouTube videos). make_fixtures.py and tests/pipeline/test_snowkite.py
+# compile it with the real pipeline.
+batch: snowkite-videos-fixture
+researched_date: 2026-11-28
+sources:
+  - {id: fixture-vid-wiki-pass, url: https://example.com/fixture/wiki/windy-pass, title: "Synthetic fixture: windy pass reference", accessed_date: 2026-11-28}
+  - {id: fixture-vid-wiki-bowl, url: https://example.com/fixture/wiki/bowl, title: "Synthetic fixture: bowl reference", accessed_date: 2026-11-28}
+videos:
+  - id: yt-FixtureVid1
+    url: https://www.youtube.com/watch?v=FixtureVid1
+    title: Fixture Snowkite day on Fixture Flat Lake
+    place: Fixture Flat Lake
+    state: MN
+    zone_id: fixture-flat-lake-mn
+    location: null
+    year: 2021
+    accessed_date: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - id: yt-FixtureVid2
+    url: https://www.youtube.com/watch?v=FixtureVid2
+    title: Fixture snow kiting the frozen lake
+    place: Fixture Flat Lake
+    state: MN
+    zone_id: fixture-flat-lake-mn
+    accessed_date: 2026-11-28
+    confidence: estimated
+  - id: yt-FixtureVid3
+    url: https://www.youtube.com/watch?v=FixtureVid3
+    title: Fixture kite skiing at Windy Pass
+    place: Fixture Windy Pass
+    state: WA
+    zone_id: null
+    location: {lat: 47.45, lon: -121.1, precision: spot, source_id: fixture-vid-wiki-pass, as_of: 2026-11-28, confidence: reported}
+    year: 2019
+    accessed_date: 2026-11-28
+    confidence: estimated
+  - id: yt-FixtureVid4
+    url: https://www.youtube.com/watch?v=FixtureVid4
+    title: Fixture snowkite loop at Windy Pass
+    place: Fixture Windy Pass
+    state: WA
+    location: {lat: 47.45, lon: -121.1, precision: spot, source_id: fixture-vid-wiki-pass, as_of: 2026-11-28, confidence: reported}
+    accessed_date: 2026-11-28
+    confidence: estimated
+  - id: yt-FixtureVid5
+    url: https://www.youtube.com/watch?v=FixtureVid5
+    title: Fixture snowkiting above the Alpine Bowl
+    place: Fixture Alpine Bowl
+    state: UT
+    zone_id: fixture-alpine-bowl-ut
+    location: {lat: 40.69, lon: -111.17, precision: area, source_id: fixture-vid-wiki-bowl, as_of: 2026-11-28, confidence: reported}
+    year: 2023
+    accessed_date: 2026-11-28
+    confidence: estimated
+  - id: yt-FixtureVid6
+    url: https://www.youtube.com/watch?v=FixtureVid6
+    title: Fixture snow kite trip somewhere in Alaska
+    place: Fixture Interior Alaska
+    state: AK
+    accessed_date: 2026-11-28
+    confidence: estimated
