@@ -1,0 +1,103 @@
+# Snowkite expedition leads from the YouTube scan of 2026-11-28 (lane youtube_alaska).
+# A plain list for phase 26 research. The build reads zones_*.yaml and videos_*.yaml only, so this file is free form.
+# Every value comes from a search result title or description; a value the text leaves out is null.
+- id: lead-north-dakota-crossing-2xtm
+  name: 2XtM (To Cross The Moon), a snowkite crossing of North Dakota
+  region: North Dakota
+  states: [ND]
+  route:
+    start: null
+    end: null
+    waypoints: []
+    stated: Across North Dakota; the search results name no start, end or waypoint
+  distance: null
+  days: null
+  season: null
+  stated: The expedition set out to cross North Dakota by snowkite and to promote the wind energy potential of the state. The search results leave the outcome open.
+  url: https://www.youtube.com/watch?v=3AhGHSCDPnU
+  title: Why we crossed North Dakota with Snowkites
+  related_urls:
+  - {url: 'https://www.youtube.com/watch?v=3us8s8HcnxI', title: 2XTM Trailer}
+  - {url: 'https://www.youtube.com/2XtM', title: 2XtM - YouTube}
+  zone_id: null
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+  confidence: estimated
+- id: lead-mille-lacs-kite-crossing
+  name: Mille Lacs Kite Crossing
+  region: Mille Lacs Lake
+  states: [MN]
+  route:
+    start: Garrison Bay, Garrison, Minnesota
+    end: null
+    waypoints: []
+    stated: A kite crossing of the lake that starts in Garrison Bay
+  distance: null
+  days: null
+  season: The 10th annual crossing is dated March 1, 2014
+  stated: An annual kite crossing of frozen Mille Lacs Lake. It is an organized event already on the events file, useful as a lake crossing model.
+  event_id: mille-lacs-kite-crossing
+  url: https://www.youtube.com/watch?v=_HB3Lk0jzEw
+  title: Mille Lacs Kite Crossing
+  zone_id: mille-lacs-lake-mn
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+  confidence: estimated
+- id: lead-bagley-icefield-trip-2008
+  name: Bagley Icefield snow kiting trip, 2008
+  region: Bagley Icefield
+  states: [AK]
+  route:
+    start: null
+    end: null
+    waypoints: []
+    stated: A trip to the Bagley Icefield; the search result names no route
+  distance: null
+  days: null
+  season: '2008'
+  stated: The video shows snippets of a snow kiting trip to the Bagley Icefield.
+  url: https://www.youtube.com/watch?v=8vjfb_i4_N8
+  title: Bagley Icefield Snow Kiting 2008
+  zone_id: bagley-icefield-ak
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+  confidence: estimated
+- id: lead-alaska-icefield-ski-plane-downwinder
+  name: Alaska icefield snowkite day with ski plane access and a downwind run
+  region: Alaska (unnamed icefield)
+  states: [AK]
+  route:
+    start: null
+    end: null
+    waypoints: []
+    stated: Flew in on a Cessna 185 on skis, kited on top of an icefield, then made a downwind run to another area
+  distance: null
+  days: 1
+  season: null
+  stated: The description calls it a perfect day of snowkiting on top of an icefield in Alaska. The icefield goes unnamed in the search results.
+  url: https://www.youtube.com/watch?v=notscZl-13o
+  title: Alaska snowkiting big air
+  zone_id: null
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+  attribution_note: The search summaries quote the description without its video. The match to this video is inferred from which results each search returned.
+  confidence: estimated
+- id: lead-mount-susitna-fly-in
+  name: Mount Susitna (Sleeping Lady) fly in snow kiting trip
+  region: Mount Susitna near Anchorage
+  states: [AK]
+  route:
+    start: null
+    end: null
+    waypoints: [Mount Susitna]
+    stated: A fly in trip to Mount Susitna with a guide from Alaska Kite Adventures
+  distance: null
+  days: null
+  season: null
+  stated: A guided fly in trip to kite on the mountain. The search result gives no length for the trip.
+  url: https://www.youtube.com/watch?v=SQmTEx7WIkc
+  title: Snow Kiting Sleeping Lady
+  zone_id: mount-susitna-ak
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+  confidence: estimated
