@@ -109,12 +109,13 @@ except ImportError:  # pragma: no cover
 
 from pipeline import png
 from pipeline import terrain as tt
-from pipeline.geo import haversine_km
+from pipeline.geo import haversine_km, point_in_ring
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "data" / "raw" / "snowkite" / "terrain"
 DOWNLOAD_DIR = OUT_DIR / "download"
 ERA5_EXTRACT = ROOT / "data" / "raw" / "climate" / "era5_surface" / "us_cells_dec_mar.json"    # every US cell
+ISD_EXTRACT = ROOT / "data" / "raw" / "climate" / "isd_wind" / "us_station_wind_monthly.json"
 SURFACE_MONTHLY = ROOT / "data" / "raw" / "climate" / "era5_surface" / "us_cells_monthly.json"
 LEVELS_EXTRACT = ROOT / "data" / "raw" / "climate" / "era5_levels" / "us_high_cells_monthly.json"
 ZONES_GLOB = "data/raw/snowkite/zones_*.yaml"
@@ -169,9 +170,22 @@ SNOWKITE_TERRAIN: dict[str, Any] = {
         # 0.7 to 0.8. Wind packed snow is smooth (roughness near 1 mm) and a ridge crest speeds the flow up, so
         # 0.65 is the starting value. Unmeasured: a calibration against summit stations would replace it.
         "drag_factor": 0.65,
+        # A level close above the model surface already carries the model's surface drag, so the drag factor
+        # fades in with height: none at the model surface, full 500 m above it (a winter daytime boundary layer).
+        # A level under the model surface is an extrapolation and is never used.
+        "free_air_depth_m": 500.0,
         "exposed_gust_ratio": 1.4,         # typical open terrain gust factor, used for the exposed share of a patch
         "min_levels_terrain_m": 1200.0,    # free air winds exist only for cells that reach this height
     },
+    # Measured wind (NOAA ISD stations, pipeline/climate/isd_wind.py). A station speaks for a patch when it is
+    # near, on the same terrain position and at about the same height; a lake takes the basin stations around it.
+    "station": {"max_km": 30.0, "max_elev_diff_m": 200.0, "min_month_obs": 100},
+    # Elsewhere the model wind is scaled by what the stations of the same class measured against it: the median
+    # ratio of the upper quartile speeds (the quartile is untouched by the way airports report calms). A class is
+    # terrain position x height against the model surface x whether the cell is rugged (600 m of relief or more).
+    # A class needs 8 stations; a ratio within 10 percent of 1 counts as no bias; ratios are held to 0.7 to 2.5.
+    "bias": {"min_stations": 8, "bounds": [0.7, 2.5], "dead_band": 0.10, "rugged_relief_m": 600.0,
+             "above_model_m": [-100.0, 100.0], "core_months": [12, 1, 2, 3]},
     "min_season_months": 2,                # a zone needs two months in season to pass the season gate
     # Patches of the same kind that lie within 300 m of each other in a cell belong to one zone: a tree line, a
     # road or a creek between two fields is a short walk, never a different place.
@@ -190,8 +204,20 @@ SNOWKITE_TERRAIN: dict[str, Any] = {
         "surface": {"persistence": 8.0, "type": 6.0, "reliability": 6.0, "core_months": [12, 1, 2, 3],
                     "type_value": {"lake_ice": 1.0, "glacier": 0.9, "grass": 0.8, "bare": 0.8, "moss": 0.8, "wetland": 0.8,
                                    "crop": 0.7, "shrub": 0.5}},
-        "terrain": {"area": 10.0, "full_low_angle_acres": 988.0, "obstacles": 6.0, "shadow_zero": 0.30,
-                    "avalanche": 4.0, "runout_zero": 0.10},
+        # Area counts on a log scale from 40 acres (nothing) to 25,000 acres (full), and only together with shape:
+        # the narrower of the main patch's extents along and across the wind against 2 km, and how much of that
+        # box the patch fills against one half. The area points are 10 x the root of size x shape.
+        "terrain": {"area": 10.0, "area_floor_acres": 40.0, "area_full_acres": 25000.0, "shape_full_m": 2000.0,
+                    "shape_full_fill": 0.5, "obstacles": 6.0, "shadow_zero": 0.30, "avalanche": 4.0, "runout_zero": 0.10},
+        # The freeride list scores the face in place of the flat area: relief on a log scale from 150 to 1,000 m,
+        # face area from 40 to 2,500 acres, the share of the face the wind blows up, and clear of steep ground.
+        "freeride": {"relief": 6.0, "relief_floor_m": 150.0, "relief_full_m": 1000.0, "area": 5.0, "area_floor_acres": 40.0,
+                     "area_full_acres": 2500.0, "upslope": 5.0, "avalanche": 4.0},
+        # Expedition potential ignores access: connected expanse on a log scale from 2,500 to 2.5 million acres
+        # (40), months in season out of seven (30), usable wind share and direction persistence (30).
+        "expedition": {"expanse": 40.0, "expanse_floor_acres": 2500.0, "expanse_full_acres": 2500000.0, "season": 30.0,
+                       "wind": 30.0},
+        "lists": {"block_deg": 0.25, "per_region": 250},
         "access": 15.0,
         "season": {"points": 10.0, "full_months": 4},
         "gates": {"min_acres": 160.0, "max_runout_share": 0.25},
@@ -265,11 +291,21 @@ SNOWKITE_TERRAIN: dict[str, Any] = {
         "lake_reach_km": 25.0,             # a huge lake is cut to the bay or basin within this distance of the point
         "open_reach_km": 8.0,              # open ground is cut here so a prairie zone does not become a whole basin
         "max_points": 60,
+        # A point that stands for a region (a town, a range): the open ground of the fitting terrain position
+        # within 15 km that the model finds in season for the most months, then the largest.
+        "region_reach_km": 15.0,
+        "region_bands": {"plateau": ["crest", "bench"], "alpine_basin": ["bench", "crest", "basin"], "valley": ["basin", "bench"],
+                         "prairie": ["basin", "bench"], "glacier": ["crest", "bench", "basin"], "dunes": ["basin", "bench"],
+                         "other": ["crest", "bench", "basin"]},
     },
     # --- 6. output
-    "max_groups_per_region": 400,          # zones kept per region, best score first; every outstanding zone is kept
-    "max_members_listed": 3,               # the largest member patches of a zone are listed
-    "max_patches_per_region": 350,         # patch outlines kept per region, the best zones' largest patches first
+    "max_patches_per_region": 350,         # patch outlines written with `fetch --patches` (not committed)
+    "land_note_km": 25.0,                  # a national park unit this near a zone is named in its land note
+    "calibration_points": [                # extra places read through the model by `calibrate`
+        ["Skyline Drive crest, UT", 39.63, -111.33], ["Fairfield (Camas Prairie), ID", 43.345, -114.79],
+        ["Valdez, AK", 61.13, -146.35], ["Gunnison, CO", 38.54, -106.93], ["Walden, CO", 40.73, -106.28],
+        ["Rawlins, WY", 41.79, -107.24], ["Leadville, CO", 39.25, -106.29], ["West Yellowstone, MT", 44.66, -111.10],
+        ["Big Hole Pass, MT", 45.20, -113.19], ["Wisdom (Big Hole valley), MT", 45.62, -113.45]],
     "max_outline_points": 40,
 }
 
@@ -992,11 +1028,16 @@ def best_quadrant_share(direction: Optional[Sequence[float]]) -> Optional[float]
     return max(direction[k] + direction[(k + 1) % n] for k in range(n))
 
 
-def patch_wind(cell: dict, exposure: float, elev_m: float, cfg: Optional[dict] = None) -> dict:
-    """Blended wind of a patch per month: ``speed`` (shares on the cell's 10 m bins) and ``dir`` (8 shares), None
-    for a month the cell has no wind for. (1 - exposure) x 10 m wind + exposure x free air wind x drag."""
+def patch_wind(cell: dict, exposure: float, elev_m: float, cfg: Optional[dict] = None, ratio: float = 1.0) -> dict:
+    """Model wind of a patch per month: ``speed`` (shares on the cell's 10 m bins) and ``dir`` (8 shares), None
+    for a month the cell has no wind for. (1 - exposure) x 10 m wind + exposure x free air wind x drag, the drag
+    fading in with height above the model surface; then every speed x ``ratio`` (the station bias of the class)."""
     c = cfg or SNOWKITE_TERRAIN
-    drag = c["exposure"]["drag_factor"]
+    e = c["exposure"]
+    model = cell.get("model_elev_m")
+    lookup = elev_m if model is None else max(elev_m, model)
+    clear = 1.0 if model is None else max(0.0, min(1.0, (elev_m - model) / e["free_air_depth_m"]))
+    drag = 1.0 - (1.0 - e["drag_factor"]) * clear
     speed, direction = [], []
     for m in range(len(cell["months"])):
         s10, d10 = cell["wind10"][m], cell["dir10"][m]
@@ -1004,14 +1045,77 @@ def patch_wind(cell: dict, exposure: float, elev_m: float, cfg: Optional[dict] =
             speed.append(None)
             direction.append(None)
             continue
-        sf, df = free_air_shares(cell.get("levels") or [], elev_m, m) if exposure > 0 else (None, None)
+        sf, df = free_air_shares(cell.get("levels") or [], lookup, m) if exposure > 0 else (None, None)
         if sf is None:
-            speed.append(list(s10))
+            sp = list(s10)
             direction.append(list(d10) if d10 else None)
         else:
-            speed.append(blend_shares(s10, scale_shares(sf, drag, len(s10)), exposure))
+            sp = blend_shares(s10, scale_shares(sf, drag, len(s10)), exposure)
             direction.append(blend_shares(d10, df, exposure) if d10 else df)
+        speed.append(scale_shares(sp, ratio, len(sp)) if ratio != 1.0 else sp)
     return {"speed": speed, "dir": direction}
+
+
+def quantile_speed(sh: Optional[Sequence[float]], q: float) -> Optional[float]:
+    """Speed (m/s) under which the share ``q`` of the hours falls, linear inside a 1 m/s bin."""
+    if sh is None:
+        return None
+    run = 0.0
+    for k, v in enumerate(sh):
+        if v and run + v >= q:
+            return k + (q - run) / v
+        run += v
+    return float(len(sh))
+
+
+def bias_class(band: str, above_model_m: float, relief_m: Optional[float], cfg: Optional[dict] = None) -> str:
+    """Class of a place for the station bias: terrain position | below, level or above the model surface |
+    rugged or smooth cell."""
+    b = (cfg or SNOWKITE_TERRAIN)["bias"]
+    low, high = b["above_model_m"]
+    height = "below" if above_model_m < low else "above" if above_model_m > high else "level"
+    rough = "rugged" if relief_m is not None and relief_m >= b["rugged_relief_m"] else "smooth"
+    return f"{band}|{height}|{rough}"
+
+
+def bias_ratio(table: Optional[dict], key: str, cfg: Optional[dict] = None) -> float:
+    """Speed ratio (measured over model) to apply to a class: the class itself when it has enough stations, else
+    the same terrain position and ruggedness at any height, else 1. Inside the dead band it is 1."""
+    b = (cfg or SNOWKITE_TERRAIN)["bias"]
+    band, _, rough = key.split("|")
+    for k in (key, f"{band}|*|{rough}"):
+        row = (table or {}).get(k)
+        if row and row["n"] >= b["min_stations"] and row.get("ratio_model") is not None:
+            r = max(b["bounds"][0], min(b["bounds"][1], row["ratio_model"]))
+            return 1.0 if abs(r - 1.0) < b["dead_band"] else r
+    return 1.0
+
+
+def station_wind(stations: Sequence[dict], lat: float, lon: float, band: str, elev_m: float, n_months: int,
+                 cfg: Optional[dict] = None) -> Optional[tuple[list, list, dict]]:
+    """Measured wind for a place from the stations that speak for it (near, same terrain position, about the same
+    height; a lake takes basin stations): (speed shares per month, direction shares per month, the nearest
+    station's name, distance and observation count). Months without enough observations stay None."""
+    s = (cfg or SNOWKITE_TERRAIN)["station"]
+    want = "basin" if band == "lake" else band
+    near = []
+    for st in stations:
+        if st["band"] != want or abs(st["elev_m"] - elev_m) > s["max_elev_diff_m"]:
+            continue
+        km = haversine_km(lat, lon, st["lat"], st["lon"])
+        if km <= s["max_km"]:
+            near.append((km, st))
+    if not near:
+        return None
+    speed, direction = [None] * n_months, [None] * n_months
+    for m in range(n_months):
+        have = [(1.0 / max(km, 1.0), st) for km, st in near if st["n"][m] >= s["min_month_obs"] and st["speed"][m] is not None]
+        if have:
+            speed[m] = _weighted([(w, st["speed"][m]) for w, st in have])
+            direction[m] = _weighted([(w, st["dir"][m]) for w, st in have])
+    km, st = min(near, key=lambda t: t[0])
+    return speed, direction, {"name": st["name"], "id": st["id"], "km": round(km, 1), "observations": sum(st["n"]),
+                              "stations": len(near)}
 
 
 def season_months(usable: Sequence[Optional[float]], surface: Sequence[Optional[float]], cfg: Optional[dict] = None) -> list[int]:
@@ -1161,6 +1265,143 @@ def load_cells(cfg: Optional[dict] = None) -> tuple[dict, dict]:
     levels = json.loads(LEVELS_EXTRACT.read_text(encoding="utf-8")) if LEVELS_EXTRACT.is_file() else None
     elevation = json.loads(CELL_ELEVATION.read_text(encoding="utf-8")) if CELL_ELEVATION.is_file() else None
     return build_cells(surface, levels, elevation, cfg), surface
+
+
+# ============================================================================ measured wind (ISD stations)
+STATION_BIAS = OUT_DIR / "station_bias.json"
+
+
+def load_stations(months: Sequence[int]) -> list[dict]:
+    """Stations of the ISD extract with their counts as shares, months in the given order."""
+    if not ISD_EXTRACT.is_file():
+        return []
+    d = json.loads(ISD_EXTRACT.read_text(encoding="utf-8"))
+    order = [d["months"].index(mo) if mo in d["months"] else None for mo in months]
+    s = d["stations"]
+    return [{"id": s["id"][i], "name": s["name"][i], "state": s["state"][i], "lat": s["lat"][i], "lon": s["lon"][i],
+             "elev_m": s["elev_m"][i],
+             "n": [s["n"][i][o] if o is not None else 0 for o in order],
+             "speed": [shares(s["speed"][i][o]) if o is not None else None for o in order],
+             "dir": [shares(s["dir"][i][o]) if o is not None else None for o in order]}
+            for i in range(len(s["id"]))]
+
+
+def station_comparison(cells: dict, surface: dict, stations: list[dict], cfg: Optional[dict] = None) -> dict:
+    """Measured wind against ERA5 and against the model at every station that has a cell: per station its terrain
+    position, exposure and the usable shares and upper quartile speeds over the core months, and per class the
+    medians. Each station gains ``band`` and a usable ``elev_m``."""
+    c = cfg or SNOWKITE_TERRAIN
+    grid, months = surface["grid"], surface["months"]
+    lo, hi = c["usable_wind_ms"]
+    core = [m for m, mo in enumerate(months) if mo in c["bias"]["core_months"]]
+    rows = []
+    for st in stations:
+        cell = cells.get((round((grid["lat_max"] - st["lat"]) / grid["step_deg"]), round((st["lon"] - grid["lon_min"]) / grid["step_deg"])))
+        if cell is None or cell["model_elev_m"] is None:
+            continue
+        ctx = coarse_context(COARSE_ZOOM, int(px_x(st["lon"], COARSE_ZOOM)), int(px_y(st["lat"], COARSE_ZOOM)), 1, 1, c)
+        elev = st["elev_m"] if st["elev_m"] is not None else float(ctx["coarse"][ctx["rows"][0], ctx["cols"][0]])
+        st["elev_m"] = elev
+        st["band"] = BANDS[int(terrain_bands(ctx, cell["model_elev_m"], c)[0, 0])]
+        n = len(months)
+        free_dir = pooled([free_air_shares(cell["levels"], elev, m)[1] for m in range(n)], core) if cell["levels"] else None
+        first = free_dir or pooled(cell["dir10"], core) or pooled(cell["dir10"], range(n))
+        stand = standing_and_shelter(ctx, np.array([0]), np.array([0]), np.array([elev]), top_directions(first)[0] * 45.0 if first else 270.0,
+                                     cell["model_elev_m"], c)
+        exposure = exposure_weight(stand["standing_m"], stand["shelter"], c) if cell["levels"] else 0.0
+        wind = patch_wind(cell, exposure, elev, c)
+        ok = lambda m: st["n"][m] >= c["station"]["min_month_obs"] and st["speed"][m] is not None and cell["wind10"][m] is not None  # noqa: E731
+        use = [m for m in core if ok(m)] or [m for m in range(n) if ok(m)]
+        if not use:
+            continue
+        measured = _weighted([(st["n"][m], st["speed"][m]) for m in use])
+        era5 = _weighted([(st["n"][m], cell["wind10"][m]) for m in use])
+        model = _weighted([(st["n"][m], wind["speed"][m]) for m in use])
+        relief = cell["max_m"] - cell["min_m"] if cell["max_m"] is not None else None
+        rows.append({"id": st["id"], "name": st["name"], "state": st["state"], "lat": st["lat"], "lon": st["lon"],
+                     "elev_m": elev, "band": st["band"], "above_model_m": elev - cell["model_elev_m"], "relief_m": relief,
+                     "exposure": exposure, "class": bias_class(st["band"], elev - cell["model_elev_m"], relief, c),
+                     "usable": [band_share(x, lo, hi) for x in (measured, era5, model)],
+                     "q75_ms": [quantile_speed(x, 0.75) for x in (measured, era5, model)], "_model": model})
+    med = lambda v: float(np.median(v)) if len(v) else None  # noqa: E731
+    classes: dict[str, dict] = {}
+    for key in sorted({r["class"] for r in rows} | {r["class"].split("|")[0] + "|*|" + r["class"].split("|")[2] for r in rows}):
+        band, height, rough = key.split("|")
+        group = [r for r in rows if r["band"] == band and r["class"].endswith(rough) and height in ("*", r["class"].split("|")[1])]
+        classes[key] = {"n": len(group),
+                        "ratio_era5": med([r["q75_ms"][0] / r["q75_ms"][1] for r in group if r["q75_ms"][1]]),
+                        "ratio_model": med([r["q75_ms"][0] / r["q75_ms"][2] for r in group if r["q75_ms"][2]]),
+                        "usable_measured": med([r["usable"][0] for r in group]),
+                        "usable_era5": med([r["usable"][1] for r in group]),
+                        "usable_model": med([r["usable"][2] for r in group])}
+    for r in rows:    # what the class correction leaves at each station
+        ratio = bias_ratio(classes, r["class"], c)
+        fixed = scale_shares(r.pop("_model"), ratio, len(surface["speed_edges_ms"])) if ratio != 1.0 else r.pop("_model")
+        r["usable"].append(band_share(fixed, lo, hi))
+        r["ratio_applied"] = ratio
+    for key, row in classes.items():
+        band, height, rough = key.split("|")
+        group = [r for r in rows if r["band"] == band and r["class"].endswith(rough) and height in ("*", r["class"].split("|")[1])]
+        row["usable_corrected"] = med([r["usable"][3] for r in group])
+        row["ratio_applied"] = bias_ratio(classes, key, c) if height != "*" else None
+    return {"classes": classes, "stations": rows}
+
+
+def attach_stations(cells: dict, stations: list[dict], cfg: Optional[dict] = None) -> None:
+    """Give every cell the stations (those with a terrain position) that could speak for a patch in it."""
+    c = cfg or SNOWKITE_TERRAIN
+    reach = c["station"]["max_km"] + 25.0
+    for cell in cells.values():
+        cell["stations"] = []
+    for st in stations:
+        if "band" not in st:
+            continue
+        probe_cell = {"lat": st["lat"], "lon": st["lon"], "step": 0.25,
+                      "row": round((72.0 - st["lat"]) / 0.25), "col": round((st["lon"] + 170.0) / 0.25)}
+        home = cells.get((probe_cell["row"], probe_cell["col"]))
+        for cell in neighbours(cells, probe_cell, reach) + ([home] if home else []):
+            cell["stations"].append(st)
+
+
+def load_model(cfg: Optional[dict] = None, recompute: bool = False, log: Any = print) -> tuple[dict, dict, dict]:
+    """(cells, surface extract, config with the station bias table). The station comparison is read from
+    ``station_bias.json`` when present, else computed (and written when ``recompute``)."""
+    c = dict(cfg or SNOWKITE_TERRAIN)
+    cells, surface = load_cells(c)
+    stations = load_stations(surface["months"])
+    table = None
+    if stations and STATION_BIAS.is_file() and not recompute:
+        saved = json.loads(STATION_BIAS.read_text(encoding="utf-8"))
+        table = saved["classes"]
+        known = {r["id"]: r for r in saved["stations"]}
+        for st in stations:
+            if st["id"] in known:
+                st["band"], st["elev_m"] = known[st["id"]]["band"], known[st["id"]]["elev_m"]
+    elif stations:
+        grid = surface["grid"]
+        tiles = set()
+        for st in stations:
+            x, y = int(px_x(st["lon"], COARSE_ZOOM)), int(px_y(st["lat"], COARSE_ZOOM))
+            tiles |= {(COARSE_ZOOM, tx, ty) for tx in range((x - 60) // 256, (x + 60) // 256 + 1) for ty in range((y - 60) // 256, (y + 60) // 256 + 1)}
+        with cf.ThreadPoolExecutor(max_workers=16) as pool:
+            list(pool.map(lambda t: len(tile_bytes(*t)), sorted(tiles)))
+        result = station_comparison(cells, surface, stations, c)
+        table = result["classes"]
+        if recompute:
+            OUT_DIR.mkdir(parents=True, exist_ok=True)
+            STATION_BIAS.write_text(json.dumps({
+                "as_of": dt.date.today().isoformat(), "confidence": "estimated",
+                "source_ids": ["noaa-isd-lite", "era5-arco-surface", "era5-arco-levels", "aws-terrain-tiles"],
+                "note": "Measured station wind against ERA5 10 m wind and against the model wind (10 m wind blended with "
+                        "the free air by exposure), December to March where the station has data. ratio = measured upper "
+                        "quartile speed over the other's; usable = share of hours at 3 to 11 m/s, in the order measured, "
+                        "ERA5, model, model after the class correction. Classes: terrain position | height against the "
+                        "model surface | rugged or smooth cell; * = any height.",
+                "classes": _r(table, 3), "stations": _r(result["stations"], 3)}, separators=(",", ":")) + "\n", encoding="utf-8")
+            log(f"station comparison: {len(result['stations'])} stations, {len(table)} classes")
+    c["_bias"] = table
+    attach_stations(cells, stations, c)
+    return cells, surface, c
 
 
 # ============================================================================ roads and places (Natural Earth)
@@ -1318,6 +1559,47 @@ def roads_near(west: float, south: float, east: float, north: float, kind: int) 
             if len(sel):
                 return r["lon"][sel], r["lat"][sel]
     return np.zeros(0), np.zeros(0)
+
+
+PARKS_CACHE = DOWNLOAD_DIR / "naturalearth" / "parks.json"
+
+
+def load_parks() -> list[dict]:
+    """National Park Service units of Natural Earth (name, type, rings, bounding box); cached."""
+    if PARKS_CACHE.is_file():
+        return json.loads(PARKS_CACHE.read_text(encoding="utf-8"))
+    out = []
+    try:
+        z = natural_earth_zip("ne_10m_parks_and_protected_lands")
+        base = "ne_10m_parks_and_protected_lands_scale_rank"
+        for rec, parts in zip(read_dbf(z.read(base + ".dbf"), ["unit_name", "unit_type"]), read_shp(z.read(base + ".shp"))):
+            if not parts:
+                continue
+            rings = [[[round(float(x), 3), round(float(y), 3)] for x, y in part[::max(1, len(part) // 400)]] for part in parts]
+            xs, ys = [x for r in rings for x, _ in r], [y for r in rings for _, y in r]
+            out.append({"name": rec["unit_name"], "type": rec["unit_type"], "rings": rings, "box": [min(xs), min(ys), max(xs), max(ys)]})
+    except Exception:  # noqa: BLE001 - the layer is optional
+        return []
+    _save(PARKS_CACHE, json.dumps(out).encode())
+    return out
+
+
+def land_note(lat: float, lon: float, parks: Sequence[dict], cfg: Optional[dict] = None) -> Optional[dict]:
+    """The park unit a point lies in (an odd number of the unit's rings contain it), else the nearest unit within
+    ``land_note_km``, else None. A hook for the land rules, never a rule itself."""
+    reach = (cfg or SNOWKITE_TERRAIN)["land_note_km"]
+    pad = reach / 111.0 / max(0.2, math.cos(math.radians(lat)))
+    best = None
+    for park in parks:
+        x0, y0, x1, y1 = park["box"]
+        if not (x0 - pad <= lon <= x1 + pad and y0 - reach / 111.0 <= lat <= y1 + reach / 111.0):
+            continue
+        if sum(point_in_ring(lon, lat, ring) for ring in park["rings"]) % 2:
+            return {"unit": park["name"], "type": park["type"], "relation": "inside", "km": 0}
+        km = min(haversine_km(lat, lon, y, x) for ring in park["rings"] for x, y in ring)
+        if km <= reach and (best is None or km < best["km"]):
+            best = {"unit": park["name"], "type": park["type"], "relation": "near", "km": round(km)}
+    return best
 
 
 def compass(from_lat: float, from_lon: float, to_lat: float, to_lon: float) -> str:
@@ -1603,7 +1885,20 @@ def analyse_window(z: int, x0: int, y0: int, x1: int, y1: int, cell: dict, cfg: 
         sub = slice(None, None, max(1, len(rr) // 600))
         stand = standing_and_shelter(ctx, rr[sub], cc[sub], z_px[sub], first_deg, cell["model_elev_m"], c)
         exposure = exposure_weight(stand["standing_m"], stand["shelter"], c) if cell["levels"] else 0.0
-        wind = patch_wind(cell, exposure, elev_mean, c)
+        relief = cell["max_m"] - cell["min_m"] if cell.get("max_m") is not None else None
+        above = elev_mean - cell["model_elev_m"] if cell.get("model_elev_m") is not None else 0.0
+        ratio = bias_ratio(c.get("_bias"), bias_class("basin" if band == len(BANDS) - 1 else BANDS[band], above, relief, c), c)
+        wind = patch_wind(cell, exposure, elev_mean, c, ratio)
+        basis = "era5_corrected" if ratio != 1.0 else "era5_free_air" if exposure > 0.05 else "era5"
+        center = _center_pixel(rr, cc)
+        center_lon, center_lat = lon_of_px(center[1] + wx0 + 0.5, z), lat_of_px(center[0] + wy0 + 0.5, z)
+        measured = station_wind(cell.get("stations") or [], center_lat, center_lon, BANDS[band], elev_mean, n_months, c)
+        station = None
+        if measured and any(s is not None and wind["speed"][m] is not None for m, s in enumerate(measured[0])):
+            for m in range(n_months):
+                if measured[0][m] is not None and wind["speed"][m] is not None:
+                    wind["speed"][m], wind["dir"][m] = measured[0][m], measured[1][m] or wind["dir"][m]
+            basis, station = "station", measured[2]
         stats = [wind_stats(s, c) for s in wind["speed"]]
         usable = [s["usable"] if s else None for s in stats]
         season = season_months(usable, surface, c)
@@ -1613,7 +1908,7 @@ def analyse_window(z: int, x0: int, y0: int, x1: int, y1: int, cell: dict, cfg: 
             shadows[d1] = tree_shadow(g["tree"], d1 * 45.0, px, c["tree_shadow_m"])
         m = patch_metrics(sel, elev, cover, g, shadows[d1], px, d1 * 45.0, d2 * 45.0, c)
         to_lonlat = lambda rc: (lon_of_px(rc[1] + wx0 + 0.5, z), lat_of_px(rc[0] + wy0 + 0.5, z))  # noqa: E731
-        m["lon"], m["lat"] = to_lonlat(_center_pixel(rr, cc))
+        m["lon"], m["lat"] = center_lon, center_lat
         if m["flat_core_rc"]:
             m["flat_core_lon"], m["flat_core_lat"] = to_lonlat(m.pop("flat_core_rc"))
         else:
@@ -1632,6 +1927,7 @@ def analyse_window(z: int, x0: int, y0: int, x1: int, y1: int, cell: dict, cfg: 
         m["label"] = k
         m["band"] = BANDS[band]
         m["exposure"] = {"weight": exposure, **stand}
+        m["wind_basis"], m["station"], m["bias_ratio"] = basis, station, ratio
         m["dir"], m["dir2"] = d1, d2
         m["dir_share"], m["dir2_share"] = (pool[d1], pool[d2]) if pool else (None, None)
         m["wind_speed"], m["wind_dir"] = wind["speed"], wind["dir"]
@@ -1732,18 +2028,26 @@ def _mean(values: Sequence[Optional[float]]) -> Optional[float]:
     return sum(have) / len(have) if have else None
 
 
+def log_term(value: Optional[float], floor: float, full: float) -> float:
+    """0 at ``floor`` or less, 1 at ``full`` or more, linear in the logarithm between."""
+    if not value or value <= floor:
+        return 0.0
+    return min(1.0, math.log(value / floor) / math.log(full / floor))
+
+
 def score_zone(g: dict, cfg: Optional[dict] = None) -> dict:
-    """The 100 point score of a zone and its gates (formula in the module docstring). ``g`` needs: ``months``,
-    ``season`` (month indices), per month ``usable``, ``ideal``, ``gust``, ``quadrant``, ``surface_share``,
-    ``thaw``; and ``surface``, ``cover``, ``exposure``, ``low_angle_acres``, ``tree_shadow_share``,
-    ``runout_share``, ``road_km``, ``acres``."""
+    """The 100 point score of a zone, its freeride variant, its expedition potential and its gates (formula in
+    the module docstring). ``g`` needs: ``months``, ``season`` (month indices), per month ``usable``, ``ideal``,
+    ``gust``, ``quadrant``, ``surface_share``, ``thaw``; and ``surface``, ``cover``, ``exposure``,
+    ``low_angle_acres``, ``min_extent_m``, ``fill``, ``tree_shadow_share``, ``runout_share``, ``road_km``,
+    ``acres``, ``expanse_acres``, ``freeride_face``."""
     c = cfg or SNOWKITE_TERRAIN
     sc = c["score"]
     season = g["season"]
     over = lambda key: _mean([g[key][m] for m in season])  # noqa: E731
     w = sc["wind"]
     usable, ideal, gust, quadrant = over("usable"), over("ideal"), over("gust"), over("quadrant")
-    wind = None
+    wind, dir_term = None, 0.0
     if usable is not None:
         if gust is not None:   # the exposed share of the zone gets an open terrain gust factor
             gust = (1 - g["exposure"]) * gust + g["exposure"] * c["exposure"]["exposed_gust_ratio"]
@@ -1765,9 +2069,17 @@ def score_zone(g: dict, cfg: Optional[dict] = None) -> dict:
     if persistence is not None and season:
         surface = s["persistence"] * persistence + s["type"] * kind + s["reliability"] * (reliability or 0.0)
     t = sc["terrain"]
-    terrain = (t["area"] * min(1.0, g["low_angle_acres"] / t["full_low_angle_acres"])
-               + t["obstacles"] * max(0.0, 1.0 - g["tree_shadow_share"] / t["shadow_zero"])
-               + t["avalanche"] * max(0.0, 1.0 - g["runout_share"] / t["runout_zero"]))
+    size = log_term(g["low_angle_acres"], t["area_floor_acres"], t["area_full_acres"])
+    shape = min(1.0, g["min_extent_m"] / t["shape_full_m"]) * min(1.0, g["fill"] / t["shape_full_fill"])
+    clean = t["obstacles"] * max(0.0, 1.0 - g["tree_shadow_share"] / t["shadow_zero"])
+    terrain = t["area"] * math.sqrt(size * shape) + clean + t["avalanche"] * max(0.0, 1.0 - g["runout_share"] / t["runout_zero"])
+    face, f = g.get("freeride_face"), sc["freeride"]
+    face_terrain = None
+    if face and face["qualifies"]:
+        face_terrain = (f["relief"] * log_term(face["relief_m"], f["relief_floor_m"] / 1.5, f["relief_full_m"])
+                        + f["area"] * log_term(face["acres"], f["area_floor_acres"] / 1.5, f["area_full_acres"])
+                        + f["upslope"] * (face["upslope_share"] or 0.0)
+                        + f["avalanche"] * max(0.0, 1.0 - face["runout_share"] / t["runout_zero"]))
     reach = access_points(g["road_km"], c)
     access = None if reach is None else sc["access"] * reach
     months = sc["season"]["points"] * min(1.0, len(season) / sc["season"]["full_months"])
@@ -1775,20 +2087,64 @@ def score_zone(g: dict, cfg: Optional[dict] = None) -> dict:
              "avalanche": g["runout_share"] < sc["gates"]["max_runout_share"], "access": access is not None,
              "inputs": wind is not None and surface is not None}
     parts = {"wind": wind, "surface": surface, "terrain": terrain, "access": access, "season": months}
-    return {"total": round(sum(v or 0.0 for v in parts.values()), 1),
+    base = sum(v or 0.0 for k, v in parts.items() if k != "terrain")
+    x = sc["expedition"]
+    expedition = (x["expanse"] * log_term(g["expanse_acres"], x["expanse_floor_acres"], x["expanse_full_acres"])
+                  + x["season"] * min(1.0, len(season) / len(g["months"]))
+                  + x["wind"] * (0.7 * min(1.0, (usable or 0.0) / 0.8) + 0.3 * dir_term)) if season else 0.0
+    return {"total": round(base + terrain, 1),
             **{k: (None if v is None else round(v, 1)) for k, v in parts.items()},
+            "freeride_terrain": None if face_terrain is None else round(face_terrain, 1),
+            "freeride_total": None if face_terrain is None else round(base + face_terrain, 1),
+            "expedition_potential": round(expedition, 1),
             "gates_failed": [k for k, ok in gates.items() if not ok]}
 
 
-def assign_tiers(zones: list[dict], cfg: Optional[dict] = None) -> None:
-    """``tier``: outstanding for the top share of the zones that pass every gate, good for the next, else None."""
-    tiers = (cfg or SNOWKITE_TERRAIN)["score"]["tiers"]
-    rated = sorted((z for z in zones if not z["score"]["gates_failed"]), key=lambda z: -z["score"]["total"])
-    for z in zones:
-        z["tier"] = None
-    top, good = math.ceil(len(rated) * tiers["outstanding"]), math.ceil(len(rated) * tiers["good"])
-    for k, z in enumerate(rated):
-        z["tier"] = "outstanding" if k < top else "good" if k < good else None
+LISTS = ("flat_ice", "flat_land", "freeride")
+
+
+def list_scores(zone: dict) -> dict[str, float]:
+    """The lists a zone belongs to, with its score in each: ``flat_ice`` (lake and reservoir ice), ``flat_land``
+    (land or glacier with a beginner or advanced class), ``freeride`` (land with a qualifying freeride face). A
+    zone that fails a gate is in none."""
+    score, out = zone["score"], {}
+    if score["gates_failed"]:
+        return out
+    if zone["surface"] == "lake_ice":
+        out["flat_ice"] = score["total"]
+        return out
+    if "beginner" in zone["classes"] or "advanced" in zone["classes"]:
+        out["flat_land"] = score["total"]
+    if score.get("freeride_total") is not None:
+        out["freeride"] = score["freeride_total"]
+    return out
+
+
+def rank_lists(zones: list[dict], cfg: Optional[dict] = None) -> dict[str, list[dict]]:
+    """Rank the zones inside each list. One zone is kept per block of ``lists.block_deg`` degrees and list (the
+    best); the others of the block are recorded on it as ``also_in_block``. Each kept zone gains
+    ``lists[name] = {score, rank, tier}``: outstanding for the top tenth of the list, good to the top 35 percent."""
+    c = cfg or SNOWKITE_TERRAIN
+    step, tiers = c["score"]["lists"]["block_deg"], c["score"]["tiers"]
+    for zone in zones:
+        zone["lists"], zone["also_in_block"] = {}, {}
+    out = {}
+    for name in LISTS:
+        best: dict[tuple[int, int], dict] = {}
+        members = [(zone, list_scores(zone).get(name)) for zone in zones]
+        for zone, score in sorted([t for t in members if t[1] is not None], key=lambda t: (-t[1], t[0]["id"])):
+            block = (math.floor(zone["lat"] / step), math.floor(zone["lon"] / step))
+            if block in best:
+                best[block]["also_in_block"].setdefault(name, []).append(zone["id"])
+            else:
+                best[block] = zone
+                zone["lists"][name] = {"score": score}
+        kept = sorted(best.values(), key=lambda zone: (-zone["lists"][name]["score"], zone["id"]))
+        top, good = math.ceil(len(kept) * tiers["outstanding"]), math.ceil(len(kept) * tiers["good"])
+        for k, zone in enumerate(kept):
+            zone["lists"][name].update(rank=k + 1, tier="outstanding" if k < top else "good" if k < good else None)
+        out[name] = kept
+    return out
 
 
 def build_zones(patches: list[dict], months: Sequence[int], cfg: Optional[dict] = None, places: Optional[dict] = None) -> list[dict]:
@@ -1854,6 +2210,9 @@ def build_zones(patches: list[dict], months: Sequence[int], cfg: Optional[dict] 
             "surface": surface, "band": ps[0]["band"], "classes": classes, "cover": cover,
             "elev_m": [min(p["elev_min_m"] for p in ps), elev, max(p["elev_max_m"] for p in ps)],
             "slope_share": slope_share, "low_angle_acres": acres * (slope_share[0] + slope_share[1]),
+            "min_extent_m": min(ps[0]["along_m"], ps[0]["across_m"]),
+            "fill": ps[0]["acres"] * ACRE_M2 / (ps[0]["along_m"] * ps[0]["across_m"]),
+            "wind_basis": ps[0].get("wind_basis", "era5"), "station": ps[0].get("station"),
             "exposure": wsum("exposure_weight"), "standing_m": wsum("standing_m"), "shelter": wsum("shelter"),
             "tree_shadow_share": wsum("tree_shadow_share"), "runout_share": wsum("runout_share"),
             "steep_above": any(p["steep_above"] for p in ps),
@@ -1881,12 +2240,16 @@ def build_zones(patches: list[dict], months: Sequence[int], cfg: Optional[dict] 
         for key in ("road_km", "paved_km"):
             if not math.isfinite(zone[key]):
                 zone[key] = None
+        zone["place"] = zone["airport"] = zone["name"] = None
         if places:
             zone["place"] = nearest_named(zone["lat"], zone["lon"], places["places"])
             zone["airport"] = nearest_named(zone["lat"], zone["lon"], places["airports"])
+            if zone["place"]:
+                at = zone["place"]
+                zone["name"] = at["name"] if at["km"] < 2 else f"{at['km']} km {at['bearing']} of {at['name']}"
         zone["score"] = score_zone(zone, c)
         zones.append(zone)
-    assign_tiers(zones, c)
+    rank_lists(zones, c)
     return zones
 
 
@@ -1901,35 +2264,33 @@ def _r(v: Any, digits: int = 2) -> Any:
 
 
 def zone_record(zn: dict, cfg: Optional[dict] = None) -> dict:
-    """The compact committed record of a zone. Monthly arrays follow the file's ``months``."""
-    c = cfg or SNOWKITE_TERRAIN
+    """The compact committed record of a zone: what the map needs. Monthly arrays follow the file's ``months``."""
     face, core = zn["freeride_face"], zn["beginner_core"]
+    score = zn["score"]
     return {
-        "id": zn["id"], "state": zn["state"], "lat": round(zn["lat"], 4), "lon": round(zn["lon"], 4),
-        "tier": zn["tier"], "score": zn["score"],
+        "id": zn["id"], "name": zn["name"], "state": zn["state"], "lat": round(zn["lat"], 4), "lon": round(zn["lon"], 4),
+        "lists": zn["lists"], "also_in_block": zn["also_in_block"] or None,
+        "score": {k: score[k] for k in ("total", "wind", "surface", "terrain", "access", "season", "freeride_terrain")},
+        "expedition_potential": score["expedition_potential"],
         "acres": round(zn["acres"]), "expanse_acres": round(zn["expanse_acres"]), "size": zn["size"],
-        "surface": zn["surface"], "band": zn["band"], "classes": zn["classes"],
-        "elev_m": _r(zn["elev_m"], 0), "slope_share": _r(zn["slope_share"], 3),
-        "exposure": {"weight": _r(zn["exposure"]), "standing_m": _r(zn["standing_m"], 0), "shelter": _r(zn["shelter"])},
-        "tree_shadow_share": _r(zn["tree_shadow_share"], 3), "runout_share": _r(zn["runout_share"], 3),
-        "steep_above": zn["steep_above"],
-        "beginner_core": ({"lat": round(core["lat"], 4), "lon": round(core["lon"], 4), "acres": round(core["acres"]),
-                           "tree_shadow_share": _r(core["tree_shadow_share"], 3), "patch": core["patch"]} if core else None),
+        "surface": zn["surface"], "band": zn["band"], "classes": zn["classes"], "elev_m": _r(zn["elev_m"], 0),
+        "tree_shadow_share": _r(zn["tree_shadow_share"]), "runout_share": _r(zn["runout_share"]),
+        "beginner_core": ({"lat": round(core["lat"], 4), "lon": round(core["lon"], 4), "acres": round(core["acres"])} if core else None),
         "freeride_face": ({"lat": round(face["lat"], 4), "lon": round(face["lon"], 4), "acres": round(face["acres"]),
                            "relief_m": round(face["relief_m"]), "upslope_share": _r(face["upslope_share"]),
                            "aspect": face["aspect"], "slope_deg": _r(face["slope_deg"], 1),
                            "solar": "north and east" if face["north_east_share"] >= 0.5 else "south and west",
-                           "runout_share": _r(face["runout_share"]), "qualifies": face["qualifies"], "patch": face["patch"]}
-                          if face else None),
+                           "runout_share": _r(face["runout_share"])} if face and face["qualifies"] else None),
         "season": [zn["months"][m] for m in zn["season"]], "prevailing": zn["prevailing"],
-        "wind": {"usable": _r(zn["usable"]), "median_ms": _r(zn["median_ms"], 1),
-                 "from": zn["from"], "from_share": _r(zn["from_share"]), "gust_ratio": _r(zn["gust"])},
-        "surface_share": _r(zn["surface_share"]), "snow_from": zn["snow_from"], "ice_from": zn["ice_from"],
-        "kite_m2": {"flat": zn["kite_flat"], "slope_deg": _r(zn["kite_slope_deg"], 1), "on_slope": zn["kite_on_slope"]},
-        "access": {"road_km": _r(zn["road_km"], 1), "paved_km": _r(zn["paved_km"], 1),
-                   "place": zn.get("place"), "airport": zn.get("airport")},
-        "patch_count": zn["patch_count"], "members": zn["member_ids"][:c["max_members_listed"]],
-        "outline": zn["outline"],
+        "wind_basis": zn["wind_basis"], "station": zn["station"] if zn["wind_basis"] == "station" else None,
+        "wind": {"usable": _r(zn["usable"]), "median_ms": _r(zn["median_ms"], 1), "from": zn["from"], "gust_ratio": _r(zn["gust"], 1)},
+        "surface_share": _r(zn["surface_share"]),
+        "kite_m2": {"flat": zn["kite_flat"], "slope_deg": _r(zn["kite_slope_deg"], 1) if face and face["qualifies"] else None,
+                    "on_slope": zn["kite_on_slope"] if face and face["qualifies"] else None},
+        "access": {"road_km": _r(zn["road_km"], 1), "airport": zn["airport"]["name"] if zn.get("airport") else None,
+                   "airport_km": zn["airport"]["km"] if zn.get("airport") else None},
+        "land_note": zn.get("land_note"),
+        "outline": zn["outline"][:40],
     }
 
 
@@ -2009,14 +2370,14 @@ def run_cells(cells: list[dict], workers: int, cfg: dict, log: Any = print) -> l
     return results
 
 
-SOURCE_IDS = ["aws-terrain-tiles", "esa-worldcover-2021", "era5-arco-surface", "era5-arco-levels", "natural-earth-10m"]
+SOURCE_IDS = ["aws-terrain-tiles", "esa-worldcover-2021", "era5-arco-surface", "era5-arco-levels", "noaa-isd-lite",
+              "natural-earth-10m"]
 
 
-def fetch(count: Optional[int], workers: int, cfg: Optional[dict] = None, log: Any = print) -> dict:
-    c = dict(cfg or SNOWKITE_TERRAIN)
-    all_cells, surface = load_cells(c)
+def fetch(count: Optional[int], workers: int, cfg: Optional[dict] = None, log: Any = print, write_patches: bool = False) -> dict:
+    cells_all, surface, c = load_model(cfg, recompute=True, log=log)
     months = surface["months"]
-    candidates = sorted((cell for cell in all_cells.values() if cell["candidate"]), key=lambda r: (-r["score"], r["row"], r["col"]))
+    candidates = sorted((cell for cell in cells_all.values() if cell["candidate"]), key=lambda r: (-r["score"], r["row"], r["col"]))
     cells = candidates if count is None else candidates[:count]
     by_reason = {"wind": sum("wind" in x["candidate"] for x in candidates), "terrain only": sum(x["candidate"] == ["terrain"] for x in candidates)}
     log(f"{len(candidates)} candidate cells {by_reason}, processing {len(cells)}")
@@ -2028,40 +2389,47 @@ def fetch(count: Optional[int], workers: int, cfg: Optional[dict] = None, log: A
         p["exposure_weight"], p["standing_m"], p["shelter"] = p["exposure"]["weight"], p["exposure"]["standing_m"], p["exposure"]["shelter"]
     places = json.loads(PLACES_CACHE.read_text(encoding="utf-8")) if PLACES_CACHE.is_file() else None
     zones = build_zones(patches, months, c, places)
-    log(f"{len(patches)} patches in season ({failed} failed the wind and surface gate), {len(zones)} zones")
+    ranked = {name: sorted((zn for zn in zones if name in zn["lists"]), key=lambda zn: zn["lists"][name]["rank"]) for name in LISTS}
+    parks = load_parks()
+    basis: dict[str, int] = {}
+    for p in patches:
+        basis[p["wind_basis"]] = basis.get(p["wind_basis"], 0) + 1
+    log(f"{len(patches)} patches in season ({failed} failed the wind and surface gate; wind basis {basis}), {len(zones)} zones, "
+        + ", ".join(f"{name} {len(v)}" for name, v in ranked.items()))
     today = dt.date.today().isoformat()
-    by_region: dict[str, list[dict]] = {}
-    for zn in zones:
-        by_region.setdefault(REGION_OF_STATE.get(zn["state"], "midwest"), []).append(zn)
-    patch_of = {p["id"]: p for p in patches}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for old in list(OUT_DIR.glob("patches_*.json")) + list(OUT_DIR.glob("groups_*.json")):
         old.unlink()
-    files = {}
     header = {"as_of": today, "confidence": "estimated", "source_ids": SOURCE_IDS,
               "note": "Computed by pipeline/snowkite_terrain.py. Every value is a model estimate; records inherit as_of, "
-                      "confidence and source_ids from this header."}
-    for region, items in sorted(by_region.items()):
-        items.sort(key=lambda zn: (bool(zn["score"]["gates_failed"]), -zn["score"]["total"], zn["id"]))
-        kept = items[:max(c["max_groups_per_region"], sum(zn["tier"] == "outstanding" for zn in items))]
-        member_ids = [zn["member_ids"][0] for zn in kept][:c["max_patches_per_region"]]
-        tiers = {t: sum(zn["tier"] == t for zn in items) for t in ("outstanding", "good")}
-        gpath, ppath = OUT_DIR / f"groups_{region}.json", OUT_DIR / f"patches_{region}.json"
+                      "confidence and source_ids from this header. A zone is ranked inside each list it belongs to "
+                      "(lists.<name>.rank over the whole country); one zone is kept per 0.25 degree block and list."}
+    per_region = c["score"]["lists"]["per_region"]
+    region_of = lambda zn: REGION_OF_STATE.get(zn["state"], "midwest")  # noqa: E731
+    files, patch_of = {}, {p["id"]: p for p in patches}
+    for region in sorted({region_of(zn) for v in ranked.values() for zn in v}):
+        kept, counts = {}, {}
+        for name in LISTS:
+            mine = [zn for zn in ranked[name] if region_of(zn) == region]
+            counts[name] = {"ranked": len(mine), "kept": min(len(mine), per_region),
+                            "outstanding": sum(zn["lists"][name]["tier"] == "outstanding" for zn in mine),
+                            "good": sum(zn["lists"][name]["tier"] == "good" for zn in mine)}
+            for zn in mine[:per_region]:
+                kept[zn["id"]] = zn
+        for zn in kept.values():
+            zn["land_note"] = land_note(zn["lat"], zn["lon"], parks, c)
+        gpath = OUT_DIR / f"groups_{region}.json"
         gpath.write_text(json.dumps({
-            "region": region, **header, "months": months,
-            "zones_found": len(items), "zones_kept": len(kept), "zones_passing_gates": sum(not zn["score"]["gates_failed"] for zn in items),
-            "tiers": tiers,
-            "cut": f"zones that pass every gate first, then by score; the best {c['max_groups_per_region']} kept, "
-                   "or every outstanding zone when there are more",
-            "groups": [zone_record(zn, c) for zn in kept]}, separators=(",", ":")) + "\n", encoding="utf-8")
-        ppath.write_text(json.dumps({
-            "region": region, **header, "months": months,
-            "patches_found": sum(zn["patch_count"] for zn in items), "patches_kept": len(member_ids),
-            "cut": f"the largest patch of each kept zone, best zones first, at most {c['max_patches_per_region']}",
-            "patches": [patch_record(patch_of[pid]) for pid in member_ids]}, separators=(",", ":")) + "\n", encoding="utf-8")
-        files[region] = {"groups": gpath.name, "zones_found": len(items), "zones_kept": len(kept), "tiers": tiers,
-                         "groups_bytes": gpath.stat().st_size, "patches": ppath.name, "patches_kept": len(member_ids),
-                         "patches_bytes": ppath.stat().st_size}
+            "region": region, **header, "months": months, "lists": counts,
+            "cut": f"the best {per_region} zones of each list in the region",
+            "groups": [zone_record(zn, c) for zn in sorted(kept.values(), key=lambda zn: (-zn["score"]["total"], zn["id"]))]},
+            separators=(",", ":")) + "\n", encoding="utf-8")
+        files[region] = {"groups": gpath.name, "zones_kept": len(kept), "lists": counts, "bytes": gpath.stat().st_size}
+        if write_patches:   # for inspection; not committed
+            ids = [zn["member_ids"][0] for zn in kept.values()][:c["max_patches_per_region"]]
+            (OUT_DIR / f"patches_{region}.json").write_text(json.dumps({
+                "region": region, **header, "months": months,
+                "patches": [patch_record(patch_of[pid]) for pid in ids]}, separators=(",", ":")) + "\n", encoding="utf-8")
     (OUT_DIR / "cells_processed.json").write_text(json.dumps({
         "as_of": today, "confidence": "estimated", "source_ids": SOURCE_IDS,
         "candidates": len(candidates), "processed": len(results), "candidates_by_reason": by_reason,
@@ -2073,6 +2441,7 @@ def fetch(count: Optional[int], workers: int, cfg: Optional[dict] = None, log: A
                    r["failed"], round(sum(p["acres"] for p in r["patches"]))] for r in results],
     }, separators=(",", ":")) + "\n", encoding="utf-8")
     levels_src = json.loads(LEVELS_EXTRACT.with_name("source.json").read_text(encoding="utf-8")) if LEVELS_EXTRACT.is_file() else None
+    isd_src = json.loads(ISD_EXTRACT.with_name("source.json").read_text(encoding="utf-8")) if ISD_EXTRACT.is_file() else None
     source = {
         "sources": [
             {"id": "aws-terrain-tiles", "url": "https://registry.opendata.aws/terrain-tiles/",
@@ -2099,24 +2468,35 @@ def fetch(count: Optional[int], workers: int, cfg: Optional[dict] = None, log: A
              "accessed_date": levels_src["source"]["accessed_date"] if levels_src else None,
              "license": "Copernicus licence (CC BY 4.0 compatible); attribution required",
              "note": "Wind at 850 to 600 hPa over cells with ground at 1,200 m or more; blended into exposed patches."},
+            {"id": "noaa-isd-lite", "url": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+             "title": "NOAA NCEI Integrated Surface Database, ISD-Lite (data/raw/climate/isd_wind/us_station_wind_monthly.json)",
+             "accessed_date": isd_src["source"]["accessed_date"] if isd_src else None,
+             "license": "public domain (U.S. Government work, NOAA NCEI)",
+             "note": "Measured wind at weather stations: replaces the model wind near a station and corrects it elsewhere."},
             {"id": "natural-earth-10m", "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
-             "title": "Natural Earth 10 m cultural vectors: North America roads, populated places, airports",
+             "title": "Natural Earth 10 m cultural vectors: North America roads, populated places, airports, parks",
              "accessed_date": today, "license": "public domain",
              "note": ("Made with Natural Earth. Read from " + NATURAL_EARTH_URL.format(name="<layer>") + ". Road distance is "
                       "to the nearest numbered highway (Interstate, Federal or State class, paved). Winter plowing is "
-                      "assumed for that class and never checked; seasonal closures are unknown to this layer.")},
+                      "assumed for that class and never checked; seasonal closures are unknown to this layer. Land notes "
+                      "name National Park Service units only.")},
         ],
         "not_used": ("Hansen Global Forest Change tree cover 2000 (CC BY 4.0, Hansen et al. 2013, Science 342:850) was "
                      "considered for canopy percent; WorldCover overviews are far cheaper to read and newer. US Census "
                      "TIGER roads, Geofabrik OpenStreetMap extracts and the Natural Earth CDN were not reachable from the "
-                     "build network; the Natural Earth S3 bucket was."),
+                     "build network; the Natural Earth S3 bucket was. No reachable layer holds reservations."),
         "known_gaps": ["Great Lakes bays that freeze (Green Bay, Chequamegon Bay, Saginaw Bay, Keweenaw Bay, Bays de Noc) "
                        "are excluded with the open lake.",
                        "Low hills under 1,200 m have no free air wind and keep the 10 m wind however exposed.",
                        "Lakes under 30 m in coastal cells are dropped with the sea.",
-                       "Gap and outflow winds (Thompson Pass) and basin floors where ERA5 reads calm are missed.",
-                       "Land rules (wilderness, closures) are not applied here."],
-        "confidence": "estimated", "as_of": today, "months": months, "model": c, "regions": files,
+                       "Gap and outflow winds (Thompson Pass) are missed unless a station measures them.",
+                       "Land rules (wilderness, closures) are not applied here; land_note names park units only."],
+        "confidence": "estimated", "as_of": today, "months": months,
+        "wind_basis_patches": basis,
+        "lists": {name: {"ranked": len(v), "outstanding": sum(zn["lists"][name]["tier"] == "outstanding" for zn in v),
+                         "good": sum(zn["lists"][name]["tier"] == "good" for zn in v)} for name, v in ranked.items()},
+        "patches_note": "patches_<region>.json is no longer committed (nothing reads it); `fetch --patches` writes it.",
+        "model": {k: v for k, v in c.items() if not k.startswith("_")}, "regions": files,
     }
     (OUT_DIR / "source.json").write_text(json.dumps(source, indent=2) + "\n", encoding="utf-8")
     return source
@@ -2144,6 +2524,7 @@ def probe(lat: float, lon: float, cells: dict, surface: dict, cfg: Optional[dict
                 "band": p["band"], "classes": p["classes"], "exposure": p["exposure"], "usable": p["usable"],
                 "surface_share": p["surface_share"], "season": [cell["months"][m] for m in p["season"]],
                 "from": SECTORS[p["dir"]], "road_km": p["road_km"] if math.isfinite(p["road_km"]) else None,
+                "wind_basis": p["wind_basis"], "station": p["station"], "bias_ratio": p["bias_ratio"],
                 "median_ms": [(wind_stats(s, c) or {}).get("median_ms") for s in p["wind_speed"]]}
 
     found = []
@@ -2169,8 +2550,7 @@ def calibrate(cfg: Optional[dict] = None, log: Any = print) -> dict:
     write ``calibration.json``: blended usable wind share by month and the months in season at each."""
     import yaml  # noqa: PLC0415
 
-    c = cfg or SNOWKITE_TERRAIN
-    cells, surface = load_cells(c)
+    cells, surface, c = load_model(cfg)
     prepare_access(c, log)
     rows = []
     for path in sorted(ROOT.glob(ZONES_GLOB)):
@@ -2182,12 +2562,13 @@ def calibrate(cfg: Optional[dict] = None, log: Any = print) -> dict:
             rows.append({"id": zone["id"], "name": zone["name"], "state": zone.get("state"), "kind": zone.get("kind"),
                          "lat": loc["lat"], "lon": loc["lon"], "precision": loc.get("precision"), **_r(got, 3)})
             log(f"{zone['id']}: {'no patch' if not got.get('best') else got['best']['season']}")
+    points = [{"name": name, "lat": lat, "lon": lon, **_r(probe(lat, lon, cells, surface, c), 3)} for name, lat, lon in c["calibration_points"]]
     body = {"as_of": dt.date.today().isoformat(), "confidence": "estimated", "source_ids": SOURCE_IDS,
             "months": surface["months"],
             "note": "Established zones read through the terrain and wind model: `patch` is the nearest open patch within "
                     "5 km of the zone's map point, `best` the patch within 10 km with the most months in season. Many map "
                     "points are a town or a lake center (precision region or area), so `best` is the fairer reading.",
-            "zones": rows}
+            "zones": rows, "points": points}
     (OUT_DIR / "calibration.json").write_text(json.dumps(body, separators=(",", ":"), default=_json_default) + "\n", encoding="utf-8")
     return body
 
@@ -2207,8 +2588,7 @@ def quicklook(lat: float, lon: float, half: float, out: Path, cfg: Optional[dict
     ground too steep or built, red = 30 degrees or steeper, purple tint = tree turbulence shadow (10 m wind
     direction), pink tint = under steep ground, blue = water that does not count, black line = patch edge. Land
     shows whatever the cell's snow says unless ``snow_rule`` is set, so the mask of any place can be checked."""
-    c = cfg or SNOWKITE_TERRAIN
-    cells, surface = load_cells(c)
+    cells, surface, c = load_model(cfg)
     grid = surface["grid"]
     cell = cells.get((round((grid["lat_max"] - lat) / grid["step_deg"]), round((lon - grid["lon_min"]) / grid["step_deg"])))
     if cell is None:
@@ -2294,7 +2674,38 @@ def trace_component(mask: Any, row: int, col: int, search_px: float, max_points:
     return {"ring": [(x + c0, y + r0) for x, y in ring], "pixels": int(sizes[k]), "distance_px": dist, "mask": sel}
 
 
-def zone_outline(zone: dict, cfg: Optional[dict] = None, detail: bool = False) -> dict:
+def region_outline(zone: dict, model: tuple[dict, dict, dict]) -> dict:
+    """Outline for a zone whose point stands for a region: the fitting open ground near the approximate point."""
+    cells, surface, c = model
+    o = c["outlines"]
+    lat, lon = float(zone["location"]["lat"]), float(zone["location"]["lon"])
+    none = {"method": "none", "rings": [], "acres": None}
+    surfaces = zone.get("surface") or []
+    if zone.get("kind") in o["lake_kinds"] or (bool(surfaces) and all(x in o["water_surfaces"] for x in surfaces)):
+        return {**none, "note": "The map point stands for a broad region and the zone is a water body: no outline is traced, "
+                                "since the nearest water to an approximate point may be another lake."}
+    grid = surface["grid"]
+    cell = cells.get((round((grid["lat_max"] - lat) / grid["step_deg"]), round((lon - grid["lon_min"]) / grid["step_deg"])))
+    if cell is None:
+        return {**none, "note": "The map point stands for a broad region and lies outside the snow climate cells."}
+    z = zoom_for(lat, c)
+    px = pixel_m(lat, z)
+    half = int(o["region_reach_km"] * 1000 / px)
+    cx, cy = int(px_x(lon, z)), int(px_y(lat, z))
+    res = analyse_window(z, cx - half, cy - half, cx + half, cy + half, cell, c, snow_rule=False)
+    bands = o["region_bands"].get(zone.get("kind") or "other", o["region_bands"]["other"])
+    fits = [p for p in res["patches"] if p["band"] in bands]
+    if not fits:
+        return {**none, "note": f"The map point stands for a broad region; no open ground of the fitting kind lies within "
+                                f"{o['region_reach_km']:g} km of it."}
+    best = max(fits, key=lambda p: (len(p["season"]), -bands.index(p["band"]), p["acres"]))
+    km = haversine_km(lat, lon, best["lat"], best["lon"])
+    return {"method": "open_patch", "rings": [best["outline"]], "acres": round(best["acres"]),
+            "note": (f"The map point is approximate (a region). The outline is the nearest open ground that fits: {best['band']} "
+                     f"ground at about {round(best['elev_m'])} m, {km:.0f} km from the point, within {o['region_reach_km']:g} km.")}
+
+
+def zone_outline(zone: dict, cfg: Optional[dict] = None, detail: bool = False, model: Optional[tuple] = None) -> dict:
     """The outline record of one established zone (method, rings, acres, note). ``detail`` adds the window
     layers for a quicklook."""
     c = cfg or SNOWKITE_TERRAIN
@@ -2303,6 +2714,8 @@ def zone_outline(zone: dict, cfg: Optional[dict] = None, detail: bool = False) -
     if loc.get("lat") is None or loc.get("lon") is None:
         return {"method": "none", "rings": [], "acres": None, "note": "The zone has no map point."}
     if loc.get("precision") == "region":
+        if model is not None:
+            return region_outline(zone, model)
         return {"method": "none", "rings": [], "acres": None,
                 "note": "The map point stands for a broad region (a town or a range), so no outline is traced."}
     lat, lon = float(loc["lat"]), float(loc["lon"])
@@ -2378,10 +2791,12 @@ def read_zones() -> list[dict]:
 
 def outlines(cfg: Optional[dict] = None, log: Any = print) -> dict:
     """Trace every established zone and write ``zone_outlines.json`` (cheap to rerun: downloads are cached)."""
-    c = cfg or SNOWKITE_TERRAIN
+    model = load_model(cfg)
+    c = model[2]
+    prepare_access(c, log)
     out, counts = {}, {}
     for zone in read_zones():
-        rec = zone_outline(zone, c)
+        rec = zone_outline(zone, c, model=model)
         out[zone["id"]] = rec
         counts[rec["method"]] = counts.get(rec["method"], 0) + 1
         log(f"{zone['id']}: {rec['method']} {rec['acres'] or ''}")
@@ -2434,8 +2849,9 @@ def outline_quicklook(zone_id: str, out: Path, cfg: Optional[dict] = None, max_s
 
 def summary() -> None:
     src = json.loads((OUT_DIR / "source.json").read_text(encoding="utf-8"))
+    print(src["lists"])
     for region, meta in src["regions"].items():
-        print(f"{region}: {meta['zones_kept']} of {meta['zones_found']} zones, {meta['tiers']}, {meta['patches_kept']} patches")
+        print(f"{region}: {meta['zones_kept']} zones kept, {meta['bytes']} bytes")
 
 
 def main(argv: Optional[list[str]] = None) -> int:
@@ -2444,6 +2860,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     f = sub.add_parser("fetch")
     f.add_argument("--cells", default="all", help="how many of the best cells, or all")
     f.add_argument("--workers", type=int, default=4)
+    f.add_argument("--patches", action="store_true", help="also write patches_<region>.json (not committed)")
     sub.add_parser("calibrate")
     sub.add_parser("cell-elevation")
     sub.add_parser("outlines")
@@ -2461,7 +2878,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         print("ERROR: numpy is required (pip install numpy)", file=sys.stderr)
         return 1
     if args.cmd == "fetch":
-        src = fetch(None if args.cells == "all" else int(args.cells), args.workers)
+        src = fetch(None if args.cells == "all" else int(args.cells), args.workers, write_patches=args.patches)
         print(json.dumps(src["regions"]))
     elif args.cmd == "calibrate":
         calibrate()

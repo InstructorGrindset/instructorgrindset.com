@@ -37,3 +37,6 @@ data/raw/snowkite/terrain/download/
 # The ERA5 free air wind extract for the snowkite scores is committed; its per season partial downloads are not.
 !data/raw/climate/era5_levels/
 data/raw/climate/era5_levels/download/
+# The ISD station wind extract for the snowkite scores is committed; its per station downloads are not.
+!data/raw/climate/isd_wind/
+data/raw/climate/isd_wind/download/

@@ -1,0 +1,15 @@
+{
+  "source": {
+    "id": "noaa-isd-lite",
+    "url": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+    "title": "NOAA NCEI Integrated Surface Database, ISD-Lite hourly observations (AWS Open Data, noaa-isd-pds)",
+    "accessed_date": "2026-11-28",
+    "note": "Wind speed and direction at 17, 20, 23 UTC, November to May, seasons 2015/16 to 2024/25, read from https://noaa-isd-pds.s3.amazonaws.com/isd-lite/data/YYYY/USAF-WBAN-YYYY.gz; station list https://noaa-isd-pds.s3.amazonaws.com/isd-history.csv. Airport stations report winds under about 3 knots as calm and speeds in whole knots."
+  },
+  "confidence": "published",
+  "license": "public domain (U.S. Government work, NOAA NCEI)",
+  "stations_listed": 1468,
+  "stations_kept": 1341,
+  "stations_under_coverage": 127,
+  "fetch_seconds": 385
+}

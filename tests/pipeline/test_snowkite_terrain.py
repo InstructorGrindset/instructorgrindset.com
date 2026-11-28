@@ -306,6 +306,61 @@ def test_snow_at_height_raises_cold_ground_above_the_model_surface():
     assert st.snow_at_height(cell_of(land_snow=[0.95, 0.1], temp_c=[-9.0, None]), 3000.0) == [0.95, 0.1]
 
 
+def test_patch_wind_drag_fades_near_the_model_surface_and_takes_a_ratio():
+    cell = cell_of()                                     # model surface at 2,000 m, free air 10 to 11 m/s
+    high = st.wind_stats(st.patch_wind(cell, 1.0, 2600.0)["speed"][0])["median_ms"]       # 500 m and more above: x 0.65
+    level = st.wind_stats(st.patch_wind(cell, 1.0, 2000.0)["speed"][0])["median_ms"]      # at the model surface: no drag again
+    half = st.wind_stats(st.patch_wind(cell, 1.0, 2250.0)["speed"][0])["median_ms"]
+    assert 6.5 <= high <= 7.15 and 10.0 <= level <= 11.0 and high < half < level
+    below = st.patch_wind(cell, 1.0, 1500.0)["speed"][0]                                  # under the surface: read at it
+    assert below == st.patch_wind(cell, 1.0, 2000.0)["speed"][0]
+    calm = st.patch_wind(cell, 0.0, 2000.0)["speed"][0]
+    doubled = st.patch_wind(cell, 0.0, 2000.0, ratio=2.0)["speed"][0]
+    assert st.quantile_speed(doubled, 0.75) == pytest.approx(2 * st.quantile_speed(calm, 0.75))
+    assert st.quantile_speed([0.5, 0.5], 0.75) == pytest.approx(1.5) and st.quantile_speed(None, 0.5) is None
+
+
+def test_bias_class_and_ratio():
+    assert st.bias_class("basin", -300, 1200) == "basin|below|rugged"
+    assert st.bias_class("bench", 20, 200) == "bench|level|smooth" and st.bias_class("crest", 400, None) == "crest|above|smooth"
+    table = {"basin|below|rugged": {"n": 30, "ratio_model": 1.6}, "basin|level|rugged": {"n": 3, "ratio_model": 9.0},
+             "basin|*|rugged": {"n": 40, "ratio_model": 1.4}, "basin|level|smooth": {"n": 200, "ratio_model": 1.04},
+             "crest|above|rugged": {"n": 12, "ratio_model": 4.0}, "bench|level|smooth": {"n": 20, "ratio_model": 0.5}}
+    assert st.bias_ratio(table, "basin|below|rugged") == 1.6
+    assert st.bias_ratio(table, "basin|level|rugged") == 1.4          # too few stations: the position at any height
+    assert st.bias_ratio(table, "basin|level|smooth") == 1.0          # inside the dead band
+    assert st.bias_ratio(table, "crest|above|rugged") == 2.5 and st.bias_ratio(table, "bench|level|smooth") == 0.7
+    assert st.bias_ratio(table, "crest|level|smooth") == 1.0 and st.bias_ratio(None, "basin|below|rugged") == 1.0
+
+
+def test_station_wind_takes_fitting_stations_weighted_by_distance():
+    def station(name, lat, lon, band, elev, speed_bin, n=(900, 50)):
+        speed = [0.0] * 13
+        speed[speed_bin] = 1.0
+        return {"id": name, "name": name, "lat": lat, "lon": lon, "band": band, "elev_m": elev, "n": list(n),
+                "speed": [speed, speed], "dir": [[0, 0, 1.0, 0, 0, 0, 0, 0]] * 2}
+
+    stations = [station("near", 45.0, -110.05, "basin", 1500, 4), station("far", 45.0, -110.25, "basin", 1550, 8),
+                station("high", 45.0, -110.02, "basin", 2100, 2), station("crest", 45.0, -110.02, "crest", 1500, 2),
+                station("away", 45.0, -111.0, "basin", 1500, 2)]
+    speed, direction, info = st.station_wind(stations, 45.0, -110.0, "lake", 1480.0, 2)
+    near_km, far_km = 3.93, 19.66
+    assert speed[0][4] == pytest.approx((1 / near_km) / (1 / near_km + 1 / far_km), abs=0.01) and speed[0][8] == pytest.approx(1 - speed[0][4])
+    assert speed[1] is None and direction[0][2] == pytest.approx(1.0)        # the second month has too few observations
+    assert info["name"] == "near" and info["stations"] == 2 and info["observations"] == 950 and info["km"] == pytest.approx(3.9, abs=0.1)
+    assert st.station_wind(stations, 45.0, -110.0, "crest", 2400.0, 2) is None
+    assert st.station_wind([], 45.0, -110.0, "basin", 1500.0, 2) is None
+
+
+def test_land_note_names_the_unit_a_point_is_in_or_near():
+    parks = [{"name": "Test NP", "type": "National Park", "box": [-111.0, 44.0, -110.0, 45.0],
+              "rings": [[[-111.0, 44.0], [-110.0, 44.0], [-110.0, 45.0], [-111.0, 45.0]]]}]
+    assert st.land_note(44.5, -110.5, parks) == {"unit": "Test NP", "type": "National Park", "relation": "inside", "km": 0}
+    near = st.land_note(45.1, -110.0, parks)
+    assert near["relation"] == "near" and near["km"] == 11
+    assert st.land_note(46.0, -110.0, parks) is None and st.land_note(44.5, -110.5, []) is None
+
+
 def test_patch_wind_blends_the_free_air_in_by_exposure():
     cell = cell_of()
     sheltered = st.patch_wind(cell, 0.0, 3000.0)
@@ -468,7 +523,7 @@ def zone_patch(pid, cell, acres, border, **over):
          "flat_core_lon": -106.0, "freeride_face": None, "classes": ["beginner"], "elev_m": 2200.0, "elev_min_m": 2100.0,
          "elev_max_m": 2300.0, "exposure_weight": 0.0, "standing_m": 0.0, "shelter": 0.0, "tree_shadow_share": 0.0,
          "runout_share": 0.0, "steep_above": False, "gust": [1.4] * 4, "thaw": [0.0] * 4, "road_km": 2.0, "paved_km": 1.0,
-         "snow_from": "own", "ice_from": "own", "band": "basin", "outline": [[-106.1, 41.4], [-105.9, 41.4], [-105.9, 41.6], [-106.1, 41.6]]}
+         "snow_from": "own", "ice_from": "own", "band": "basin", "along_m": 4000.0, "across_m": 3000.0, "outline": [[-106.1, 41.4], [-105.9, 41.4], [-105.9, 41.6], [-106.1, 41.6]]}
     p.update(over)
     return p
 
@@ -493,21 +548,65 @@ def test_build_zones_joins_inside_a_block_and_scores():
     assert score["wind"] == 35.0
     # surface 8 x 0.75 (December to March mean) + 6 x 0.8 (grass) + 6 x 1.0 (no thaw) = 16.8
     assert score["surface"] == pytest.approx(16.8)
-    assert score["terrain"] == 20.0 and score["access"] == 15.0 and score["season"] == 7.5
-    assert score["total"] == pytest.approx(94.3) and score["gates_failed"] == []
+    # terrain: size log(1500 / 40) / log(25000 / 40) = 0.563; shape 1 (3 km wide, a third of its box filled over one half -> 0.67)
+    fill = 1000 * st.ACRE_M2 / (4000 * 3000)
+    area = 10 * math.sqrt(math.log(1500 / 40) / math.log(25000 / 40) * min(1, fill / 0.5))
+    assert score["terrain"] == pytest.approx(area + 6 + 4, abs=0.06)
+    assert score["access"] == 15.0 and score["season"] == 7.5
+    assert score["total"] == pytest.approx(35 + 16.8 + area + 10 + 15 + 7.5, abs=0.11) and score["gates_failed"] == []
+    assert score["freeride_total"] is None and 0 < score["expedition_potential"] < 60
     assert zones["z-c"]["score"]["access"] == pytest.approx(15 * (1 - math.log(40) / math.log(100)), abs=0.05)
-    assert set(zones["z-d"]["score"]["gates_failed"]) == {"season", "size"} and zones["z-d"]["tier"] is None
-    assert za["tier"] == "outstanding" and zones["z-c"]["tier"] is None        # 1 of 2 rated zones is past the good share
+    assert set(zones["z-d"]["score"]["gates_failed"]) == {"season", "size"} and zones["z-d"]["lists"] == {}
+    # a and c lie in different quarter degree blocks only if their points differ: here they share one, so a keeps the block
+    assert za["lists"] == {"flat_land": {"score": score["total"], "rank": 1, "tier": "outstanding"}}
+    assert zones["z-c"]["lists"] == {} and za["also_in_block"] == {"flat_land": ["z-c"]}
+    assert za["wind_basis"] == "era5" and za["name"] is None
     record = st.zone_record(za)
-    assert record["season"] == [12, 1, 2] and record["members"] == ["a", "b"] and record["access"]["road_km"] == 0.5
-    assert len(record["outline"]) == 4 and record["wind"]["from"][0] == "W"
+    assert record["season"] == [12, 1, 2] and record["access"]["road_km"] == 0.5 and record["lists"]["flat_land"]["rank"] == 1
+    assert len(record["outline"]) == 4 and record["wind"]["from"][0] == "W" and record["freeride_face"] is None
 
 
-def test_assign_tiers_and_convex_hull():
-    zones = [{"score": {"total": float(k), "gates_failed": [] if k else ["size"]}} for k in range(21)]
-    st.assign_tiers(zones)
-    tiers = [z["tier"] for z in sorted(zones, key=lambda z: -z["score"]["total"])]
-    assert tiers[:2] == ["outstanding"] * 2 and tiers[2:7] == ["good"] * 5 and tiers[7:] == [None] * 14
+def ranked_zone(zid, lat, lon, total, surface="land", classes=("beginner",), freeride=None, failed=()):
+    return {"id": zid, "lat": lat, "lon": lon, "surface": surface, "classes": list(classes),
+            "score": {"total": total, "freeride_total": freeride, "gates_failed": list(failed)}}
+
+
+def test_rank_lists_keeps_one_zone_per_block_and_list():
+    zones = [ranked_zone("ice-a", 47.1, -99.1, 90.0, surface="lake_ice"), ranked_zone("ice-b", 47.2, -99.2, 80.0, surface="lake_ice"),
+             ranked_zone("ice-c", 47.6, -99.1, 70.0, surface="lake_ice"), ranked_zone("land-a", 47.1, -99.1, 60.0, freeride=75.0),
+             ranked_zone("land-b", 44.0, -110.0, 85.0, classes=()), ranked_zone("ride", 44.0, -110.0, 50.0, classes=(), freeride=88.0),
+             ranked_zone("bad", 40.0, -105.0, 99.0, failed=("size",))]
+    lists = st.rank_lists(zones)
+    by = {z["id"]: z for z in zones}
+    assert [z["id"] for z in lists["flat_ice"]] == ["ice-a", "ice-c"] and by["ice-a"]["also_in_block"] == {"flat_ice": ["ice-b"]}
+    assert by["ice-a"]["lists"]["flat_ice"] == {"score": 90.0, "rank": 1, "tier": "outstanding"}
+    assert by["ice-c"]["lists"]["flat_ice"] == {"score": 70.0, "rank": 2, "tier": None} and by["ice-b"]["lists"] == {}
+    assert [z["id"] for z in lists["flat_land"]] == ["land-a"]                 # land-b has no flat class
+    assert [z["id"] for z in lists["freeride"]] == ["ride", "land-a"]
+    assert by["land-a"]["lists"]["freeride"]["rank"] == 2 and by["land-a"]["lists"]["flat_land"]["rank"] == 1
+    assert by["bad"]["lists"] == {} and st.list_scores(by["bad"]) == {}
+    assert st.log_term(40, 40, 25000) == 0.0 and st.log_term(25000, 40, 25000) == 1.0 and st.log_term(1e9, 40, 25000) == 1.0
+    assert st.log_term(1000, 40, 25000) == pytest.approx(0.5) and st.log_term(None, 40, 25000) == 0.0
+
+
+def test_score_zone_freeride_variant_and_expedition_potential():
+    patches = [zone_patch("a", [100, 200], 2000.0, [], classes=["freeride"], slope_share=[0.2, 0.3, 0.5], flat_core_acres=10.0,
+                          freeride_face={"qualifies": True, "relief_m": 400.0, "acres": 300.0, "upslope_share": 0.6, "runout_share": 0.0,
+                                         "slope_deg": 15.0, "aspect": "W", "north_east_share": 0.1, "lat": 41.5, "lon": -106.0,
+                                         "tree_shadow_share": 0.0})]
+    (zone,) = st.build_zones(patches, [12, 1, 2, 3])
+    score = zone["score"]
+    relief = 6 * math.log(400 / 100) / math.log(1000 / 100)
+    area = 5 * math.log(300 / (40 / 1.5)) / math.log(2500 / (40 / 1.5))
+    assert score["freeride_terrain"] == pytest.approx(relief + area + 5 * 0.6 + 4, abs=0.06)
+    assert score["freeride_total"] == pytest.approx(score["total"] - score["terrain"] + score["freeride_terrain"], abs=0.11)
+    assert set(zone["lists"]) == {"freeride"} and zone["classes"] == ["freeride"]
+    wide = st.score_zone({**zone, "expanse_acres": 2_500_000.0})
+    assert wide["expedition_potential"] == pytest.approx(score["expedition_potential"] + 40.0, abs=0.11)
+    assert st.zone_record(zone)["freeride_face"]["relief_m"] == 400
+
+
+def test_convex_hull():
     hull = st.convex_hull([(0, 0), (2, 0), (2, 2), (0, 2), (1, 1), (1, 0), (2, 2)])
     assert sorted(map(tuple, hull)) == [(0.0, 0.0), (0.0, 2.0), (2.0, 0.0), (2.0, 2.0)]
     assert st.convex_hull([(1, 1)]) == [[1.0, 1.0]]
