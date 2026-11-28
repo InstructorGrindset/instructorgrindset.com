@@ -1,0 +1,1670 @@
+# Freestyle layer, terrain parks, lane rockies_b (research of 2026-11-28). Contract: docs/map/FREESTYLE.md.
+# Wikipedia pages were opened (confidence reported). Every other fact comes from a web search result and is estimated.
+# A source note ending in "Page inferred among the results listed." marks a fact the result summary tied to no single page.
+# Silverton Mountain has no record: sources state it has no terrain park.
+batch: freestyle-parks-rockies-b
+researched_date: '2026-11-28'
+sources:
+- id: freestyle-rb-keystone-wikipedia
+  url: https://en.wikipedia.org/wiki/Keystone_Resort
+  title: Keystone Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-rb-keystone-westword-2018
+  url: https://westword.com/best-of/2018/sports-and-recreation/best-terrain-park-10134559
+  title: Best Terrain Park (Westword Best Of 2018)
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-keystone-trail-map-2021
+  url: https://keystoneresort.com/-/media/keystone/files/kys-trail-map-2021-compressed-final.ashx
+  title: Keystone trail map 2021
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-keystone-liftblog-a51
+  url: https://liftblog.com/a-51-keystone-co/
+  title: A 51 Keystone CO (Lift Blog)
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-keystone-usfs-a51-lift
+  url: https://www.fs.usda.gov/r02/whiteriver/projects/68482
+  title: Keystone A51 Lift Replacement
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-keystone-powderhounds
+  url: https://www.powderhounds.com/USA/Colorado/Keystone/Ski-Resort.aspx
+  title: Keystone Ski Area Terrain
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-park-city-official-parks
+  url: https://www.parkcitymountain.com/the-mountain/about-the-mountain/terrain-parks.aspx
+  title: Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-park-city-wikipedia
+  url: https://en.wikipedia.org/wiki/Park_City_Mountain_Resort
+  title: Park City Mountain Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-rb-park-city-vail-resorts-2026
+  url: https://news.vailresorts.com/2026-01-09-Park-City-Mountain-Unveils-Larger-Than-Life-a-Bold-Vision-for-the-Resorts-Next-Chapter
+  title: Park City Mountain Unveils Larger Than Life, a Bold Vision for the Resort's Next Chapter
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-park-city-vail-resorts-opening
+  url: https://news.vailresorts.com/parkcityopening
+  title: News Releases (Park City opening)
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-park-city-skiutah-parks
+  url: https://skiutah.com/explore/utah-terrain-parks
+  title: Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-woodward-pc-townlift-2025
+  url: https://townlift.com/2025/12/hot-laps-lift-opens-for-the-season-at-woodward-park-city/
+  title: Hot Laps lift opens for the season at Woodward Park City
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-woodward-pc-liftblog-hot-laps
+  url: https://liftblog.com/hot-laps-woodward-park-city-ut/
+  title: Hot Laps – Woodward Park City, UT
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-woodward-pc-visitutah-resort
+  url: https://www.visitutah.com/places-to-go/utah-ski-resorts/woodward-resort
+  title: Woodward Resort
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-woodward-pc-skiutah-resort
+  url: https://www.skiutah.com/resorts/woodward-park-city
+  title: Woodward Park City
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-woodward-pc-snowstash
+  url: https://snowstash.com/usa/utah/woodward-park-city
+  title: Woodward Park City
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-winter-park-official-parks
+  url: https://winterparkresort.com/the-mountain/terrain-parks
+  title: Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-winter-park-wikipedia
+  url: https://en.wikipedia.org/wiki/Winter_Park_Resort
+  title: Winter Park Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-rb-winter-park-onthesnow
+  url: https://www.onthesnow.com/colorado/winter-park-resort/ski-resort.html
+  title: Winter Park Ski Resort
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-winter-park-freeskier-2010
+  url: https://www.freeskier.com/20-new-rails-expected-winter-park-resort-2010-11-season
+  title: 20 new rails expected at Winter Park Resort for the 2010-11 season
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-winter-park-visitwinterpark-2016
+  url: https://www.visitwinterpark.com/2016/01/winter-park-ski-resort-terrain-parks/
+  title: Winter Park Ski Resort Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-vail-resorts-superpipe-2013
+  url: https://news.vailresorts.com/2013-01-14-Vail-Opens-New-22-Foot-Superpipe-Designed-for-the-Upcoming-Burton-U-S-Open-Snowboarding-Championships-at-Vail
+  title: Vail Opens New 22-Foot Superpipe Designed for the Upcoming Burton U.S. Open Snowboarding Championships at Vail
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-vail-official-parks
+  url: https://vail.com/mountain/explore-mountain/terrain-parks.aspx
+  title: TERRAIN PARKS
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-vail-skiresort-info
+  url: https://www.skiresort.info/ski-resort/vail/test-result/snow-park/
+  title: Snow park/fun park Vail
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-vail-wikipedia
+  url: https://en.wikipedia.org/wiki/Vail_Ski_Resort
+  title: Vail Ski Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-rb-steamboat-wikipedia
+  url: https://en.wikipedia.org/wiki/Steamboat_Ski_Resort
+  title: Steamboat Ski Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-rb-steamboat-snow-online
+  url: https://www.snow-online.com/ski-resort/steamboat_freestyle.html
+  title: Steamboat freestyle
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-steamboat-freeride
+  url: https://www.freeride.com/ski-resorts/steamboat/
+  title: Steamboat
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-steamboat-trail-map-2022
+  url: https://snowscene.com.au/wp-content/uploads/2023/01/w2223-steamboattrailmap-final.pdf
+  title: Steamboat trail map, winter 2022 to 2023 (copy)
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-snowmass-official-parks
+  url: https://www.aspensnowmass.com/our-mountains/snowmass/parks-and-pipes
+  title: Parks & Pipes
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-snowmass-gosnowmass
+  url: https://gosnowmass.com/things-to-do/ski-area/parks-pipes
+  title: Parks & Pipes
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-snowmass-skiresort-info
+  url: https://www.skiresort.info/ski-resort/snowmass/test-result/snow-park
+  title: Snow park Snowmass
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-telluride-official-mountain
+  url: https://tellurideskiresort.com/mountain/
+  title: THE MOUNTAIN
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-telluride-guide-2018
+  url: https://www.telluride.com/plan/blog/our-guide-to-skiing-at-telluride-ski-resort/
+  title: Our Guide to Skiing at Telluride Ski Resort (August 10th, 2018)
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-snowbasin-wikipedia
+  url: https://en.wikipedia.org/wiki/Snowbasin
+  title: Snowbasin
+  accessed_date: '2026-11-28'
+- id: freestyle-rb-snowbasin-onthesnow
+  url: https://www.onthesnow.com/utah/snowbasin/ski-resort.html
+  title: Snowbasin Ski Resort
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-snowbasin-skiutah-parks
+  url: https://www.skiutah.com/explore/~utah-terrain-parks/index.html
+  title: Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-snowbird-skiutah-parks
+  url: https://skiutah.com/explore/utah-terrain-parks
+  title: Terrain Parks (Snowbird entry)
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-snowbird-woodward-event
+  url: https://snowbird.com/event/woodward-mountain-park
+  title: Woodward Mountain Park
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-solitude-blog-2024
+  url: https://blog.solitudemountain.com/2024/ambers-updates-soliparks/
+  title: 'Amber''s Updates: SoliParks'
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-solitude-skiutah-new-park
+  url: https://skiutah.com/blog/old-bird-new-tricks
+  title: Old Bird, New Tricks | Solitude's New Terrain Park
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-solitude-wikipedia
+  url: https://en.wikipedia.org/wiki/Solitude_Mountain_Resort
+  title: Solitude Mountain Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-rb-sun-valley-official-parks
+  url: https://www.sunvalley.com/The-Mountain/Terrain-Parks
+  title: Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-sun-valley-mtexpress-2003
+  url: https://archives.mtexpress.com/2003/03-12-24/03-12-24halfpipe.htm
+  title: Idaho Mountain Express archive, December 24, 2003 (halfpipe)
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-taos-skicentral
+  url: https://www.skicentral.com/taos.html
+  title: Taos Ski Valley
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-taos-ultimate-ski
+  url: https://www.ultimate-ski.com/?p=3810
+  title: Taos Ski Area
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-whitefish-official-parks
+  url: https://skiwhitefish.com/terrain-parks/
+  title: Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-schweitzer-official-parks
+  url: https://schweitzer.com/play/terrain-parks
+  title: Schweitzer's Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-schweitzer-official-parks-new
+  url: https://www.schweitzer.com/things-to-do/activities/terrain-park
+  title: Terrain Park
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-powder-mountain-official-parks
+  url: https://powdermountain.com/activities/powder-mountain-terrain-parks
+  title: Powder Mountain Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-powder-mountain-official-sundown
+  url: https://powdermountain.com/activities/sundown-terrain-park
+  title: Sundown Terrain Park
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-powder-mountain-wikipedia
+  url: https://en.wikipedia.org/wiki/Powder_Mountain
+  title: Powder Mountain
+  accessed_date: '2026-11-28'
+- id: freestyle-rb-montana-snowbowl-powderhounds
+  url: https://www.powderhounds.com/USA/Montana/Snowbowl/Ski-Resort.aspx
+  title: Snowbowl Lifts & Terrain
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-montana-snowbowl-nbc
+  url: https://nbcmontana.com/sports/content/snowbowl-hosts-its-first-ever-slopestyle-competition
+  title: Snowbowl hosts its first-ever Slopestyle competition
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-montana-snowbowl-wikipedia
+  url: https://en.wikipedia.org/wiki/Montana_Snowbowl
+  title: Montana Snowbowl
+  accessed_date: '2026-11-28'
+- id: freestyle-rb-ski-cooper-hipcamp
+  url: https://www.hipcamp.com//places/ski-resorts/ski-cooper-24dzh6wr
+  title: Ski Cooper
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-yellowstone-club-trail-map
+  url: https://yellowstoneclub.com/wp-content/uploads/flippingbook/trail-maps-calendars/files/assets/basic-html/page2.html
+  title: Trail Map & Calendars - page 2
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-yellowstone-club-park-job
+  url: https://builtin.com/job/terrain-park-supervisor-winter-2026-2027/9833158
+  title: Terrain Park Supervisor Winter 2026/2027
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-rb-uop-kpcw-2023
+  url: https://www.kpcw.org/park-city/2023-02-27/opening-ceremony-for-utah-olympic-park-expansion-is-wednesday
+  title: Opening ceremony for Utah Olympic Park expansion is Wednesday
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-uop-sltrib-2019
+  url: https://sltrib.com/news/2019/07/23/utah-olympic-park
+  title: Utah Olympic Park (July 23, 2019)
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-uop-kpcw-night-2022
+  url: https://www.kpcw.org/sports/2022-07-26/new-alpine-night-training-area-will-open-this-winter
+  title: New alpine night training area will open this winter
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-rb-uop-wikipedia
+  url: https://en.wikipedia.org/wiki/Utah_Olympic_Park
+  title: Utah Olympic Park
+  accessed_date: '2026-11-28'
+parks:
+- id: keystone-a51-terrain-park
+  resort_id: keystone
+  name: A51 Terrain Park
+  theme:
+    value: 'Zones by skill level: Easy Street easiest, I-70 intermediate, Main Street, Park Lane and The Alley advanced'
+    source_id: freestyle-rb-keystone-trail-map-2021
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - extra_small
+    - small
+    - medium
+    - large
+    source_id: freestyle-rb-keystone-westword-2018
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: 116
+    acres: 60
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Counts from a 2018 readers poll write up. Wikipedia separately lists 51 rails and funboxes.
+    source_id: freestyle-rb-keystone-westword-2018
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: A51
+    lap_note: The park has its own A51 chairlift for repeat laps
+    source_id: freestyle-rb-keystone-liftblog-a51
+    as_of: '2026-11-28'
+    confidence: estimated
+  jump_shape:
+    value: Tables and jumps listed among the features, beside pipes, rails, boxes and jibs
+    source_id: freestyle-rb-keystone-westword-2018
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    - halfpipe
+    source_id: freestyle-rb-keystone-westword-2018
+    as_of: '2026-11-28'
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-rb-keystone-powderhounds
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia notes A51 on Dercum Mountain as one of the more progressive terrain parks in its region. A 2018 Westword poll write up counts sixty acres and 116 features. A Forest Service project page proposes a high speed quad to replace the A51 lift.
+    source_ids:
+    - freestyle-rb-keystone-wikipedia
+    - freestyle-rb-keystone-westword-2018
+    - freestyle-rb-keystone-usfs-a51-lift
+- id: park-city-3-kings
+  resort_id: park-city
+  name: 3 Kings
+  theme:
+    value: Flagship zone with medium and large jumps, rails, wallrides, boxes and bonks
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    - large
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: Mini pipe; the resort page counts 1 halfpipe plus a mini pipe
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: 3 Kings
+    lap_note: Intermediate park reached from the 3 Kings lift
+    source_id: freestyle-rb-park-city-skiutah-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    - halfpipe
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.parkcitymountain.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: The resort page counts six terrain parks for the full range of ability levels, with 3 Kings as the flagship zone. Wikipedia lists four terrain parks, one superpipe and one minipipe. A Vail Resorts release dates the 2025 to 2026 opening to December 5, 2025 with 3 Kings opening the next day.
+    source_ids:
+    - freestyle-rb-park-city-official-parks
+    - freestyle-rb-park-city-wikipedia
+    - freestyle-rb-park-city-vail-resorts-opening
+- id: park-city-pick-n-shovel
+  resort_id: park-city
+  name: Pick 'N Shovel
+  theme:
+    value: Advanced park with large jumps and jibs next to the Eagle Superpipe
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - large
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.parkcitymountain.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: park-city-eagle-superpipe
+  resort_id: park-city
+  name: Eagle Superpipe
+  theme:
+    value: Superpipe that hosted the 2002 Olympic halfpipe events
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: 550
+    jumps: null
+    rails: null
+    note: The resort page gives the pipe as over 550 ft long
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: 22 ft halfpipe over 550 ft long; some third party guides list 18 ft
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - halfpipe
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.parkcitymountain.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia records that the Eagle Superpipe hosted the snowboarding halfpipe events of the 2002 Winter Olympics. A January 2026 Vail Resorts release describes a 22 foot superpipe returning after The Snow League as the resort builds toward the 2034 Games.
+    source_ids:
+    - freestyle-rb-park-city-wikipedia
+    - freestyle-rb-park-city-vail-resorts-2026
+- id: park-city-pick-axe
+  resort_id: park-city
+  name: Pick Axe
+  theme:
+    value: Medium jump park with rails and boxes, aimed at progression
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.parkcitymountain.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: park-city-little-kings
+  resort_id: park-city
+  name: Little Kings
+  theme:
+    value: Beginner park with the smallest features on the mountain
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Bonanza Express
+    lap_note: Off Bonanza Express
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.parkcitymountain.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: park-city-transitions
+  resort_id: park-city
+  name: Transitions
+  theme:
+    value: Small to medium park on the Canyons Village side
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Sun Peak
+    lap_note: Reached from the Sun Peak lift
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.parkcitymountain.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-rb-park-city-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: woodward-park-city-mountain-parks
+  resort_id: woodward-park-city
+  name: Woodward Park City mountain parks
+  theme:
+    value: Nine ski and snowboard terrain parks across learning, experiential and performance park venues
+    source_id: freestyle-rb-woodward-pc-visitutah-resort
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Hot Laps opened the 2025 to 2026 season with 10 park features plus the P1 and P2 Progression Zones; more follow with snow
+    source_id: freestyle-rb-woodward-pc-townlift-2025
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: The half pipe and big air sit in the Performance Park venue
+    source_id: freestyle-rb-woodward-pc-visitutah-resort
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Hot Laps
+    lap_note: Single chairlift serving beginner to advanced park terrain; Ski Utah also lists 3 surface lifts
+    source_id: freestyle-rb-woodward-pc-liftblog-hot-laps
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - big_air
+    - halfpipe
+    source_id: freestyle-rb-woodward-pc-visitutah-resort
+    as_of: '2026-11-28'
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-rb-woodward-pc-snowstash
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: 'Visit Utah describes nine ski and snowboard terrain parks in three venue types: a learning park, an experiential park and a performance park. Ski Utah lists one chairlift and three surface lifts. Town Lift reported Hot Laps opening the 2025 to 2026 season with 10 park features.'
+    source_ids:
+    - freestyle-rb-woodward-pc-visitutah-resort
+    - freestyle-rb-woodward-pc-skiutah-resort
+    - freestyle-rb-woodward-pc-townlift-2025
+- id: winter-park-rail-yard
+  resort_id: winter-park
+  name: Rail Yard
+  theme:
+    value: Large park with the most creative and challenging jibs and rails; Lower Rail Yard holds the largest, most technical features
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - large
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: 18 ft superpipe
+    source_id: freestyle-rb-winter-park-onthesnow
+    as_of: '2026-11-28'
+    confidence: estimated
+  jump_shape:
+    value: Dark Territory in lower Rail Yard described with 40 to 60 foot jumps
+    source_id: freestyle-rb-winter-park-visitwinterpark-2016
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    - halfpipe
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  park_pass:
+    value: The resort page says Lower Rail Yard is open with no special pass; a 2010 article described a separate Dark Territory pass
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://winterparkresort.com/the-mountain/terrain-parks
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: The resort page calls Lower Rail Yard its largest and most technical park and points riders to the other parks to build skills first. A 2010 Freeskier article described Dark Territory as a controlled access section with a separate pass. Wikipedia lists Terrain Park as one of the seven territories.
+    source_ids:
+    - freestyle-rb-winter-park-official-parks
+    - freestyle-rb-winter-park-freeskier-2010
+    - freestyle-rb-winter-park-wikipedia
+- id: winter-park-gangway
+  resort_id: winter-park
+  name: Gangway
+  theme:
+    value: Medium park with intermediate rails, boxes and jibs
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Prospector
+    lap_note: Located under the Prospector lift
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://winterparkresort.com/the-mountain/terrain-parks
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: winter-park-bouncer
+  resort_id: winter-park
+  name: Bouncer
+  theme:
+    value: Small park at the base of the resort, at the bottom of Larry Sales
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://winterparkresort.com/the-mountain/terrain-parks
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: winter-park-ash-cat
+  resort_id: winter-park
+  name: Ash Cat
+  theme:
+    value: Progression features
+    source_id: freestyle-rb-winter-park-onthesnow
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://winterparkresort.com/the-mountain/terrain-parks
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: winter-park-re-railer
+  resort_id: winter-park
+  name: Re-Railer
+  theme:
+    value: Progression features
+    source_id: freestyle-rb-winter-park-onthesnow
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://winterparkresort.com/the-mountain/terrain-parks
+    source_id: freestyle-rb-winter-park-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: vail-golden-peak-terrain-park
+  resort_id: vail
+  name: Golden Peak Terrain Park
+  theme:
+    value: Vail's largest terrain park, under the Riva Bahn chairlift
+    source_id: freestyle-rb-vail-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: 30
+    acres: null
+    length_ft: null
+    jumps: 7
+    rails: null
+    note: About 30 features including seven jumps, per a January 2013 resort release
+    source_id: freestyle-rb-vail-resorts-superpipe-2013
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: 22 ft superpipe opened in January 2013 for the Burton U.S. Open, plus a 13 ft mini pipe, per the 2013 release
+    source_id: freestyle-rb-vail-resorts-superpipe-2013
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Riva Bahn Express
+    lap_note: Riders exit at the middle station directly at the park
+    source_id: freestyle-rb-vail-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - halfpipe
+    source_id: freestyle-rb-vail-resorts-superpipe-2013
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://vail.com/mountain/explore-mountain/terrain-parks.aspx
+    source_id: freestyle-rb-vail-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: A January 2013 Vail Resorts release announced a 22 foot superpipe at Golden Peak built for the Burton U.S. Open, beside about 30 park features. Wikipedia lists three terrain parks and one superpipe at Vail.
+    source_ids:
+    - freestyle-rb-vail-resorts-superpipe-2013
+    - freestyle-rb-vail-wikipedia
+- id: vail-bwana
+  resort_id: vail
+  name: Bwana
+  theme:
+    value: Intermediate park with a shred bench
+    source_id: freestyle-rb-vail-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: 25
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Around 25 obstacles per one listing; sources differ on the lift that serves it
+    source_id: freestyle-rb-vail-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://vail.com/mountain/explore-mountain/terrain-parks.aspx
+    source_id: freestyle-rb-vail-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: vail-pride
+  resort_id: vail
+  name: Pride
+  theme:
+    value: Moderate jumps and obstacles
+    source_id: freestyle-rb-vail-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Pride Express
+    lap_note: Accessible with the Pride Express
+    source_id: freestyle-rb-vail-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://vail.com/mountain/explore-mountain/terrain-parks.aspx
+    source_id: freestyle-rb-vail-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: steamboat-mavericks
+  resort_id: steamboat
+  name: Mavericks
+  theme:
+    value: Advanced park, the largest at Steamboat, with jumps, rails and the Mavericks Superpipe
+    source_id: freestyle-rb-steamboat-freeride
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: Mavericks Superpipe
+    source_id: freestyle-rb-steamboat-wikipedia
+    as_of: '2026-11-28'
+    confidence: reported
+  uphill:
+    method: chairlift
+    name: Bashor
+    lap_note: The park and the Mavericks Superpipe sit at the Bashor lift
+    source_id: freestyle-rb-steamboat-snow-online
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    - halfpipe
+    source_id: freestyle-rb-steamboat-freeride
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia calls the Mavericks Superpipe one of the premier half pipes in North America and counts six terrain parks including the pipe. Snow Online places the park and the superpipe at the Bashor lift.
+    source_ids:
+    - freestyle-rb-steamboat-wikipedia
+    - freestyle-rb-steamboat-snow-online
+- id: steamboat-rabbit-ears
+  resort_id: steamboat
+  name: Rabbit Ears
+  theme:
+    value: Intermediate step between Lil' Rodeo and Mavericks, with jumps and rails
+    source_id: freestyle-rb-steamboat-freeride
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-rb-steamboat-freeride
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: steamboat-lil-rodeo
+  resort_id: steamboat
+  name: Lil' Rodeo
+  theme:
+    value: Beginner park, the first step of the Steamboat park progression
+    source_id: freestyle-rb-steamboat-freeride
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: Mini Mav's pipe shown with Lil' Rodeo on the 2022 to 2023 trail map
+    source_id: freestyle-rb-steamboat-trail-map-2022
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: snowmass-snowmass-park
+  resort_id: snowmass
+  name: Snowmass Park
+  theme:
+    value: Main expert park, the largest and most challenging at Snowmass, with the superpipe in its lower section
+    source_id: freestyle-rb-snowmass-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: 22 ft superpipe, cut nightly, typically opening in early January
+    source_id: freestyle-rb-snowmass-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Coney Glade
+    lap_note: The park runs along the Coney Glade chair
+    source_id: freestyle-rb-snowmass-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - halfpipe
+    source_id: freestyle-rb-snowmass-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.aspensnowmass.com/our-mountains/snowmass/parks-and-pipes
+    source_id: freestyle-rb-snowmass-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Sources count three terrain parks and two halfpipes at Snowmass, with more than 100 features across the parks. Snowmass Park is the main expert park and holds the 22 foot superpipe. The parks are described as regulars in Transworld Snowboarding park rankings.
+    source_ids:
+    - freestyle-rb-snowmass-gosnowmass
+    - freestyle-rb-snowmass-official-parks
+    - freestyle-rb-snowmass-skiresort-info
+- id: snowmass-lowdown-park
+  resort_id: snowmass
+  name: Lowdown Park
+  theme:
+    value: Park on lower Blue Grouse with a triple line of jumps and about 15 jib features
+    source_id: freestyle-rb-snowmass-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: 25
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: 'About 25 features in total: a triple line of jumps and about 15 jib features'
+    source_id: freestyle-rb-snowmass-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Village Express
+    lap_note: On lower Blue Grouse trail along the Village Express lift
+    source_id: freestyle-rb-snowmass-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  jump_shape:
+    value: Triple line of jumps
+    source_id: freestyle-rb-snowmass-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-rb-snowmass-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.aspensnowmass.com/our-mountains/snowmass/parks-and-pipes
+    source_id: freestyle-rb-snowmass-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: telluride-ute-park
+  resort_id: telluride
+  name: Ute Park
+  theme:
+    value: Beginner to intermediate park with rails, boxes and features such as barrels and logs
+    source_id: freestyle-rb-telluride-official-mountain
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Intermediate line of 5 ft to 15 ft jumps
+    source_id: freestyle-rb-telluride-official-mountain
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Ute Park Express
+    lap_note: The park sits off the Ute Park Express
+    source_id: freestyle-rb-telluride-official-mountain
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-rb-telluride-official-mountain
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://tellurideskiresort.com/mountain/
+    source_id: freestyle-rb-telluride-official-mountain
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: telluride-hoot-brown-terrain-park
+  resort_id: telluride
+  name: Hoot Brown Terrain Park
+  theme:
+    value: Intermediate park with a separate advanced area, under the Village Express
+    source_id: freestyle-rb-telluride-official-mountain
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: 25
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Around 25 features in the intermediate park
+    source_id: freestyle-rb-telluride-official-mountain
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Village Express
+    lap_note: Entrance right of Lower Misty Maiden, just under the Village Express lift
+    source_id: freestyle-rb-telluride-official-mountain
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://tellurideskiresort.com/mountain/
+    source_id: freestyle-rb-telluride-official-mountain
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: The resort page lists the intermediate Hoot Brown park at around 25 features, with a separate advanced area. A 2018 local guide says the park is switched up every few weeks.
+    source_ids:
+    - freestyle-rb-telluride-official-mountain
+    - freestyle-rb-telluride-guide-2018
+- id: snowbasin-wildflower
+  resort_id: snowbasin
+  name: Wildflower
+  theme:
+    value: Largest park at Snowbasin, with rails, jumps and creative features
+    source_id: freestyle-rb-snowbasin-onthesnow
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: 61
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: 61 rails, jumps and creative features
+    source_id: freestyle-rb-snowbasin-onthesnow
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-rb-snowbasin-onthesnow
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: 'OnTheSnow names four parks: Wildflower, Blue Grouse, Orson''s and the Mini Park. Ski Utah describes four progressive parks for beginner and intermediate riders. Wikipedia lists three parks under older names: The Crazy Kat, Coyote and Apex.'
+    source_ids:
+    - freestyle-rb-snowbasin-onthesnow
+    - freestyle-rb-snowbasin-skiutah-parks
+    - freestyle-rb-snowbasin-wikipedia
+- id: snowbasin-blue-grouse
+  resort_id: snowbasin
+  name: Blue Grouse
+  theme:
+    value: Intermediate level features
+    source_id: freestyle-rb-snowbasin-onthesnow
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: snowbasin-orsons
+  resort_id: snowbasin
+  name: Orson's
+  theme:
+    value: Park geared toward advanced riders
+    source_id: freestyle-rb-snowbasin-onthesnow
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: snowbasin-wildflower-mini-park
+  resort_id: snowbasin
+  name: Wildflower Mini Park
+  theme:
+    value: Small features near the base for young riders
+    source_id: freestyle-rb-snowbasin-onthesnow
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Littlecat Express
+    lap_note: Near the base, easily reached from the Littlecat Express
+    source_id: freestyle-rb-snowbasin-onthesnow
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: snowbird-big-emma-terrain-park
+  resort_id: snowbird
+  name: Big Emma Terrain Park
+  theme:
+    value: A handful of rails and boxes for beginner to intermediate riders
+    source_id: freestyle-rb-snowbird-skiutah-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Mid Gad
+    lap_note: Accessed from the Mid Gad lift
+    source_id: freestyle-rb-snowbird-skiutah-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-rb-snowbird-skiutah-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: snowbird-woodward-mountain-park
+  resort_id: snowbird
+  name: Woodward Mountain Park
+  theme:
+    value: Woodward branded spring park in Mineral Basin with small to medium features
+    source_id: freestyle-rb-snowbird-woodward-event
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-rb-snowbird-woodward-event
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Baldy Express
+    lap_note: Set at Baldy Express in Mineral Basin
+    source_id: freestyle-rb-snowbird-woodward-event
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://snowbird.com/event/woodward-mountain-park
+    source_id: freestyle-rb-snowbird-woodward-event
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Snowbird lists Woodward Mountain Park as a spring event at Baldy Express in Mineral Basin with small to medium features. The event page gives a mid April start and an extension into late May, conditions permitting.
+    source_ids:
+    - freestyle-rb-snowbird-woodward-event
+- id: solitude-main-street
+  resort_id: solitude
+  name: Main Street
+  theme:
+    value: Park with small and medium features
+    source_id: freestyle-rb-solitude-blog-2024
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-rb-solitude-blog-2024
+    as_of: '2026-11-28'
+    confidence: estimated
+  limits:
+    value: The 2024 resort blog says Main Street holds small and medium features, with no plans to add large features
+    source_id: freestyle-rb-solitude-blog-2024
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: The 2024 Solitude blog describes Main Street with small and medium features and Upper Tude Dudes as a beginner park. Wikipedia records that Solitude hosted the snowboardcross and ski cross events of the 2019 FIS Freestyle Ski and Snowboarding World Championships.
+    source_ids:
+    - freestyle-rb-solitude-blog-2024
+    - freestyle-rb-solitude-wikipedia
+- id: solitude-upper-tude-dudes
+  resort_id: solitude
+  name: Upper Tude Dudes
+  theme:
+    value: Beginner park
+    source_id: freestyle-rb-solitude-blog-2024
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: solitude-north-star
+  resort_id: solitude
+  name: North Star
+  theme:
+    value: Park planned around transition features and jumps
+    source_id: freestyle-rb-solitude-skiutah-new-park
+    as_of: '2026-11-28'
+    confidence: estimated
+  jump_shape:
+    value: Spines, hips, table tops and jumps
+    source_id: freestyle-rb-solitude-skiutah-new-park
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - transition
+    - slopestyle
+    source_id: freestyle-rb-solitude-skiutah-new-park
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: sun-valley-showtime
+  resort_id: sun-valley
+  name: Showtime
+  theme:
+    value: Medium park on Ridge trail
+    source_id: freestyle-rb-sun-valley-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-rb-sun-valley-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.sunvalley.com/The-Mountain/Terrain-Parks
+    source_id: freestyle-rb-sun-valley-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: The resort park page places most Sun Valley parks on Dollar Mountain and lists a small beginner park near Lookout Lodge at the top of Bald Mountain. A 2003 Idaho Mountain Express article called a new halfpipe the only designated freestyle feature on Bald Mountain at the time.
+    source_ids:
+    - freestyle-rb-sun-valley-official-parks
+    - freestyle-rb-sun-valley-mtexpress-2003
+- id: sun-valley-broadway-minicross
+  resort_id: sun-valley
+  name: Broadway Minicross
+  theme:
+    value: Small family cross course with rollers and berms, rated beginner
+    source_id: freestyle-rb-sun-valley-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-rb-sun-valley-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Seattle Ridge
+    lap_note: At the top of Broadway, access via the Seattle Ridge lift
+    source_id: freestyle-rb-sun-valley-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - boardercross
+    source_id: freestyle-rb-sun-valley-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.sunvalley.com/The-Mountain/Terrain-Parks
+    source_id: freestyle-rb-sun-valley-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: taos-out-to-launch-terrain-park
+  resort_id: taos
+  name: Out to Launch Terrain Park
+  theme:
+    value: Terrain park on Maxie's run under Lift 7
+    source_id: freestyle-rb-taos-skicentral
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Lift 7
+    lap_note: The park lies on Maxie's run under Lift 7
+    source_id: freestyle-rb-taos-skicentral
+    as_of: '2026-11-28'
+    confidence: estimated
+  jump_shape:
+    value: Two big airs, a hip and a quarter pipe, plus rails
+    source_id: freestyle-rb-taos-ultimate-ski
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    - transition
+    source_id: freestyle-rb-taos-ultimate-ski
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Two listings place the Out to Launch park on Maxie's run under Lift 7. One describes two big airs, a hip, a quarter pipe and rails.
+    source_ids:
+    - freestyle-rb-taos-skicentral
+    - freestyle-rb-taos-ultimate-ski
+- id: whitefish-mountain-depot-park
+  resort_id: whitefish-mountain
+  name: Depot Park
+  theme:
+    value: Smaller jumps and jibs on excellent learning terrain
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Chair 3
+    lap_note: Listed under Chair 3
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://skiwhitefish.com/terrain-parks/
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: whitefish-mountain-2nd-street-park
+  resort_id: whitefish-mountain
+  name: 2nd Street Park
+  theme:
+    value: A step up from Depot, with 2 to 4 jumps geared toward intermediate park riders
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Chair 3
+    lap_note: Listed under Chair 3
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://skiwhitefish.com/terrain-parks/
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: whitefish-mountain-central-avenue-park-and-railyard
+  resort_id: whitefish-mountain
+  name: Central Avenue Park & Railyard
+  theme:
+    value: Largest park at the resort, with jumps and advanced rails
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Chair 3
+    lap_note: Listed under Chair 3
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://skiwhitefish.com/terrain-parks/
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: The resort site counts four terrain parks and a skier and boardercross course, with opening dates that depend on weather. Central Avenue Park & Railyard is the largest of the Chair 3 parks.
+    source_ids:
+    - freestyle-rb-whitefish-official-parks
+- id: whitefish-mountain-goat-haunt
+  resort_id: whitefish-mountain
+  name: Goat Haunt Skier/Boardercross Course
+  theme:
+    value: Banked turns, small jumps, rollers and other terrain features, built upon as the season progresses
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Chair 7
+    lap_note: Listed under Chair 7
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - boardercross
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://skiwhitefish.com/terrain-parks/
+    source_id: freestyle-rb-whitefish-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: schweitzer-stomping-grounds
+  resort_id: schweitzer
+  name: Stomping Grounds
+  theme:
+    value: Main park with medium and large jumps, rails and other terrain features
+    source_id: freestyle-rb-schweitzer-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    - large
+    source_id: freestyle-rb-schweitzer-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Basin Express
+    lap_note: Easily accessed off the Basin Express
+    source_id: freestyle-rb-schweitzer-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-rb-schweitzer-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  park_pass:
+    value: A park pass is required for the Stomping Grounds
+    source_id: freestyle-rb-schweitzer-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://schweitzer.com/play/terrain-parks
+    source_id: freestyle-rb-schweitzer-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Schweitzer names the Stomping Grounds as its main park and requires a park pass there. A newer resort page lists a park called SouthPark just past the Stomping Grounds off Gypsy.
+    source_ids:
+    - freestyle-rb-schweitzer-official-parks
+    - freestyle-rb-schweitzer-official-parks-new
+- id: schweitzer-southside-progression-park
+  resort_id: schweitzer
+  name: Southside Progression Park
+  theme:
+    value: Small, low to the ground features with a family focus, just south of the Stomping Grounds
+    source_id: freestyle-rb-schweitzer-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-rb-schweitzer-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  park_pass:
+    value: Exempt from the park pass that the Stomping Grounds requires
+    source_id: freestyle-rb-schweitzer-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://schweitzer.com/play/terrain-parks
+    source_id: freestyle-rb-schweitzer-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: schweitzer-terrain-garden
+  resort_id: schweitzer
+  name: Terrain Garden
+  theme:
+    value: Beginner friendly area near the bottom of Midway on rider's right, reachable from the Stomping Grounds
+    source_id: freestyle-rb-schweitzer-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://schweitzer.com/play/terrain-parks
+    source_id: freestyle-rb-schweitzer-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: powder-mountain-hidden-lake-terrain-park
+  resort_id: powder-mountain
+  name: Hidden Lake Terrain Park
+  theme:
+    value: The larger park, with 35+ features for intermediate to advanced riders
+    source_id: freestyle-rb-powder-mountain-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    - large
+    source_id: freestyle-rb-powder-mountain-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: 35
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The page states 35+ features in sizes from small to large
+    source_id: freestyle-rb-powder-mountain-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Hidden Lake
+    lap_note: Take the Hidden Lake lift, then the East 40 trail
+    source_id: freestyle-rb-powder-mountain-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://powdermountain.com/activities/powder-mountain-terrain-parks
+    source_id: freestyle-rb-powder-mountain-official-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: 'The Powder Mountain pages describe two parks: Hidden Lake with 35+ features for intermediate to advanced riders, and the small Sundown park for beginners. Wikipedia lists one terrain park at the resort.'
+    source_ids:
+    - freestyle-rb-powder-mountain-official-parks
+    - freestyle-rb-powder-mountain-official-sundown
+    - freestyle-rb-powder-mountain-wikipedia
+- id: powder-mountain-sundown-terrain-park
+  resort_id: powder-mountain
+  name: Sundown Terrain Park
+  theme:
+    value: Beginner park with 8+ small features on the right side of the Confidence run
+    source_id: freestyle-rb-powder-mountain-official-sundown
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-rb-powder-mountain-official-sundown
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: 8
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The page states 8+ features, all small
+    source_id: freestyle-rb-powder-mountain-official-sundown
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Sundown
+    lap_note: Reached from the Sundown lift
+    source_id: freestyle-rb-powder-mountain-official-sundown
+    as_of: '2026-11-28'
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-rb-powder-mountain-official-sundown
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://powdermountain.com/activities/sundown-terrain-park
+    source_id: freestyle-rb-powder-mountain-official-sundown
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: montana-snowbowl-terrain-park
+  resort_id: montana-snowbowl
+  name: Terrain park at the base of Sunrise
+  theme:
+    value: Small terrain park near the base of Sunrise that may include some big jumps
+    source_id: freestyle-rb-montana-snowbowl-powderhounds
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: t_bar
+    name: null
+    lap_note: One review says the T bar and the park open on an irregular schedule
+    source_id: freestyle-rb-montana-snowbowl-powderhounds
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    source_id: freestyle-rb-montana-snowbowl-nbc
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: A Powderhounds review describes a small terrain park near the base of Sunrise with irregular opening. NBC Montana reported the ski area building its first slopestyle course for its first slopestyle competition. Wikipedia lists a vintage Doppelmayr T bar among the lifts.
+    source_ids:
+    - freestyle-rb-montana-snowbowl-powderhounds
+    - freestyle-rb-montana-snowbowl-nbc
+    - freestyle-rb-montana-snowbowl-wikipedia
+- id: ski-cooper-terrain-park
+  resort_id: ski-cooper
+  name: Terrain Park
+  theme:
+    value: A few features for practicing freestyle skills
+    source_id: freestyle-rb-ski-cooper-hipcamp
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: yellowstone-club-sonnyboy-terrain-park
+  resort_id: yellowstone-club
+  name: SonnyBoy Terrain Park
+  theme:
+    value: Rails, boxes and other medium to large features on the SonnyBoy run
+    source_id: freestyle-rb-yellowstone-club-trail-map
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    - large
+    source_id: freestyle-rb-yellowstone-club-trail-map
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-rb-yellowstone-club-trail-map
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: The club trail map lists the SonnyBoy Terrain Park on the SonnyBoy run with rails, boxes and medium to large features. A park supervisor job posting describes a crew that builds rails, jumps and boxes for terrain parks and fun slopes at beginner, intermediate and expert levels.
+    source_ids:
+    - freestyle-rb-yellowstone-club-trail-map
+    - freestyle-rb-yellowstone-club-park-job
+- id: utah-olympic-park-mountain-expansion
+  resort_id: utah-olympic-park
+  name: Mountain expansion training terrain (Hyeway and West Peak)
+  theme:
+    value: West Peak training hill for alpine and freestyle, with a World Cup level moguls course
+    source_id: freestyle-rb-uop-kpcw-2023
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: null
+    acres: 25
+    length_ft: null
+    jumps: null
+    rails: null
+    note: West Peak opening coverage cites 25 acres, two runs and 10 lanes of advanced alpine and freestyle training
+    source_id: freestyle-rb-uop-kpcw-2023
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: null
+    lap_note: West Peak has its own chairlift; sources differ on high speed quad or fixed grip
+    source_id: freestyle-rb-uop-kpcw-2023
+    as_of: '2026-11-28'
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-rb-uop-kpcw-night-2022
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Coverage describes a first phase named Hyeway with a mogul lane and lighted alpine, freestyle and snowboard training terrain. West Peak adds a training hill with a World Cup level moguls course. Wikipedia calls the park a training center for Olympic and development athletes.
+    source_ids:
+    - freestyle-rb-uop-sltrib-2019
+    - freestyle-rb-uop-kpcw-2023
+    - freestyle-rb-uop-wikipedia

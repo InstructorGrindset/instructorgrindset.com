@@ -40,7 +40,8 @@ parks:
   uphill: {method: chairlift, name: "Woodward Express", lap_note: "Dedicated park lift", source_id: ..., as_of: ..., confidence: ...}   # method: chairlift | rope_tow | t_bar | platter | magic_carpet | gondola | hike | mixed
   jump_shape: {value: "Step downs and tabletops with long decks", source_id: ..., as_of: ..., confidence: ...}   # what a source says about shape: tabletop, step up, step down, hip, spine, gap; at most 200 characters
   feature_style: {value: [slopestyle, streetstyle], source_id: ..., as_of: ..., confidence: ...}   # slopestyle | streetstyle | jib | big_air | halfpipe | boardercross | natural | transition
-  insurance: {value: "No jumps over 20 ft since 2021; inverted aerials banned", source_id: ..., as_of: ..., confidence: ...}   # optional: a stated rule, limit or closure a source ties to liability, insurance or the operator's policy (helmet rules, park pass or orientation, banned inverts, removed jumps)
+  limits: {value: "Small and medium features only; no plans to add large features", source_id: ..., as_of: ..., confidence: ...}   # optional: a limit, removal or closure the operator states, with no reason needed (feature size caps, banned inverts, removed jumps, no halfpipe built)
+  insurance: {value: "Jumps over 20 ft removed in 2021; the operator cited its insurer", source_id: ..., as_of: ..., confidence: ...}   # optional: only when the source itself ties a limit to liability or insurance
   park_pass: {value: "Park Smart orientation required", source_id: ..., as_of: ..., confidence: ...}   # optional
   builder: {name: "Snow Park Technologies", source_id: ..., as_of: ..., confidence: ...}   # optional: the park building company or crew (an organization)
   night: {value: true, source_id: ..., as_of: ..., confidence: ...}   # optional
@@ -54,8 +55,9 @@ parks:
 * A resort may have several parks; a resort with a source saying it has no terrain park gets no record.
 * Every field except `id`, `resort_id` and `name` is optional. Never fill a count, a size label or a rule from
   memory: leave it out.
-* "Insurance affected" is recorded only as what a source states (a rule, a limit, a removed feature and the reason
-  given). The map states no cause of its own.
+* "Insurance affected": a limit the operator states goes in `limits`; it moves to `insurance` only when the source
+  itself gives liability or insurance as the reason. The map states no cause of its own. The first two lanes found
+  one stated limit and no source naming insurance.
 
 ## Off snow venues: `data/raw/freestyle/offsnow_<lane>.yaml`
 
