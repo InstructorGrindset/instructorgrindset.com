@@ -138,13 +138,7 @@ videos:
   place: Indiana bean fields
   state: IN
   zone_id: null
-  location:
-    lat: 40.0
-    lon: -86.0
-    precision: region
-    source_id: snowkite-yte-wp-indiana
-    as_of: *id001
-    confidence: reported
+  location: null
   accessed_date: *id001
   confidence: estimated
   note: From a search result for this page; page not opened. The video names the state only; the point is the state
@@ -277,10 +271,6 @@ sources:
 - id: snowkite-yte-wp-lake-champlain
   url: https://en.wikipedia.org/wiki/Lake_Champlain
   title: Lake Champlain (Wikipedia)
-  accessed_date: *id001
-- id: snowkite-yte-wp-indiana
-  url: https://en.wikipedia.org/wiki/Indiana
-  title: Indiana (Wikipedia)
   accessed_date: *id001
 - id: snowkite-yte-wp-madison-wi
   url: https://en.wikipedia.org/wiki/Madison,_Wisconsin
