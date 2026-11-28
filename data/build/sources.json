@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-11-28T07:10:16Z",
+  "generated_at": "2026-11-28T20:04:39Z",
   "sources": [
     {
       "id": "access-coolworks-snowshoe",
@@ -3487,6 +3487,13 @@
       "title": "ERA5 hourly data on pressure levels (ECMWF, Copernicus Climate Change Service), ARCO ERA5 raw files on Google Cloud",
       "accessed_date": "2026-11-01",
       "note": "u_component_of_wind and v_component_of_wind at 250 hPa, read with HTTP range requests from https://storage.googleapis.com/gcp-public-data-arco-era5/raw/date-variable-pressure_level/YYYY/MM/DD/<variable>/250.nc. Hersbach et al. (2020), ERA5, doi:10.24381/cds.bd0915c6. Contains modified Copernicus Climate Change Service information."
+    },
+    {
+      "id": "esa-worldcover-2021",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "title": "ESA WorldCover 10 m 2021 v200",
+      "accessed_date": "2026-11-28",
+      "note": "Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). ESA WorldCover 10 m 2021 v200. doi:10.5281/zenodo.7254221. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. Read as overview 3 (80 m pixels) of the cloud optimized files at https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/<tile>. License: CC BY 4.0."
     },
     {
       "id": "events-alpine-adminskiracing-masters-national-search",
@@ -21806,6 +21813,293 @@
       "title": "Bighorn Snowkite Summit (Wyoming Public Media)",
       "accessed_date": "2026-11-28",
       "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-yta-wp-bagley-icefield",
+      "url": "https://en.wikipedia.org/wiki/Bagley_Icefield",
+      "title": "Bagley Icefield (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-yta-wp-girdwood",
+      "url": "https://en.wikipedia.org/wiki/Girdwood,_Anchorage,_Alaska",
+      "title": "Girdwood, Anchorage, Alaska (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-yta-wp-mount-susitna",
+      "url": "https://en.wikipedia.org/wiki/Mount_Susitna",
+      "title": "Mount Susitna (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-yta-wp-pinedale-wy",
+      "url": "https://en.wikipedia.org/wiki/Pinedale,_Wyoming",
+      "title": "Pinedale, Wyoming (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-yta-yt-bagley-icefield-2008",
+      "url": "https://www.youtube.com/watch?v=8vjfb_i4_N8",
+      "title": "Bagley Icefield Snow Kiting 2008",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-yta-yt-sleeping-lady",
+      "url": "https://www.youtube.com/watch?v=SQmTEx7WIkc",
+      "title": "Snow Kiting Sleeping Lady",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-yta-yt-snowkite-jam-girdwood",
+      "url": "https://www.youtube.com/watch?v=9bX49y0VkZs",
+      "title": "World's Best Ski Adventure - Snowkiting Alaska Backcountry",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-yte-mi-muskegon-lake",
+      "url": "https://www.youtube.com/watch?v=ar8gI__EZ2c",
+      "title": "Muskegon Lake Snowkiting",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-yte-mn-nokomis",
+      "url": "https://www.youtube.com/watch?v=YfFNMQ5lZ-U",
+      "title": "Snowkiting on Lake Nokomis in Minneapolis",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-yte-ny-tug-hill-rally",
+      "url": "https://www.youtube.com/watch?v=RcjZuTL-tiQ",
+      "title": "Tug Hill Snowkite Rally - Watertown Daily Times",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-yte-pa-presque-isle-bay",
+      "url": "https://www.youtube.com/watch?v=9surkuI9ZRE",
+      "title": "Kite Skiing",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-yte-pa-york",
+      "url": "https://www.youtube.com/watch?v=LhwwMv95V2c",
+      "title": "Snowkiting York, PA. 12-30-12",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-yte-wp-copenhagen-ny",
+      "url": "https://en.wikipedia.org/wiki/Copenhagen,_New_York",
+      "title": "Copenhagen, New York (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-yte-wp-fond-du-lac-wi",
+      "url": "https://en.wikipedia.org/wiki/Fond_du_Lac,_Wisconsin",
+      "title": "Fond du Lac, Wisconsin (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-yte-wp-lake-champlain",
+      "url": "https://en.wikipedia.org/wiki/Lake_Champlain",
+      "title": "Lake Champlain (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-yte-wp-madison-wi",
+      "url": "https://en.wikipedia.org/wiki/Madison,_Wisconsin",
+      "title": "Madison, Wisconsin (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-yte-wp-muskegon-lake",
+      "url": "https://en.wikipedia.org/wiki/Muskegon_Lake",
+      "title": "Muskegon Lake (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-yte-wp-nokomis",
+      "url": "https://en.wikipedia.org/wiki/Lake_Nokomis",
+      "title": "Lake Nokomis (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-yte-wp-presque-isle-bay",
+      "url": "https://en.wikipedia.org/wiki/Presque_Isle_Bay",
+      "title": "Presque Isle Bay (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-yte-wp-york-pa",
+      "url": "https://en.wikipedia.org/wiki/York,_Pennsylvania",
+      "title": "York, Pennsylvania (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-ytw-antero-reservoir",
+      "url": "https://www.youtube.com/watch?v=zuhHLtbl3To",
+      "title": "Snowkiting Colorado: Antero Reservoir",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-ytw-bend",
+      "url": "https://www.youtube.com/watch?v=DirmD4ZdT3o",
+      "title": "Bend snowkiting",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-ytw-grand-mesa",
+      "url": "https://www.youtube.com/watch?v=5IZCPidEWRs",
+      "title": "Victims of the Breeze - Snowkiting Grand Mesa, CO",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-ytw-jackson-creek-bozeman",
+      "url": "https://www.youtube.com/watch?v=nFqt_UgdUkc",
+      "title": "Kite Skiing Bozeman MT Jackson Creek",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-ytw-lake-granby",
+      "url": "https://www.youtube.com/watch?v=I0klx_TTEzc",
+      "title": "Lake Granby Kite Skiing with 6m Kite",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-ytw-mammoth",
+      "url": "https://www.youtube.com/watch?v=rnVX8ZEhYiU",
+      "title": "AP Snowmobile Tow Up Snowkiting",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search result summary gives the full title as AP Snowmobile Tow Up Snowkiting Mammoth California."
+    },
+    {
+      "id": "snowkite-ytw-park-city-1",
+      "url": "https://www.youtube.com/watch?v=LED0MBWGP3k",
+      "title": "Snowkiting in Park City, Utah",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-ytw-park-city-2",
+      "url": "https://www.youtube.com/watch?v=sfLGswLNA_E",
+      "title": "Snow Kiting Park City",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-ytw-powder-mountain",
+      "url": "https://www.youtube.com/watch?v=GT0wh2JWGLg",
+      "title": "Snowkiting Cross-Training",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search result summary says this 2012 video from a kiteboarding school names Powder Mountain as a place to snowkite."
+    },
+    {
+      "id": "snowkite-ytw-snowy-range",
+      "url": "https://www.youtube.com/watch?v=ZH9bWUBdxOI",
+      "title": "Scouting Snowkiting Spots in Snowy Range, WY",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "snowkite-ytw-wp-antero-reservoir",
+      "url": "https://en.wikipedia.org/wiki/Antero_Reservoir",
+      "title": "Antero Reservoir",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-ytw-wp-bend-or",
+      "url": "https://en.wikipedia.org/wiki/Bend,_Oregon",
+      "title": "Bend, Oregon",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-ytw-wp-bozeman-mt",
+      "url": "https://en.wikipedia.org/wiki/Bozeman,_Montana",
+      "title": "Bozeman, Montana",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-ytw-wp-breckenridge-co",
+      "url": "https://en.wikipedia.org/wiki/Breckenridge,_Colorado",
+      "title": "Breckenridge, Colorado",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-ytw-wp-grand-mesa",
+      "url": "https://en.wikipedia.org/wiki/Grand_Mesa",
+      "title": "Grand Mesa",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-ytw-wp-jackson-hole",
+      "url": "https://en.wikipedia.org/wiki/Jackson_Hole",
+      "title": "Jackson Hole",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-ytw-wp-lake-granby",
+      "url": "https://en.wikipedia.org/wiki/Lake_Granby",
+      "title": "Lake Granby",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-ytw-wp-mammoth-lakes-ca",
+      "url": "https://en.wikipedia.org/wiki/Mammoth_Lakes,_California",
+      "title": "Mammoth Lakes, California",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-ytw-wp-park-city-ut",
+      "url": "https://en.wikipedia.org/wiki/Park_City,_Utah",
+      "title": "Park City, Utah",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-ytw-wp-powder-mountain",
+      "url": "https://en.wikipedia.org/wiki/Powder_Mountain",
+      "title": "Powder Mountain",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "snowkite-ytw-wp-summit-county-co",
+      "url": "https://en.wikipedia.org/wiki/Summit_County,_Colorado",
+      "title": "Summit County, Colorado",
+      "accessed_date": "2026-11-28",
+      "note": null
     },
     {
       "id": "steamboat-chamber-the-ponds",
