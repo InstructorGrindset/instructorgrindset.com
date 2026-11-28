@@ -1,0 +1,292 @@
+batch: snowkite-videos-youtube-east
+researched_date: &id001 2026-11-28
+videos:
+- id: yt-YfFNMQ5lZ-U
+  url: https://www.youtube.com/watch?v=YfFNMQ5lZ-U
+  title: Snowkiting on Lake Nokomis in Minneapolis
+  place: Lake Nokomis, Minneapolis
+  state: MN
+  zone_id: lake-nokomis-mn
+  location: null
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-2yxIjxfwRXk
+  url: https://www.youtube.com/watch?v=2yxIjxfwRXk
+  title: 'Finding Minnesota: Snowkiting On Frozen Lakes'
+  place: Lake Minnetonka
+  state: MN
+  zone_id: lake-minnetonka-mn
+  location: null
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The description names Lake Minnetonka.
+- id: yt-wCge-NXdC5M
+  url: https://www.youtube.com/watch?v=wCge-NXdC5M
+  title: 9th Annual Mille Lacs Kite Crossing 2013
+  place: Mille Lacs Lake at Garrison
+  state: MN
+  zone_id: mille-lacs-lake-mn
+  location: null
+  year: 2013
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-mDCe7DXbCu0
+  url: https://www.youtube.com/watch?v=mDCe7DXbCu0
+  title: 2008 Kite Crossing Mille Lacs
+  place: Mille Lacs Lake
+  state: MN
+  zone_id: mille-lacs-lake-mn
+  location: null
+  year: 2008
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-YkCiemwfZqE
+  url: https://www.youtube.com/watch?v=YkCiemwfZqE
+  title: Mille Lacs Kite Crossing 2019
+  place: Mille Lacs Lake
+  state: MN
+  zone_id: mille-lacs-lake-mn
+  location: null
+  year: 2019
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-3AhGHSCDPnU
+  url: https://www.youtube.com/watch?v=3AhGHSCDPnU
+  title: Why we crossed North Dakota with Snowkites
+  place: North Dakota
+  state: ND
+  zone_id: null
+  location: null
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The video names the state only; the point is the state
+    center from Wikipedia.
+- id: yt--S4QP8SBNxs
+  url: https://www.youtube.com/watch?v=-S4QP8SBNxs
+  title: Snowkiting on the Rise
+  place: Madison
+  state: WI
+  zone_id: null
+  location:
+    lat: 43.07472
+    lon: -89.38417
+    precision: region
+    source_id: snowkite-yte-wp-madison-wi
+    as_of: *id001
+    confidence: reported
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The description names Madison and no lake; the point
+    is the city center from Wikipedia.
+- id: yt-3ARAgpB6WBA
+  url: https://www.youtube.com/watch?v=3ARAgpB6WBA
+  title: Snowkite Race 1st Place - Snowboard Division - Switchblade Kit - Ozone Kites - Ice kitesurfing
+  place: Sturgeon Stampede, Fond du Lac
+  state: WI
+  zone_id: null
+  location:
+    lat: 43.76667
+    lon: -88.45
+    precision: region
+    source_id: snowkite-yte-wp-fond-du-lac-wi
+    as_of: *id001
+    confidence: reported
+  year: 2020
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The description names the Sturgeon Stampede in Fond
+    du Lac and no lake; the point is the city center from Wikipedia.
+- id: yt-ar8gI__EZ2c
+  url: https://www.youtube.com/watch?v=ar8gI__EZ2c
+  title: Muskegon Lake Snowkiting
+  place: Muskegon Lake
+  state: MI
+  zone_id: muskegon-lake-mi
+  location: null
+  year: 2011
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-CWTH1vgOXwo
+  url: https://www.youtube.com/watch?v=CWTH1vgOXwo
+  title: Kiteboarding on Lake Mitchell in Cadillac, Michigan
+  place: Lake Mitchell, Cadillac
+  state: MI
+  zone_id: lake-mitchell-mi
+  location: null
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The description names the Midwest Snow Kite Jam.
+- id: yt-eP7_NjUG928
+  url: https://www.youtube.com/watch?v=eP7_NjUG928
+  title: Snowkiting on Lake Michigan
+  place: Lake Michigan, northern shore
+  state: MI
+  zone_id: null
+  location: null
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The result names snowkite lessons on the northern shore
+    of Lake Michigan and no town, so the video has no point.
+- id: yt-8IG-go0ifKE
+  url: https://www.youtube.com/watch?v=8IG-go0ifKE
+  title: GoPro Goes Snowkiting in Indiana
+  place: Indiana bean fields
+  state: IN
+  zone_id: null
+  location:
+    lat: 40.0
+    lon: -86.0
+    precision: region
+    source_id: snowkite-yte-wp-indiana
+    as_of: *id001
+    confidence: reported
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The video names the state only; the point is the state
+    center from Wikipedia.
+- id: yt-iZD0Ekx5r2o
+  url: https://www.youtube.com/watch?v=iZD0Ekx5r2o
+  title: 2018 Snowkite Rally - Great Sacandaga Lake New York
+  place: Great Sacandaga Lake
+  state: NY
+  zone_id: great-sacandaga-lake-ny
+  location: null
+  year: 2018
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-RcjZuTL-tiQ
+  url: https://www.youtube.com/watch?v=RcjZuTL-tiQ
+  title: Tug Hill Snowkite Rally - Watertown Daily Times
+  place: Tug Hill at Copenhagen
+  state: NY
+  zone_id: tug-hill-copenhagen-ny
+  location: null
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-7mW71NI8uYk
+  url: https://www.youtube.com/watch?v=7mW71NI8uYk
+  title: Insane Snowkiting on Lake Champlain
+  place: Lake Champlain
+  state: VT
+  zone_id: null
+  location: &id002
+    lat: 44.53
+    lon: -73.33
+    precision: area
+    source_id: snowkite-yte-wp-lake-champlain
+    as_of: *id001
+    confidence: reported
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The result names the lake and no launch; the point
+    is the lake center from Wikipedia.
+- id: yt-EUdW696WPKA
+  url: https://www.youtube.com/watch?v=EUdW696WPKA
+  title: Snowkiting Lake Champlain Vermont 01.2020
+  place: Lake Champlain
+  state: VT
+  zone_id: null
+  location: *id002
+  year: 2020
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The result names the lake and no launch; the point
+    is the lake center from Wikipedia.
+- id: yt-0A2c1oRZLd8
+  url: https://www.youtube.com/watch?v=0A2c1oRZLd8
+  title: Snowkiting Lake Champlain Vermont February 2021 GoPro Hero 8
+  place: Lake Champlain at Sandbar State Park
+  state: VT
+  zone_id: lake-champlain-sand-bar-vt
+  location: null
+  year: 2021
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The description names Sandbar State Park.
+- id: yt-JK2HzD4d4gw
+  url: https://www.youtube.com/watch?v=JK2HzD4d4gw
+  title: Snowkiting Lake Champlain GoPro 4K Edit
+  place: Lake Champlain at Sandbar State Park
+  state: VT
+  zone_id: lake-champlain-sand-bar-vt
+  location: null
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The description names Sandbar State Park.
+- id: yt-gFtGPLjxMgE
+  url: https://www.youtube.com/watch?v=gFtGPLjxMgE
+  title: Vermont Snowkiting
+  place: Vermont
+  state: VT
+  zone_id: null
+  location: null
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The video names the state only; the point is the state
+    center from Wikipedia.
+- id: yt-SW8o6ru6EdU
+  url: https://www.youtube.com/watch?v=SW8o6ru6EdU
+  title: Hardwater Kiting. Late Season High Speed Snowkite Touring
+  place: Lake Winnipesaukee
+  state: NH
+  zone_id: lake-winnipesaukee-nh
+  location: null
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The description names Lake Winnipesaukee.
+- id: yt-JTqyvpA3O4g
+  url: https://www.youtube.com/watch?v=JTqyvpA3O4g
+  title: Ice Kiting on Winnipesaukee
+  place: Lake Winnipesaukee
+  state: NH
+  zone_id: lake-winnipesaukee-nh
+  location: null
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-9surkuI9ZRE
+  url: https://www.youtube.com/watch?v=9surkuI9ZRE
+  title: Kite Skiing
+  place: Presque Isle Bay, Erie
+  state: PA
+  zone_id: presque-isle-bay-pa
+  location: null
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened. The description names the frozen bay of Presque Isle
+    in Erie.
+- id: yt-LhwwMv95V2c
+  url: https://www.youtube.com/watch?v=LhwwMv95V2c
+  title: Snowkiting York, PA. 12-30-12
+  place: York
+  state: PA
+  zone_id: york-farm-fields-pa
+  location: null
+  year: 2012
+  accessed_date: *id001
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+sources:
+- id: snowkite-yte-wp-lake-champlain
+  url: https://en.wikipedia.org/wiki/Lake_Champlain
+  title: Lake Champlain (Wikipedia)
+  accessed_date: *id001
+- id: snowkite-yte-wp-indiana
+  url: https://en.wikipedia.org/wiki/Indiana
+  title: Indiana (Wikipedia)
+  accessed_date: *id001
+- id: snowkite-yte-wp-madison-wi
+  url: https://en.wikipedia.org/wiki/Madison,_Wisconsin
+  title: Madison, Wisconsin (Wikipedia)
+  accessed_date: *id001
+- id: snowkite-yte-wp-fond-du-lac-wi
+  url: https://en.wikipedia.org/wiki/Fond_du_Lac,_Wisconsin
+  title: Fond du Lac, Wisconsin (Wikipedia)
+  accessed_date: *id001
