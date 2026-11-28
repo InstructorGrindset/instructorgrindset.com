@@ -97,3 +97,39 @@ A zone draws as its outline on the map, with its mark at the center, once an out
 * Map: outlines draw as a thin line in the zone's surface color with a faint fill, under the zone marks, from the
   zoom where they are a few pixels wide; the fill fades out at close zoom like the jet stream band. Clicking inside
   an outline opens the zone. The same drawing is reused for ideal zone groups in phase 25.
+
+## Video pins (owner request 2026-11-28: a pin for every snowkite YouTube video at its location)
+
+* Raw files: `data/raw/snowkite/videos_<lane>.yaml`, one record per video found by the YouTube scan:
+
+```yaml
+batch: snowkite-videos-<lane>
+researched_date: 2026-11-28
+videos:
+- id: yt-<video id>                    # the YouTube video id after "yt-"; unique across all video files
+  url: https://www.youtube.com/watch?v=<video id>
+  title: Title as shown                # as the search result shows it
+  place: Strawberry Reservoir          # the place the title or description names
+  state: UT
+  zone_id: strawberry-reservoir-ut     # when the place is a zone in zones_*.yaml, else null
+  location: {lat: 40.17, lon: -111.13, precision: area, source_id: wikipedia-strawberry-reservoir, as_of: ..., confidence: reported}   # Wikipedia coordinates of the named place; null when none; never guessed
+  year: 2019                           # only when the result shows it
+  accessed_date: 2026-11-28
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+sources:                               # only the Wikipedia pages used for coordinates
+- {id: wikipedia-strawberry-reservoir, url: ..., title: ..., accessed_date: ...}
+```
+
+* A video is listed only when its title or description names snowkiting (kite skiing, snow kiting) at a place.
+  Channel names and people's names are never recorded as fields; a title is kept as shown.
+* A video with a `zone_id` and no location of its own takes the zone's point. A video with neither is listed under
+  "Videos without a map point" and draws no pin.
+* Build: `pipeline/snowkite.py` reads every `videos_*.yaml`, validates it (unique ids, a YouTube watch URL whose id
+  matches, state codes, coordinates inside the US, zone ids that exist) and writes `videos` in `snowkite.json`, each
+  with its resolved point and `point_from: video | zone | none`.
+* Map: with the Snowkite layer on, each video with a point draws a pink pin (a new color in `snowkite.video` config,
+  apart from the zone and event marks). Several videos at one place share a pin with a count. Clicking a pin lists
+  its videos: title, year when known, the place, and a link that opens YouTube in a new tab. The map embeds no
+  player and loads nothing from YouTube. A zone report lists its videos too. A "Videos" checkbox in the Snowkite
+  box turns the pins on and off (on by default when the layer is on).
