@@ -33,6 +33,7 @@ parks:
 - id: copper-mountain-woodward-central-park    # <resort id>-<park name>, lowercase words and hyphens
   resort_id: copper-mountain
   name: Central Park
+  scope: park                          # park (default) | resort: a record that holds counts and facts a source gives for all of the resort's parks together; it is shown as the resort's park summary, not counted as a park
   theme: {value: "Woodward branded progression parks from small to pro line", source_id: ..., as_of: ..., confidence: ...}   # the park's stated idea or brand, at most 200 characters
   difficulty: {value: [small, medium, large], source_id: ..., as_of: ..., confidence: ...}   # sizes the resort labels: extra_small | small | medium | large | extra_large | pro
   size: {features: 60, acres: null, length_ft: null, jumps: 12, rails: 30, note: "...", source_id: ..., as_of: ..., confidence: ...}   # only counts a source states
