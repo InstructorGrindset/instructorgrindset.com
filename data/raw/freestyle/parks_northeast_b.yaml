@@ -1453,7 +1453,7 @@ parks:
     as_of: '2026-11-28'
     confidence: reported
   uphill:
-    method: t_bar
+    method: j_bar
     name: J-Bar
     lap_note: J bar surface lift next to the park, per a webcam listing
     source_id: freestyle-nb-roundtop-snow-online-webcam

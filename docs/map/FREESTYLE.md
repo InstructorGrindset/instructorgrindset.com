@@ -38,7 +38,7 @@ parks:
   difficulty: {value: [small, medium, large], source_id: ..., as_of: ..., confidence: ...}   # sizes the resort labels: extra_small | small | medium | large | extra_large | pro
   size: {features: 60, acres: null, length_ft: null, jumps: 12, rails: 30, note: "...", source_id: ..., as_of: ..., confidence: ...}   # only counts a source states
   halfpipe: {value: "22 ft superpipe", source_id: ..., as_of: ..., confidence: ...}   # optional
-  uphill: {method: chairlift, name: "Woodward Express", lap_note: "Dedicated park lift", source_id: ..., as_of: ..., confidence: ...}   # method: chairlift | rope_tow | t_bar | platter | magic_carpet | gondola | hike | mixed
+  uphill: {method: chairlift, name: "Woodward Express", lap_note: "Dedicated park lift", source_id: ..., as_of: ..., confidence: ...}   # method: chairlift | rope_tow | t_bar | j_bar | platter | magic_carpet | gondola | hike | mixed
   jump_shape: {value: "Step downs and tabletops with long decks", source_id: ..., as_of: ..., confidence: ...}   # what a source says about shape: tabletop, step up, step down, hip, spine, gap; at most 200 characters
   feature_style: {value: [slopestyle, streetstyle], source_id: ..., as_of: ..., confidence: ...}   # slopestyle | streetstyle | jib | big_air | halfpipe | boardercross | natural | transition
   limits: {value: "Small and medium features only; no plans to add large features", source_id: ..., as_of: ..., confidence: ...}   # optional: a limit, removal or closure the operator states, with no reason needed (feature size caps, banned inverts, removed jumps, no halfpipe built)
@@ -56,6 +56,7 @@ parks:
 * A resort may have several parks; a resort with a source saying it has no terrain park gets no record.
 * Every field except `id`, `resort_id` and `name` is optional. Never fill a count, a size label or a rule from
   memory: leave it out.
+* `park_pass` holds an orientation or pass rule, or a park only lift ticket the resort sells.
 * "Insurance affected": a limit the operator states goes in `limits`; it moves to `insurance` only when the source
   itself gives liability or insurance as the reason. The map states no cause of its own. The first two lanes found
   one stated limit and no source naming insurance.
