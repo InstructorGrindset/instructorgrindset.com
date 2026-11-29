@@ -323,17 +323,19 @@ def test_patch_wind_drag_fades_near_the_model_surface_and_takes_a_ratio():
 def test_bias_class_and_ratio():
     assert st.bias_class("basin", -300, 1200) == "basin|below|rugged|l48"
     assert st.bias_class("bench", 20, 200, state="AK") == "bench|level|smooth|ak" and st.bias_class("crest", 400, None) == "crest|above|smooth|l48"
-    table = {"basin|below|rugged|l48": {"n": 30, "ratio_model": 1.6}, "basin|level|rugged|l48": {"n": 3, "ratio_model": 9.0},
-             "basin|*|rugged|l48": {"n": 40, "ratio_model": 1.4}, "basin|level|smooth|l48": {"n": 200, "ratio_model": 1.04},
-             "basin|below|smooth|l48": {"n": 50, "ratio_model": 1.2, "usable_measured": 0.70, "usable_model": 0.68},
-             "crest|above|rugged|l48": {"n": 12, "ratio_model": 4.0}, "bench|level|smooth|l48": {"n": 20, "ratio_model": 0.5}}
+    table = {"basin|below|rugged|l48": {"n": 30, "ratio_applied": 1.6}, "basin|level|rugged|l48": {"n": 3, "ratio_applied": 2.5},
+             "basin|*|rugged|l48": {"n": 40, "ratio_applied": 1.4}, "basin|level|smooth|l48": {"n": 200, "ratio_applied": 1.0}}
     assert st.bias_ratio(table, "basin|below|rugged|l48") == 1.6
     assert st.bias_ratio(table, "basin|level|rugged|l48") == 1.4      # too few stations: the position at any height
-    assert st.bias_ratio(table, "basin|level|smooth|l48") == 1.0      # inside the dead band
-    assert st.bias_ratio(table, "basin|below|smooth|l48") == 1.0      # the usable shares agree
-    assert st.bias_ratio(table, "crest|above|rugged|l48") == 2.5 and st.bias_ratio(table, "bench|level|smooth|l48") == 0.7
+    assert st.bias_ratio(table, "basin|level|smooth|l48") == 1.0
     assert st.bias_ratio(table, "basin|below|rugged|ak") == 1.0       # Alaska has its own classes
     assert st.bias_ratio(table, "crest|level|smooth|l48") == 1.0 and st.bias_ratio(None, "basin|below|rugged|l48") == 1.0
+    # the class ratio: bounded, dropped inside the dead band, dropped when it moves the usable share away
+    assert st.class_ratio(1.45, 0.43, 0.27, 0.50) == 1.45             # 0.27 -> 0.50 against 0.43 measured: closer
+    assert st.class_ratio(1.35, 0.59, 0.57, 0.70) == 1.0              # 0.57 -> 0.70 against 0.59: farther
+    assert st.class_ratio(1.12, 0.71, 0.60, 0.70) == 1.0              # inside the dead band
+    assert st.class_ratio(4.0, 0.60, 0.10, 0.55) == 2.5 and st.class_ratio(0.78, 0.49, 0.66, 0.59) == 0.78
+    assert st.class_ratio(None, 0.5, 0.5, 0.5) == 1.0
 
 
 def test_station_wind_takes_fitting_stations_weighted_by_distance():
@@ -741,3 +743,98 @@ def test_zone_outline_traces_a_lake_from_the_land_cover(monkeypatch):
     assert rec["note"].startswith("Nearest water body, 0.5 km from the map point") and "islands" in rec["note"]
     lons = [p[0] for p in rec["rings"][0]]
     assert min(lons) > -100.0 and max(lons) - min(lons) == pytest.approx(60 * 360 / (256 << 11), abs=1e-4)
+
+
+# ------------------------------------------------------------------ config
+def test_config_holds_the_model_and_matches_the_files_on_disk():
+    import json
+
+    from pipeline.config import load_config
+
+    terrain, expeditions = st.load_config()
+    assert terrain is not None and st.SNOWKITE_TERRAIN == terrain and st.SNOWKITE_EXPEDITIONS == expeditions
+    assert load_config(st.ROOT / "config").definitions.snowkite.terrain == terrain        # the build's loader reads the same block
+    assert terrain["usable_wind_ms"] == [3.0, 11.0] and terrain["size_acres"]["expedition"] == 25000
+    assert terrain["kite"]["calibration_wind_ms"] == pytest.approx(13.5 * st.MPH)
+    source = st.OUT_DIR / "source.json"
+    if source.is_file():      # the committed zones were computed with exactly these numbers
+        assert json.loads(source.read_text(encoding="utf-8"))["model"] == json.loads(json.dumps(terrain))
+
+
+# ------------------------------------------------------------------ expeditions
+def square(lon, lat, size=0.1):
+    return [[lon, lat], [lon + size, lat], [lon + size, lat + size], [lon, lat + size]]
+
+
+def piece(pid, cell, lon, lat, size=0.1, **over):
+    p = {"id": pid, "cell": cell, "lat": lat + size / 2, "lon": lon + size / 2, "outline": square(lon, lat, size),
+         "acres": 30000.0, "group": "z-" + pid, "expanse": pid, "state": "WY", "elev_m": 2000.0, "elev_min_m": 1950.0,
+         "elev_max_m": 2100.0, "road_km": 1.0, "surface": "land", "band": "basin"}
+    p.update(over)
+    return p
+
+
+def test_chain_edges_link_touching_ground_and_short_gaps_only():
+    nodes = [piece("a", [10, 10], -107.0, 42.0), piece("b", [10, 11], -106.9, 42.0),          # share an edge
+             piece("c", [10, 12], -106.79, 42.0),                                             # 0.01 degrees east of b: about 0.8 km
+             piece("d", [10, 13], -106.60, 42.0),                                             # 0.09 degrees on: about 7 km
+             piece("e", [20, 30], -100.0, 45.0)]
+    edges = {(i, j): (km, gap) for i, j, km, gap in st.chain_edges(nodes)}
+    assert set(edges) == {(0, 1), (1, 2)}
+    assert edges[(0, 1)][1] == 0.0 and edges[(0, 1)][0] == pytest.approx(8.26, abs=0.05)
+    assert edges[(1, 2)][1] == pytest.approx(0.83, abs=0.05)
+    assert st.components(5, st.chain_edges(nodes)) == [[0, 1, 2], [3], [4]]
+    assert st.ring_gap_km(st.dense_ring(square(0, 0)), st.dense_ring(square(0.2, 0))) == pytest.approx(11.12, abs=0.05)
+
+
+def test_longest_line_runs_end_to_end():
+    edges = [(0, 1, 10.0, 0.0), (1, 2, 10.0, 0.0), (2, 3, 10.0, 0.5), (1, 4, 3.0, 0.0), (5, 6, 99.0, 0.0)]
+    path = st.longest_line([0, 1, 2, 3, 4], edges)
+    assert path in ([0, 1, 2, 3], [3, 2, 1, 0])
+    assert st.longest_line([4, 1, 0], edges) in ([4, 1, 0], [0, 1, 4])
+
+
+def test_stage_rule_and_classes():
+    # 8 hours x 0.7 usable x half of 5.5 m/s (9.9 km/h) = 55 km
+    assert st.stage_km(0.7, 5.5) == pytest.approx(8 * 0.7 * 0.5 * 5.5 * 3.6)
+    assert st.stage_km(1.0, 11.0) == 80.0 and st.stage_km(0.0, 5.0) == 0.0 and st.stage_km(None, 5.0) == 0.0
+    assert st.stage_km(0.6, 4.0) < st.stage_km(0.6, 6.0) < st.stage_km(0.8, 6.0)
+    assert [st.expedition_class(d) for d in (1.4, 2.0, 3.9, 4.0, 8.9, 9.0, 40.0)] == [None, "weekend", "weekend", "week", "week", "long", "long"]
+
+
+def test_travel_shares_read_the_line_the_easier_way():
+    east = [[-107.0, 42.0], [-106.0, 42.0], [-105.0, 42.0]]                  # heading east
+    west_wind = st.travel_shares(east, [270.0, 270.0, 270.0])
+    assert west_wind["downwind"] == pytest.approx(1.0) and not west_wind["reversed"] and west_wind["legs"] == ["downwind"] * 2
+    east_wind = st.travel_shares(east, [90.0, 90.0, 90.0])                   # into the wind: the line is turned round
+    assert east_wind["reversed"] and east_wind["downwind"] == pytest.approx(1.0) and east_wind["upwind"] == 0.0
+    north_wind = st.travel_shares(east, [0.0, 0.0, None])
+    assert north_wind["crosswind"] == pytest.approx(1.0)
+    bent = [[-107.0, 42.0], [-106.0, 42.0], [-106.0, 43.0]]                  # east, then north, wind from the north
+    mixed = st.travel_shares(bent, [0.0, 0.0, 0.0])
+    assert mixed["reversed"] and mixed["downwind"] == pytest.approx(111.2 / (111.2 + 82.6), abs=0.01) and mixed["upwind"] == 0.0
+    assert st.bearing_deg(42.0, -107.0, 42.0, -106.0) == pytest.approx(90.0) and st.bearing_deg(42.0, -107.0, 41.0, -107.0) == pytest.approx(180.0)
+
+
+def test_build_expeditions_draws_one_line_per_chain():
+    months = [12, 1, 2]
+    zone = lambda zid, season=(0, 1, 2), usable=0.7: {"id": zid, "season": list(season), "usable": [usable] * 3, "median_ms": [5.5] * 3,  # noqa: E731
+                                                     "from": ["W"] * 3, "surface_share": [0.9] * 3}
+    patches = [piece(f"p{k}", [10, 10 + k], -107.0 + 0.3 * k, 42.0, size=0.3) for k in range(8)]      # 8 pieces in a row, 25 km each
+    patches[3]["outline"] = square(-107.0 + 0.9 + 0.012, 42.0, 0.276)                                 # a gap of about 1 km on both sides
+    patches.append(piece("lone", [40, 40], -100.0, 47.0))                                             # too short a line
+    patches.append(piece("small", [10, 30], -101.0, 42.0, acres=100.0))                               # too small to be a link
+    patches.append(piece("calm", [10, 40], -99.0, 42.0, group="z-calm"))
+    zones = [zone("z-" + p["id"]) for p in patches if p["id"] not in ("calm",)] + [zone("z-calm", season=(1,))]
+    routes = st.build_expeditions({"months": months, "patches": patches, "zones": zones}, log=lambda *_: None)
+    multiday = [r for r in routes if r["class"] != "day"]
+    assert len(multiday) == 1 and {r["class"] for r in routes} == {"weekend", "day"}      # the solid stretches alone are one day lines
+    r = multiday[0]
+    assert r["pieces"] == 8 and r["length_km"] == pytest.approx(7 * 24.8, abs=2) and r["type"] == "traverse" and r["months"] == [12, 1, 2]
+    assert r["wind"]["downwind"] == 1.0 and r["line"][0][0] < r["line"][-1][0]                        # west to east with a west wind
+    assert r["days_median"] == pytest.approx(r["length_km"] / st.stage_km(0.7, 5.5), abs=0.1) and r["class"] == "weekend"
+    assert r["days_poor_week"] == pytest.approx(2 * r["days_median"], abs=0.1)
+    assert len(r["gaps"]) == 2 and r["gap_km_total"] == pytest.approx(2.0, abs=0.3) and "gap of" in r["weakest_link"]
+    assert r["access"]["start_road_km"] == 1.0 and len(r["access"]["bail_outs"]) <= 6 and r["elev_m"] == [1950, 2100]
+    assert r["score"]["total"] == pytest.approx(sum(v for k, v in r["score"].items() if k != "total"), abs=0.3)
+    assert r["score"]["travel"] == 15.0 and r["score"]["surface"] == 18.0

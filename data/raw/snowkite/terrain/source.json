@@ -4,7 +4,7 @@
       "id": "aws-terrain-tiles",
       "url": "https://registry.opendata.aws/terrain-tiles/",
       "title": "Terrain Tiles on AWS (Mapzen terrarium elevation tiles)",
-      "accessed_date": "2026-11-28",
+      "accessed_date": "2026-11-29",
       "license": "public domain (US sources), attribution in the note",
       "note": "Heights from the terrarium tiles at zoom 10 (zoom 9 north of 56 N) and zoom 7 for the surroundings, https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png. In the United States the tiles are built from USGS 3DEP (formerly NED), SRTM and GMTED2010 (courtesy of the U.S. Geological Survey) and NOAA ETOPO1, all public domain; ArcticDEM data were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691 and 1542736."
     },
@@ -12,7 +12,7 @@
       "id": "esa-worldcover-2021",
       "url": "https://esa-worldcover.org/en/data-access",
       "title": "ESA WorldCover 10 m 2021 v200",
-      "accessed_date": "2026-11-28",
+      "accessed_date": "2026-11-29",
       "license": "CC BY 4.0",
       "note": "Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). ESA WorldCover 10 m 2021 v200. doi:10.5281/zenodo.7254221. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. Read as overview 3 (80 m pixels) of the cloud optimized files at https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/<tile>."
     },
@@ -44,7 +44,7 @@
       "id": "natural-earth-10m",
       "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
       "title": "Natural Earth 10 m cultural vectors: North America roads, populated places, airports, parks",
-      "accessed_date": "2026-11-28",
+      "accessed_date": "2026-11-29",
       "license": "public domain",
       "note": "Made with Natural Earth. Read from https://naturalearth.s3.amazonaws.com/10m_cultural/<layer>.zip. Road distance is to the nearest numbered highway (Interstate, Federal or State class, paved). Winter plowing is assumed for that class and never checked; seasonal closures are unknown to this layer. Land notes name National Park Service units only."
     }
@@ -58,7 +58,7 @@
     "Land rules (wilderness, closures) are not applied here; land_note names park units only."
   ],
   "confidence": "estimated",
-  "as_of": "2026-11-28",
+  "as_of": "2026-11-29",
   "months": [
     11,
     12,
@@ -70,25 +70,25 @@
   ],
   "wind_basis_patches": {
     "station": 38868,
-    "era5": 55870,
-    "era5_corrected": 44899,
-    "era5_free_air": 14623
+    "era5": 60612,
+    "era5_free_air": 15745,
+    "era5_corrected": 31400
   },
   "lists": {
     "flat_ice": {
-      "ranked": 2052,
-      "outstanding": 206,
-      "good": 513
+      "ranked": 2042,
+      "outstanding": 205,
+      "good": 510
     },
     "flat_land": {
-      "ranked": 2526,
-      "outstanding": 253,
-      "good": 632
+      "ranked": 2447,
+      "outstanding": 245,
+      "good": 612
     },
     "freeride": {
-      "ranked": 1492,
-      "outstanding": 150,
-      "good": 373
+      "ranked": 1419,
+      "outstanding": 142,
+      "good": 355
     }
   },
   "patches_note": "patches_<region>.json is no longer committed (nothing reads it); `fetch --patches` writes it.",
@@ -146,9 +146,11 @@
         0.7,
         2.5
       ],
-      "dead_band": 0.1,
-      "usable_dead_band": 0.05,
+      "dead_band": 0.15,
       "rugged_relief_m": 600.0,
+      "relief_radius_km": 60.0,
+      "enclosed_rise_m": 300.0,
+      "enclosed_sectors": 5,
       "above_model_m": [
         -100.0,
         100.0
@@ -324,7 +326,7 @@
     },
     "kite": {
       "rider_kg": 80.0,
-      "calibration_wind_ms": 6.0350399999999995,
+      "calibration_wind_ms": 6.03504,
       "calibration_area_m2": 10.5,
       "range": 0.15,
       "lift_coefficient": 1.0,
@@ -351,6 +353,17 @@
       "open_reach_km": 8.0,
       "max_points": 60,
       "region_reach_km": 15.0,
+      "region_min_acres": 160.0,
+      "region_max_acres": 25000.0,
+      "region_max_km": {
+        "plateau": 15.0,
+        "alpine_basin": 12.0,
+        "glacier": 15.0,
+        "valley": 8.0,
+        "prairie": 8.0,
+        "dunes": 8.0,
+        "other": 10.0
+      },
       "region_bands": {
         "plateau": [
           "crest",
@@ -444,28 +457,28 @@
   "regions": {
     "alaska": {
       "groups": "groups_alaska.json",
-      "zones_kept": 728,
+      "zones_kept": 730,
       "lists": {
         "flat_ice": {
-          "ranked": 646,
+          "ranked": 640,
           "kept": 250,
           "outstanding": 10,
           "good": 161
         },
         "flat_land": {
-          "ranked": 1073,
+          "ranked": 1028,
           "kept": 250,
-          "outstanding": 78,
+          "outstanding": 73,
           "good": 254
         },
         "freeride": {
-          "ranked": 628,
+          "ranked": 590,
           "kept": 250,
           "outstanding": 7,
-          "good": 52
+          "good": 43
         }
       },
-      "bytes": 1084814
+      "bytes": 1085189
     },
     "midwest": {
       "groups": "groups_midwest.json",
@@ -478,7 +491,7 @@
           "good": 261
         },
         "flat_land": {
-          "ranked": 287,
+          "ranked": 286,
           "kept": 250,
           "outstanding": 17,
           "good": 34
@@ -490,23 +503,23 @@
           "good": 1
         }
       },
-      "bytes": 717269
+      "bytes": 717571
     },
     "northeast": {
       "groups": "groups_northeast.json",
       "zones_kept": 331,
       "lists": {
         "flat_ice": {
-          "ranked": 200,
-          "kept": 200,
-          "outstanding": 6,
-          "good": 27
+          "ranked": 201,
+          "kept": 201,
+          "outstanding": 7,
+          "good": 23
         },
         "flat_land": {
-          "ranked": 129,
-          "kept": 129,
+          "ranked": 128,
+          "kept": 128,
           "outstanding": 0,
-          "good": 15
+          "good": 13
         },
         "freeride": {
           "ranked": 2,
@@ -515,57 +528,57 @@
           "good": 1
         }
       },
-      "bytes": 453824
+      "bytes": 455640
     },
     "pacific": {
       "groups": "groups_pacific.json",
-      "zones_kept": 340,
+      "zones_kept": 317,
       "lists": {
         "flat_ice": {
-          "ranked": 19,
-          "kept": 19,
+          "ranked": 21,
+          "kept": 21,
           "outstanding": 0,
           "good": 1
         },
         "flat_land": {
-          "ranked": 208,
-          "kept": 208,
-          "outstanding": 7,
-          "good": 55
+          "ranked": 184,
+          "kept": 184,
+          "outstanding": 6,
+          "good": 46
         },
         "freeride": {
-          "ranked": 173,
-          "kept": 173,
+          "ranked": 164,
+          "kept": 164,
           "outstanding": 15,
-          "good": 48
+          "good": 46
         }
       },
-      "bytes": 532397
+      "bytes": 498781
     },
     "rockies": {
       "groups": "groups_rockies.json",
-      "zones_kept": 675,
+      "zones_kept": 670,
       "lists": {
         "flat_ice": {
-          "ranked": 251,
-          "kept": 250,
-          "outstanding": 22,
-          "good": 63
+          "ranked": 244,
+          "kept": 244,
+          "outstanding": 20,
+          "good": 64
         },
         "flat_land": {
-          "ranked": 829,
+          "ranked": 821,
           "kept": 250,
-          "outstanding": 151,
-          "good": 274
+          "outstanding": 149,
+          "good": 265
         },
         "freeride": {
-          "ranked": 686,
+          "ranked": 660,
           "kept": 250,
-          "outstanding": 127,
-          "good": 271
+          "outstanding": 119,
+          "good": 264
         }
       },
-      "bytes": 1064683
+      "bytes": 1056440
     }
   }
 }

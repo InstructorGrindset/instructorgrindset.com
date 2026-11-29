@@ -893,6 +893,227 @@ snowkite:
   # A snowkite event whose venue lies this far from a zone that does not list it earns a warning; a listed event this
   # far from its zone earns one too. A zone's events are only those it lists.
   event_zone_km: 60
+  # Open snowkite ground and zones (pipeline/snowkite_terrain.py): every threshold, weight and reach of the model,
+  # with its reasoning. A computed model: values are provisional and none is sourced.
+  terrain: {
+      # --- 1. candidate ERA5 cells
+      # A kite with a mid sized quiver flies from about 3 m/s (7 mph, the working floor in snowkite-criteria.md 1.1)
+      # to about 11 m/s (25 mph), where most riders are on their smallest kite.
+      "usable_wind_ms": [3.0, 11.0],
+      # Wind you can plan a trip around: usable in more than half of the sampled daylight hours.
+      "min_usable_wind_share": 0.55,
+      # 0.02 m of water is about 10 to 20 cm of settled snow: enough to cover grass and stubble.
+      "min_snow_we_m": 0.02,
+      "min_snow_day_share": 0.60,
+      # 0.2 m (8 inches) of lake ice carries people and snowmobiles with margin; ERA5 lake ice is a model value.
+      "min_lake_ice_m": 0.20,
+      "min_ice_day_share": 0.60,
+      # --- 1b. monthly rules (version 2)
+      # ERA5 snow is zero over a lake cell and its 10 m wind is too calm in mountains: see the module docstring.
+      "lake_cell_cover_pct": 30.0,           # from here a cell's snow is the lake's, so take the neighbours'
+      "neighbour_km": 50.0,                  # two cells: far enough to find land, near enough to share weather
+      # High ground can pass on free air wind alone. 1,800 m is about the lowest broad treeless plateau or park
+      # of the Rockies with a full winter of snow; Alaska's tree line sits near 600 to 900 m, so 1,200 m there.
+      "high_terrain_m": {"lower48": 1800.0, "alaska": 1200.0},
+      # ERA5 snow lies on the smoothed model surface, so it reads low on ground that stands above it (144 of 808
+      # snowy SNOTEL sites sit in cells that fail the snow gate, most of them hundreds of metres above the model
+      # surface). Ground 150 m or more above the model surface counts as snow covered in a month when the cell has
+      # at least some snow (20 percent of days) and the month's mean temperature, cooled by 6.5 C per km to the
+      # patch height, is -2 C or colder. The share given (0.85) is an assumption, not a measurement.
+      "snow_at_height": {"min_above_model_m": 150.0, "lapse_c_per_km": 6.5, "cold_c": -2.0, "min_cell_share": 0.20, "share": 0.85},
+      "ideal_wind_ms": [4.5, 8.9],           # 10 to 20 mph, the band the sources call ideal (criteria 8.3)
+      "exposure": {
+          "near_km": 10.0, "far_km": 25.0,   # the valley to ridge scale and the range scale
+          # Winter cold pools and the stable surface layer in mountain valleys are about 100 to 500 m deep;
+          # ground 300 m above its surroundings is taken to stand fully in the free air.
+          "full_standing_m": 300.0,
+          "shelter_reach_km": 10.0,
+          # Higher ground upwind sheds a wake about ten of its heights long. Sheltered in full when the ground
+          # upwind rises 1 in 10 or steeper as seen from the patch, clear when it rises 1 in 20 or less.
+          "shelter_zero_tan": 0.05, "shelter_full_tan": 0.10,
+          # Patches never mix terrain positions: ground is labelled apart as basin (under 100 m above its
+          # surroundings), bench (100 to 200 m) and crest (200 m and more), from the 1 km heights. A valley floor
+          # and the plateau above it then carry their own wind.
+          "bands_m": [100.0, 200.0],
+          # Wind at 10 m over open flat ground is about 0.5 to 0.6 of the free air (gradient) wind, over the sea
+          # 0.7 to 0.8. Wind packed snow is smooth (roughness near 1 mm) and a ridge crest speeds the flow up, so
+          # 0.65 is the starting value. Unmeasured: a calibration against summit stations would replace it.
+          "drag_factor": 0.65,
+          # A level close above the model surface already carries the model's surface drag, so the drag factor
+          # fades in with height: none at the model surface, full 500 m above it (a winter daytime boundary layer).
+          # A level under the model surface is an extrapolation and is never used.
+          "free_air_depth_m": 500.0,
+          "exposed_gust_ratio": 1.4,         # typical open terrain gust factor, used for the exposed share of a patch
+          "min_levels_terrain_m": 1200.0,    # free air winds exist only for cells that reach this height
+      },
+      # Measured wind (NOAA ISD stations, pipeline/climate/isd_wind.py). A station speaks for a patch when it is
+      # near, on the same terrain position and at about the same height; a lake takes the basin stations around it.
+      "station": {"max_km": 30.0, "max_elev_diff_m": 200.0, "min_month_obs": 100},
+      # Elsewhere the model wind is scaled by what the stations of the same class measured against it: the median
+      # ratio of the upper quartile speeds (the quartile is untouched by the way airports report calms). A class is
+      # terrain position x height against the model surface x whether the cell is rugged (600 m of relief or more).
+      # Alaska is classed apart from the lower 48. A class needs 8 stations; a ratio within 15 percent of 1 counts
+      # as no bias (the plains read 1.1, partly from the whole knots stations report); a ratio is applied only when
+      # it brings the class's usable share closer to the measured one; ratios are held to 0.7 to 2.5.
+      # A cell is rugged when its own relief is 600 m or more, or when it is a basin ringed by mountains: ground
+      # 300 m or more above its mean within 60 km in more than half of the 8 compass sectors (Camas Prairie, the Big
+      # Hole floor). Plains beside a mountain front are ringed on one side (3 or 4 sectors) and stay smooth.
+      "bias": {"min_stations": 8, "bounds": [0.7, 2.5], "dead_band": 0.15, "rugged_relief_m": 600.0,
+               "relief_radius_km": 60.0, "enclosed_rise_m": 300.0, "enclosed_sectors": 5,
+               "above_model_m": [-100.0, 100.0], "core_months": [12, 1, 2, 3]},
+      "min_season_months": 2,                # a zone needs two months in season to pass the season gate
+      # Patches of the same kind that lie within 300 m of each other in a cell belong to one zone: a tree line, a
+      # road or a creek between two fields is a short walk, never a different place.
+      "zone_gap_m": 300.0,
+      "zone_block_cells": 2,                 # zones are joined inside 2 x 2 cell blocks (0.5 degrees, about 50 km)
+      "face": {"min_acres": 40.0},           # a freeride face: connected 10 to 25 degree ground
+      "access": {
+          "highway_classes": ["Interstate", "Federal", "State"],     # numbered highways: plowed in winter as a rule
+          "paved_types": ["Freeway", "Tollway", "Primary", "Secondary", "Other Paved"],
+          "full_km": 1.0, "zero_km": 100.0,  # a short walk scores full; a day on a snowmobile scores nothing
+          "grid_step_px": 8,
+      },
+      "score": {
+          "wind": {"usable": 21.0, "usable_full_at": 1.3, "gust": 7.0, "gust_full": 1.5, "gust_zero": 2.0,
+                   "direction": 7.0, "direction_zero": 0.25, "direction_full": 0.60},
+          "surface": {"persistence": 8.0, "type": 6.0, "reliability": 6.0, "core_months": [12, 1, 2, 3],
+                      "type_value": {"lake_ice": 1.0, "glacier": 0.9, "grass": 0.8, "bare": 0.8, "moss": 0.8, "wetland": 0.8,
+                                     "crop": 0.7, "shrub": 0.5}},
+          # Area counts on a log scale from 40 acres (nothing) to 25,000 acres (full), and only together with shape:
+          # the narrower of the main patch's extents along and across the wind against 2 km, and how much of that
+          # box the patch fills against one half. The area points are 10 x the root of size x shape.
+          "terrain": {"area": 10.0, "area_floor_acres": 40.0, "area_full_acres": 25000.0, "shape_full_m": 2000.0,
+                      "shape_full_fill": 0.5, "obstacles": 6.0, "shadow_zero": 0.30, "avalanche": 4.0, "runout_zero": 0.10},
+          # The freeride list scores the face in place of the flat area: relief on a log scale from 150 to 1,000 m,
+          # face area from 40 to 2,500 acres, the share of the face the wind blows up, and clear of steep ground.
+          "freeride": {"relief": 6.0, "relief_floor_m": 150.0, "relief_full_m": 1000.0, "area": 5.0, "area_floor_acres": 40.0,
+                       "area_full_acres": 2500.0, "upslope": 5.0, "avalanche": 4.0},
+          # Expedition potential ignores access: connected expanse on a log scale from 2,500 to 2.5 million acres
+          # (40), months in season out of seven (30), usable wind share and direction persistence (30).
+          "expedition": {"expanse": 40.0, "expanse_floor_acres": 2500.0, "expanse_full_acres": 2500000.0, "season": 30.0,
+                         "wind": 30.0},
+          "lists": {"block_deg": 0.25, "per_region": 250},
+          "access": 15.0,
+          "season": {"points": 10.0, "full_months": 4},
+          "gates": {"min_acres": 160.0, "max_runout_share": 0.25},
+          "tiers": {"outstanding": 0.10, "good": 0.35},
+      },
+      # --- data
+      "zoom_low_lat": 10,                    # 153 m x cos(latitude): 100 to 130 m in the lower 48
+      "zoom_high_lat": 9,                    # 306 m x cos(latitude): 105 to 170 m in Alaska
+      "zoom_split_lat": 56.0,
+      "worldcover_level": 3,                 # overview 3 = 80 m pixels (10 m x 2^3)
+      # --- 2. open ground
+      # A terrain pixel holds 3 to 7 land cover samples. Up to one in five may be tree before the pixel counts as
+      # wooded: single stray trees are fine to kite around, a third of the pixel in trees is a grove.
+      "max_tree_share": 0.20,
+      "max_built_share": 0.20,
+      "water_pixel_share": 0.50,             # a pixel is water (lake ice when the cell's ice is reliable) from here
+      "ice_pixel_share": 0.50,               # permanent snow and ice (WorldCover class 70): flagged glacier
+      # The Great Lakes never freeze reliably offshore, yet ERA5 gives the land cells along their shores thick ice
+      # (its lake model describes the small inland lakes of the cell). Water at a Great Lake's level, as the terrain
+      # tiles store it, inside the box is treated as open water. This also drops bays that do freeze (Green Bay,
+      # Chequamegon Bay, Saginaw Bay): those need local knowledge, not this model.
+      "open_water": {"box": [-92.5, 41.0, -75.5, 49.5], "tolerance_m": 0.6,
+                     "levels_m": {"Superior": 179.0, "Michigan, Huron and St. Clair": 175.0, "Erie": 174.0, "Ontario": 75.0}},
+      # The terrain tiles give tidal bays a height above zero in places (Kachemak Bay reads 13 m), so sea level alone
+      # does not find the sea. In a cell where ERA5 sees sea (100 - land - lake cover of 5 percent or more), water
+      # under 30 m is treated as sea. This also drops low coastal lakes in those cells: a known gap.
+      "sea": {"min_cell_share_pct": 5.0, "max_elev_m": 30.0},
+      "max_kite_slope_deg": 25.0,            # steeper ground is ski mountaineering with a kite, outside this model
+      "slope_classes_deg": [3.0, 10.0, 25.0],
+      # --- 3. patches
+      "min_patch_acres": 40.0,
+      # Turbulence shadow: a kite flies 20 to 25 m up; rotor behind an obstacle reaches about ten obstacle heights.
+      # Ten heights of a 30 m conifer is 300 m. A pixel counts as an obstacle when half of it is tree.
+      "tree_obstacle_share": 0.50,
+      "tree_shadow_m": 300.0,
+      # Avalanche reach rule: a patch pixel is "under steep ground" when a pixel of 30 degrees or more lies within
+      # 1,000 m horizontally and the line of sight up to it rises at 20 degrees or more (a conservative alpha angle;
+      # long running slides stop near 18 to 25 degrees). Steepness for this test is the steepest drop to any of the
+      # 8 neighbours, because the centred gradient of a 100 m grid smooths start zones away.
+      "steep_deg": 30.0,
+      "runout_reach_m": 1000.0,
+      "runout_alpha_deg": 20.0,
+      "upslope_tolerance_deg": 60.0,         # slope faces the wind within this angle: wind blows up it
+      # --- 4. classes
+      "size_acres": {"minimum": 40, "enough": 160, "good": 640, "excellent": 2500, "expedition": 25000},
+      # Beginner ground is mostly flat, roomy and clean. A big mixed patch (a prairie joined to its foothills) also
+      # counts when it holds one connected flat core (under 3 degrees) of the same size with the same low shadow.
+      "beginner": {"min_flat_share": 0.60, "min_acres": 160, "max_tree_shadow_share": 0.15},
+      "advanced": {"min_rolling_share": 0.40, "min_low_angle_share": 0.60},
+      "freeride": {"min_relief_m": 150, "min_steep_share": 0.15, "min_upslope_share": 0.40},
+      # --- 5. kite size (see kite_size_m2)
+      "kite": {
+          "rider_kg": 80.0,
+          "calibration_wind_ms": 6.03504,  # middle of 12 to 15 mph
+          "calibration_area_m2": 10.5,        # middle of 9 to 12 square metres
+          "range": 0.15,                      # one kite covers about 15 percent either side by trimming
+          "lift_coefficient": 1.0,            # lumped, only used to express the calibration as a pull
+          "traverse_factor": 0.5,             # a rider climbs across the slope: half the fall line gradient
+          "min_m2": 4.0, "max_m2": 15.0,      # the quiver riders actually fly on snow; outside it a note replaces a number
+      },
+      # --- zone outlines (docs/map/SNOWKITE.md, "Zone outlines")
+      "outlines": {
+          "lake_kinds": ["lake", "reservoir", "river"],
+          "water_surfaces": ["frozen_lake", "frozen_river"],   # a zone whose only surfaces are these is a water zone
+          # A channel narrower than about 150 m does not join two water bodies (Muskegon Lake and Lake Michigan):
+          # the water mask is opened by this many pixels before the body at the point is picked.
+          "channel_px": 1,
+          "open_search_km": 3.0,             # open ground farther than this from an area point is another place
+          "lake_zoom": 11, "lake_worldcover_level": 2,   # 40 m land cover on pixels of about 55 m: near full resolution
+          "lake_search_km": 10.0,            # a lake point may sit on the shore or in a town beside the water
+          "lake_reach_km": 25.0,             # a huge lake is cut to the bay or basin within this distance of the point
+          "open_reach_km": 8.0,              # open ground is cut here so a prairie zone does not become a whole basin
+          "max_points": 60,
+          # A point that stands for a region (a town, a range): the largest open ground of the fitting terrain
+          # position within 15 km, ground the model finds in season first.
+          "region_reach_km": 15.0,
+          # A doubtful outline never draws: the ground must hold 160 acres (a zone, never a scrap) and at most
+          # 25,000 (a place, never a whole basin), lie within the distance that fits the kind (a plateau or a range
+          # may sit farther from its town than a valley or a park) and be in season in the model.
+          "region_min_acres": 160.0, "region_max_acres": 25000.0,
+          "region_max_km": {"plateau": 15.0, "alpine_basin": 12.0, "glacier": 15.0, "valley": 8.0, "prairie": 8.0, "dunes": 8.0, "other": 10.0},
+          "region_bands": {"plateau": ["crest", "bench"], "alpine_basin": ["bench", "crest", "basin"], "valley": ["basin", "bench"],
+                           "prairie": ["basin", "bench"], "glacier": ["crest", "bench", "basin"], "dunes": ["basin", "bench"],
+                           "other": ["crest", "bench", "basin"]},
+      },
+      # --- 6. output
+      "max_patches_per_region": 350,         # patch outlines written with `fetch --patches` (not committed)
+      "land_note_km": 25.0,                  # a national park unit this near a zone is named in its land note
+      "calibration_points": [                # extra places read through the model by `calibrate`
+          ["Skyline Drive crest, UT", 39.63, -111.33], ["Fairfield (Camas Prairie), ID", 43.345, -114.79],
+          ["Valdez, AK", 61.13, -146.35], ["Gunnison, CO", 38.54, -106.93], ["Walden, CO", 40.73, -106.28],
+          ["Rawlins, WY", 41.79, -107.24], ["Leadville, CO", 39.25, -106.29], ["West Yellowstone, MT", 44.66, -111.10],
+          ["Big Hole Pass, MT", 45.20, -113.19], ["Wisdom (Big Hole valley), MT", 45.62, -113.45]],
+      "max_outline_points": 40,
+
+  }
+  # Multiday expedition routes (pipeline/snowkite_terrain.py, roadmap item 26). Computed estimates, every value provisional.
+  expeditions:
+    min_patch_acres: 160        # a smaller piece of ground is no link in a chain
+    min_chain_acres: 25000      # the expedition size rating: a chain needs this much linked ground
+    touch_km: 0.5               # outlines this close are the same ground (the outlines are simplified)
+    max_gap_km: 2.0             # a gap a person walks or skis across with a sled in well under an hour; listed on the route
+    min_route_km: 25
+    daylight_h: 8               # travelling hours of a winter day
+    speed_factor: 0.5           # speed made good over a day's line as a share of the wind speed: sled, breaks, tacks
+    max_stage_km: 80
+    upwind_deg: 45              # a leg heading within this angle of where the wind comes from is upwind
+    downwind_deg: 135
+    upwind_progress: 0.4        # tacking upwind makes good about 40 percent of a crosswind day
+    poor_week_factor: 0.5       # a poor wind week: half the usable hours
+    partial_season_share: 0.8   # with no month in season on the whole line, months in season on this share of it
+    classes: {weekend: [2, 3], week: [4, 8], long: [9, null]}     # days at the median wind
+    weak_gap_km: 0.5
+    weak_surface_share: 0.75
+    bail_road_km: 2.0           # a point this near a highway class road is a bail out point
+    max_points: 80
+    lead_match_km: 60
+    keep_per_region: 40
+    score: {length: 25, length_floor_km: 25, length_full_km: 400, wind: 25, wind_full_share: 0.8, surface: 20,
+            continuity: 15, gap_zero_km: 10, travel: 15}
+
 freestyle:
   # Freestyle layer (data/raw/freestyle, ROADMAP item 27; contract in docs/map/FREESTYLE.md). pipeline/freestyle.py
   # validates every lane file against these ids and compiles data/build/freestyle.json, which the map loads only when

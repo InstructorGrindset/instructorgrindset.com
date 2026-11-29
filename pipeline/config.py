@@ -908,6 +908,9 @@ class SnowkiteDefs(StrictModel):
     source_words: list[str] = Field(min_length=1)
     event_discipline: str = "snowkiting"
     event_zone_km: float = Field(default=60, gt=0)
+    # The terrain model's numbers (pipeline/snowkite_terrain.py reads them straight from the file) and the expedition rules.
+    terrain: dict[str, Any] = Field(default_factory=dict)
+    expeditions: dict[str, Any] = Field(default_factory=dict)
 
     @field_validator("source_words")
     @classmethod
