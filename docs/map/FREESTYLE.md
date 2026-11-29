@@ -89,6 +89,10 @@ clubs:
   ages: {value: "Youth to adult programs", source_id: ..., as_of: ..., confidence: ...}   # optional
   sanctioning: {value: "U.S. Ski & Snowboard club", source_id: ..., as_of: ..., confidence: ...}   # optional
   website: {value: https://..., source_id: ..., as_of: ..., confidence: ...}
+  state: UT                            # optional
+  town: Park City                      # optional
+  location: {lat: ..., lon: ..., precision: venue | town, source_id: ..., as_of: ..., confidence: ...}   # for a club with no home hill in resorts.json
+  note: {value: "One sourced fact worth showing, at most 240 characters", source_id: ..., as_of: ..., confidence: ...}   # optional, on clubs and venues
 ```
 
 ## Build and map (planned)
