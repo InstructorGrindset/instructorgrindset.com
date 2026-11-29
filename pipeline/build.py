@@ -557,6 +557,7 @@ def build(
     if kite_cfg is not None:
         kite_events = events_mod.compile_events(events_data, places, events_cfg, header) if events_cfg is not None else None
         snowkite_mod.write(out_dir, snowkite_mod.compile_snowkite(kite_data, kite_cfg, kite_events, header), _write_json)
+        snowkite_mod.write_ideal(out_dir, kite_data, kite_cfg, header, _write_json)   # ideal zones (ROADMAP item 25)
     if park_cfg is not None:
         park_events = events_mod.compile_events(events_data, places, events_cfg, header) if events_cfg is not None else None
         freestyle_mod.write(out_dir, freestyle_mod.compile_freestyle(park_data, park_cfg, places, park_events, header), _write_json)

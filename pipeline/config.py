@@ -790,6 +790,77 @@ class SnowkiteVideo(StrictModel):
         return [w.strip().lower() for w in v if w.strip()]
 
 
+class SnowkiteIdealList(SnowkiteLabel):
+    color: str = Field(pattern=HEX_COLOR)
+    shape: Literal["ring", "square", "triangle"]
+
+
+class SnowkiteIdealMark(StrictModel):
+    size_px: float = Field(default=15, ge=8, le=32)
+    stroke_px: float = Field(default=2.4, ge=1, le=5)
+    second_tier_scale: float = Field(default=0.78, ge=0.5, le=1)
+
+
+class SnowkiteIdealWeights(StrictModel):
+    """The most each input adds to a score; together they make 100."""
+
+    wind: float = Field(gt=0)
+    surface: float = Field(gt=0)
+    terrain: float = Field(gt=0)
+    access: float = Field(gt=0)
+    season: float = Field(gt=0)
+
+    @model_validator(mode="after")
+    def _hundred(self) -> "SnowkiteIdealWeights":
+        total = self.wind + self.surface + self.terrain + self.access + self.season
+        if abs(total - 100) > 1e-6:
+            raise ValueError(f"snowkite.ideal.weights: they add up to {total:g}; a score is out of 100")
+        return self
+
+
+class SnowkiteIdeal(StrictModel):
+    """Ideal zones (ROADMAP item 25; docs/map/SNOWKITE.md "Ideal zones"): the build of the computed zones and their
+    marks. A list color meets the contrast of every other snowkite color and stands apart from the other lists;
+    SnowkiteDefs checks it against the surface colors and the video pink."""
+
+    match_km: float = Field(default=8, gt=0, le=100)
+    tiers: list[SnowkiteLabel] = Field(min_length=1, max_length=2)
+    split_over_kb: float = Field(default=700, ge=0)
+    outline_max_points: int = Field(default=40, ge=4)
+    lists: list[SnowkiteIdealList] = Field(min_length=1)
+    mark: SnowkiteIdealMark = Field(default_factory=SnowkiteIdealMark)
+    weights: SnowkiteIdealWeights
+    rider_kg: float = Field(default=80, gt=0)
+    surfaces: list[SnowkiteLabel] = Field(min_length=1)
+    bands: list[SnowkiteLabel] = Field(min_length=1)
+    classes: list[SnowkiteLabel] = Field(min_length=1)
+    sizes: list[SnowkiteLabel] = Field(min_length=1)
+    wind_basis: list[SnowkiteLabel] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _check(self) -> "SnowkiteIdeal":
+        from .color import contrast
+        for name in ("tiers", "lists", "surfaces", "bands", "classes", "sizes", "wind_basis"):
+            ids = [x.id for x in getattr(self, name)]
+            dup = sorted({i for i in ids if ids.count(i) > 1})
+            if dup:
+                raise ValueError(f"snowkite.ideal.{name}: ids listed twice: {dup}")
+        for i, a in enumerate(self.lists):
+            c = contrast(a.color, EVENTS_SURFACE)
+            if c < EVENTS_MIN_CONTRAST:
+                raise ValueError(f"snowkite.ideal list {a.id}: color {a.color} has {c:.2f}:1 contrast on {EVENTS_SURFACE}; "
+                                 f"needs {EVENTS_MIN_CONTRAST}:1")
+            for b in self.lists[i + 1:]:
+                d = delta_e(a.color, b.color)
+                if d < EVENTS_MIN_DELTA_E:
+                    raise ValueError(f"snowkite.ideal lists {a.id} and {b.id}: colors are {d:.1f} apart (OKLab x 100); "
+                                     f"keep them {EVENTS_MIN_DELTA_E} or more apart")
+        return self
+
+    def labels(self, name: str) -> dict[str, str]:
+        return {x.id: x.label for x in getattr(self, name)}
+
+
 class SnowkiteBox(StrictModel):
     south: float = Field(ge=-90, le=90)
     north: float = Field(ge=-90, le=90)
@@ -813,6 +884,19 @@ class SnowkiteRegions(StrictModel):
 
 class SnowkiteDefs(StrictModel):
     """Snowkite layer (data/raw/snowkite, ROADMAP item 24; docs/map/SNOWKITE.md)."""
+
+    ideal: Optional[SnowkiteIdeal] = None   # ideal zones (ROADMAP item 25); None: no ideal build
+
+    @model_validator(mode="after")
+    def _ideal_colors(self) -> "SnowkiteDefs":
+        """An ideal list color stands apart from every surface color and from the video pink."""
+        for lst in (self.ideal.lists if self.ideal is not None else []):
+            for name, color in [(f"surface {s.id}", s.color) for s in self.surfaces] + [("the video pin", self.video.color)]:
+                d = delta_e(lst.color, color)
+                if d < EVENTS_MIN_DELTA_E:
+                    raise ValueError(f"snowkite.ideal list {lst.id}: color is {d:.1f} from {name} (OKLab x 100); "
+                                     f"keep it {EVENTS_MIN_DELTA_E} or more apart")
+        return self
 
     kinds: list[SnowkiteLabel] = Field(min_length=1)
     surfaces: list[SnowkiteSurface] = Field(min_length=1)

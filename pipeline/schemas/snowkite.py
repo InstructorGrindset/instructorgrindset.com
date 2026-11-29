@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import datetime as dt
 import re
-from typing import Any, Literal, Optional
+from typing import Annotated, Any, Literal, Optional, Union
 
-from pydantic import Field, ValidationInfo, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator, model_validator
 
 from .common import Confidence, Slug, Source, StateCode, StrictModel, check_source_ref
 from .events import Cited, SourcedText, SourcedUrl, _clean, _null_values
@@ -309,3 +309,137 @@ class VideosBatch(StrictModel):
     @classmethod
     def _lists(cls, v):
         return [] if v is None else v
+
+
+# ---------------------------------------------------------------- ideal zones (data/raw/snowkite/terrain/groups_<region>.json)
+
+COMPASS = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+Share = Annotated[float, Field(ge=0, le=1)]
+# A kite size for one month: [smallest, largest] in square metres, a text for wind too light to size, or null.
+KiteSize = Union[tuple[float, float], str, None]
+
+
+class GroupModel(BaseModel):
+    """Base of the terrain file models. pipeline/snowkite_terrain.py writes these files and another run may add
+    fields, so an unknown key is ignored. Every key the build reads is required: a file without it fails the build."""
+
+    model_config = ConfigDict(extra="ignore")
+
+
+class IdealListEntry(GroupModel):
+    score: float = Field(ge=0, le=100)
+    rank: int = Field(ge=1)
+    tier: Optional[str]            # outstanding | good | null (ranked, below the tiers)
+
+
+class IdealScore(GroupModel):
+    total: float = Field(ge=0, le=100)
+    wind: float = Field(ge=0)
+    surface: float = Field(ge=0)
+    terrain: float = Field(ge=0)
+    access: float = Field(ge=0)
+    season: float = Field(ge=0)
+    freeride_terrain: Optional[float] = Field(ge=0)
+
+
+class IdealFace(GroupModel):
+    relief_m: float = Field(gt=0)
+    upslope_share: Share
+    aspect: Literal[COMPASS]  # type: ignore[valid-type]
+    slope_deg: float = Field(ge=0, le=90)
+
+
+class IdealStation(GroupModel):
+    name: str = Field(min_length=1)
+    km: float = Field(ge=0)
+    stations: Optional[int] = Field(default=None, ge=1)
+
+
+class IdealWind(GroupModel):
+    usable: list[Optional[Share]]
+    from_: list[Optional[Literal[COMPASS]]] = Field(alias="from")  # type: ignore[valid-type]
+
+
+class IdealKite(GroupModel):
+    flat: list[KiteSize]
+    on_slope: Optional[list[KiteSize]]
+
+
+class IdealAccess(GroupModel):
+    road_km: float = Field(ge=0)
+    airport: Optional[str]
+    airport_km: Optional[float] = Field(ge=0)
+
+
+class IdealLandNote(GroupModel):
+    unit: str = Field(min_length=1)
+    type: Optional[str] = None
+    relation: Literal["inside", "near"]
+    km: float = Field(ge=0)
+
+
+class IdealZoneIn(GroupModel):
+    """One computed zone. Records inherit as_of, confidence and source_ids from the file header."""
+
+    id: Slug
+    name: str = Field(min_length=1)
+    state: StateCode
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+    lists: dict[str, IdealListEntry] = Field(min_length=1)
+    score: IdealScore
+    acres: float = Field(gt=0)
+    expanse_acres: float = Field(gt=0)
+    size: Optional[str]
+    surface: str
+    band: str
+    classes: list[str]
+    elev_m: tuple[float, float, float]
+    freeride_face: Optional[IdealFace]
+    season: list[int]
+    prevailing: Optional[Literal[COMPASS]]  # type: ignore[valid-type]
+    wind_basis: str
+    station: Optional[IdealStation]
+    wind: IdealWind
+    kite_m2: IdealKite
+    access: IdealAccess
+    land_note: Optional[IdealLandNote]
+    outline: list[tuple[float, float]] = Field(min_length=3)
+
+    @field_validator("name")
+    @classmethod
+    def _name(cls, v: str) -> str:
+        return _clean(v) or v
+
+    @field_validator("season")
+    @classmethod
+    def _season(cls, v: list[int]) -> list[int]:
+        if any(isinstance(m, bool) or not 1 <= m <= 12 for m in v) or len(set(v)) != len(v):
+            raise ValueError("season months are numbers 1 to 12, each once")
+        return v
+
+
+class GroupsFile(GroupModel):
+    region: str = Field(min_length=1)
+    as_of: dt.date
+    confidence: Literal["estimated"]
+    source_ids: list[Slug] = Field(min_length=1)
+    months: list[int] = Field(min_length=1, max_length=12)
+    lists: dict[str, dict[str, Any]]      # per list: ranked (the zones of the region in the list), kept, tier counts
+    groups: list[IdealZoneIn]
+
+    @field_validator("source_ids")
+    @classmethod
+    def _sources(cls, v: list[str], info: ValidationInfo) -> list[str]:
+        for s in v:
+            check_source_ref(s, info)
+        if len(set(v)) != len(v):
+            raise ValueError("a source is listed twice")
+        return v
+
+    @field_validator("months")
+    @classmethod
+    def _months(cls, v: list[int]) -> list[int]:
+        if any(isinstance(m, bool) or not 1 <= m <= 12 for m in v) or len(set(v)) != len(v):
+            raise ValueError("months are numbers 1 to 12, each once")
+        return v

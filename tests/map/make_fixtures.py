@@ -701,7 +701,9 @@ def events_fixture(resorts, cfg):
 
 def snowkite_fixture(resorts, cfg):
     """snowkite.json from tests/map/snowkite_fixture.yaml and snowkite_events_fixture.yaml, compiled by the real
-    pipeline/snowkite.py against the fixture resorts. Returns (compiled, sources)."""
+    pipeline/snowkite.py against the fixture resorts. Returns (compiled, sources). The ideal zones
+    (snowkite_terrain_fixture/groups_fixture.json, synthetic) are split by tier whatever their size, so the browser
+    test covers the second file; compiled["_ideal_files"] holds {file name: payload} for main() to write."""
     import shutil  # noqa: PLC0415
     import tempfile  # noqa: PLC0415
     from pipeline import events as ev  # noqa: PLC0415
@@ -725,7 +727,10 @@ def snowkite_fixture(resorts, cfg):
     if e1 or e2:
         raise SystemExit(f"snowkite fixture: {e1 + e2}")
     header = {"version": 1, "generated_at": GENERATED_AT}
-    compiled = sk.compile_snowkite(data, cfg.definitions.snowkite, ev.compile_events(edata, places, cfg.definitions.events, header), header)
+    compiled = sk.compile_snowkite(data, cfg.definitions.snowkite, ev.compile_events(edata, places, cfg.definitions.events, header), header,
+                                   ideal_split_over_kb=0)
+    from pipeline import snowkite_ideal  # noqa: PLC0415
+    compiled["_ideal_files"] = snowkite_ideal.compile_ideal(data, cfg.definitions.snowkite, header, split_over_kb=0)
     return compiled, [s.model_dump(mode="json", exclude_none=True) for s in registry.sorted()]
 
 
@@ -884,6 +889,7 @@ def main():
                        "resort_count": sum(r["state"] == code for r in resorts)})
     write("states.json", {"version": 1, "generated_at": GENERATED_AT, "states": states})
     kite, kite_sources = snowkite_fixture(resorts, load_config(REPO / "config"))
+    kite_ideal = kite.pop("_ideal_files")
     have = {x["id"] for x in SOURCES + event_sources}
     write("sources.json", {"version": 1, "generated_at": GENERATED_AT, "sources": SOURCES + event_sources + [x for x in kite_sources if x["id"] not in have]})
     from pipeline import events as events_mod  # noqa: PLC0415
@@ -901,6 +907,8 @@ def main():
                                "events": display_definitions(cfg)["events"]})
     # Snowkite layer (ROADMAP item 24), compact like the real build.
     (OUT / "snowkite.json").write_text(json.dumps(kite, ensure_ascii=False, separators=(",", ":")) + "\n")
+    for name, payload in kite_ideal.items():   # ideal zones (ROADMAP item 25): one file for each tier
+        (OUT / name).write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n")
     # EVENTS mode (ROADMAP item 22), compact like the real build.
     (OUT / "events.json").write_text(json.dumps(events, ensure_ascii=False, separators=(",", ":")) + "\n")
     (OUT / "events-summary.json").write_text(json.dumps(events_mod.summary(events), ensure_ascii=False, separators=(",", ":")) + "\n")

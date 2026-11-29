@@ -26,6 +26,10 @@ limits is an error.
 Video pins (data/raw/snowkite/videos_*.yaml, docs/map/SNOWKITE.md "Video pins"): every file is validated, a video takes
 its own location, else its zone's point, else none, and `videos` joins snowkite.json.
 
+Ideal zones (data/raw/snowkite/terrain/groups_*.json, docs/map/SNOWKITE.md "Ideal zones (phase 25)"): pipeline/snowkite_ideal.py
+reads them into `data.ideal`, joins them to the established zones, and its files are written beside snowkite.json; a
+zone gains `ideal_zone_ids` and the file an `ideal` block with the lists and the file names.
+
 The output has the zone facts and their sources, never a draft summary: a report summary is written only when its
 status is ``reviewed`` (drafts never render in production), and ``summaries_waiting`` says how many wait for review.
 """
@@ -64,6 +68,7 @@ class SnowkiteData:
     outlines: dict[str, dict] = field(default_factory=dict)   # zone id -> outline for snowkite.json
     videos: list[dict] = field(default_factory=list)          # videos with their resolved points, for snowkite.json
     video_files: int = 0
+    ideal: Any = None                                         # snowkite_ideal.IdealData: the computed zones (phase 25), or None
 
 
 def _label(path: str, z: Any) -> str:
@@ -139,6 +144,7 @@ def load_snowkite(raw_dir: Path, registry: SourceRegistry, events: EventsData, p
     """Validate data/raw/snowkite/zones_*.yaml. Returns (data, errors, warnings). A missing folder or no zone file
     gives empty data, no errors and one warning."""
     import yaml
+    from . import snowkite_ideal
     from .tier_a import _register_sources
 
     data = SnowkiteData()
@@ -149,7 +155,8 @@ def load_snowkite(raw_dir: Path, registry: SourceRegistry, events: EventsData, p
     if not files:
         warnings.append(f"no snowkite zone files in {rel(folder)} ({FILE_GLOB}); an empty snowkite.json is written")
         v_errors, v_warnings = load_videos(folder, registry, data, defs, rel)
-        return data, errors + v_errors, warnings + v_warnings
+        i_errors, i_warnings = snowkite_ideal.load_ideal(folder, registry, data, defs, rel)
+        return data, errors + v_errors + i_errors, warnings + v_warnings + i_warnings
 
     raws: dict[Path, Any] = {}
     for p in files:
@@ -245,8 +252,10 @@ def load_snowkite(raw_dir: Path, registry: SourceRegistry, events: EventsData, p
                             "it; add its id to the zone's events if it is held there")
     o_errors, o_warnings = load_outlines(folder, registry, data, defs, rel)
     v_errors, v_warnings = load_videos(folder, registry, data, defs, rel)
-    errors += o_errors + v_errors
-    warnings += o_warnings + v_warnings
+    # Ideal zones (phase 25) join the established zones and outlines read above.
+    i_errors, i_warnings = snowkite_ideal.load_ideal(folder, registry, data, defs, rel)
+    errors += o_errors + v_errors + i_errors
+    warnings += o_warnings + v_warnings + i_warnings
     waiting = sum(1 for z in data.zones if z.report is not None and z.report.status == "draft")
     if waiting:
         warnings.append(f"{waiting} zone report summar{'y' if waiting == 1 else 'ies'} wait for review (status draft)")
@@ -467,9 +476,14 @@ def _event_dict(e: dict, venue: dict) -> dict:
     return d
 
 
-def compile_snowkite(data: SnowkiteData, defs: SnowkiteDefs, events_compiled: Optional[dict], header: dict) -> dict:
-    """The snowkite.json payload. events_compiled is the events.json payload (events.compile_events), or None."""
+def compile_snowkite(data: SnowkiteData, defs: SnowkiteDefs, events_compiled: Optional[dict], header: dict,
+                     ideal_split_over_kb: Optional[float] = None) -> dict:
+    """The snowkite.json payload. events_compiled is the events.json payload (events.compile_events), or None.
+    ideal_split_over_kb replaces config snowkite.ideal.split_over_kb (tests split a small fixture)."""
+    from . import snowkite_ideal
     state_name = STATE_NAMES
+    ideal_block = snowkite_ideal.summary(data, defs, snowkite_ideal.compile_ideal(data, defs, header, ideal_split_over_kb))
+    ideal_links = data.ideal.links if data.ideal is not None else {}
     zones = sorted(data.zones, key=lambda z: (state_name.get(z.state, z.state), z.name.lower(), z.id))
     listed = {eid for z in zones for eid in z.events}
     venues = {v["id"]: v for v in (events_compiled or {}).get("venues", [])}
@@ -487,6 +501,8 @@ def compile_snowkite(data: SnowkiteData, defs: SnowkiteDefs, events_compiled: Op
         d = zone_dict(z)
         if z.id in data.outlines:
             d["outline"] = data.outlines[z.id]
+        if ideal_links.get(z.id):
+            d["ideal_zone_ids"] = list(ideal_links[z.id])   # computed ideal zones at this zone (ids only)
         if "events" in d:
             d["events"] = [x for x in d["events"] if x in event_ids]
             if not d["events"]:
@@ -505,6 +521,7 @@ def compile_snowkite(data: SnowkiteData, defs: SnowkiteDefs, events_compiled: Op
         "events": out_events,
         "video": {"color": defs.video.color, "label": defs.video.label},
         "videos": videos,
+        **({"ideal": ideal_block} if ideal_block else {}),   # the computed ideal zones' lists, marks and files
         "summaries_waiting": waiting,
         "counts": {
             "zones": len(zone_dicts), "videos": len(videos), "video_pins": sum(1 for v in videos if v["point_from"] != "none"),
@@ -518,6 +535,15 @@ def compile_snowkite(data: SnowkiteData, defs: SnowkiteDefs, events_compiled: Op
 
 def write(out_dir: Path, compiled: dict, write_json) -> None:
     write_json(out_dir / OUT_NAME, compiled, compact=True)
+
+
+def write_ideal(out_dir: Path, data: SnowkiteData, defs: SnowkiteDefs, header: dict, write_json,
+                split_over_kb: Optional[float] = None) -> dict[str, dict]:
+    """Write data/build/snowkite_ideal.json (one file, or one for each tier) and return {file name: payload}."""
+    from . import snowkite_ideal
+    files = snowkite_ideal.compile_ideal(data, defs, header, split_over_kb)
+    snowkite_ideal.write(out_dir, files, defs, write_json)
+    return files
 
 
 def source_ids(compiled: dict) -> set[str]:

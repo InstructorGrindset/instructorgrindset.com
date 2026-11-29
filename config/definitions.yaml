@@ -832,6 +832,59 @@ snowkite:
     title_words: [snowkit, snow kit, kiteski, kite ski, kite, kiting, kiter]
   # Zone outlines (data/raw/snowkite/terrain/zone_outlines.json): at most this many points in a ring and rings in an outline.
   outlines: {max_points: 60, max_rings: 12, note_max_chars: 240}
+  # Ideal zones (ROADMAP item 25; docs/map/SNOWKITE.md "Ideal zones"): the computed zones of
+  # data/raw/snowkite/terrain/groups_<region>.json, compiled into data/build/snowkite_ideal.json. Every value is a
+  # model estimate. The map loads the file only when a visitor turns a list on.
+  ideal:
+    # An ideal zone joins an established zone when its point lies inside the zone's outline or this near its point.
+    match_km: 8
+    # The tiers the build keeps, best first. The first is the map's default; the second is the wider choice.
+    tiers:
+      - {id: outstanding, label: Outstanding}
+      - {id: good, label: Good}
+    # One file up to this size (compact JSON, kilobytes). Above it the build writes one file for each tier and the
+    # map fetches the second only when a visitor asks for it.
+    split_over_kb: 700
+    outline_max_points: 40
+    # The three ranked lists. Each has its own hollow mark and color (4.5:1 or more on the panel surface, 8 or more
+    # OKLab x 100 from each other, from every surface color and from the video pink).
+    lists:
+      - {id: flat_ice, label: Flat ice, color: "#19c2ff", shape: ring}
+      - {id: flat_land, label: Flat land, color: "#b6ff3c", shape: square}
+      - {id: freeride, label: Freeride, color: "#ff6b4a", shape: triangle}
+    # The mark on the map: its width in pixels at zoom 7, the line width of the hollow shape, and how much smaller
+    # a zone of the second tier draws.
+    mark: {size_px: 15, stroke_px: 2.4, second_tier_scale: 0.78}
+    # The most each input adds to a score of 100 (pipeline/snowkite_terrain.py; docs/map/snowkite-criteria.md
+    # section 8). The Freeride list scores the freeride face in place of terrain, with the same maximum.
+    weights: {wind: 35, surface: 20, terrain: 20, access: 15, season: 10}
+    # The rider the kite sizes are computed for.
+    rider_kg: 80
+    # Labels for the ids the terrain files use. A value with no label here fails the build.
+    surfaces:
+      - {id: lake_ice, label: Lake ice}
+      - {id: land, label: Open land}
+      - {id: glacier, label: Glacier}
+    bands:
+      - {id: lake, label: Lake}
+      - {id: basin, label: Basin floor}
+      - {id: bench, label: Bench}
+      - {id: crest, label: Crest}
+    classes:
+      - {id: beginner, label: Beginner}
+      - {id: advanced, label: Advanced}
+      - {id: freeride, label: Freeride}
+    sizes:
+      - {id: minimum, label: Minimum}
+      - {id: enough, label: Enough}
+      - {id: good, label: Good}
+      - {id: excellent, label: Excellent}
+      - {id: expedition, label: Expedition scale}
+    wind_basis:
+      - {id: station, label: Measured at a weather station}
+      - {id: era5_corrected, label: Model wind corrected by station bias}
+      - {id: era5_free_air, label: Model wind blended with free air wind}
+      - {id: era5, label: Model wind}
   # An established zone needs a source that names snowkiting there: a word below is in the title, address or note of a
   # source it cites, or in one of its cited texts (a source about a lake may say only that kiters use it).
   source_words: [snowkit, snow kit, kiteski, kite ski, kiteboard, kite, kiting]
