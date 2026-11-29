@@ -1,0 +1,1527 @@
+# Freestyle layer, terrain parks, lane northeast_b (research of 2026-11-28 and 2026-11-29). Contract: docs/map/FREESTYLE.md.
+# Wikipedia pages were opened (confidence reported). Every other fact comes from a web search result and is estimated.
+# A source note ending in "Page inferred among the results listed." marks a fact the result summary tied to no single page.
+# Records with scope: resort hold counts and facts a source gives for all of a resort's parks together.
+# Wildcat has no record: Wikipedia's infobox says it has no terrain park, while two aggregators list one.
+# Middlebury College Snow Bowl has no record: no source named or described a park there.
+batch: freestyle-parks-northeast-b
+researched_date: '2026-11-29'
+sources:
+- id: freestyle-nb-wp-mount-snow
+  url: https://en.wikipedia.org/wiki/Mount_Snow
+  title: Mount Snow
+  accessed_date: '2026-11-28'
+- id: freestyle-nb-wp-stratton
+  url: https://en.wikipedia.org/wiki/Stratton_Mountain_Resort
+  title: Stratton Mountain Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-nb-wp-sunday-river
+  url: https://en.wikipedia.org/wiki/Sunday_River_(ski_resort)
+  title: Sunday River (ski resort)
+  accessed_date: '2026-11-28'
+- id: freestyle-nb-wp-sugarloaf
+  url: https://en.wikipedia.org/wiki/Sugarloaf_(ski_resort)
+  title: Sugarloaf (ski resort)
+  accessed_date: '2026-11-28'
+- id: freestyle-nb-wp-okemo
+  url: https://en.wikipedia.org/wiki/Okemo_Mountain
+  title: Okemo Mountain
+  accessed_date: '2026-11-28'
+- id: freestyle-nb-wp-stowe
+  url: https://en.wikipedia.org/wiki/Stowe_Mountain_Resort
+  title: Stowe Mountain Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-nb-wp-sugarbush
+  url: https://en.wikipedia.org/wiki/Sugarbush_Resort
+  title: Sugarbush Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-nb-wp-seven-springs
+  url: https://en.wikipedia.org/wiki/Seven_Springs_Mountain_Resort
+  title: Seven Springs Mountain Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-nb-wp-waterville-valley
+  url: https://en.wikipedia.org/wiki/Waterville_Valley_Resort
+  title: Waterville Valley Resort
+  accessed_date: '2026-11-29'
+- id: freestyle-nb-wp-whiteface
+  url: https://en.wikipedia.org/wiki/Whiteface_Mountain
+  title: Whiteface Mountain
+  accessed_date: '2026-11-29'
+- id: freestyle-nb-wp-magic-mountain
+  url: https://en.wikipedia.org/wiki/Magic_Mountain_Ski_Area
+  title: Magic Mountain Ski Area
+  accessed_date: '2026-11-29'
+- id: freestyle-nb-wp-mount-sunapee
+  url: https://en.wikipedia.org/wiki/Mount_Sunapee_Resort
+  title: Mount Sunapee Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-nb-wp-pico
+  url: https://en.wikipedia.org/wiki/Pico_Mountain
+  title: Pico Mountain
+  accessed_date: '2026-11-29'
+- id: freestyle-nb-wp-roundtop
+  url: https://en.wikipedia.org/wiki/Roundtop_Mountain_Resort
+  title: Roundtop Mountain Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-nb-wp-saskadena-six
+  url: https://en.wikipedia.org/wiki/Saskadena_Six
+  title: Saskadena Six
+  accessed_date: '2026-11-28'
+- id: freestyle-nb-wp-whitetail
+  url: https://en.wikipedia.org/wiki/Whitetail_Ski_Resort
+  title: Whitetail Ski Resort
+  accessed_date: '2026-11-29'
+- id: freestyle-nb-mountsnow-carinthia
+  url: https://mountsnow.com/carinthia
+  title: Carinthia (mountsnow.com)
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-mountsnow-vail-tip-sheet
+  url: https://news.vailresorts.com/mount-snow-tip-sheet
+  title: Mount Snow tip sheet
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-mountsnow-sevendays-2020
+  url: https://www.sevendaysvt.com/arts-culture/the-2020-challenge-mount-snow-week-9-2145252
+  title: 'The 2020 Challenge: Mount Snow, week 9 (Seven Days)'
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-mountsnow-freeskier-guide
+  url: https://www.freeskier.com/resort/mount-snow
+  title: Mount Snow Ski Resort Guide | FREESKIER
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-nb-stratton-terrain-parks
+  url: https://www.stratton.com/the-mountain/terrain-parks
+  title: Southern Vermont's Famous Terrain Parks
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-stratton-blog-2022-parks
+  url: https://blog.stratton.com/2022/09/employee-community-fabricating-features-and-a-future-of-freestyle-with-our-new-terrain-park-supervisor
+  title: 'Employee Community: Fabricating Features And A Future Of Freestyle With Our New Terrain Park Supervisor'
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-stratton-unofficial-2022
+  url: https://unofficialnetworks.com/2022/09/12/stratton-terrain-park-expansion/
+  title: Stratton terrain park expansion (Unofficial Networks, 2022)
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-stratton-capex-2023
+  url: https://blog.stratton.com/2023/07/stratton-mountain-announces-6-9-million-in-capital-expenditures/
+  title: Stratton Mountain Announces $6.9 Million In Capital Expenditures
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-sundayriver-terrain-parks
+  url: https://sundayriver.com/terrain-parks
+  title: Terrain Parks
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-sundayriver-mountain-stats
+  url: https://sundayriver.com/mountain-stats
+  title: Mountain Stats
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-sundayriver-sunjournal-2013
+  url: https://www.sunjournal.com/2013/12/06/sunday-river-open-new-terrain-park-saturday/
+  title: Sunday River to open new terrain park Saturday (Sun Journal, 2013)
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-nb-sugarloaf-terrain-parks
+  url: https://sugarloaf.com/terrain-parks
+  title: Terrain Parks
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-sugarloaf-pick-your-park
+  url: https://www.sugarloaf.com/blog/pick-your-park
+  title: Pick Your Park
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-sugarloaf-tgr-guide
+  url: https://www.tetongravity.com/Local39s-Guideto-Sugarloaf-6562990
+  title: 'Sugarloaf: Local''s Guide (Teton Gravity Research)'
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-nb-sugarloaf-wikipedia-snapshot
+  url: https://bafybeiemxf5abjwjbikoz4mc3a3dla6ual3jsgpdr4cjr3oz3evfyavhwq.ipfs.4everland.io/wiki/Sugarloaf_(ski_resort).html
+  title: Sugarloaf (ski resort), archived Wikipedia snapshot
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-nb-okemo-vail-halfpipe-2020
+  url: https://news.vailresorts.com/2020-02-05-Okemo-Builds-Halfpipe-to-Complement-Four-Terrain-Parks
+  title: Okemo Builds Halfpipe to Complement Four Terrain Parks
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-okemo-terrain-parks
+  url: https://okemo.com/the-mountain/about-the-mountain/terrain-parks.aspx
+  title: Terrain Parks
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-okemo-mountain-info
+  url: https://www.okemo.com/the-mountain/about-the-mountain/mountain-info.aspx
+  title: Mountain info
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-okemo-epic-training
+  url: https://epictraining.vailresorts.com/lessons/okemo-mountain-activities
+  title: Mountain Activities
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-okemo-freeskier-spt-2014
+  url: https://www.freeskier.com/okemo-ups-park-game-vt-resort-partners-snow-park-technologies-2014-15-season
+  title: 'Okemo ups park game: VT resort partners with Snow Park Technologies for 2014-15 season'
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-okemo-mountaintimes-superpipe
+  url: https://mountaintimes.info/only-superpipe-in-the-east-now-open-at-okemo/
+  title: Only superpipe in the East now open at Okemo
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-nb-stowe-parks
+  url: https://www.stowe.com/the-mountain/about-the-mountain/terrain-parks.aspx
+  title: Stowe Parks
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-sugarbush-parks
+  url: https://www.sugarbush.com/mountain/parks
+  title: Sugarbush Parks
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-7springs-terrain-parks
+  url: https://www.7springs.com/the-mountain/about-the-mountain/terrain-parks.aspx
+  title: Terrain Parks
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-7springs-freeskier-streets
+  url: https://freeskier.com/streets-seven-springs
+  title: The Streets at Seven Springs (Freeskier)
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-nb-7springs-snowbrains-halfpipe
+  url: https://snowbrains.com/seven-springs-pa-13-foot-halfpipe-is-officially-open-for-the-2025-26-season/
+  title: Seven Springs, PA, 13-Foot Halfpipe is Officially Open for the 2025-26 Season
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-7springs-cbs-halfpipe
+  url: https://www.cbsnews.com/pittsburgh/news/seven-springs-mountain-resort-halfpipe-attraction
+  title: Seven Springs Mountain Resort brings back popular halfpipe attraction
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-7springs-triblive-halfpipe-2026
+  url: https://development.triblive.com/?p=3987210
+  title: Trib Live report on the Seven Springs halfpipe (2026)
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-7springs-golaurelhighlands
+  url: https://www.golaurelhighlands.com/listing/seven-springs-mountain-resort/7901/
+  title: Seven Springs Mountain Resort (GO Laurel Highlands listing)
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-nb-waterville-terrain-parks
+  url: https://www.waterville.com/terrain-parks
+  title: Waterville Valley Terrain Parks
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-waterville-t-bar-2025
+  url: https://www.waterville.com/2025-t-bar-project
+  title: 2025 T-BAR PROJECT
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-waterville-worldsnowboardguide
+  url: https://worldsnowboardguide.com/usa/waterville-valley/waterville-valley-riding-guide.html
+  title: Waterville Valley riding guide (World Snowboard Guide)
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-whiteface-terrain-parks
+  url: https://whiteface.com/todo/terrain-parks/
+  title: Terrain parks
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-whiteface-region-2021
+  url: https://www.whitefaceregion.com/story/2021/high-flying-terrain
+  title: High Flying Terrain
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-whiteface-skiresort-info
+  url: https://www.skiresort.info/ski-resort/whiteface-lake-placid/test-result/snow-park
+  title: Snow park Whiteface
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-magic-mountain-facts
+  url: https://magicmtn.com/?p=958
+  title: MOUNTAIN FACTS
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-nb-magic-daily-tickets
+  url: https://magicmtn.com/daily-tickets
+  title: Daily tickets (magicmtn.com)
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-nb-sunapee-vail-tip-sheet
+  url: https://news.vailresorts.com/press-kit?item=29988
+  title: Mount Sunapee Winter 2023/24 Tip Sheet
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-nb-sunapee-about
+  url: https://mountsunapee.com/explore-the-resort/about-the-resort/about-mount-sunapee.aspx
+  title: About Mount Sunapee
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-roundtop-snow-online-webcam
+  url: https://www.snow-online.com/ski-resort/ski-roundtop/webcam/terrain-park-roundtop-mountain-resort.htm
+  title: Terrain park Roundtop Mountain Resort (webcam listing)
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-roundtop-terrain-parks
+  url: https://www.skiroundtop.com/the-mountain/about-the-mountain/terrain-parks.aspx
+  title: Terrain Park
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-saskadena-woodstockvt-blog
+  url: https://www.woodstockvt.com/the-town/blog/a-trip-to-suicide-six-ski-area
+  title: A trip to Suicide Six ski area
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+- id: freestyle-nb-saskadena-woodstock-inn
+  url: https://www.woodstockinn.com/do/things-to-do/snowboarding
+  title: Snowboarding (Woodstock Inn)
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-nb-whitetail-terrain-parks
+  url: https://www.skiwhitetail.com/terrain-parks
+  title: Terrain parks
+  accessed_date: '2026-11-29'
+  note: From a search result for this page; page not opened.
+parks:
+- id: mount-snow-carinthia-parks
+  resort_id: mount-snow
+  name: Carinthia Parks
+  scope: resort
+  theme:
+    value: A 100 acre mountain face dedicated to terrain park features and events
+    source_id: freestyle-nb-mountsnow-carinthia
+    as_of: '2026-11-29'
+    confidence: estimated
+  size:
+    features: null
+    acres: 100
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Wikipedia lists 100 terrain park acres and ten parks with natural and man made features. A later passage counts 11 parks and 125+ features.
+    source_id: freestyle-nb-wp-mount-snow
+    as_of: '2026-11-28'
+    confidence: reported
+  halfpipe:
+    value: Superpipe with 18 ft walls and a mini pipe
+    source_id: freestyle-nb-wp-mount-snow
+    as_of: '2026-11-28'
+    confidence: reported
+  uphill:
+    method: chairlift
+    name: Nitro Express
+    lap_note: High speed quad at Carinthia, built in 1997 in place of the Carinthia double
+    source_id: freestyle-nb-wp-mount-snow
+    as_of: '2026-11-28'
+    confidence: reported
+  feature_style:
+    value:
+    - natural
+    - halfpipe
+    source_id: freestyle-nb-wp-mount-snow
+    as_of: '2026-11-28'
+    confidence: reported
+  website:
+    value: https://mountsnow.com/carinthia
+    source_id: freestyle-nb-mountsnow-carinthia
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Mount Snow moved every park to Carinthia for the 2008 to 2009 season. Wikipedia credits the resort with the East's first snowboard park in 1992 and X Games in 2000 and 2001. Vail's tip sheet
+      counts 80 to 100 features in eight parks.
+    source_ids:
+    - freestyle-nb-wp-mount-snow
+    - freestyle-nb-mountsnow-vail-tip-sheet
+- id: mount-snow-grommet
+  resort_id: mount-snow
+  name: Grommet
+  theme:
+    value: Beginner park for learning the basics, with its own covered surface lift
+    source_id: freestyle-nb-mountsnow-carinthia
+    as_of: '2026-11-29'
+    confidence: estimated
+  uphill:
+    method: magic_carpet
+    name: Grommet
+    lap_note: Listed among the Carinthia lifts
+    source_id: freestyle-nb-wp-mount-snow
+    as_of: '2026-11-28'
+    confidence: reported
+- id: mount-snow-inferno
+  resort_id: mount-snow
+  name: Inferno
+  theme:
+    value: Carinthia's big park per the resort page
+    source_id: freestyle-nb-mountsnow-carinthia
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: mount-snow-nitro
+  resort_id: mount-snow
+  name: Nitro
+  theme:
+    value: Small and medium park under the lift; a 2020 report names it with Titanium and Inferno
+    source_id: freestyle-nb-mountsnow-sevendays-2020
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-nb-mountsnow-sevendays-2020
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: mount-snow-junkyard
+  resort_id: mount-snow
+  name: Junkyard
+  theme:
+    value: Park with rotating rails
+    source_id: freestyle-nb-mountsnow-freeskier-guide
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-nb-mountsnow-freeskier-guide
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: stratton-stratton-parks
+  resort_id: stratton
+  name: Stratton Parks
+  scope: resort
+  theme:
+    value: Wikipedia says Stratton became home to the first half pipe and formal terrain park on the East Coast
+    source_id: freestyle-nb-wp-stratton
+    as_of: '2026-11-28'
+    confidence: reported
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: 'Wikipedia''s trail table lists five parks: East Byrneside SBX, Progression, Big Ben, Tyrolienne and Suntanner.'
+    source_id: freestyle-nb-wp-stratton
+    as_of: '2026-11-28'
+    confidence: reported
+  builder:
+    name: Stratton Parks Crew
+    source_id: freestyle-nb-stratton-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  website:
+    value: https://www.stratton.com/the-mountain/terrain-parks
+    source_id: freestyle-nb-stratton-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia says Stratton was the first ski area to allow snowboarding and hosted US Open snowboard races from 1985. The 2023 capital plan set the main parks on Betwixt, Beeline, East Byrnes
+      Side and Tyrolienne.
+    source_ids:
+    - freestyle-nb-wp-stratton
+    - freestyle-nb-stratton-capex-2023
+- id: stratton-east-byrnes-side
+  resort_id: stratton
+  name: East Byrnes Side
+  theme:
+    value: Stratton Parks' premier park, with rails, boxes and a halfpipe finish
+    source_id: freestyle-nb-stratton-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    - large
+    source_id: freestyle-nb-stratton-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  halfpipe:
+    value: The park finishes into a halfpipe
+    source_id: freestyle-nb-stratton-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    - halfpipe
+    source_id: freestyle-nb-stratton-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: The resort calls East Byrnes Side its premier park. A 2022 report said it carries rails and jumps when the banked slalom is down, with features changed weekly.
+    source_ids:
+    - freestyle-nb-stratton-terrain-parks
+    - freestyle-nb-stratton-unofficial-2022
+- id: stratton-tyrolienne
+  resort_id: stratton
+  name: Tyrolienne
+  theme:
+    value: Extra small to small park features with a focus on progression
+    source_id: freestyle-nb-stratton-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - extra_small
+    - small
+    source_id: freestyle-nb-stratton-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: stratton-big-ben
+  resort_id: stratton
+  name: Big Ben
+  theme:
+    value: Top to bottom boardercross course built and designed by the Stratton Parks Crew
+    source_id: freestyle-nb-stratton-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - boardercross
+    source_id: freestyle-nb-stratton-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  builder:
+    name: Stratton Parks Crew
+    source_id: freestyle-nb-stratton-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: stratton-beeline
+  resort_id: stratton
+  name: Beeline
+  theme:
+    value: Jump line planned in 2022 with about 3 to 4 small to medium jumps
+    source_id: freestyle-nb-stratton-blog-2022-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-nb-stratton-blog-2022-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: sunday-river-t72
+  resort_id: sunday-river
+  name: T72
+  theme:
+    value: The resort's largest park, with a rotation of snow and jib features
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  size:
+    features: null
+    acres: 35
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The resort's mountain stats cite a dedicated 35 acre park trail, T72.
+    source_id: freestyle-nb-sundayriver-mountain-stats
+    as_of: '2026-11-29'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: North Peak Express
+    lap_note: Also reached from the Chondola
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  website:
+    value: https://sundayriver.com/terrain-parks
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: T72 is Sunday River's largest park. A 2013 Sun Journal report called it a 15 acre super park with a rail garden of 25 or more features. Wikipedia notes a freeski cup held its last contest on
+      T72 in March 2015.
+    source_ids:
+    - freestyle-nb-sundayriver-terrain-parks
+    - freestyle-nb-sundayriver-sunjournal-2013
+    - freestyle-nb-wp-sunday-river
+- id: sunday-river-3d
+  resort_id: sunday-river
+  name: 3D
+  theme:
+    value: Medium sized park on North Peak with jumps in the upper section and a mix of jibs and jumps lower down
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: North Peak Express
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: sunday-river-who-ville
+  resort_id: sunday-river
+  name: Who-Ville
+  theme:
+    value: Park for children and families with small jump lines and beginner boxes
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: South Ridge Express
+    lap_note: Also reached from the Chondola and the North Peak Express
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: sunday-river-wonderland
+  resort_id: sunday-river
+  name: Wonderland
+  theme:
+    value: Start park with rollers and extra small snow features near the South Ridge base
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - extra_small
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  halfpipe:
+    value: Mini pipe
+    source_id: freestyle-nb-sundayriver-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: sugarloaf-terrain-parks
+  resort_id: sugarloaf
+  name: Sugarloaf terrain parks
+  scope: resort
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Wikipedia counts six terrain parks and a boarder cross course. Its infobox lists 3 parks plus a superpipe.
+    source_id: freestyle-nb-wp-sugarloaf
+    as_of: '2026-11-28'
+    confidence: reported
+  halfpipe:
+    value: Superpipe 400 ft long with 18 ft walls per a rider guide; another guide gives 16 ft walls
+    source_id: freestyle-nb-sugarloaf-tgr-guide
+    as_of: '2026-11-29'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: SuperQuad
+    lap_note: The resort blog routes riders from the SuperQuad to Stomping Grounds, Sidewinder and Drop Line
+    source_id: freestyle-nb-sugarloaf-pick-your-park
+    as_of: '2026-11-29'
+    confidence: estimated
+  website:
+    value: https://sugarloaf.com/terrain-parks
+    source_id: freestyle-nb-sugarloaf-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia counts six terrain parks and a boarder cross course at Sugarloaf. The resort blog counted five open parks and called Stomping Grounds the most popular and most used.
+    source_ids:
+    - freestyle-nb-wp-sugarloaf
+    - freestyle-nb-sugarloaf-pick-your-park
+- id: sugarloaf-haywire
+  resort_id: sugarloaf
+  name: Haywire
+  theme:
+    value: Signature park with the biggest and most challenging features
+    source_id: freestyle-nb-sugarloaf-tgr-guide
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    - large
+    source_id: freestyle-nb-sugarloaf-wikipedia-snapshot
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: sugarloaf-stomping-grounds
+  resort_id: sugarloaf
+  name: Stomping Grounds
+  theme:
+    value: Local favorite located mid mountain below King's Landing
+    source_id: freestyle-nb-sugarloaf-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-nb-sugarloaf-wikipedia-snapshot
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: sugarloaf-skybound
+  resort_id: sugarloaf
+  name: Skybound
+  theme:
+    value: Beginner based park
+    source_id: freestyle-nb-sugarloaf-tgr-guide
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-nb-sugarloaf-wikipedia-snapshot
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: sugarloaf-sidewinder
+  resort_id: sugarloaf
+  name: Sidewinder
+  theme:
+    value: Boardercross and skiercross course under the SuperQuad
+    source_id: freestyle-nb-sugarloaf-pick-your-park
+    as_of: '2026-11-29'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: SuperQuad
+    source_id: freestyle-nb-sugarloaf-pick-your-park
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - boardercross
+    source_id: freestyle-nb-sugarloaf-pick-your-park
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: okemo-terrain-parks
+  resort_id: okemo
+  name: Okemo terrain parks
+  scope: resort
+  size:
+    features: 37
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: 'A February 2020 Vail Resorts release counts 37 features in four parks: Lower Tomahawk, Crazy Train, Hot Dog Hill and Bounder.'
+    source_id: freestyle-nb-okemo-vail-halfpipe-2020
+    as_of: '2020-02-05'
+    confidence: estimated
+  halfpipe:
+    value: Halfpipe opened on 4 February 2020, built in place of the superpipe
+    source_id: freestyle-nb-okemo-vail-halfpipe-2020
+    as_of: '2020-02-05'
+    confidence: estimated
+  limits:
+    value: In 2020 the resort built a halfpipe in place of its superpipe, citing weather patterns, and said it stays committed to a future superpipe
+    source_id: freestyle-nb-okemo-vail-halfpipe-2020
+    as_of: '2020-02-05'
+    confidence: estimated
+  builder:
+    name: Snow Park Technologies
+    source_id: freestyle-nb-okemo-freeskier-spt-2014
+    as_of: '2026-11-29'
+    confidence: estimated
+  website:
+    value: https://okemo.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-nb-okemo-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Okemo's mountain info page lists five terrain parks. A local paper once headlined its superpipe as the only one in the East. In 2020 the resort built a halfpipe in its place and cited weather
+      patterns.
+    source_ids:
+    - freestyle-nb-okemo-mountain-info
+    - freestyle-nb-okemo-mountaintimes-superpipe
+    - freestyle-nb-okemo-vail-halfpipe-2020
+- id: okemo-the-zone
+  resort_id: okemo
+  name: The Zone
+  theme:
+    value: Skate park influenced terrain park with transitions, rails, boxes and jibs
+    source_id: freestyle-nb-okemo-epic-training
+    as_of: '2026-11-29'
+    confidence: estimated
+  halfpipe:
+    value: Superpipe about 500 ft long with 18 ft walls, reached by The Pull surface lift on weekends and peak periods
+    source_id: freestyle-nb-okemo-mountaintimes-superpipe
+    as_of: '2026-11-29'
+    confidence: estimated
+  uphill:
+    method: t_bar
+    lap_note: Wikipedia lists one T bar that takes riders to the top of the halfpipe
+    source_id: freestyle-nb-wp-okemo
+    as_of: '2026-11-28'
+    confidence: reported
+  feature_style:
+    value:
+    - transition
+    - jib
+    source_id: freestyle-nb-okemo-epic-training
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: okemo-gordons-garden
+  resort_id: okemo
+  name: Gordon's Garden
+  theme:
+    value: Presented on the resort page as its new park, with creative small and medium features
+    source_id: freestyle-nb-okemo-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-nb-okemo-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: okemo-tree-tap
+  resort_id: okemo
+  name: Tree Tap
+  theme:
+    value: Family friendly start park in the Jackson Gore base area
+    source_id: freestyle-nb-okemo-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: stowe-standard-park
+  resort_id: stowe
+  name: Standard Park
+  theme:
+    value: Flagship classic park on Standard below Crossover, with jumps, rails and boxes
+    source_id: freestyle-nb-stowe-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-nb-stowe-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  website:
+    value: https://www.stowe.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-nb-stowe-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Standard Park is the flagship of Stowe Parks, a classic setup with small to medium jumps, rails and boxes. Wikipedia's infobox counts four terrain parks at Stowe.
+    source_ids:
+    - freestyle-nb-stowe-parks
+    - freestyle-nb-wp-stowe
+- id: stowe-lower-gulch-park
+  resort_id: stowe
+  name: Lower Gulch Park
+  theme:
+    value: Park with a new layout per the resort page
+    source_id: freestyle-nb-stowe-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: stowe-midway-park
+  resort_id: stowe
+  name: Midway Park
+  theme:
+    value: Early season park just below Midway Lodge
+    source_id: freestyle-nb-stowe-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-nb-stowe-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: sugarbush-sugarbush-parks
+  resort_id: sugarbush
+  name: Sugarbush Parks
+  scope: resort
+  theme:
+    value: Parks based at Mt. Ellen with a dedicated park lift
+    source_id: freestyle-nb-sugarbush-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  size:
+    features: 180
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The resort cites 180+ features in constant rotation across its parks.
+    source_id: freestyle-nb-sugarbush-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  limits:
+    value: Wikipedia says Sugarbush has gone without a half pipe in recent years by choice, though it has the capability to build one
+    source_id: freestyle-nb-wp-sugarbush
+    as_of: '2026-11-28'
+    confidence: reported
+  park_pass:
+    value: The resort sells a park specific lift ticket, an all access pass to Mt. Ellen's terrain parks
+    source_id: freestyle-nb-sugarbush-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  website:
+    value: https://www.sugarbush.com/mountain/parks
+    source_id: freestyle-nb-sugarbush-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Sugarbush bases its parks at Mt. Ellen, on the Riemergasse and Sugar Run trails. The resort cites 180+ features in rotation, a dedicated park lift and a park specific lift ticket.
+    source_ids:
+    - freestyle-nb-wp-sugarbush
+    - freestyle-nb-sugarbush-parks
+- id: sugarbush-riemergasse
+  resort_id: sugarbush
+  name: Riemergasse
+  theme:
+    value: Flagship park for seasoned park riders; up to 15 features link in one top to bottom run
+    source_id: freestyle-nb-sugarbush-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  size:
+    features: 50
+    acres: 6
+    length_ft: 2100
+    jumps: null
+    rails: null
+    note: About 6 acres and roughly 50 features on a 2,100 ft slope.
+    source_id: freestyle-nb-sugarbush-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: The resort calls Riemergasse its flagship park for over a decade. Wikipedia names Riemergasse and Sugar Run as the primary park trails at Mt. Ellen.
+    source_ids:
+    - freestyle-nb-sugarbush-parks
+    - freestyle-nb-wp-sugarbush
+- id: sugarbush-sugar-run
+  resort_id: sugarbush
+  name: Sugar Run
+  theme:
+    value: Entry level park with a classic top to bottom flow of low rails, boxes and jumps
+    source_id: freestyle-nb-sugarbush-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-nb-sugarbush-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: seven-springs-terrain-parks
+  resort_id: seven-springs
+  name: Seven Springs terrain parks
+  scope: resort
+  size:
+    features: 70
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: A regional tourism listing cites six terrain parks and more than 70 features.
+    source_id: freestyle-nb-7springs-golaurelhighlands
+    as_of: '2026-11-29'
+    confidence: estimated
+  website:
+    value: https://www.7springs.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia notes that Transworld Snowboarding ranked Seven Springs the East Coast's top halfpipe in 2009 and again for 2010 to 2011. Its infobox lists seven terrain parks.
+    source_ids:
+    - freestyle-nb-wp-seven-springs
+- id: seven-springs-the-spot
+  resort_id: seven-springs
+  name: The Spot
+  theme:
+    value: Home to the resort's most advanced jumps and jibs, visible from the parking lot
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - large
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The resort's trail listing reads 1,223' 195' 520', Large, Snowmaking.
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  halfpipe:
+    value: 13 ft halfpipe on The Spot, open for the 2025 to 2026 season
+    source_id: freestyle-nb-7springs-snowbrains-halfpipe
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    - halfpipe
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  limits:
+    value: The operator said a 13 ft progression pipe makes more sense for the mountain's snowfall patterns and most riders' skill levels
+    source_id: freestyle-nb-7springs-triblive-halfpipe-2026
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: CBS reported the halfpipe went unbuilt after the 2020 to 2021 season, the last with a 22 ft superpipe. A 13 ft pipe, 55 ft wide, returned on The Spot for 2025 to 2026.
+    source_ids:
+    - freestyle-nb-7springs-cbs-halfpipe
+    - freestyle-nb-7springs-triblive-halfpipe-2026
+    - freestyle-nb-7springs-snowbrains-halfpipe
+- id: seven-springs-the-alley
+  resort_id: seven-springs
+  name: The Alley
+  theme:
+    value: Proving ground for riders looking to step things up, below the Blitzen and North Pole lifts
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: seven-springs-the-streets
+  resort_id: seven-springs
+  name: The Streets
+  theme:
+    value: Urban style features outside the Foggy Goggle
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Polar Bear Express
+    lap_note: The park sits just off this chairlift
+    source_id: freestyle-nb-7springs-freeskier-streets
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - streetstyle
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: seven-springs-north-park
+  resort_id: seven-springs
+  name: North Park
+  theme:
+    value: Beginner friendly zone of small features, bank turns and transitions, left of the North Pole lift
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - transition
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: seven-springs-arctic-blast
+  resort_id: seven-springs
+  name: Arctic Blast
+  theme:
+    value: Children's area on the resort's park list
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The resort's trail listing reads 540' 50' 80', Small, Snowmaking.
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: seven-springs-santas-beard
+  resort_id: seven-springs
+  name: Santa's Beard
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The resort's trail listing reads 411' 192' 80', Small, Snowmaking.
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: seven-springs-little-north-face-half-pipe
+  resort_id: seven-springs
+  name: Little North Face Half Pipe
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The resort's trail listing reads 225' 45' 80', Medium, Snowmaking.
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - halfpipe
+    source_id: freestyle-nb-7springs-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: waterville-valley-exhibition
+  resort_id: waterville-valley
+  name: Exhibition
+  theme:
+    value: Park near the base that a rider guide calls pro level
+    source_id: freestyle-nb-waterville-worldsnowboardguide
+    as_of: '2026-11-29'
+    confidence: estimated
+  halfpipe:
+    value: Superpipe per a rider guide
+    source_id: freestyle-nb-waterville-worldsnowboardguide
+    as_of: '2026-11-29'
+    confidence: estimated
+  uphill:
+    method: t_bar
+    name: Exhibition T-Bar
+    lap_note: New T bar by MND Ropeways, 2,206 ft long, 1,100 people per hour
+    source_id: freestyle-nb-waterville-t-bar-2025
+    as_of: '2026-11-29'
+    confidence: estimated
+  jump_shape:
+    value: Table tops and gaps, with quarter pipes and rail slides, per a rider guide
+    source_id: freestyle-nb-waterville-worldsnowboardguide
+    as_of: '2026-11-29'
+    confidence: estimated
+  website:
+    value: https://www.waterville.com/terrain-parks
+    source_id: freestyle-nb-waterville-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Waterville's project page says the new Exhibition T-Bar improves access for athletes, training programs and recreational skiers. Wikipedia's infobox lists six terrain parks.
+    source_ids:
+    - freestyle-nb-waterville-t-bar-2025
+    - freestyle-nb-wp-waterville-valley
+- id: waterville-valley-boneyard
+  resort_id: waterville-valley
+  name: The Boneyard
+  theme:
+    value: Wikipedia calls the Boneyard the first terrain park in New Hampshire
+    source_id: freestyle-nb-wp-waterville-valley
+    as_of: '2026-11-29'
+    confidence: reported
+  overview:
+    status: draft
+    summary: Wikipedia says Waterville Valley built New Hampshire's first terrain park, the Boneyard. A rider guide places it on Periphery as a step down for intermediate riders.
+    source_ids:
+    - freestyle-nb-wp-waterville-valley
+    - freestyle-nb-waterville-worldsnowboardguide
+- id: waterville-valley-little-slammer
+  resort_id: waterville-valley
+  name: Little Slammer
+  theme:
+    value: Park for junior riders per a rider guide
+    source_id: freestyle-nb-waterville-worldsnowboardguide
+    as_of: '2026-11-29'
+    confidence: estimated
+  jump_shape:
+    value: Jumps of 8 to 10 ft in various shapes and a few wide rails, per a rider guide
+    source_id: freestyle-nb-waterville-worldsnowboardguide
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: waterville-valley-rock-island
+  resort_id: waterville-valley
+  name: Rock Island
+  theme:
+    value: Pop up park to jib and jive
+    source_id: freestyle-nb-waterville-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: 1
+    rails: null
+    note: Two tap features, a C rail, a rainbow rail, a tube or hip and a small jump. The page is marked as updated April 2024.
+    source_id: freestyle-nb-waterville-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Valley Run Quad
+    source_id: freestyle-nb-waterville-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-nb-waterville-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: whiteface-terrain-parks
+  resort_id: whiteface
+  name: Whiteface terrain parks
+  scope: resort
+  theme:
+    value: Parks range from beginner to advanced, with most features aimed at higher intermediate and lower level riders
+    source_id: freestyle-nb-whiteface-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  size:
+    features: 50
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: A 2021 regional article cites more than fifty features across five parks.
+    source_id: freestyle-nb-whiteface-region-2021
+    as_of: '2026-11-29'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Face Lift
+    lap_note: Detachable quad that runs along almost 2 km of obstacles and jumps, per a resort review site
+    source_id: freestyle-nb-whiteface-skiresort-info
+    as_of: '2026-11-29'
+    confidence: estimated
+  website:
+    value: https://whiteface.com/todo/terrain-parks/
+    source_id: freestyle-nb-whiteface-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Whiteface's park page lists beginner parks at Mixing Bowl and Flying Squirrel, an intermediate park on Wolf and an advanced park on Bear. Wikipedia's infobox counts seven terrain parks.
+    source_ids:
+    - freestyle-nb-whiteface-terrain-parks
+    - freestyle-nb-wp-whiteface
+- id: whiteface-bear
+  resort_id: whiteface
+  name: Bear
+  theme:
+    value: Advanced park on the resort's list
+    source_id: freestyle-nb-whiteface-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: whiteface-wolf
+  resort_id: whiteface
+  name: Wolf and Wolf Run
+  theme:
+    value: Intermediate mini park with the skier and boardercross course
+    source_id: freestyle-nb-whiteface-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - boardercross
+    source_id: freestyle-nb-whiteface-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: whiteface-mixing-bowl
+  resort_id: whiteface
+  name: Mixing Bowl
+  theme:
+    value: Beginner park at the Whiteface base
+    source_id: freestyle-nb-whiteface-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: whiteface-flying-squirrel
+  resort_id: whiteface
+  name: Flying Squirrel
+  theme:
+    value: Beginner park on the Flying Squirrel trail at Bear Den Learning Center, with a monthly session for kids 12 and under
+    source_id: freestyle-nb-whiteface-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: whiteface-ausable-run
+  resort_id: whiteface
+  name: Ausable Run
+  theme:
+    value: Listed as the cross course on the resort's park list
+    source_id: freestyle-nb-whiteface-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - boardercross
+    source_id: freestyle-nb-whiteface-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: magic-mountain-terrain-park
+  resort_id: magic-mountain
+  name: Terrain Park
+  theme:
+    value: Night park under lights, open Saturdays 4 to 7 pm and for special events
+    source_id: freestyle-nb-magic-daily-tickets
+    as_of: '2026-11-29'
+    confidence: estimated
+  uphill:
+    method: rope_tow
+    lap_note: 600 ft handle tow that serves the terrain park
+    source_id: freestyle-nb-magic-mountain-facts
+    as_of: '2026-11-29'
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-nb-wp-magic-mountain
+    as_of: '2026-11-29'
+    confidence: reported
+  overview:
+    status: draft
+    summary: Wikipedia's infobox lists Magic's night skiing as the terrain park. The resort's Mountain Facts page lists a 600 ft handle tow that serves the park.
+    source_ids:
+    - freestyle-nb-wp-magic-mountain
+    - freestyle-nb-magic-mountain-facts
+- id: mount-sunapee-six-o-three
+  resort_id: mount-sunapee
+  name: Six O' Three Terrain Park
+  theme:
+    value: Main park on Spruce Peak; Elliot Slope was incorporated into it
+    source_id: freestyle-nb-sunapee-about
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    - large
+    - extra_large
+    source_id: freestyle-nb-sunapee-vail-tip-sheet
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Vail's tip sheet lists four parks at Mount Sunapee, led by the Six O' Three park with small to extra large features on Spruce Peak. Wikipedia's infobox also counts four.
+    source_ids:
+    - freestyle-nb-sunapee-vail-tip-sheet
+    - freestyle-nb-wp-mount-sunapee
+- id: mount-sunapee-eastside-cross
+  resort_id: mount-sunapee
+  name: Eastside Skier/Boarder-Cross
+  theme:
+    value: Cross course with medium features all built out of snow
+    source_id: freestyle-nb-sunapee-vail-tip-sheet
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-nb-sunapee-vail-tip-sheet
+    as_of: '2026-11-29'
+    confidence: estimated
+  feature_style:
+    value:
+    - boardercross
+    source_id: freestyle-nb-sunapee-vail-tip-sheet
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: mount-sunapee-calypso
+  resort_id: mount-sunapee
+  name: Calypso
+  theme:
+    value: Small features on the South Peak Learning Area
+    source_id: freestyle-nb-sunapee-vail-tip-sheet
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-nb-sunapee-vail-tip-sheet
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: mount-sunapee-south-park
+  resort_id: mount-sunapee
+  name: South Park
+  theme:
+    value: Small features on South Peak
+    source_id: freestyle-nb-sunapee-vail-tip-sheet
+    as_of: '2026-11-29'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-nb-sunapee-vail-tip-sheet
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: pico-triple-slope
+  resort_id: pico
+  name: Triple Slope
+  theme:
+    value: Freestyle terrain park with small and medium size features
+    source_id: freestyle-nb-wp-pico
+    as_of: '2026-11-29'
+    confidence: reported
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-nb-wp-pico
+    as_of: '2026-11-29'
+    confidence: reported
+- id: roundtop-mountain-recruit
+  resort_id: roundtop-mountain
+  name: Recruit
+  theme:
+    value: Listed among Roundtop's terrain parks, on a more difficult rated trail
+    source_id: freestyle-nb-wp-roundtop
+    as_of: '2026-11-28'
+    confidence: reported
+- id: roundtop-mountain-fife-and-drum
+  resort_id: roundtop-mountain
+  name: Fife & Drum
+  theme:
+    value: Listed among Roundtop's terrain parks, on an easier rated trail
+    source_id: freestyle-nb-wp-roundtop
+    as_of: '2026-11-28'
+    confidence: reported
+- id: roundtop-mountain-j-bar-park
+  resort_id: roundtop-mountain
+  name: J-Bar Park
+  theme:
+    value: Listed among Roundtop's terrain parks, on an easier rated trail
+    source_id: freestyle-nb-wp-roundtop
+    as_of: '2026-11-28'
+    confidence: reported
+  uphill:
+    method: t_bar
+    name: J-Bar
+    lap_note: J bar surface lift next to the park, per a webcam listing
+    source_id: freestyle-nb-roundtop-snow-online-webcam
+    as_of: '2026-11-29'
+    confidence: estimated
+  website:
+    value: https://www.skiroundtop.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-nb-roundtop-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: 'Wikipedia lists four terrain parks at Roundtop: Recruit, Fife & Drum, J-Bar Park and Bunker Hill. Its lift list includes one J bar, and a webcam listing places the park next to that lift.'
+    source_ids:
+    - freestyle-nb-wp-roundtop
+    - freestyle-nb-roundtop-snow-online-webcam
+- id: roundtop-mountain-bunker-hill
+  resort_id: roundtop-mountain
+  name: Bunker Hill
+  theme:
+    value: Listed among Roundtop's terrain parks
+    source_id: freestyle-nb-wp-roundtop
+    as_of: '2026-11-28'
+    confidence: reported
+- id: saskadena-six-fun-zone
+  resort_id: saskadena-six
+  name: The Fun Zone
+  theme:
+    value: Green run with a terrain park for entry level air
+    source_id: freestyle-nb-saskadena-woodstockvt-blog
+    as_of: '2026-11-29'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: A Woodstock town blog describes a beginner park in the Fun Zone and a second park at Lasky Lot. The Woodstock Inn cites two newly updated terrain parks. Wikipedia's infobox lists one, on Milky
+      Way.
+    source_ids:
+    - freestyle-nb-saskadena-woodstockvt-blog
+    - freestyle-nb-saskadena-woodstock-inn
+    - freestyle-nb-wp-saskadena-six
+- id: saskadena-six-lasky-lot
+  resort_id: saskadena-six
+  name: Lasky Lot
+  theme:
+    value: Second terrain park, on the far side of the mountain
+    source_id: freestyle-nb-saskadena-woodstockvt-blog
+    as_of: '2026-11-29'
+    confidence: estimated
+- id: whitetail-jib-junction
+  resort_id: whitetail
+  name: Jib Junction
+  theme:
+    value: Wikipedia lists Jib Junction as Whitetail's terrain park, at 5% of the terrain
+    source_id: freestyle-nb-wp-whitetail
+    as_of: '2026-11-29'
+    confidence: reported
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The resort's terrain parks page lists 2 terrain parks.
+    source_id: freestyle-nb-whitetail-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
+  website:
+    value: https://www.skiwhitetail.com/terrain-parks
+    source_id: freestyle-nb-whitetail-terrain-parks
+    as_of: '2026-11-29'
+    confidence: estimated
