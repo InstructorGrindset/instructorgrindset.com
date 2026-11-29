@@ -6,7 +6,8 @@
 # note holds the sourced statements behind disciplines, the lead statement first: one cited block, or a list of blocks
 #   when the facts come from separate sources. USASA regional series are kind club.
 batch: freestyle-clubs-national
-researched_date: 2026-11-28
+researched_date: 2026-11-29
+note: First pass researched 2026-11-28; second pass (thin regions and club leads) 2026-11-29.
 sources:
 - id: freestyle-cl-wp-stratton-mountain-school
   url: https://en.wikipedia.org/wiki/Stratton_Mountain_School
@@ -175,6 +176,11 @@ sources:
   url: https://en.wikipedia.org/wiki/Hyland_Hills_Ski_Area
   title: Hyland Hills Ski Area (Wikipedia)
   accessed_date: 2026-11-28
+- id: freestyle-cl-cbs-help-boardshop-g-team
+  url: https://www.cbsnews.com/minnesota/news/twin-cities-gets-trampoline-zone-to-help-action-sports-athletes-hone-their-skills
+  title: Twin Cities Gets Trampoline Zone To Help Action Sports Athletes Hone Their Skills (CBS Minnesota)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
 - id: freestyle-cl-threerivers-hyland-ski-clubs
   url: https://www.threeriversparks.org/node/404
   title: Ski Clubs at Hyland Hills Ski Area (Three Rivers Park District)
@@ -199,6 +205,11 @@ sources:
   url: https://www.boynemountain.com/seasonal-programs/team-boyne
   title: Team Boyne (Boyne Mountain)
   accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-boyne-freestyle-program
+  url: https://www.boynemountain.com/seasonal-programs/seasonal-programs-freestyle-program
+  title: Freestyle Program (Boyne Mountain seasonal programs)
+  accessed_date: 2026-11-29
   note: From a search result for this page; page not opened.
 - id: freestyle-cl-sscv-snowboard
   url: https://skiclubvail.org/snowboard
@@ -274,6 +285,16 @@ sources:
   title: Local athletes named to U.S. Freestyle Team (KPCW)
   accessed_date: 2026-11-28
   note: From a search result for this page; page not opened.
+- id: freestyle-cl-pcss-devo-freestyle
+  url: https://parkcityss.sportngin.com/page/show/5021529-devo-freestyle
+  title: Devo Freestyle (Park City Ski & Snowboard)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-pcss-freeski-park-and-pipe
+  url: https://parkcityss.sportngin.com/page/show/5049860-freeski-park-and-pipe
+  title: Freeski Park and Pipe (Park City Ski & Snowboard)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
 - id: freestyle-cl-wasatch-freestyle-full-time
   url: https://wasatchfreestyle.com/?p=798
   title: Full-Time Mogul Team (Wasatch Freestyle)
@@ -307,6 +328,16 @@ sources:
   url: https://en.wikipedia.org/wiki/Snow_King_Mountain
   title: Snow King Mountain (Wikipedia)
   accessed_date: 2026-11-28
+- id: freestyle-cl-jhsc-comp-team-slope
+  url: https://jhskiclub.org/programs/COMP-TEAM-SLOPE
+  title: Comp Team Slope (Jackson Hole Ski & Snowboard Club)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-jhsc-competition-team-program
+  url: https://jhskiclub.org/programs/competition-team
+  title: Competition team (Jackson Hole Ski & Snowboard Club)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
 - id: freestyle-cl-explorebigsky-bssef
   url: https://www.explorebigsky.com/a-statement-year-for-bssef
   title: A statement year for BSSEF (Explore Big Sky)
@@ -409,6 +440,11 @@ sources:
   url: https://en.wikipedia.org/wiki/Sandy,_Oregon
   title: Sandy, Oregon (Wikipedia)
   accessed_date: 2026-11-28
+- id: freestyle-cl-wyeast-freeski
+  url: https://www.wyeastacademy.com/freeski
+  title: Freeski (Wy'East Mountain Academy)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
 - id: freestyle-cl-crystal-freeride-competition-team
   url: https://www.crystalmountainresort.com/plan-your-trip/crystal-freeride/freeride-competition-team
   title: Freeride Competition Team (Crystal Mountain)
@@ -419,6 +455,11 @@ sources:
   title: Stevens Pass Alpine Club - Freeride
   accessed_date: 2026-11-28
   note: From a search result for this page; page not opened.
+- id: freestyle-cl-spac-freeride-team
+  url: https://www.spacracing.com/?p=5094
+  title: Freeride Team (Stevens Pass Alpine Club)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
 - id: freestyle-cl-alpental-freeride
   url: https://www.summitatsnoqualmie.com/competition-programs/alpental-freeride
   title: Alpental Freeride (The Summit at Snoqualmie competition programs)
@@ -428,6 +469,108 @@ sources:
   url: https://adn.com/sports/skiing/2023/03/11/alyeska-ski-club-skiers-fly-high-at-junior-national-freeride-competition
   title: Alyeska Ski Club skiers fly high at junior national freeride competition (Anchorage Daily News, March 11, 2023)
   accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-mmsc-freestyle-programs
+  url: https://www.mansfieldskiclub.com/?p=1206
+  title: Freestyle Programs (Mt. Mansfield Ski & Snowboard Club)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-stowe-mountain-resort
+  url: https://en.wikipedia.org/wiki/Stowe_Mountain_Resort
+  title: Stowe Mountain Resort (Wikipedia)
+  accessed_date: 2026-11-29
+- id: freestyle-cl-frontporchforum-green-mountain-academy
+  url: https://frontporchforum.com/d/green-mountain-academy-stowe
+  title: Green Mountain Academy, Stowe (Front Porch Forum directory)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-stowe-vermont
+  url: https://en.wikipedia.org/wiki/Stowe,_Vermont
+  title: Stowe, Vermont (Wikipedia)
+  accessed_date: 2026-11-29
+- id: freestyle-cl-loon-seasonal-program-update
+  url: https://www.loonmtn.com/seasonal-programs/seasonal-program-updates/25-26-seasonal-program-update-03-11-26
+  title: 25/26 seasonal program update, March 11, 2026 (Loon Mountain)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-ade-us-freestyle-team-2020
+  url: https://www.adirondackdailyenterprise.com/sports/local-sports/2020/11/u-s-freestyle-ski-team-announced/
+  title: U.S. Freestyle Ski Team announced (Adirondack Daily Enterprise, November 2020)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-berkshire-school-freestyle
+  url: https://www.berkshireschool.org/athletics/our-teams/team-landing-pages/~athletics-team-id/114
+  title: Freestyle Ski & Board, Coed (Berkshire School)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-appskimtn-snowboard-club
+  url: https://appskimtn.com/snowboard-club
+  title: Snowboard club (Appalachian Ski Mtn.)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-hcpress-usasa-southeastern
+  url: https://www.hcpress.com/front-page/high-country-residents-bring-home-gold-medals-from-usasa-2022-national-championship-including-blake-broussard-from-banner-elk.html
+  title: High Country Residents Bring Home Gold Medals From USASA 2022 National Championship (High Country Press)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wild-mountain-freestyle-teams
+  url: https://www.wildmountain.com/wild-mountain/camps-teams/freestyle-ski-snowboard-teams
+  title: Freestyle ski and snowboard teams (Wild Mountain)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-buckhill-x-team
+  url: https://www.buckhill.com/teams-races/buck-hill-x-team/
+  title: Buck Hill X-Team
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-enrichment-telluride-club
+  url: https://enrichment.kids/co/telluride/telluride-ski-and-snowboard-club-youth-programs
+  title: Telluride Ski and Snowboard Club youth programs (enrichment.kids listing)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-fis-telluride-noram-2012
+  url: https://www.fis-ski.com/DB/pdf/2012/FS/8283/2012FS8283PROG.pdf
+  title: 2012 freestyle NorAm Cup program, Telluride (FIS)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-vaildaily-team-summit
+  url: https://local.vaildaily.com/frisco-us-co/team-summit-colorado-970-968-3080/2020-03-11-11034220-the-official-team-of-summit-county-resorts-a-b-star-keystone-e-team-summit-colorado-breck-rourtain-elevating-youth-park-and-pipe-alpine-and-moguls-big-mountain-registration-is-now-open-for-the-2020-slash-21-season-team-summit-colorado-i
+  title: Team Summit Colorado, Frisco (Vail Daily local listing, March 11, 2020)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-frisco-colorado
+  url: https://en.wikipedia.org/wiki/Frisco,_Colorado
+  title: Frisco, Colorado (Wikipedia)
+  accessed_date: 2026-11-29
+- id: freestyle-cl-bbsef-park-team
+  url: https://www.bbsef.org/program/park-pipe-ski-snowboard/3484
+  title: Freeski/Snowboard Park Team (Bogus Basin Ski Education Foundation)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-visitbozeman-bsf
+  url: https://blog.visit-bozeman.com/blog/bridger-ski-foundation-inspiring-a-lifelong-love-of-skiing
+  title: 'Bridger Ski Foundation: Inspiring a Lifelong Love of Skiing (Visit Bozeman blog)'
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-explorebigsky-bridger-bump-off
+  url: https://www.explorebigsky.com/bridger-bump-off-freestyle-comp-is-march-23/10812
+  title: Bridger Bump-Off freestyle comp is March 23 (Explore Big Sky)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-missoula-freestyle-team
+  url: https://missoulafreestyle.submittable.com/
+  title: Missoula Freestyle Team (registration site)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-ladailypost-pajarito-freeride
+  url: https://ladailypost.com/?p=417235
+  title: Pajarito Mountain Freeride Team story (Los Alamos Daily Post)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-skytavern-freestyle-team
+  url: https://www.skytavern.org/freestyle-ski-team
+  title: Freestyle Ski & Snowboard (Sky Tavern)
+  accessed_date: 2026-11-29
   note: From a search result for this page; page not opened.
 clubs:
 - id: stratton-mountain-school
@@ -966,14 +1109,20 @@ clubs:
   kind: club
   disciplines:
   - snowboard
+  - freeski
   resort_ids:
   - hyland-hills
   state: MN
   note:
-    value: Hyland hosts the G Team, described as one of the leading snowboard clubs in the Midwest, beside USSA freestyle skiing teams.
+  - value: Hyland hosts the G Team, described as one of the leading snowboard clubs in the Midwest, beside USSA freestyle skiing teams.
     source_id: freestyle-cl-wp-hyland-hills
     as_of: 2026-11-28
     confidence: reported
+  - value: G Team trainers give trampoline lessons to snowboarders and freestyle skiers at Help Boardshop in Edina.
+    source_id: freestyle-cl-cbs-help-boardshop-g-team
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
 - id: nybora-team-freestyle
   name: Nybora Team Freestyle
   kind: club
@@ -1059,13 +1208,19 @@ clubs:
   kind: team
   disciplines:
   - freestyle
+  - slopestyle
   resort_ids:
   - boyne-mountain
   state: MI
   note:
-    value: Team Boyne lists a youth freestyle program beside its alpine racing programs.
+  - value: Team Boyne lists a youth freestyle program beside its alpine racing programs.
     source_id: freestyle-cl-team-boyne
     as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: Boyne's Freestyle Program page covers freestyle skiing and park and slopestyle skiing.
+    source_id: freestyle-cl-boyne-freestyle-program
+    as_of: 2026-11-29
     confidence: estimated
     note: From a search result for this page; page not opened.
   ages:
@@ -1288,14 +1443,29 @@ clubs:
   disciplines:
   - moguls
   - aerials
+  - park_and_pipe
+  - big_mountain
+  - freeski
   resort_ids:
   - park-city
+  - utah-olympic-park
+  - woodward-park-city
   state: UT
   note:
   - value: Formed in 2017 when the individual clubs at Park City came together as one organization.
     source_id: freestyle-cl-wp-park-city-mountain-resort
     as_of: 2026-11-28
     confidence: reported
+  - value: Devo Freestyle feeds the Freestyle (aerials and moguls) and Freeski (park and pipe, big mountain) programs and trains at Utah Olympic Park, Park City Mountain and Woodward Park City.
+    source_id: freestyle-cl-pcss-devo-freestyle
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: The Freeski Park and Pipe program trains skiers from age 10.
+    source_id: freestyle-cl-pcss-freeski-park-and-pipe
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
   - value: Club athletes competed in the moguls events of the Snowbird Open.
     source_id: freestyle-cl-usss-snowbird-open
     as_of: 2026-11-28
@@ -1384,6 +1554,7 @@ clubs:
   - freeski
   - snowboard
   - freeride
+  - slopestyle
   resort_ids:
   - snow-king-mountain
   state: WY
@@ -1396,6 +1567,16 @@ clubs:
   - value: A Competition Team serves snowboard and freeski athletes.
     source_id: freestyle-cl-jhsc-competition-team
     as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: The club lists a Comp Team Slope beside a Comp Team Freeride.
+    source_id: freestyle-cl-jhsc-comp-team-slope
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: Freeski and snowboard training runs at Snow King on Tuesdays and Thursdays; the club points athletes to Big Air classes at Axis Gymnastics in Jackson.
+    source_id: freestyle-cl-jhsc-competition-team-program
+    as_of: 2026-11-29
     confidence: estimated
     note: From a search result for this page; page not opened.
   - value: The Jackson Hole Ski Club was established in 1937, two years before lift served skiing began at Snow King.
@@ -1433,6 +1614,12 @@ clubs:
   state: MT
   note:
     value: Freestyle teams listed among the resort's programs.
+    source_id: freestyle-cl-skiwhitefish-freestyle-teams
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  ages:
+    value: Intro team and competition team for ages 8 to 18
     source_id: freestyle-cl-skiwhitefish-freestyle-teams
     as_of: 2026-11-28
     confidence: estimated
@@ -1713,6 +1900,12 @@ clubs:
     as_of: 2026-11-28
     confidence: estimated
     note: From a search result for this page; page not opened.
+  ages:
+    value: Freeski program for students ages 12 to 19
+    source_id: freestyle-cl-wyeast-freeski
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
   website:
     value: https://wyeastacademy.com/campus
     source_id: freestyle-cl-wyeast-campus
@@ -1750,13 +1943,20 @@ clubs:
   kind: club
   disciplines:
   - freeride
+  - freestyle
+  - big_mountain
   resort_ids:
   - stevens-pass
   state: WA
   note:
-    value: Freeride program of the Stevens Pass Alpine Club, listed on the resort's site.
+  - value: Freeride program of the Stevens Pass Alpine Club, listed on the resort's site.
     source_id: freestyle-cl-stevens-pass-alpine-club-freeride
     as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: Disciplines are freestyle in the terrain park and on natural features and big mountain freeride, with preseason dryland sessions.
+    source_id: freestyle-cl-spac-freeride-team
+    as_of: 2026-11-29
     confidence: estimated
     note: From a search result for this page; page not opened.
 - id: alpental-freeride
@@ -1787,5 +1987,347 @@ clubs:
     value: Club at Alyeska Resort in Girdwood whose freeride team grew from 30 skiers in 2017/18 to more than 100 by 2023.
     source_id: freestyle-cl-adn-alyeska-freeride
     as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: mt-mansfield-ski-and-snowboard-club
+  name: Mt. Mansfield Ski & Snowboard Club
+  kind: club
+  disciplines:
+  - freestyle
+  - snowboard
+  resort_ids:
+  - stowe
+  state: VT
+  note:
+  - value: Freestyle programs support young skiers and riders through freestyle skiing and snowboarding.
+    source_id: freestyle-cl-mmsc-freestyle-programs
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: The Stowe Mountain Resort article lists the club among its external links.
+    source_id: freestyle-cl-wp-stowe-mountain-resort
+    as_of: 2026-11-29
+    confidence: reported
+  website:
+    value: https://www.mansfieldskiclub.com/?p=1206
+    source_id: freestyle-cl-mmsc-freestyle-programs
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: green-mountain-academy-stowe
+  name: Green Mountain Academy
+  kind: club
+  disciplines:
+  - snowboard
+  - freeski
+  resort_ids: []
+  state: VT
+  town: Stowe
+  location:
+    lat: 44.50055556
+    lon: -72.71833333
+    precision: town
+    source_id: freestyle-cl-wp-stowe-vermont
+    as_of: 2026-11-29
+    confidence: reported
+    note: Point is the town center from Wikipedia; the club's home hill needs its own page.
+  note:
+    value: Nonprofit snowboard and freeskiing education club based in Stowe, Vermont.
+    source_id: freestyle-cl-frontporchforum-green-mountain-academy
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: loon-mountain-freestyle
+  name: Loon Mountain Freestyle
+  kind: team
+  disciplines:
+  - freestyle
+  - freeride
+  resort_ids:
+  - loon-mountain-resort
+  state: NH
+  note:
+  - value: Loon's seasonal programs include the Loon Competition Team, with Freeride Training introduced in March 2026.
+    source_id: freestyle-cl-loon-seasonal-program-update
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: A 2020 national freestyle team roster lists Loon Mountain Freestyle as a home club.
+    source_id: freestyle-cl-ade-us-freestyle-team-2020
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: berkshire-school-freestyle-ski-and-board
+  name: Berkshire School Freestyle Ski & Board
+  kind: team
+  disciplines:
+  - freestyle
+  - snowboard
+  resort_ids:
+  - ski-butternut
+  state: MA
+  town: Sheffield
+  note:
+    value: Coed school freestyle team for skiers and snowboarders that practices at Ski Butternut in Great Barrington.
+    source_id: freestyle-cl-berkshire-school-freestyle
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: appalachian-ski-mtn-snowboard-club
+  name: Appalachian Ski Mtn. Snowboard Club
+  kind: club
+  disciplines:
+  - snowboard
+  - freestyle
+  resort_ids:
+  - appalachian-mountain-ski-area
+  state: NC
+  note:
+    value: Snowboard club that practices on Friday evenings and Saturday afternoons, with four optional freestyle competitions at Appalachian Ski Mtn. and Beech Mountain Resort.
+    source_id: freestyle-cl-appskimtn-snowboard-club
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://appskimtn.com/snowboard-club
+    source_id: freestyle-cl-appskimtn-snowboard-club
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: usasa-southeastern-series
+  name: USASA Southeastern Series
+  kind: club
+  disciplines:
+  - snowboard
+  - freeski
+  resort_ids:
+  - appalachian-mountain-ski-area
+  - sugar-mountain-resort
+  - beech-mountain-resort
+  state: NC
+  note:
+    value: Regional USASA series for North Carolina athletes with events at Appalachian Ski Mtn., Sugar Mountain and Beech Mountain.
+    source_id: freestyle-cl-hcpress-usasa-southeastern
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: USASA regional series
+    source_id: freestyle-cl-hcpress-usasa-southeastern
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: wild-mountain-electro-freestyle
+  name: Wild Mountain Electro Freestyle
+  kind: team
+  disciplines:
+  - slopestyle
+  - big_air
+  resort_ids:
+  - wild-mountain
+  state: MN
+  note:
+    value: Freestyle ski and snowboard team focused on slopestyle and big air.
+    source_id: freestyle-cl-wild-mountain-freestyle-teams
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  ages:
+    value: Ages 8 to 18
+    source_id: freestyle-cl-wild-mountain-freestyle-teams
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.wildmountain.com/wild-mountain/camps-teams/freestyle-ski-snowboard-teams
+    source_id: freestyle-cl-wild-mountain-freestyle-teams
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: buck-hill-x-team
+  name: Buck Hill X-Team
+  kind: team
+  disciplines:
+  - freestyle
+  resort_ids:
+  - buck-hill
+  state: MN
+  note:
+    value: Terrain park program at Buck Hill that takes riders from their first tricks onward.
+    source_id: freestyle-cl-buckhill-x-team
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.buckhill.com/teams-races/buck-hill-x-team/
+    source_id: freestyle-cl-buckhill-x-team
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: telluride-ski-and-snowboard-club
+  name: Telluride Ski & Snowboard Club
+  kind: club
+  disciplines:
+  - freestyle
+  - moguls
+  - snowboard
+  resort_ids:
+  - telluride
+  state: CO
+  note:
+  - value: Competitive club with youth programs in all disciplines of skiing and snowboarding.
+    source_id: freestyle-cl-enrichment-telluride-club
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: A 2012 FIS NorAm Cup program describes the club's host role and a long tradition of freestyle mogul skiing in Telluride.
+    source_id: freestyle-cl-fis-telluride-noram-2012
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: team-summit-colorado
+  name: Team Summit Colorado
+  kind: club
+  disciplines:
+  - park_and_pipe
+  - moguls
+  - big_mountain
+  - freeski
+  - snowboard
+  resort_ids: []
+  state: CO
+  town: Frisco
+  location:
+    lat: 39.57916667
+    lon: -106.09138889
+    precision: town
+    source_id: freestyle-cl-wp-frisco-colorado
+    as_of: 2026-11-29
+    confidence: reported
+    note: Point is the town center from Wikipedia; the club's home hills need its own page.
+  note:
+    value: A 2020 listing from Frisco calls it the official team of Summit County resorts, with park and pipe, moguls, big mountain and alpine programs.
+    source_id: freestyle-cl-vaildaily-team-summit
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: bogus-basin-ski-education-foundation
+  name: Bogus Basin Ski Education Foundation (BBSEF)
+  kind: club
+  disciplines:
+  - slopestyle
+  - park_and_pipe
+  - big_mountain
+  - freeski
+  - snowboard
+  resort_ids:
+  - bogus-basin
+  state: ID
+  town: Boise
+  note:
+    value: Freeski and snowboard park team builds on slopestyle fundamentals to prepare athletes for competition, beside Freeski Devo, Snowboard and Big Mountain teams.
+    source_id: freestyle-cl-bbsef-park-team
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: Park team athletes compete in USASA events
+    source_id: freestyle-cl-bbsef-park-team
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.bbsef.org/program/park-pipe-ski-snowboard/3484
+    source_id: freestyle-cl-bbsef-park-team
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: bridger-ski-foundation
+  name: Bridger Ski Foundation
+  kind: club
+  disciplines:
+  - freestyle
+  - freeski
+  - moguls
+  resort_ids:
+  - bridger-bowl
+  state: MT
+  town: Bozeman
+  note:
+  - value: Bozeman nonprofit whose Freestyle and Freeski programs run from introductory level to competitive teams; its freestyle team began with mogul skiers.
+    source_id: freestyle-cl-visitbozeman-bsf
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: The Bridger Bump-Off freestyle competition is held on Bronco Face at Bridger Bowl.
+    source_id: freestyle-cl-explorebigsky-bridger-bump-off
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: missoula-freestyle-team
+  name: Missoula Freestyle Team
+  kind: club
+  disciplines:
+  - slopestyle
+  - moguls
+  - dual_moguls
+  - big_mountain
+  resort_ids:
+  - montana-snowbowl
+  state: MT
+  town: Missoula
+  note:
+    value: Nonprofit team that has trained at Montana Snowbowl since the late 1980s, with Development, Big Mountain and Slopestyle teams and a home mogul course on Sunrise Bowl.
+    source_id: freestyle-cl-missoula-freestyle-team
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://missoulafreestyle.submittable.com/
+    source_id: freestyle-cl-missoula-freestyle-team
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: pajarito-mountain-freeride-team
+  name: Pajarito Mountain Freeride Team
+  kind: team
+  disciplines:
+  - freeride
+  - freeski
+  - snowboard
+  resort_ids:
+  - pajarito-mountain
+  state: NM
+  note:
+    value: Competitive ski and snowboard team that trains at Pajarito Mountain.
+    source_id: freestyle-cl-ladailypost-pajarito-freeride
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: Competes in the USASA Southwest Freeride Series
+    source_id: freestyle-cl-ladailypost-pajarito-freeride
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: sky-tavern-freestyle
+  name: Sky Tavern Freestyle Ski & Snowboard
+  kind: team
+  disciplines:
+  - freestyle
+  - snowboard
+  resort_ids:
+  - sky-tavern
+  state: NV
+  note:
+    value: Freestyle ski and snowboard team listed among the ski area's team programs.
+    source_id: freestyle-cl-skytavern-freestyle-team
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.skytavern.org/freestyle-ski-team
+    source_id: freestyle-cl-skytavern-freestyle-team
+    as_of: 2026-11-29
     confidence: estimated
     note: From a search result for this page; page not opened.

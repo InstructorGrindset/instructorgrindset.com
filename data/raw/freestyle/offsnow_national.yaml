@@ -4,7 +4,8 @@
 # confidence: reported = read on an opened page (Wikipedia); estimated = seen only in a search result.
 # note holds sourced facts worth showing: one cited block, or a list of blocks when the facts come from separate sources. A note that asks for a check marks a status to verify.
 batch: freestyle-offsnow-national
-researched_date: 2026-11-28
+researched_date: 2026-11-29
+note: First pass researched 2026-11-28; second pass (thin regions and club leads) 2026-11-29.
 sources:
 - id: freestyle-os-wp-copper-mountain
   url: https://en.wikipedia.org/wiki/Copper_Mountain_(Colorado)
@@ -274,6 +275,79 @@ sources:
   url: https://en.wikipedia.org/wiki/Truckee,_California
   title: Truckee, California (Wikipedia)
   accessed_date: 2026-11-28
+- id: freestyle-os-sugarloaf-anti-gravity-complex
+  url: https://sugarloaf.com/anti-gravity-complex
+  title: Anti-Gravity Complex (Sugarloaf)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-carrabassettvalley-agc
+  url: https://www.carrabassettvalley.org/?p=307
+  title: Anti-Gravity Complex (Town of Carrabassett Valley)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-carrabassett-valley-maine
+  url: https://en.wikipedia.org/wiki/Carrabassett_Valley,_Maine
+  title: Carrabassett Valley, Maine (Wikipedia)
+  accessed_date: 2026-11-29
+- id: freestyle-os-unofficialnetworks-ski-ward-summer-park
+  url: https://unofficialnetworks.com/2025/08/19/ski-ward-summer-park/
+  title: Ski Ward summer park (Unofficial Networks, August 19, 2025)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-ski-ward
+  url: https://en.wikipedia.org/wiki/Ski_Ward
+  title: Ski Ward (Wikipedia)
+  accessed_date: 2026-11-29
+- id: freestyle-os-cbs-help-boardshop
+  url: https://www.cbsnews.com/minnesota/news/twin-cities-gets-trampoline-zone-to-help-action-sports-athletes-hone-their-skills
+  title: Twin Cities Gets Trampoline Zone To Help Action Sports Athletes Hone Their Skills (CBS Minnesota)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-edina-minnesota
+  url: https://en.wikipedia.org/wiki/Edina,_Minnesota
+  title: Edina, Minnesota (Wikipedia)
+  accessed_date: 2026-11-29
+- id: freestyle-os-lakeminnetonkamag-twisters
+  url: https://archive.lakeminnetonkamag.com/node/7925
+  title: Minnetonka's Minnesota Twisters Trampoline and Tumbling Club (Lake Minnetonka Magazine)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-minnetonka-minnesota
+  url: https://en.wikipedia.org/wiki/Minnetonka,_Minnesota
+  title: Minnetonka, Minnesota (Wikipedia)
+  accessed_date: 2026-11-29
+- id: freestyle-os-ktvb-svsef-air-barn
+  url: https://ktvb.com/article/sports/olympics/olympic-dreams-take-flight-in-sun-valleys-air-barn/277-518358795
+  title: Olympic dreams take flight in Sun Valley's Air Barn (KTVB)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-eyeonsunvalley-sagewillow
+  url: https://eyeonsunvalley.com/Story_Reader/4091/Treadmill-to-Take-Nordic-Program-into-New-Frontiers/
+  title: Treadmill to Take Nordic Program into New Frontiers (Eye on Sun Valley)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-sun-valley-idaho
+  url: https://en.wikipedia.org/wiki/Sun_Valley,_Idaho
+  title: Sun Valley, Idaho (Wikipedia)
+  accessed_date: 2026-11-29
+- id: freestyle-os-nbcmontana-bsf-headquarters
+  url: https://nbcmontana.com/news/local/bridger-ski-foundation-opens-first-permanent-headquarters-in-90-year-history
+  title: Bridger Ski Foundation opens first permanent headquarters in 90-year history (NBC Montana)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-bozeman-montana
+  url: https://en.wikipedia.org/wiki/Bozeman,_Montana
+  title: Bozeman, Montana (Wikipedia)
+  accessed_date: 2026-11-29
+- id: freestyle-os-macaronikid-infinity-slopes
+  url: https://fortcollins.macaronikid.com/articles/663bbff050fbe43acb16c38a/unlock-the-wonders-of-winter-sports-at-infinity-slopes-summer-camps
+  title: Unlock the wonders of winter sports at Infinity Slopes summer camps (Macaroni KID Fort Collins)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-fort-collins-colorado
+  url: https://en.wikipedia.org/wiki/Fort_Collins,_Colorado
+  title: Fort Collins, Colorado (Wikipedia)
+  accessed_date: 2026-11-29
 venues:
 - id: woodward-copper-co
   name: Woodward Copper (the Barn)
@@ -982,3 +1056,174 @@ venues:
     note: From a search result for this page; page not opened.
   serves_resorts:
   - northstar
+- id: anti-gravity-complex-me
+  name: Anti-Gravity Complex
+  resort_id: null
+  kind:
+  - trampoline
+  - skatepark
+  state: ME
+  town: Carrabassett Valley
+  location:
+    lat: 45.07388889
+    lon: -70.26166667
+    precision: town
+    source_id: freestyle-os-wp-carrabassett-valley-maine
+    as_of: 2026-11-29
+    confidence: reported
+    note: Point is the town center from Wikipedia.
+  programs:
+    value: Indoor complex that Sugarloaf describes as the training center of Carrabassett Valley Academy; trampoline time is by reservation.
+    source_id: freestyle-os-sugarloaf-anti-gravity-complex
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  note:
+    value: The town lists two Olympic trampolines and an indoor skate bowl among the amenities.
+    source_id: freestyle-os-carrabassettvalley-agc
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  serves_resorts:
+  - sugarloaf
+  website:
+    value: https://sugarloaf.com/anti-gravity-complex
+    source_id: freestyle-os-sugarloaf-anti-gravity-complex
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: ski-ward-summer-park-ma
+  name: Ski Ward summer terrain park
+  resort_id: ski-ward
+  kind:
+  - dry_slope
+  state: MA
+  town: Shrewsbury
+  location: null
+  programs:
+    value: Summer activities include a dry slope terrain park on an M-Snow surface, served by the magic carpet.
+    source_id: freestyle-os-wp-ski-ward
+    as_of: 2026-11-29
+    confidence: reported
+  note:
+    value: The summer park opened on August 18, 2025 with jumps, tubes, boxes and rails on a synthetic slope.
+    source_id: freestyle-os-unofficialnetworks-ski-ward-summer-park
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: help-boardshop-edina-mn
+  name: Help Boardshop
+  resort_id: null
+  kind:
+  - skatepark
+  - trampoline
+  state: MN
+  town: Edina
+  location:
+    lat: 44.89555556
+    lon: -93.35472222
+    precision: town
+    source_id: freestyle-os-wp-edina-minnesota
+    as_of: 2026-11-29
+    confidence: reported
+    note: Point is the town center from Wikipedia.
+  programs:
+    value: Board shop with an indoor skatepark and a trampoline training area, where G Team trainers give trampoline lessons to snowboarders and freestyle skiers.
+    source_id: freestyle-os-cbs-help-boardshop
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: minnesota-twisters-minnetonka-mn
+  name: Minnesota Twisters Trampoline and Tumbling Club
+  resort_id: null
+  kind:
+  - trampoline
+  - gymnastics
+  state: MN
+  town: Minnetonka
+  location:
+    lat: 44.91333333
+    lon: -93.50333333
+    precision: town
+    source_id: freestyle-os-wp-minnetonka-minnesota
+    as_of: 2026-11-29
+    confidence: reported
+    note: Point is the town center from Wikipedia.
+  programs:
+    value: Trampoline and tumbling gym where aerial skiers, divers and cheerleaders come to cross train.
+    source_id: freestyle-os-lakeminnetonkamag-twisters
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: svsef-air-barn-id
+  name: Sun Valley Ski Education Foundation Air Barn
+  resort_id: null
+  kind:
+  - trampoline
+  - airbag
+  - indoor_ramps
+  state: ID
+  town: Sun Valley
+  location:
+    lat: 43.655
+    lon: -114.40917
+    precision: town
+    source_id: freestyle-os-wp-sun-valley-idaho
+    as_of: 2026-11-29
+    confidence: reported
+    note: Point is the town center from Wikipedia. Elkhorn, where the sources place the barn, is the part of Sun Valley beside Dollar Mountain.
+  programs:
+    value: Dryland training barn for freeskiing and snowboarding with trampolines, airbags, a halfpipe and a tow in ramp.
+    source_id: freestyle-os-ktvb-svsef-air-barn
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  note:
+    value: The air barn stands on the Community School's Sagewillow campus in Elkhorn.
+    source_id: freestyle-os-eyeonsunvalley-sagewillow
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: bridger-ski-foundation-headquarters-mt
+  name: Bridger Ski Foundation headquarters trampolines
+  resort_id: null
+  kind:
+  - trampoline
+  state: MT
+  town: Bozeman
+  location:
+    lat: 45.6794
+    lon: -111.0372
+    precision: town
+    source_id: freestyle-os-wp-bozeman-montana
+    as_of: 2026-11-29
+    confidence: reported
+    note: Point is the town center from Wikipedia.
+  programs:
+    value: Two large trampolines outside the foundation's headquarters serve summer training camps, where young athletes practice flips before taking them to snow.
+    source_id: freestyle-os-nbcmontana-bsf-headquarters
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: infinity-slopes-fort-collins-co
+  name: Infinity Slopes
+  resort_id: null
+  kind:
+  - indoor_ramps
+  - trampoline
+  state: CO
+  town: Fort Collins
+  location:
+    lat: 40.5475
+    lon: -105.06583333
+    precision: town
+    source_id: freestyle-os-wp-fort-collins-colorado
+    as_of: 2026-11-29
+    confidence: reported
+    note: Point is the town center from Wikipedia.
+  programs:
+    value: Indoor winter sports center whose freestyle area has a ramp, a jib park and a trampoline; it runs summer camps.
+    source_id: freestyle-os-macaronikid-infinity-slopes
+    as_of: 2026-11-29
+    confidence: estimated
+    note: From a search result for this page; page not opened.
