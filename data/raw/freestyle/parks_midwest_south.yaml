@@ -1,0 +1,1818 @@
+# Freestyle layer, terrain parks, lane midwest_south (research of 2026-11-28 and 2026-11-29). Contract: docs/map/FREESTYLE.md.
+# Wikipedia pages were opened (confidence reported). Every other fact comes from a web search result and is estimated.
+# A source note ending in "Page inferred among the results listed." marks a fact the result summary tied to no single page.
+# Records with scope: resort hold counts and facts a source gives for all of a resort's parks together.
+# Mount Bohemia has no record: the Wikipedia infobox states it has no terrain park. Elm Creek is absent from resorts.json.
+# Tier B additions: Trollhaugen, Wild Mountain, Spirit Mountain, Granite Peak, Tyrol Basin, Cascade Mountain, Mt. Holly, Cannonsburg, Perfect North Slopes.
+# night is set only where a source ties lighting to the whole hill. as_of earlier than the access date is the date the source gives.
+batch: freestyle-parks-midwest-south
+researched_date: 2026-11-29
+sources:
+- id: freestyle-ms-wiki-afton-alps
+  url: https://en.wikipedia.org/wiki/Afton_Alps
+  title: Afton Alps
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-alpine-valley-oh
+  url: https://en.wikipedia.org/wiki/Alpine_Valley_Ski_Area
+  title: Alpine Valley Ski Area
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-boston-mills-brandywine
+  url: https://en.wikipedia.org/wiki/Boston_Mills/Brandywine_Ski_Resorts
+  title: Boston Mills/Brandywine Ski Resorts
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-boyne-mountain
+  url: https://en.wikipedia.org/wiki/Boyne_Mountain_Resort
+  title: Boyne Mountain Resort
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-buck-hill
+  url: https://en.wikipedia.org/wiki/Buck_Hill
+  title: Buck Hill
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-hidden-valley-mo
+  url: https://en.wikipedia.org/wiki/Hidden_Valley_Ski_Area
+  title: Hidden Valley Ski Area
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-hyland-hills
+  url: https://en.wikipedia.org/wiki/Hyland_Hills_Ski_Area
+  title: Hyland Hills Ski Area
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-mad-river-mountain
+  url: https://en.wikipedia.org/wiki/Mad_River_Mountain
+  title: Mad River Mountain
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-mount-brighton
+  url: https://en.wikipedia.org/wiki/Mount_Brighton
+  title: Mount Brighton
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-paoli-peaks
+  url: https://en.wikipedia.org/wiki/Paoli_Peaks
+  title: Paoli Peaks
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-snowshoe
+  url: https://en.wikipedia.org/wiki/Snowshoe_Mountain
+  title: Snowshoe Mountain
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-the-highlands
+  url: https://en.wikipedia.org/wiki/The_Highlands_at_Harbor_Springs
+  title: The Highlands at Harbor Springs
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-wilmot-mountain
+  url: https://en.wikipedia.org/wiki/Wilmot_Mountain
+  title: Wilmot Mountain
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-trollhaugen
+  url: https://en.wikipedia.org/wiki/Trollhaugen
+  title: Trollhaugen
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-wild-mountain
+  url: https://en.wikipedia.org/wiki/Wild_Mountain
+  title: Wild Mountain
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-spirit-mountain
+  url: https://en.wikipedia.org/wiki/Spirit_Mountain_(ski_area)
+  title: Spirit Mountain (ski area)
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-granite-peak
+  url: https://en.wikipedia.org/wiki/Granite_Peak_Ski_Area
+  title: Granite Peak Ski Area
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-cascade-mountain
+  url: https://en.wikipedia.org/wiki/Cascade_Mountain_(ski_area)
+  title: Cascade Mountain (ski area)
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-tyrol-basin
+  url: https://en.wikipedia.org/wiki/Tyrol_Basin
+  title: Tyrol Basin
+  accessed_date: 2026-11-29
+- id: freestyle-ms-wiki-perfect-north
+  url: https://en.wikipedia.org/wiki/Perfect_North_Slopes
+  title: Perfect North Slopes
+  accessed_date: 2026-11-29
+- id: freestyle-ms-afton-terrain-parks
+  url: https://www.aftonalps.com/the-mountain/about-the-mountain/terrain-parks.aspx
+  title: Terrain Parks (Afton Alps)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-hyland-explore-minnesota
+  url: https://www.exploreminnesota.com/profile/hyland-hills-ski-area/2426
+  title: Hyland Hills Ski Area (Explore Minnesota)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ms-hyland-threerivers-runs
+  url: https://www.threeriversparks.org/node/1311
+  title: Ski Runs & Terrain Park (Three Rivers Park District)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-freeskier-small-but-mighty
+  url: https://www.freeskier.com/small-but-mighty-the-best-terrain-parks-in-the-midwest
+  title: 'Small But Mighty: The Best Terrain Parks in the Midwest (Freeskier, 2023)'
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-buck-hill-parks-update-2024
+  url: https://buckhill.com/terrain-parks-update-1-25-2024/
+  title: TERRAIN PARKS UPDATE 1/25/2024 (Buck Hill)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-buck-hill-heavy-metal
+  url: https://buckhill.com/red-bull-heavy-metal-rails-at-buck-hill/
+  title: RED BULL HEAVY METAL RAILS AT BUCK HILL
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-buck-hill-tgr
+  url: https://www.tetongravity.com/feature-ipos-2-buck-hill
+  title: 'IPOS 2: Buck Hill (Teton Gravity Research)'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-bmbw-mountain-info
+  url: https://www.bmbw.com/the-mountain/about-the-mountain/mountain-info.aspx
+  title: Boston Mills Brandywine mountain info
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ms-bmbw-first-timers
+  url: https://bmbw.com/plan-your-trip/more-options/first-timers-guide.aspx
+  title: Pre-Arrival Information (Boston Mills Brandywine first timers guide)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-alpine-valley-oh-trail-map
+  url: https://www.alpinevalleyohio.com/trail-map
+  title: Alpine Valley trail map
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-alpine-valley-oh-onthesnow
+  url: https://www.onthesnow.com/ohio/alpine-valley/travel.html
+  title: Alpine Valley Ski Resort (OnTheSnow)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ms-boyne-terrain-parks
+  url: https://boynemountain.com/terrain-parks
+  title: Terrain Parks (Boyne Mountain)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-boyne-mountain-stats
+  url: https://boynemountain.com/mountain-stats
+  title: Mountain Stats (Boyne Mountain)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-boyne-skiinfo
+  url: https://www.skiinfo.fr/michigan/boyne-mountain-resort/photos-station.html
+  title: Boyne Mountain Resort Présentation de la station (Skiinfo)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-hidden-valley-terrain-parks
+  url: https://www.hiddenvalleyski.com/the-mountain/about-the-mountain/terrain-parks.aspx
+  title: Terrain Parks (Hidden Valley)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-mad-river-onthesnow-passes
+  url: https://www.onthesnow.com/ohio/mad-river-mountain/season-passes.html
+  title: Mad River Mountain Ski Resort (OnTheSnow)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-mad-river-freeskier
+  url: https://www.freeskier.com/mad-river-mtn-oh
+  title: Mad River Mtn, OH (Freeskier)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-mad-river-mountain-info
+  url: https://www.skimadriver.com/the-mountain/about-the-mountain/mountain-info.aspx
+  title: Mountain info (Mad River Mountain)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-mad-river-onlyinyourstate
+  url: https://www.onlyinyourstate.com//ohio/amazing-winter-park-oh
+  title: If You Live In Ohio, You'll Want To Visit This Amazing Park This Winter (Only In Your State)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ms-mt-brighton-mountain-info
+  url: https://www.mtbrighton.com/the-mountain/about-the-mountain/mountain-info.aspx
+  title: Mt Brighton mountain info
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-mt-brighton-snowbrains
+  url: https://snowbrains.com/hometown-mountain-shoutouti-mt-brighton-mi-southeast-michigans-mini-mountain
+  title: 'Hometown Mountain Shoutout: Mt. Brighton, MI (SnowBrains)'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-mt-brighton-roadtrippers
+  url: https://maps.roadtrippers.com/us/brighton-mi/attractions/mt-brighton-ski-area-brighton
+  title: Mt. Brighton Ski Area (Roadtrippers)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-paoli-stats
+  url: https://www.paolipeaks.com/trail-map-and-stats
+  title: Paoli Peaks trail map and stats
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-paoli-j2ski
+  url: https://uk.j2ski.com/american_ski_resorts/USA/Paoli_Peaks.html
+  title: Paoli Peaks (J2Ski)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-snow-creek-stats
+  url: https://www.skisnowcreek.com/stats
+  title: SnowCreek Stats
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-snow-creek-snow-online
+  url: https://snow-online.com/ski-resort/snow-creek-ski-area.html
+  title: Snow Creek Ski Area (Snow Online)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-snowshoe-mountain-stats
+  url: https://www.snowshoemtn.com/mountain-info/mountain-stats
+  title: Mountain stats (Snowshoe Mountain)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-snowshoe-wvtourism
+  url: https://wvtourism.com/9-awesome-terrain-parks/
+  title: Master show-stopping stunts at these 9 awesome terrain parks (West Virginia Tourism)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-snowshoe-blueridge
+  url: https://blueridgeoutdoors.com/?p=153912
+  title: Slopes and Summits at Snowshoe Resort, WV (Blue Ridge Outdoors)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-snowshoe-mountaineer-page
+  url: https://snowshoemtn.com/things-to-do/activities/mountaineer-terrain-park
+  title: Mountaineer Terrain Park (Snowshoe Mountain)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-highlands-terrain-parks
+  url: https://highlandsharborsprings.com/our-terrain/terrain-parks
+  title: Terrain Parks (The Highlands at Harbor Springs)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-highlands-park-smart
+  url: https://www.highlandsharborsprings.com/terrain-park-safety
+  title: PARK SMART (The Highlands at Harbor Springs)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-highlands-petoskey
+  url: https://petoskeyarea.com/places/the-highlands-ski-resort/
+  title: The Highlands Ski Resort (Petoskey Area)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ms-wilmot-terrain-parks
+  url: https://www.wilmotmountain.com/the-mountain/about-the-mountain/terrain-parks.aspx
+  title: Terrain Parks (Wilmot Mountain)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-troll-indy-article
+  url: https://www.indyskipass.com/this-is-indy/news/ready-to-troll-a-new-ski-resort-check-out-wis-trollhaugen
+  title: Ready to 'Troll' a New Ski Resort? Check Out WI's Trollhaugen (Indy Pass)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-troll-snowbrains
+  url: https://snowbrains.com/trollhaugen-wi-hosting-terrain-park-sessions-and-rail-jam-on-october-4-5/
+  title: Trollhaugen, WI, Hosting Terrain Park Sessions and Rail Jam on October 4 & 5 (SnowBrains)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-troll-newschoolers-poll-2018
+  url: https://www.newschoolers.com/news/read/Newschoolers-Park-Poll-2018-Top-Midwest-Parks
+  title: Newschoolers Park Poll 2018 Top Midwest Parks
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ms-wild-sam-2022
+  url: https://www.saminfo.com/news/sam-headline-news/wild-mountain-edges-out-andes-tower-hills-as-first-to-open
+  title: Wild Mountain edges out Andes Tower Hills as first to open (Ski Area Management)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-wild-freeskier-2013
+  url: https://freeskier.com/the-wire/wild-mountain-minnesota-opens-201314-ski-season
+  title: Wild Mountain, Minnesota opens for the 2013/14 ski season (Freeskier)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ms-wild-unofficial-rail-jam
+  url: https://unofficialnetworks.com/2023/05/17/wild-mountain-may-rail-jam/
+  title: Wild Mountain May rail jam (Unofficial Networks, 2023)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-spirit-terrain-park
+  url: https://spiritmt.com/winter/terrain-park/
+  title: Terrain park (Spirit Mountain)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-spirit-startribune
+  url: https://www.startribune.com/top-five-reasons-to-ski-at-duluth-s-spirit-mountain/573263211
+  title: Top five reasons to ski at Duluth's Spirit Mountain (Star Tribune)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-spirit-explore-minnesota
+  url: https://www.exploreminnesota.com/profile/spirit-mountain-ski-recreation-area/1080
+  title: Spirit Mountain Ski & Recreation Area (Explore Minnesota)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-granite-terrain-parks
+  url: https://www.skigranitepeak.com/terrain-parks
+  title: Terrain Parks (Granite Peak)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ms-granite-newschoolers
+  url: https://www.newschoolers.com/news/amp/45063
+  title: 'Granite Peak: A Diamond in the Rough (Newschoolers)'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-travelwisconsin-5-parks
+  url: https://www.travelwisconsin.com/stories/5-great-snowboarding-parks-in-wisconsin
+  title: 5 Great Snowboarding Parks in Wisconsin (Travel Wisconsin)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-tyrol-travelwisconsin-listing
+  url: https://www.travelwisconsin.com/outdoors/winter-activities/downhill-skiing-snowboarding/tyrol-basin
+  title: Tyrol Basin (Travel Wisconsin listing)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-tyrol-onthesnow
+  url: https://www.onthesnow.com/wisconsin/tyrol-basin/ski-resort.html
+  title: Tyrol Basin Ski Resort (OnTheSnow)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ms-tyrol-snow-online
+  url: https://www.snow-online.com/ski-resort/tyrol-basin.html
+  title: Ski Resort Tyrol Basin (Snow Online)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: freestyle-ms-cascade-travelwisconsin-listing
+  url: https://www.travelwisconsin.com/outdoors/winter-activities/downhill-skiing-snowboarding/cascade-mountain
+  title: Cascade Mountain (Travel Wisconsin listing)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ms-holly-oakland-blog
+  url: https://oaklandcountyblog.com/2019/01/07/oakland-county-skiing-and-snowboarding-at-mt-holly/
+  title: Oakland County Skiing and Snowboarding at Mt. Holly (Oakland County Blog, 2019)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ms-holly-mycitymag
+  url: https://www.mycitymag.com/?p=70361
+  title: 'Where Michigan Learns to Ski: The Enduring Magic of Mt. Holly (My City Magazine)'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ms-cannonsburg-j2ski
+  url: https://us.j2ski.com/american_ski_resorts/USA/Cannonsburg.html
+  title: Cannonsburg (J2Ski)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ms-perfect-north-terrain-parks
+  url: https://perfectnorth.com/terrain-parks/
+  title: TERRAIN PARKS (Perfect North Slopes)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+parks:
+- id: afton-alps-landing-zone-terrain-park
+  resort_id: afton-alps
+  name: Landing Zone Terrain Park
+  theme:
+    value: East and west park sides above The Landing Zone, a base village where riders warm up, eat and watch the features
+    source_id: freestyle-ms-afton-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: rope_tow
+    name: null
+    lap_note: Double sided rope tow in the Landing Zone Terrain Park
+    source_id: freestyle-ms-wiki-afton-alps
+    as_of: 2026-11-29
+    confidence: reported
+  website:
+    value: https://www.aftonalps.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-ms-afton-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Afton Alps builds its parks around The Landing Zone, a base village at the foot of the features. The resort says two tow ropes serve the east and west sides, and its crew adds features through the season.
+    source_ids:
+    - freestyle-ms-afton-terrain-parks
+    - freestyle-ms-wiki-afton-alps
+- id: alpine-valley-oh-terrain-park
+  resort_id: alpine-valley-oh
+  name: Terrain Park
+  theme:
+    value: Expert terrain park at a nine trail hill
+    source_id: freestyle-ms-wiki-alpine-valley-oh
+    as_of: 2026-11-29
+    confidence: reported
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The resort trail map page lists 1 terrain park
+    source_id: freestyle-ms-alpine-valley-oh-trail-map
+    as_of: 2026-11-28
+    confidence: estimated
+  halfpipe:
+    value: Ohio's largest half pipe, per Wikipedia
+    source_id: freestyle-ms-wiki-alpine-valley-oh
+    as_of: 2026-11-29
+    confidence: reported
+  feature_style:
+    value:
+    - slopestyle
+    - halfpipe
+    source_id: freestyle-ms-alpine-valley-oh-onthesnow
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.alpinevalleyohio.com/trail-map
+    source_id: freestyle-ms-alpine-valley-oh-trail-map
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Alpine Valley runs a single park. Wikipedia calls it an expert terrain park with Ohio's largest half pipe, and a listing describes jumps, rails and boxes.
+    source_ids:
+    - freestyle-ms-wiki-alpine-valley-oh
+    - freestyle-ms-alpine-valley-oh-onthesnow
+- id: boston-mills-peters-pride
+  resort_id: boston-mills
+  name: Peter's Pride
+  theme:
+    value: The terrain park run on the Boston Mills trail table
+    source_id: freestyle-ms-wiki-boston-mills-brandywine
+    as_of: 2026-11-29
+    confidence: reported
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: 'The operator counts three terrain parks at the two sister hills: 1 at Boston Mills and 2 at Brandywine'
+    source_id: freestyle-ms-bmbw-mountain-info
+    as_of: 2026-11-28
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-ms-bmbw-first-timers
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.bmbw.com/the-mountain/about-the-mountain/mountain-info.aspx
+    source_id: freestyle-ms-bmbw-mountain-info
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Peter's Pride is the one park at Boston Mills, with two more at sister hill Brandywine. The operator describes a light system that covers the hill for skiing after dark.
+    source_ids:
+    - freestyle-ms-wiki-boston-mills-brandywine
+    - freestyle-ms-bmbw-mountain-info
+    - freestyle-ms-bmbw-first-timers
+- id: brandywine-progression-park
+  resort_id: brandywine
+  name: Progression Park
+  theme:
+    value: One of two terrain park runs on the Brandywine trail table
+    source_id: freestyle-ms-wiki-boston-mills-brandywine
+    as_of: 2026-11-29
+    confidence: reported
+  night:
+    value: true
+    source_id: freestyle-ms-bmbw-first-timers
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.bmbw.com/the-mountain/about-the-mountain/mountain-info.aspx
+    source_id: freestyle-ms-bmbw-mountain-info
+    as_of: 2026-11-28
+    confidence: estimated
+- id: brandywine-the-park
+  resort_id: brandywine
+  name: The Park
+  theme:
+    value: One of two terrain park runs on the Brandywine trail table
+    source_id: freestyle-ms-wiki-boston-mills-brandywine
+    as_of: 2026-11-29
+    confidence: reported
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: 'The operator counts three terrain parks at the two sister hills: 2 at Brandywine and 1 at Boston Mills'
+    source_id: freestyle-ms-bmbw-mountain-info
+    as_of: 2026-11-28
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-ms-bmbw-first-timers
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.bmbw.com/the-mountain/about-the-mountain/mountain-info.aspx
+    source_id: freestyle-ms-bmbw-mountain-info
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: 'Brandywine holds two of the three parks at the sister hills: Progression Park and The Park. The operator describes a light system that covers the hill for skiing after dark.'
+    source_ids:
+    - freestyle-ms-wiki-boston-mills-brandywine
+    - freestyle-ms-bmbw-mountain-info
+    - freestyle-ms-bmbw-first-timers
+- id: boyne-mountain-terrain-parks
+  resort_id: boyne-mountain
+  name: Boyne Mountain terrain parks
+  scope: resort
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The resort page lists five parks, among them Ramshead, Transfer Station, the skier and boarder cross course and the temporary Aurora park. Its stats page describes Fritz's.
+    source_id: freestyle-ms-boyne-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://boynemountain.com/terrain-parks
+    source_id: freestyle-ms-boyne-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Boyne Mountain lists five parks, led by Ramshead as the largest, with a natural park, a temporary park and a skier and boarder cross course. Wikipedia counts four terrain parks and a ski cross course.
+    source_ids:
+    - freestyle-ms-boyne-terrain-parks
+    - freestyle-ms-wiki-boyne-mountain
+- id: boyne-mountain-ramshead-park
+  resort_id: boyne-mountain
+  name: Ramshead Park
+  theme:
+    value: The largest park at Boyne Mountain, per the resort
+    source_id: freestyle-ms-boyne-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://boynemountain.com/terrain-parks
+    source_id: freestyle-ms-boyne-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: boyne-mountain-fritzs-terrain-park
+  resort_id: boyne-mountain
+  name: Fritz's Terrain Park
+  theme:
+    value: Snow features, jib features and jumps, per the resort stats page
+    source_id: freestyle-ms-boyne-mountain-stats
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Mountain Express
+    lap_note: Reached by the Mountain Express chairlift, per a Skiinfo resort guide
+    source_id: freestyle-ms-boyne-skiinfo
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-ms-boyne-mountain-stats
+    as_of: 2026-11-28
+    confidence: estimated
+- id: boyne-mountain-transfer-station-park
+  resort_id: boyne-mountain
+  name: Transfer Station Park
+  theme:
+    value: Natural park with unique features where the elements are part of the landscape
+    source_id: freestyle-ms-boyne-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - natural
+    source_id: freestyle-ms-boyne-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: boyne-mountain-skier-boarder-cross
+  resort_id: boyne-mountain
+  name: Skier/Boarder Cross
+  theme:
+    value: Cross course with banked turns and smooth rollers
+    source_id: freestyle-ms-boyne-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - boardercross
+    source_id: freestyle-ms-boyne-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: boyne-mountain-aurora-terrain-park
+  resort_id: boyne-mountain
+  name: Aurora Terrain Park
+  theme:
+    value: Temporary park on the resort terrain parks page
+    source_id: freestyle-ms-boyne-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: buck-hill-terrain-parks
+  resort_id: buck-hill
+  name: Buck Hill terrain parks
+  scope: resort
+  theme:
+    value: Full progression from a never ever park to medium and expert parks, per a January 2024 park update
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+  difficulty:
+    value:
+    - extra_small
+    - medium
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Three Red Bull Heavy Metal rail features joined the parks for the 2024 to 2025 season, two of them 20 ft down rails
+    source_id: freestyle-ms-buck-hill-heavy-metal
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: rope_tow
+    name: null
+    lap_note: A rope tow lets riders lap one feature or the whole park over and over, per Teton Gravity Research. Wikipedia lists 3 rope tows.
+    source_id: freestyle-ms-buck-hill-tgr
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: Big jump line of 35 ft and 40 ft jumps, measured to the knuckle
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-ms-wiki-buck-hill
+    as_of: 2026-11-29
+    confidence: reported
+  overview:
+    status: draft
+    summary: Buck Hill runs a full progression on a small Twin Cities hill, from a never ever park to a slopestyle line with 35 and 40 ft jumps. Teton Gravity Research credits its rope tow for lap after lap. The area is lit at night.
+    source_ids:
+    - freestyle-ms-buck-hill-parks-update-2024
+    - freestyle-ms-buck-hill-tgr
+    - freestyle-ms-wiki-buck-hill
+- id: buck-hill-never-ever-park
+  resort_id: buck-hill
+  name: Never-Ever Park
+  theme:
+    value: First timer park on School Yard
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+  difficulty:
+    value:
+    - extra_small
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+  size:
+    features: 3
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: 3 extra small features on School Yard
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+- id: buck-hill-the-knob
+  resort_id: buck-hill
+  name: The Knob
+  theme:
+    value: Features from extra small to intermediate
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+  difficulty:
+    value:
+    - extra_small
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+- id: buck-hill-redtail-ridge
+  resort_id: buck-hill
+  name: Redtail Ridge
+  theme:
+    value: Medium rails that lead into a jump
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: 1
+    rails: null
+    note: Medium rails lead into a 30 ft jump
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+- id: buck-hill-little-jibber
+  resort_id: buck-hill
+  name: Little Jibber
+  theme:
+    value: Aimed at jibbers, with medium to advanced rails, a hip and a bobber bonk
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+  jump_shape:
+    value: Hip
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+- id: buck-hill-rail-yard
+  resort_id: buck-hill
+  name: Rail Yard
+  theme:
+    value: The slopestyle park, with rails, boxes and jumps from easy to advanced
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    source_id: freestyle-ms-buck-hill-parks-update-2024
+    as_of: 2024-01-25
+    confidence: estimated
+- id: hidden-valley-mo-outlaw-terrain-park
+  resort_id: hidden-valley-mo
+  name: Outlaw Terrain Park
+  theme:
+    value: Signature park that flows top to bottom on West Mountain with rails, jumps and jibs
+    source_id: freestyle-ms-hidden-valley-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    - large
+    source_id: freestyle-ms-hidden-valley-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: null
+    lap_note: One chairlift was added in 2012 to serve the West Mountain runs, per Wikipedia
+    source_id: freestyle-ms-wiki-hidden-valley-mo
+    as_of: 2026-11-29
+    confidence: reported
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-ms-hidden-valley-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.hiddenvalleyski.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-ms-hidden-valley-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Outlaw is Hidden Valley's signature park. It runs top to bottom on West Mountain with medium to large rails, jumps and jibs, and usually opens by early January.
+    source_ids:
+    - freestyle-ms-hidden-valley-terrain-parks
+- id: hidden-valley-mo-the-badlands
+  resort_id: hidden-valley-mo
+  name: The Badlands
+  theme:
+    value: Beginner terrain park on the main mountain with a variety of features
+    source_id: freestyle-ms-hidden-valley-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.hiddenvalleyski.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-ms-hidden-valley-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: hyland-hills-terrain-parks
+  resort_id: hyland-hills
+  name: Hyland Hills terrain parks
+  scope: resort
+  theme:
+    value: A terrain park haven for Minnesota snow sliders for decades, per Freeskier
+    source_id: freestyle-ms-freeskier-small-but-mighty
+    as_of: 2023-12-13
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Wikipedia text counts 3 terrain parks including the beginner zone park; its infobox lists 2 and 3 rope tows
+    source_id: freestyle-ms-wiki-hyland-hills
+    as_of: 2026-11-29
+    confidence: reported
+  uphill:
+    method: rope_tow
+    name: null
+    lap_note: All terrain parks are reached by rope tow, per Wikipedia
+    source_id: freestyle-ms-wiki-hyland-hills
+    as_of: 2026-11-29
+    confidence: reported
+  website:
+    value: https://www.threeriversparks.org/node/1311
+    source_id: freestyle-ms-hyland-threerivers-runs
+    as_of: 2026-11-29
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Freeskier calls Hyland a terrain park haven for Minnesota snow sliders for decades. A state tourism listing describes a large park with progressive features. Wikipedia says every park is reached by rope tow.
+    source_ids:
+    - freestyle-ms-freeskier-small-but-mighty
+    - freestyle-ms-wiki-hyland-hills
+    - freestyle-ms-hyland-explore-minnesota
+- id: hyland-hills-beginner-zone-terrain-park
+  resort_id: hyland-hills
+  name: Beginner zone terrain park
+  theme:
+    value: The beginner park among three terrain parks at Hyland
+    source_id: freestyle-ms-wiki-hyland-hills
+    as_of: 2026-11-29
+    confidence: reported
+  uphill:
+    method: mixed
+    name: null
+    lap_note: Reached by rope tow and by magic carpet, per Wikipedia
+    source_id: freestyle-ms-wiki-hyland-hills
+    as_of: 2026-11-29
+    confidence: reported
+- id: mad-river-mountain-terrain-parks
+  resort_id: mad-river-mountain
+  name: Mad River Mountain terrain parks
+  scope: resort
+  theme:
+    value: Two terrain parks and a yearly rail jam with a food drive, per Wikipedia
+    source_id: freestyle-ms-wiki-mad-river-mountain
+    as_of: 2026-11-29
+    confidence: reported
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The resort info page lists 3 terrain parks. OnTheSnow names two, Momentum and Capital Park, and Wikipedia counts two.
+    source_id: freestyle-ms-mad-river-mountain-info
+    as_of: 2026-11-29
+    confidence: estimated
+  website:
+    value: https://www.skimadriver.com/the-mountain/about-the-mountain/mountain-info.aspx
+    source_id: freestyle-ms-mad-river-mountain-info
+    as_of: 2026-11-29
+    confidence: estimated
+- id: mad-river-mountain-capital-park
+  resort_id: mad-river-mountain
+  name: Capital Park
+  theme:
+    value: Flagship park that the resort has built up over years, per Freeskier
+    source_id: freestyle-ms-mad-river-freeskier
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Capital Park is the flagship at Mad River Mountain. Freeskier reports years of steady work on it and a growing reputation. A travel site repeats an OnTheSnow claim that it is the Midwest's top terrain park.
+    source_ids:
+    - freestyle-ms-mad-river-freeskier
+    - freestyle-ms-mad-river-onlyinyourstate
+    - freestyle-ms-mad-river-onthesnow-passes
+- id: mad-river-mountain-momentum
+  resort_id: mad-river-mountain
+  name: Momentum
+  theme:
+    value: One of two progressive terrain parks that OnTheSnow names at the resort
+    source_id: freestyle-ms-mad-river-onthesnow-passes
+    as_of: 2026-11-29
+    confidence: estimated
+- id: mount-brighton-terrain-parks
+  resort_id: mount-brighton
+  name: Mt. Brighton terrain parks
+  scope: resort
+  theme:
+    value: Two terrain parks with features for every age and skill level
+    source_id: freestyle-ms-mt-brighton-mountain-info
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The resort page lists two terrain parks. Wikipedia describes a terrain park with rails, boxes and jumps.
+    source_id: freestyle-ms-mt-brighton-mountain-info
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    source_id: freestyle-ms-wiki-mount-brighton
+    as_of: 2026-11-29
+    confidence: reported
+  builder:
+    name: Snow Park Technologies
+    source_id: freestyle-ms-mt-brighton-roadtrippers
+    as_of: 2026-11-29
+    confidence: estimated
+  website:
+    value: https://www.mtbrighton.com/the-mountain/about-the-mountain/mountain-info.aspx
+    source_id: freestyle-ms-mt-brighton-mountain-info
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Mt. Brighton lists two terrain parks. SnowBrains notes creative setups such as a rainbow shotgun rail, and a Roadtrippers listing says Snow Park Technologies works with the park crew. Wikipedia notes rail jams.
+    source_ids:
+    - freestyle-ms-mt-brighton-mountain-info
+    - freestyle-ms-mt-brighton-snowbrains
+    - freestyle-ms-mt-brighton-roadtrippers
+    - freestyle-ms-wiki-mount-brighton
+- id: paoli-peaks-terrain-park
+  resort_id: paoli-peaks
+  name: Terrain Park
+  theme:
+    value: Jumps, rails and boxes for all skill levels, per J2Ski
+    source_id: freestyle-ms-paoli-j2ski
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The resort stats page lists 1 terrain park. Wikipedia lists 2 and gives freestyle terrain 10% of the hill. J2Ski lists a Terrain Park Lift.
+    source_id: freestyle-ms-paoli-stats
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    source_id: freestyle-ms-paoli-j2ski
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.paolipeaks.com/trail-map-and-stats
+    source_id: freestyle-ms-paoli-stats
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Paoli Peaks lists one terrain park on its stats page. J2Ski describes jumps, rails and boxes for all skill levels, and Wikipedia gives freestyle terrain 10% of the hill.
+    source_ids:
+    - freestyle-ms-paoli-stats
+    - freestyle-ms-paoli-j2ski
+    - freestyle-ms-wiki-paoli-peaks
+- id: snow-creek-rattlesnake-terrain-park
+  resort_id: snow-creek
+  name: Rattlesnake Terrain Park
+  theme:
+    value: Expert park, one of two parks on the resort stats page
+    source_id: freestyle-ms-snow-creek-stats
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-ms-snow-creek-snow-online
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.skisnowcreek.com/stats
+    source_id: freestyle-ms-snow-creek-stats
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: 'Snow Creek lists two parks: Rattlesnake for experts and Gunslinger for progression. A listing describes boxes, rails, bonks and jumps in Rattlesnake.'
+    source_ids:
+    - freestyle-ms-snow-creek-stats
+    - freestyle-ms-snow-creek-snow-online
+- id: snow-creek-gunslinger-progression-park
+  resort_id: snow-creek
+  name: Gunslinger Progression Park
+  theme:
+    value: Beginner and intermediate progression park
+    source_id: freestyle-ms-snow-creek-stats
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.skisnowcreek.com/stats
+    source_id: freestyle-ms-snow-creek-stats
+    as_of: 2026-11-28
+    confidence: estimated
+- id: snowshoe-progression-park
+  resort_id: snowshoe
+  name: Progression Park
+  theme:
+    value: Beginner park on the Basin side with small, rollable jumps and mellow jibs
+    source_id: freestyle-ms-snowshoe-wvtourism
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: Small, rollable jumps
+    source_id: freestyle-ms-snowshoe-wvtourism
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.snowshoemtn.com/mountain-info/mountain-stats
+    source_id: freestyle-ms-snowshoe-mountain-stats
+    as_of: 2026-11-28
+    confidence: estimated
+- id: snowshoe-evolution-park
+  resort_id: snowshoe
+  name: Evolution Park
+  theme:
+    value: Basin side park built to move riders from smaller features to big ones; the newest and among the most popular
+    source_id: freestyle-ms-snowshoe-wvtourism
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.snowshoemtn.com/mountain-info/mountain-stats
+    source_id: freestyle-ms-snowshoe-mountain-stats
+    as_of: 2026-11-28
+    confidence: estimated
+- id: snowshoe-mountaineer-park
+  resort_id: snowshoe
+  name: Mountaineer Park
+  theme:
+    value: Silver Creek park that West Virginia Tourism calls a park rat's dream
+    source_id: freestyle-ms-snowshoe-wvtourism
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - large
+    source_id: freestyle-ms-snowshoe-mountain-stats
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: rope_tow
+    name: null
+    lap_note: New rope tow in the park gives far more time on features than chairlift laps, per Blue Ridge Outdoors
+    source_id: freestyle-ms-snowshoe-blueridge
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://snowshoemtn.com/things-to-do/activities/mountaineer-terrain-park
+    source_id: freestyle-ms-snowshoe-mountaineer-page
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: West Virginia Tourism calls Mountaineer Park at Silver Creek a park rat's dream. A new rope tow adds laps, and Wikipedia places the resort's night skiing at Silver Creek.
+    source_ids:
+    - freestyle-ms-snowshoe-wvtourism
+    - freestyle-ms-snowshoe-blueridge
+    - freestyle-ms-wiki-snowshoe
+- id: snowshoe-timberjack-park
+  resort_id: snowshoe
+  name: Timberjack Park
+  theme:
+    value: Second park at Silver Creek, listed with Mountaineer Park as small to large features
+    source_id: freestyle-ms-snowshoe-mountain-stats
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - large
+    source_id: freestyle-ms-snowshoe-mountain-stats
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.snowshoemtn.com/mountain-info/mountain-stats
+    source_id: freestyle-ms-snowshoe-mountain-stats
+    as_of: 2026-11-28
+    confidence: estimated
+- id: the-highlands-terrain-parks
+  resort_id: the-highlands
+  name: The Highlands terrain parks
+  scope: resort
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: 11
+    rails: null
+    note: 'Resort totals across three parks: 15 snow features, 21 jibs and 11 jumps. Wikipedia also counts 3 terrain parks.'
+    source_id: freestyle-ms-highlands-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  park_pass:
+    value: Park Smart safety program on the resort terrain park safety page
+    source_id: freestyle-ms-highlands-park-smart
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://highlandsharborsprings.com/our-terrain/terrain-parks
+    source_id: freestyle-ms-highlands-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: 'The Highlands lists three parks: Lower Funland, Upper Funland and a halfpipe, with 21 jibs and 11 jumps in total. A listing describes a 13 ft halfpipe. The resort publishes a Park Smart safety page.'
+    source_ids:
+    - freestyle-ms-highlands-terrain-parks
+    - freestyle-ms-highlands-petoskey
+    - freestyle-ms-highlands-park-smart
+    - freestyle-ms-wiki-the-highlands
+- id: the-highlands-upper-funland-terrain-park
+  resort_id: the-highlands
+  name: Upper Funland Terrain Park
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: 4
+    rails: null
+    note: 2 snow features, 6 jibs and 4 jumps
+    source_id: freestyle-ms-highlands-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-ms-highlands-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: the-highlands-lower-funland-terrain-park
+  resort_id: the-highlands
+  name: Lower Funland Terrain Park
+  theme:
+    value: Lower half of the Funland parks on the resort terrain parks page
+    source_id: freestyle-ms-highlands-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: the-highlands-halfpipe
+  resort_id: the-highlands
+  name: Halfpipe
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Counted as 1 snow feature on the resort page
+    source_id: freestyle-ms-highlands-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  halfpipe:
+    value: 13 ft halfpipe, per an area listing
+    source_id: freestyle-ms-highlands-petoskey
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - halfpipe
+    source_id: freestyle-ms-highlands-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: wilmot-mountain-the-gully
+  resort_id: wilmot-mountain
+  name: The Gully
+  theme:
+    value: First step of the progression, in a valley next to Chair 6, with hips, bonks and off camber rails and boxes
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: Hips and bonks
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.wilmotmountain.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: wilmot-mountain-the-pasture
+  resort_id: wilmot-mountain
+  name: The Pasture
+  theme:
+    value: Step up from The Gully with rails, small jumps and rainbows
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: rope_tow
+    name: null
+    lap_note: Reached only by the rope tow
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.wilmotmountain.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: wilmot-mountain-the-rope
+  resort_id: wilmot-mountain
+  name: The Rope
+  theme:
+    value: Most advanced park, with longer rail jumps, stair sets, walls and advanced innovative features
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: rope_tow
+    name: null
+    lap_note: 'On the far side of the high speed rope tow: more time on features, less time in line'
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - streetstyle
+    - jib
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.wilmotmountain.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wilmot builds a progression from The Gully through The Pasture to The Rope, its most advanced park. A high speed rope tow serves the upper two parks. Wikipedia describes beginner to advanced boxes, rails and jibs.
+    source_ids:
+    - freestyle-ms-wilmot-terrain-parks
+    - freestyle-ms-wiki-wilmot-mountain
+- id: wilmot-mountain-progression-park
+  resort_id: wilmot-mountain
+  name: Progression Park
+  theme:
+    value: Beginner park near the bottom of Lift 6, at times closed for Ski and Ride School classes
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.wilmotmountain.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-ms-wilmot-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: trollhaugen-ski-area-terrain-parks
+  resort_id: trollhaugen-ski-area
+  name: Trollhaugen terrain parks
+  scope: resort
+  theme:
+    value: Famous across the United States for its terrain park and fast paced rope tow laps, per SnowBrains
+    source_id: freestyle-ms-troll-snowbrains
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Wikipedia lists 3 terrain parks, 4 tow ropes and night skiing on 100% of the terrain. An Indy Pass article counts four parks.
+    source_id: freestyle-ms-wiki-trollhaugen
+    as_of: 2026-11-29
+    confidence: reported
+  uphill:
+    method: rope_tow
+    name: null
+    lap_note: Valhalla and The Summit Project each have a high speed tow rope, so riders skip the lift line
+    source_id: freestyle-ms-troll-indy-article
+    as_of: 2026-11-28
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-ms-wiki-trollhaugen
+    as_of: 2026-11-29
+    confidence: reported
+  overview:
+    status: draft
+    summary: SnowBrains calls Trollhaugen famous across the United States for its park and fast rope tow laps. It led the Newschoolers Midwest park poll two years running by 2018. Wikipedia notes a 3 am close on Fridays.
+    source_ids:
+    - freestyle-ms-troll-snowbrains
+    - freestyle-ms-troll-newschoolers-poll-2018
+    - freestyle-ms-wiki-trollhaugen
+- id: trollhaugen-ski-area-valhalla
+  resort_id: trollhaugen-ski-area
+  name: Valhalla
+  theme:
+    value: Rail garden packed with variety
+    source_id: freestyle-ms-troll-indy-article
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: rope_tow
+    name: null
+    lap_note: High speed tow rope beside the park
+    source_id: freestyle-ms-troll-indy-article
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-ms-troll-indy-article
+    as_of: 2026-11-28
+    confidence: estimated
+- id: trollhaugen-ski-area-the-summit-project
+  resort_id: trollhaugen-ski-area
+  name: The Summit Project
+  theme:
+    value: Flow park with many lines, on the opposite side of the resort from Valhalla
+    source_id: freestyle-ms-troll-indy-article
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: rope_tow
+    name: null
+    lap_note: High speed tow rope beside the park
+    source_id: freestyle-ms-troll-indy-article
+    as_of: 2026-11-28
+    confidence: estimated
+- id: wild-mountain-front-stage
+  resort_id: wild-mountain
+  name: Front Stage
+  theme:
+    value: Early season park and rope tow that made Wild Mountain first to open in the 2022 race with Andes Tower Hills
+    source_id: freestyle-ms-wild-sam-2022
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Opening day setups of six to eight features, per season opening reports
+    source_id: freestyle-ms-wild-freeskier-2013
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: rope_tow
+    name: Front Stage/Dandy Ropes
+    lap_note: Opened with the Front Stage and Dandy rope tows in 2024, 2025 and 2026, per the Wikipedia opening table
+    source_id: freestyle-ms-wiki-wild-mountain
+    as_of: 2026-11-29
+    confidence: reported
+  overview:
+    status: draft
+    summary: Front Stage is usually the first terrain to open at Wild Mountain each fall, with a few features and a rope tow after heavy snowmaking. Wikipedia counts 4 terrain parks and 4 rope tows at the hill.
+    source_ids:
+    - freestyle-ms-wild-sam-2022
+    - freestyle-ms-wild-freeskier-2013
+    - freestyle-ms-wiki-wild-mountain
+- id: wild-mountain-main-stage
+  resort_id: wild-mountain
+  name: Main Stage
+  theme:
+    value: Park that reopened in May 2023 for a late season rail jam
+    source_id: freestyle-ms-wild-unofficial-rail-jam
+    as_of: 2023-05-17
+    confidence: estimated
+- id: spirit-mountain-spirit-park
+  resort_id: spirit-mountain
+  name: Spirit Park
+  theme:
+    value: Main park. Wikipedia lists a large Big Air terrain park, a Progression Park and a Super Pipe at the hill.
+    source_id: freestyle-ms-wiki-spirit-mountain
+    as_of: 2026-11-29
+    confidence: reported
+  difficulty:
+    value:
+    - small
+    - medium
+    - large
+    source_id: freestyle-ms-spirit-terrain-park
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: 8
+    rails: null
+    note: 'Resort table: 3 small, 2 medium and 3 large jumps and 16 jibs. The Star Tribune counts seven jumps, 16 jibs and a halfpipe.'
+    source_id: freestyle-ms-spirit-terrain-park
+    as_of: 2026-11-28
+    confidence: estimated
+  halfpipe:
+    value: Halfpipe in Spirit Park, per the Star Tribune; Wikipedia lists a Super Pipe
+    source_id: freestyle-ms-spirit-startribune
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Big Air Chairlift and Gandy Chairlift
+    lap_note: Reachable from both chairlifts
+    source_id: freestyle-ms-spirit-terrain-park
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: Jumps from 15 ft to over 60 ft
+    source_id: freestyle-ms-wiki-spirit-mountain
+    as_of: 2026-11-29
+    confidence: reported
+  feature_style:
+    value:
+    - slopestyle
+    - big_air
+    - halfpipe
+    source_id: freestyle-ms-spirit-terrain-park
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://spiritmt.com/winter/terrain-park/
+    source_id: freestyle-ms-spirit-terrain-park
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia says Spirit Mountain is known for a large terrain park. Explore Minnesota calls it the largest terrain park and halfpipe in the Midwest, and the resort page headlines a number 4 Midwest ranking.
+    source_ids:
+    - freestyle-ms-wiki-spirit-mountain
+    - freestyle-ms-spirit-explore-minnesota
+    - freestyle-ms-spirit-terrain-park
+- id: spirit-mountain-lone-oak-tow-park
+  resort_id: spirit-mountain
+  name: Lone Oak Tow Park
+  theme:
+    value: Tow park with beginner through advanced features
+    source_id: freestyle-ms-spirit-terrain-park
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: 1
+    rails: null
+    note: 16 jibs and a jump, per the Star Tribune
+    source_id: freestyle-ms-spirit-startribune
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: rope_tow
+    name: Lone Oak rope tow
+    lap_note: Runs at roughly 1200 ft per minute, per the resort
+    source_id: freestyle-ms-spirit-terrain-park
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-ms-spirit-startribune
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://spiritmt.com/winter/terrain-park/
+    source_id: freestyle-ms-spirit-terrain-park
+    as_of: 2026-11-28
+    confidence: estimated
+- id: granite-peak-ski-area-terrain-parks
+  resort_id: granite-peak-ski-area
+  name: Granite Peak terrain parks
+  scope: resort
+  theme:
+    value: Four progressive parks, per the resort
+    source_id: freestyle-ms-granite-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: 15
+    rails: null
+    note: The resort claims more than 35 jibs and 15 jumps. Wikipedia counts 4 terrain parks as of 2022 and 3 in its infobox.
+    source_id: freestyle-ms-granite-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.skigranitepeak.com/terrain-parks
+    source_id: freestyle-ms-granite-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Granite Peak describes four progressive parks with more than 35 jibs and 15 jumps. A Newschoolers feature describes a jump line that links six hits and a rail park of over 30 rails at the bottom.
+    source_ids:
+    - freestyle-ms-granite-terrain-parks
+    - freestyle-ms-granite-newschoolers
+    - freestyle-ms-wiki-granite-peak
+- id: granite-peak-ski-area-small-park-blitzen-lift
+  resort_id: granite-peak-ski-area
+  name: Small park at the Blitzen Lift
+  theme:
+    value: Smallest park, reached by the Blitzen Lift, with low rail and box features
+    source_id: freestyle-ms-granite-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-ms-granite-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: 3
+    rails: null
+    note: Three small jumps
+    source_id: freestyle-ms-granite-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: granite-peak-ski-area-aspen-and-sky-high
+  resort_id: granite-peak-ski-area
+  name: Aspen and Sky High
+  theme:
+    value: Medium park with the resort's largest jumps, a flow course and bonk, rail and box features
+    source_id: freestyle-ms-granite-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-ms-granite-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-ms-granite-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: granite-peak-ski-area-park-at-the-peak
+  resort_id: granite-peak-ski-area
+  name: Park at the Peak
+  theme:
+    value: Main park, entered through a run of bonk, rail and box features
+    source_id: freestyle-ms-granite-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-ms-granite-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: tyrol-basin-ski-and-snowboard-area-terrain-parks
+  resort_id: tyrol-basin-ski-and-snowboard-area
+  name: Tyrol Basin terrain parks
+  scope: resort
+  theme:
+    value: Freestyle features mainly on the Sunrise and Hans Down runs, per a 2016 listing
+    source_id: freestyle-ms-tyrol-snow-online
+    as_of: 2026-11-29
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Wikipedia lists 5 terrain parks and 1 rope tow. A Travel Wisconsin story counts six parks and its listing counts 4.
+    source_id: freestyle-ms-wiki-tyrol-basin
+    as_of: 2026-11-29
+    confidence: reported
+  uphill:
+    method: rope_tow
+    name: null
+    lap_note: Rope tow dedicated to the terrain park, per OnTheSnow
+    source_id: freestyle-ms-tyrol-onthesnow
+    as_of: 2026-11-29
+    confidence: estimated
+  overview:
+    status: draft
+    summary: OnTheSnow says Tyrol Basin is known for some of the best terrain parks in the Midwest and has a rope tow dedicated to the park. Park counts range from four to six across sources.
+    source_ids:
+    - freestyle-ms-tyrol-onthesnow
+    - freestyle-ms-travelwisconsin-5-parks
+    - freestyle-ms-tyrol-travelwisconsin-listing
+    - freestyle-ms-wiki-tyrol-basin
+- id: cascade-mountain-terrain-parks
+  resort_id: cascade-mountain
+  name: Cascade Mountain terrain parks
+  scope: resort
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The Wikipedia infobox lists 4 terrain parks and its text says 3
+    source_id: freestyle-ms-wiki-cascade-mountain
+    as_of: 2026-11-29
+    confidence: reported
+  overview:
+    status: draft
+    summary: Cascade Mountain names a beginner park, an advanced park and a park under the Mountain Top Express unload. Wikipedia lists 4 terrain parks in its infobox and 3 in its text.
+    source_ids:
+    - freestyle-ms-cascade-travelwisconsin-listing
+    - freestyle-ms-wiki-cascade-mountain
+- id: cascade-mountain-cottontail-progression-park
+  resort_id: cascade-mountain
+  name: Cottontail Beginner/Progression Park
+  theme:
+    value: Entry level park with smaller features for the basics of freestyle skiing and riding
+    source_id: freestyle-ms-cascade-travelwisconsin-listing
+    as_of: 2026-11-28
+    confidence: estimated
+- id: cascade-mountain-jj-park
+  resort_id: cascade-mountain
+  name: J.J. Park
+  theme:
+    value: Advanced park with the resort's biggest features and jumps
+    source_id: freestyle-ms-cascade-travelwisconsin-listing
+    as_of: 2026-11-28
+    confidence: estimated
+- id: cascade-mountain-mountain-top-park
+  resort_id: cascade-mountain
+  name: Mountain Top Park
+  theme:
+    value: Park under the Mountain Top Express unload, stocked with rails, jumps and jibs
+    source_id: freestyle-ms-cascade-travelwisconsin-listing
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Mountain Top Express
+    lap_note: Park sits under the Mountain Top Express unload
+    source_id: freestyle-ms-cascade-travelwisconsin-listing
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-ms-cascade-travelwisconsin-listing
+    as_of: 2026-11-28
+    confidence: estimated
+- id: mt-holly-ski-and-snowboard-resort-terrain-parks
+  resort_id: mt-holly-ski-and-snowboard-resort
+  name: Mt. Holly terrain parks
+  scope: resort
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: A local guide says the trail map shows three parks, Snowstream, Snow White and Mogul Mania. A 2019 county blog counts two, Snow White and Slalom.
+    source_id: freestyle-ms-holly-mycitymag
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: rope_tow
+    name: null
+    lap_note: Parks reached by rope tows; the guide lists four rope tows, two carpets and seven chairlifts
+    source_id: freestyle-ms-holly-mycitymag
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-ms-holly-oakland-blog
+    as_of: 2019-01-07
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Sources describe two or three parks at Mt. Holly with boxes, rails and jumps. A local guide says the trail map shows parks reached by rope tows, with four rope tows at the hill.
+    source_ids:
+    - freestyle-ms-holly-mycitymag
+    - freestyle-ms-holly-oakland-blog
+- id: mt-holly-ski-and-snowboard-resort-snow-white
+  resort_id: mt-holly-ski-and-snowboard-resort
+  name: Snow White
+  theme:
+    value: Park run named by both a 2019 county blog and a local guide
+    source_id: freestyle-ms-holly-oakland-blog
+    as_of: 2019-01-07
+    confidence: estimated
+  uphill:
+    method: rope_tow
+    name: null
+    lap_note: Reached by rope tow, per a local guide
+    source_id: freestyle-ms-holly-mycitymag
+    as_of: 2026-11-28
+    confidence: estimated
+- id: cannonsburg-ski-area-terrain-park
+  resort_id: cannonsburg-ski-area
+  name: Terrain Park
+  theme:
+    value: Freestyle terrain park with jumps, rails and boxes for riders of all skill levels
+    source_id: freestyle-ms-cannonsburg-j2ski
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    source_id: freestyle-ms-cannonsburg-j2ski
+    as_of: 2026-11-28
+    confidence: estimated
+- id: perfect-north-slopes-terrain-parks
+  resort_id: perfect-north-slopes
+  name: Perfect North Slopes terrain parks
+  scope: resort
+  theme:
+    value: Layout, features and conditions posted on the Ullr app; freestyle coaching on Sundays and Wednesdays
+    source_id: freestyle-ms-perfect-north-terrain-parks
+    as_of: 2026-11-29
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: The Wikipedia infobox lists 2 terrain parks and its text says three
+    source_id: freestyle-ms-wiki-perfect-north
+    as_of: 2026-11-29
+    confidence: reported
+  limits:
+    value: Ski and snowboard rental gear is barred from the terrain parks
+    source_id: freestyle-ms-perfect-north-terrain-parks
+    as_of: 2026-11-29
+    confidence: estimated
+  website:
+    value: https://perfectnorth.com/terrain-parks/
+    source_id: freestyle-ms-perfect-north-terrain-parks
+    as_of: 2026-11-29
+    confidence: estimated
+- id: perfect-north-slopes-jam-session
+  resort_id: perfect-north-slopes
+  name: Jam Session
+  theme:
+    value: Main park, rebuilt bigger, longer and steeper
+    source_id: freestyle-ms-perfect-north-terrain-parks
+    as_of: 2026-11-29
+    confidence: estimated
+  uphill:
+    method: rope_tow
+    name: null
+    lap_note: New rope tow, added along with nine new snow guns
+    source_id: freestyle-ms-perfect-north-terrain-parks
+    as_of: 2026-11-29
+    confidence: estimated
+  website:
+    value: https://perfectnorth.com/terrain-parks/
+    source_id: freestyle-ms-perfect-north-terrain-parks
+    as_of: 2026-11-29
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Jam Session is the main park at Perfect North. The resort says it grew bigger, longer and steeper, with nine new snow guns and a new rope tow. Wikipedia notes an Olympic freestyle skier started at this hill.
+    source_ids:
+    - freestyle-ms-perfect-north-terrain-parks
+    - freestyle-ms-wiki-perfect-north
