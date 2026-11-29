@@ -40,3 +40,6 @@ data/raw/climate/era5_levels/download/
 # The ISD station wind extract for the snowkite scores is committed; its per station downloads are not.
 !data/raw/climate/isd_wind/
 data/raw/climate/isd_wind/download/
+
+# Agent worktrees (local only)
+.claude/worktrees/
