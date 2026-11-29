@@ -1,0 +1,984 @@
+# Off snow progression venues, national lane. Contract: docs/map/FREESTYLE.md.
+# resort_id is set when the venue is, or sits at, a record of data/build/resorts.json; the build takes the point from
+# that record and location stays null. serves_resorts lists only resorts a source ties to the venue. Every other venue carries a Wikipedia point with precision venue or town.
+# confidence: reported = read on an opened page (Wikipedia); estimated = seen only in a search result.
+# note holds sourced facts worth showing: one cited block, or a list of blocks when the facts come from separate sources. A note that asks for a check marks a status to verify.
+batch: freestyle-offsnow-national
+researched_date: 2026-11-28
+sources:
+- id: freestyle-os-wp-copper-mountain
+  url: https://en.wikipedia.org/wiki/Copper_Mountain_(Colorado)
+  title: Copper Mountain (Colorado) (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-freeskier-woodward-barn
+  url: https://freeskier.com/stories/team-freeskier-takes-of-the-woodward-barn-amidst-the-2016-park-ski-test-heres-how-to-get-in-on-the-summer-action
+  title: Team Freeskier takes over the Woodward Barn amidst the 2016 Park Ski Test (Freeskier)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-skiutah-woodward-park-city
+  url: https://skiutah.com/members/woodward-park-city-action-sports
+  title: 'Woodward Park City action sports: Indoor Action Sports Hub (Ski Utah)'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-boreal
+  url: https://en.wikipedia.org/wiki/Boreal_Mountain_Resort
+  title: Boreal Mountain Resort (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-tahoecom-woodward-tahoe
+  url: https://tahoe.com/truckee/listings/woodward-tahoe
+  title: Woodward Tahoe (Tahoe.com listing)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-tahoequarterly-aerial-advancements
+  url: https://tahoequarterly.com/winter-2016-2017/aerial-advancements
+  title: Aerial Advancements (Tahoe Quarterly)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-united-states-ski-team
+  url: https://en.wikipedia.org/wiki/United_States_Ski_Team
+  title: United States Ski Team (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-wp-utah-olympic-park
+  url: https://en.wikipedia.org/wiki/Utah_Olympic_Park
+  title: Utah Olympic Park (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-wp-aerials-water-ramps
+  url: https://en.wikipedia.org/wiki/Aerials_water_ramps
+  title: Aerials water ramps (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-olympics-utah-olympic-park
+  url: https://olympics.com/en/news/utah-olympic-park
+  title: Utah Olympic Park (olympics.com)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-visitparkcity-water-ramp-lessons
+  url: https://www.visitparkcity.com/blog/stories/post/summer-water-ramp-lessons-at-the-utah-olympic-park/
+  title: Summer water ramp lessons at the Utah Olympic Park (Visit Park City)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-lake-placid-jumping-complex
+  url: https://en.wikipedia.org/wiki/Lake_Placid_Olympic_Ski_Jumping_Complex
+  title: Lake Placid Olympic Ski Jumping Complex (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-wp-bristol-mountain
+  url: https://en.wikipedia.org/wiki/Bristol_Mountain_Ski_Resort
+  title: Bristol Mountain Ski Resort (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-iloveny-bristol-water-ramp
+  url: https://www.iloveny.com/thebeat/post/bristol-mountain-welcomes-killington-mountain-school-athletes-to-its-unique-water-ramp/
+  title: Bristol Mountain Welcomes Killington Mountain School Athletes to Its Unique Water Ramp (I Love NY)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-sswsc-water-ramps
+  url: https://sswsc.org/summer-programs/water-ramps
+  title: Water ramps (Steamboat Springs Winter Sports Club)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-sswsc-ramp-campaign
+  url: https://www.sswsc.org/get-involved/special-projects/steamboat-water-ramp-and-trampoline-training-facility-capital-campaign/
+  title: 'Water Ramps: Steamboat water ramp and trampoline training facility capital campaign (SSWSC)'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-steamboat-springs
+  url: https://en.wikipedia.org/wiki/Steamboat_Springs,_Colorado
+  title: Steamboat Springs, Colorado (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-sswsc-facilities
+  url: https://www.sswsc.org/parent-athlete-resources/need-to-know/facilities/
+  title: 'Howelsen Hill: facilities (Steamboat Springs Winter Sports Club)'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-timberline-ftc
+  url: https://timberlinelodge.com/mountain/freestyle-training-center/
+  title: Freestyle Training Center (Timberline Lodge)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-ussa-mammoth-airbag
+  url: https://my.ussa.org/news/us-snowboarding-utilizes-mammoths-airbag
+  title: U.S. Snowboarding Utilizes Mammoth's Airbag (U.S. Ski & Snowboard)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-freeskier-mammoth-airbags
+  url: https://freeskier.com/stories/mammoth-mountain-air-bags
+  title: Committed to Big Air(Bags) (Freeskier)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-bigbear-airbag-camp
+  url: https://www.bigbearmountainresort.com/ski-and-snowboard/airbag-training-camp
+  title: Airbag Training Camp (Big Bear Mountain Resort)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-liberty-university
+  url: https://en.wikipedia.org/wiki/Liberty_University
+  title: Liberty University (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-liberty-snowflex-airbag
+  url: https://liberty.edu/news/2014/06/10/new-airbag-unveiled-at-liberty-mountain-snowflex-centre/
+  title: New airbag unveiled at Liberty Mountain Snowflex Centre (Liberty University)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-cbs-buck-hill-synthetic
+  url: https://www.cbsnews.com/minnesota/news/buck-hill-synthetic-slopes
+  title: Buck Hill Introduces Year-Round Synthetic Slopes (CBS Minnesota)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-powder-ridge
+  url: https://en.wikipedia.org/wiki/Powder_Ridge_Ski_Area
+  title: Powder Ridge Ski Area (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-wp-big-snow
+  url: https://en.wikipedia.org/wiki/Big_Snow_American_Dream
+  title: Big Snow American Dream (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-wyeast-campus
+  url: https://wyeastacademy.com/campus
+  title: Campus (Wy'East Mountain Academy)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wweek-wyeast-dry-slope
+  url: https://www.wweek.com/sports/2025/06/21/wyeast-mountain-academy-reveals-record-breaking-dry-slope-training-facility/
+  title: Wy'East Mountain Academy Reveals Record Breaking Dry Slope Training Facility (Willamette Week)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-homes-wyeast
+  url: https://homes.com/school/sandy-or/wyeast-mountain-academy-school/2wljb614qe530/
+  title: Wy'East Mountain Academy, Sandy, OR (Homes.com school listing)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-sandy-oregon
+  url: https://en.wikipedia.org/wiki/Sandy,_Oregon
+  title: Sandy, Oregon (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-highcascade-winter-training
+  url: https://highcascade.com/prog-team-winter
+  title: Winter on snow training (High Cascade Snowboard Camp)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-snowboardmag-vermont-academy-airbag
+  url: https://snowboardmag.com/stories/vermont-academy-adding-airbag-jump
+  title: Vermont Academy adding airbag jump (Snowboard Magazine)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-vermont-academy-air-camp
+  url: https://www.vermontacademy.org/vermont-summer-vams-air-and-progression-camp
+  title: 'Vermont Summer: VAMS Air and Progression Camp (Vermont Academy)'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-vermont-academy
+  url: https://en.wikipedia.org/wiki/Vermont_Academy
+  title: Vermont Academy (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-mountaintimes-kms-soft-place
+  url: https://mountaintimes.info/2017/10/11/killington-mountain-school-news-a-soft-place-to-land
+  title: 'Killington Mountain School news: a soft place to land (Mountain Times, October 11, 2017)'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-killington-vermont
+  url: https://en.wikipedia.org/wiki/Killington,_Vermont
+  title: Killington, Vermont (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-holderness-air-bag
+  url: https://www.holderness.org/story/~board/news/post/no-snow-no-problem-air-bag-lets-holderness-skiers-flip-spin-and-grab-all-summer-long
+  title: 'No snow, no problem: air bag lets Holderness skiers flip, spin and grab all summer long (Holderness School)'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-holderness-school
+  url: https://en.wikipedia.org/wiki/Holderness_School
+  title: Holderness School (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-wvbbts-wva-snowboard
+  url: https://www.wvbbts.org/builder/link/program/21407
+  title: WVA Snowboard (Waterville Valley BBTS)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-waterville-valley-nh
+  url: https://en.wikipedia.org/wiki/Waterville_Valley,_New_Hampshire
+  title: Waterville Valley, New Hampshire (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-sevendays-bounce-of-prevention
+  url: https://www.sevendaysvt.com/arts-culture/bounce-of-prevention-2145099/
+  title: Bounce of Prevention (Seven Days)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-stratton-mountain-school
+  url: https://en.wikipedia.org/wiki/Stratton_Mountain_School
+  title: Stratton Mountain School (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-wp-williston-vermont
+  url: https://en.wikipedia.org/wiki/Williston,_Vermont
+  title: Williston, Vermont (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-vtsports-elevate
+  url: https://vtsports.com/the-new-ninja-warrior-gym-in-town
+  title: The New Ninja Warrior Gym in Town (Vermont Sports)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-stowe-vermont
+  url: https://en.wikipedia.org/wiki/Stowe,_Vermont
+  title: Stowe, Vermont (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-wp-gould-academy
+  url: https://en.wikipedia.org/wiki/Gould_Academy
+  title: Gould Academy (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-wp-sunday-river
+  url: https://en.wikipedia.org/wiki/Sunday_River_(ski_resort)
+  title: Sunday River (ski resort) (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-skiutah-preseason-training
+  url: https://www.skiutah.com/blog/authors/andrew-muse/preseason-season-training-at/@@index.html
+  title: Preseason training blog post (Ski Utah)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-south-salt-lake
+  url: https://en.wikipedia.org/wiki/South_Salt_Lake,_Utah
+  title: South Salt Lake, Utah (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-coloradosun-snobahn-thornton
+  url: https://coloradosun.com/2024/03/15/indoor-skiing-snobahn-thornton/
+  title: Indoor skiing at SNÖBAHN Thornton (The Colorado Sun, March 15, 2024)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-thornton-colorado
+  url: https://en.wikipedia.org/wiki/Thornton,_Colorado
+  title: Thornton, Colorado (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-wp-centennial-colorado
+  url: https://en.wikipedia.org/wiki/Centennial,_Colorado
+  title: Centennial, Colorado (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-5280-shredder
+  url: https://5280.com/outdoors-introducing-shredder-kids-play-ski-gym
+  title: Introducing Shredder, a kids play ski gym (5280)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-boulder-colorado
+  url: https://en.wikipedia.org/wiki/Boulder,_Colorado
+  title: Boulder, Colorado (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-mbsef-off-season-training
+  url: https://mbsef.org/freeride-programs/
+  title: Off Season Training (MBSEF)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-bend-oregon
+  url: https://en.wikipedia.org/wiki/Bend,_Oregon
+  title: Bend, Oregon (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-os-active-northstar-trampoline
+  url: https://www.active.com/truckee-ca/winter-sports/skiing-camps/trampoline-training-2026
+  title: Trampoline Training 2026, Truckee, CA (active.com listing)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-os-wp-truckee-california
+  url: https://en.wikipedia.org/wiki/Truckee,_California
+  title: Truckee, California (Wikipedia)
+  accessed_date: 2026-11-28
+venues:
+- id: woodward-copper-co
+  name: Woodward Copper (the Barn)
+  resort_id: woodward-copper
+  kind:
+  - trampoline
+  - foam_pit
+  state: CO
+  town: Copper Mountain
+  location: null
+  programs:
+    value: A 20,000 sq ft indoor ski and snowboard training facility opened by Woodward in February 2009 for terrain park and halfpipe training.
+    source_id: freestyle-os-wp-copper-mountain
+    as_of: 2026-11-28
+    confidence: reported
+  note:
+    value: A 2016 Freeskier story counts five Olympic trampolines, two foam pits beside them and one large super tramp in the Barn.
+    source_id: freestyle-os-freeskier-woodward-barn
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  serves_resorts:
+  - copper-mountain
+- id: woodward-park-city-ut
+  name: Woodward Park City
+  resort_id: woodward-park-city
+  kind:
+  - trampoline
+  - foam_pit
+  - airbag
+  - indoor_ramps
+  - skatepark
+  state: UT
+  town: Park City
+  location: null
+  programs:
+    value: Indoor Action Sports Hub with trampolines, foam pits, airbags, a mini ramp, spring floors, a pump track and a concrete skatepark, with daily group lessons.
+    source_id: freestyle-os-skiutah-woodward-park-city
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: woodward-tahoe-ca
+  name: Woodward Tahoe (the Bunker)
+  resort_id: woodward-tahoe
+  kind:
+  - trampoline
+  - foam_pit
+  - skatepark
+  - indoor_ramps
+  state: CA
+  town: Soda Springs
+  location: null
+  programs:
+    value: A 33,000 square foot action sports hub at Boreal Mountain, open year round.
+    source_id: freestyle-os-wp-boreal
+    as_of: 2026-11-28
+    confidence: reported
+  note:
+  - value: The Bunker is an indoor facility that houses skate parks, foam pits and trampolines.
+    source_id: freestyle-os-tahoecom-woodward-tahoe
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: Campers use the facility beside Boreal to hone snowboard and freeski skills alongside skateboard, BMX and scooter.
+    source_id: freestyle-os-tahoequarterly-aerial-advancements
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  serves_resorts:
+  - boreal-mountain-resort
+- id: usss-center-of-excellence-ut
+  name: U.S. Ski & Snowboard Center of Excellence
+  resort_id: usss-center-of-excellence
+  kind:
+  - trampoline
+  - indoor_ramps
+  - gymnastics
+  state: UT
+  town: Park City
+  location: null
+  programs:
+    value: National team training center that opened in 2009 with a gymnasium, ski and snowboard ramps, trampolines and strength training areas.
+    source_id: freestyle-os-wp-united-states-ski-team
+    as_of: 2026-11-28
+    confidence: reported
+- id: utah-olympic-park-water-ramps-ut
+  name: Utah Olympic Park water ramps and airbag
+  resort_id: utah-olympic-park
+  kind:
+  - water_ramp
+  - airbag
+  state: UT
+  town: Park City
+  location: null
+  programs:
+    value: Water ramp built in 1993 that hosts national teams for aerials and moguls, plus snowboard and freeski athletes.
+    source_id: freestyle-os-wp-aerials-water-ramps
+    as_of: 2026-11-28
+    confidence: reported
+  note:
+  - value: The park's venues include a freeski and snowboard airbag and a freestyle ski jump pool.
+    source_id: freestyle-os-olympics-utah-olympic-park
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened. A Steamboat Springs Winter Sports Club page says the Park City ramps close for late summer 2026 and possibly 2027; status to confirm with the park.
+  - value: The park's facilities include a summer aerial training splash pool.
+    source_id: freestyle-os-wp-utah-olympic-park
+    as_of: 2026-11-28
+    confidence: reported
+  - value: Visit Park City describes summer water ramp lessons for the public at the park.
+    source_id: freestyle-os-visitparkcity-water-ramp-lessons
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: lake-placid-freestyle-aerial-training-center-ny
+  name: Lake Placid Freestyle Aerial Training Center
+  resort_id: lake-placid-olympic-jumping-complex
+  kind:
+  - water_ramp
+  state: NY
+  town: Lake Placid
+  location: null
+  programs:
+    value: Aerialists train in the summer months by jumping into a 750,000 gallon pool beside the Olympic jump towers.
+    source_id: freestyle-os-wp-lake-placid-jumping-complex
+    as_of: 2026-11-28
+    confidence: reported
+- id: bristol-mountain-water-ramp-ny
+  name: Bristol Mountain water ramp
+  resort_id: bristol-mountain-ski-resort
+  kind:
+  - water_ramp
+  state: NY
+  town: South Bristol
+  location: null
+  programs:
+    value: Water ramp facility used for off season aerial training, one of the few such facilities in the United States.
+    source_id: freestyle-os-wp-bristol-mountain
+    as_of: 2026-11-28
+    confidence: reported
+  note:
+    value: I Love NY describes it as one of only three such facilities in the nation, with Lake Placid and Park City, and reports visiting ski academy athletes.
+    source_id: freestyle-os-iloveny-bristol-water-ramp
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: bald-eagle-lake-water-ramps-co
+  name: Bald Eagle Lake water ramps
+  resort_id: null
+  kind:
+  - water_ramp
+  - trampoline
+  state: CO
+  town: Steamboat Springs
+  location:
+    lat: 40.47277778
+    lon: -106.81638889
+    precision: town
+    source_id: freestyle-os-wp-steamboat-springs
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the town center from Wikipedia. A venue point for the lake still needs a source.
+  programs:
+    value: Water ramp and trampoline complex of the Steamboat Springs Winter Sports Club, described by the club as the only one in Colorado.
+    source_id: freestyle-os-sswsc-ramp-campaign
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened. The club's campaign page says the Bald Eagle Lake site closes after summer 2026 and a replacement facility is planned; check before display.
+  website:
+    value: https://sswsc.org/summer-programs/water-ramps
+    source_id: freestyle-os-sswsc-water-ramps
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: howelsen-hill-airbag-co
+  name: Howelsen Hill airbag area
+  resort_id: howelsen-hill
+  kind:
+  - airbag
+  state: CO
+  town: Steamboat Springs
+  location: null
+  programs:
+    value: The club's facilities page describes space at Howelsen Hill for an airbag for freeski and snowboard athletes.
+    source_id: freestyle-os-sswsc-facilities
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: timberline-freestyle-training-center-or
+  name: Timberline Freestyle Training Center
+  resort_id: timberline-palmer-summer
+  kind:
+  - airbag
+  state: OR
+  town: Government Camp
+  location: null
+  programs:
+    value: Summer training center with jumps, rails, jibs and a 30 by 60 foot airbag, with lift and tow access for individuals, teams, coaches and camps on a separate ticket.
+    source_id: freestyle-os-timberline-ftc
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  serves_resorts:
+  - timberline-lodge
+  website:
+    value: https://timberlinelodge.com/mountain/freestyle-training-center/
+    source_id: freestyle-os-timberline-ftc
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: mammoth-mountain-airbag-ca
+  name: Mammoth Mountain airbag
+  resort_id: mammoth-mountain
+  kind:
+  - airbag
+  state: CA
+  town: Mammoth Lakes
+  location: null
+  programs:
+    value: U.S. Ski & Snowboard reports its snowboard team training on Mammoth's airbag; Mammoth is an official training site of the national teams.
+    source_id: freestyle-os-ussa-mammoth-airbag
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  note:
+    value: Freeskier describes training airbags set up temporarily on Mammoth Mountain.
+    source_id: freestyle-os-freeskier-mammoth-airbags
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: bear-mountain-airbag-camp-ca
+  name: Bear Mountain Airbag Training Camp
+  resort_id: bear-mountain
+  kind:
+  - airbag
+  state: CA
+  town: Big Bear Lake
+  location: null
+  programs:
+    value: Airbag Training Camp listed among the resort's ski and snowboard programs.
+    source_id: freestyle-os-bigbear-airbag-camp
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.bigbearmountainresort.com/ski-and-snowboard/airbag-training-camp
+    source_id: freestyle-os-bigbear-airbag-camp
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: liberty-mountain-snowflex-centre-va
+  name: Liberty Mountain Snowflex Centre
+  resort_id: snowflex
+  kind:
+  - dry_slope
+  - airbag
+  state: VA
+  town: Lynchburg
+  location: null
+  programs:
+    value: Synthetic ski slope on Liberty Mountain at Liberty University, completed in August 2009.
+    source_id: freestyle-os-wp-liberty-university
+    as_of: 2026-11-28
+    confidence: reported
+  note:
+    value: Liberty University announced a new airbag at the centre in June 2014.
+    source_id: freestyle-os-liberty-snowflex-airbag
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: buck-hill-synthetic-slope-mn
+  name: Buck Hill synthetic slope
+  resort_id: buck-hill
+  kind:
+  - dry_slope
+  state: MN
+  town: Burnsville
+  location: null
+  programs:
+    value: Year round synthetic ski and snowboard slope surfaced with Neveplast, anchored to the hill for summer use.
+    source_id: freestyle-os-cbs-buck-hill-synthetic
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: powder-ridge-synthetic-slope-ct
+  name: Powder Ridge synthetic slope
+  resort_id: powder-ridge-ski-area
+  kind:
+  - dry_slope
+  state: CT
+  town: Middlefield
+  location: null
+  programs:
+    value: Summer activities at Powder Ridge include synthetic skiing and snowboarding.
+    source_id: freestyle-os-wp-powder-ridge
+    as_of: 2026-11-28
+    confidence: reported
+- id: big-snow-american-dream-nj
+  name: Big SNOW American Dream
+  resort_id: big-snow-american-dream
+  kind:
+  - indoor_snow
+  state: NJ
+  town: East Rutherford
+  location: null
+  programs:
+    value: Indoor ski and snowboard park on 4 acres of real snow, open year round, with three trails, lessons and a terrain park.
+    source_id: freestyle-os-wp-big-snow
+    as_of: 2026-11-28
+    confidence: reported
+- id: wyeast-windells-campus-or
+  name: Wy'East Mountain Academy and Windells campus
+  resort_id: null
+  kind:
+  - dry_slope
+  - airbag
+  - skatepark
+  - trampoline
+  state: OR
+  town: Sandy
+  location:
+    lat: 45.3975
+    lon: -122.26638889
+    precision: town
+    source_id: freestyle-os-wp-sandy-oregon
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the Sandy town center from Wikipedia; the campus needs a venue point from its own page.
+  programs:
+    value: A 28 acre campus shared by the academy and four camps, with 89,000 square feet of indoor and outdoor skateparks and a trampoline center.
+    source_id: freestyle-os-wyeast-campus
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  note:
+  - value: A dry slope with a landing airbag for skiing and snowboarding opened in June 2025, reported as the largest dry slope airbag system in the United States.
+    source_id: freestyle-os-wweek-wyeast-dry-slope
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: A school listing places the academy in Sandy, Oregon.
+    source_id: freestyle-os-homes-wyeast
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: High Cascade's team trains in winter at Mt. Hood Meadows, with some Timberline and Ski Bowl terrain.
+    source_id: freestyle-os-highcascade-winter-training
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  serves_resorts:
+  - timberline-lodge
+  - timberline-palmer-summer
+  - mt-hood-meadows
+  - mt-hood-skibowl
+  website:
+    value: https://wyeastacademy.com/campus
+    source_id: freestyle-os-wyeast-campus
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: vermont-academy-airbag-vt
+  name: Vermont Academy airbag
+  resort_id: null
+  kind:
+  - airbag
+  state: VT
+  town: Saxtons River
+  location:
+    lat: 43.1417444
+    lon: -72.5087004
+    precision: venue
+    source_id: freestyle-os-wp-vermont-academy
+    as_of: 2026-11-28
+    confidence: reported
+    note: Campus point from Wikipedia.
+  programs:
+    value: Airbag training facility on the Saxtons River campus, announced as the first of its kind in the Northeast.
+    source_id: freestyle-os-snowboardmag-vermont-academy-airbag
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  note:
+    value: The school lists a summer Air and Progression Camp with residential campers ages 12 to 17, who bring ski or snowboard gear for the airbag.
+    source_id: freestyle-os-vermont-academy-air-camp
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  serves_resorts:
+  - mount-snow
+- id: killington-mountain-school-airbag-vt
+  name: Killington Mountain School airbag and trampolines
+  resort_id: null
+  kind:
+  - airbag
+  - trampoline
+  state: VT
+  town: Killington
+  location:
+    lat: 43.64805556
+    lon: -72.79333333
+    precision: town
+    source_id: freestyle-os-wp-killington-vermont
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the town center from Wikipedia. Town taken from the school's name.
+  programs:
+    value: The school describes a progression from its campus trampoline facility to a four season airbag venue and then to snow.
+    source_id: freestyle-os-mountaintimes-kms-soft-place
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  serves_resorts:
+  - killington
+- id: holderness-school-air-bag-nh
+  name: Holderness School air bag
+  resort_id: null
+  kind:
+  - airbag
+  state: NH
+  town: Holderness
+  location:
+    lat: 43.75888889
+    lon: -71.67444444
+    precision: town
+    source_id: freestyle-os-wp-holderness-school
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the school campus from Wikipedia; the exact spot of the air bag needs the school page.
+  programs:
+    value: The school reports an air bag that lets its skiers practice flips, spins and grabs all summer.
+    source_id: freestyle-os-holderness-air-bag
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: waterville-valley-academy-phils-hill-nh
+  name: Waterville Valley Academy airbag site (Phil's Hill)
+  resort_id: null
+  kind:
+  - airbag
+  state: NH
+  town: Waterville Valley
+  location:
+    lat: 43.94666667
+    lon: -71.47861111
+    precision: town
+    source_id: freestyle-os-wp-waterville-valley-nh
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the town center from Wikipedia.
+  programs:
+    value: Campus airbag site named Phil's Hill, used by the academy's snowboard program to practice tricks.
+    source_id: freestyle-os-wvbbts-wva-snowboard
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  serves_resorts:
+  - waterville-valley
+- id: stratton-mountain-school-trampoline-gym-vt
+  name: Stratton Mountain School trampoline gym
+  resort_id: null
+  kind:
+  - trampoline
+  state: VT
+  town: Stratton
+  location:
+    lat: 43.10527778
+    lon: -72.88777778
+    precision: venue
+    source_id: freestyle-os-wp-stratton-mountain-school
+    as_of: 2026-11-28
+    confidence: reported
+    note: School campus point from Wikipedia.
+  programs:
+    value: A Seven Days story on trampoline training for snowboarders names the school's trampoline gym.
+    source_id: freestyle-os-sevendays-bounce-of-prevention
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  serves_resorts:
+  - stratton
+- id: green-mountain-freestyle-center-vt
+  name: Green Mountain Freestyle Center
+  resort_id: null
+  kind:
+  - trampoline
+  - gymnastics
+  state: VT
+  town: Williston
+  location:
+    lat: 44.41194444
+    lon: -73.1075
+    precision: town
+    source_id: freestyle-os-wp-williston-vermont
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the town center from Wikipedia.
+  programs:
+    value: Indoor facility inside Green Mountain Gymnastics where snowboarders, skiers and skateboarders practice jumps and aerial tricks.
+    source_id: freestyle-os-sevendays-bounce-of-prevention
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened. The story dates from about 2011; current operation needs a check before display.
+- id: elevate-movement-collective-vt
+  name: Elevate Movement Collective
+  resort_id: null
+  kind:
+  - gymnastics
+  - trampoline
+  state: VT
+  town: Stowe
+  location:
+    lat: 44.50055556
+    lon: -72.71833333
+    precision: town
+    source_id: freestyle-os-wp-stowe-vermont
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the town center from Wikipedia.
+  programs:
+    value: Gym with foam floors, ninja obstacles and climbing walls, founded by freeski and snowboard academy coaches, with an outdoor trampoline training site planned.
+    source_id: freestyle-os-vtsports-elevate
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: gould-academy-farnsworth-field-house-me
+  name: Gould Academy Farnsworth Field House
+  resort_id: null
+  kind:
+  - trampoline
+  - skatepark
+  state: ME
+  town: Bethel
+  location:
+    lat: 44.40684
+    lon: -70.79254
+    precision: venue
+    source_id: freestyle-os-wp-gould-academy
+    as_of: 2026-11-28
+    confidence: reported
+    note: School campus point from Wikipedia.
+  programs:
+    value: Field house with a trampoline room and an indoor skate park, at a school whose winter athletes spend mornings at Sunday River.
+    source_id: freestyle-os-wp-gould-academy
+    as_of: 2026-11-28
+    confidence: reported
+  note:
+    value: Sunday River is home to the Gould Academy Competition Program, which covers freestyle skiing and snowboarding.
+    source_id: freestyle-os-wp-sunday-river
+    as_of: 2026-11-28
+    confidence: reported
+  serves_resorts:
+  - sunday-river
+- id: snogression-ut
+  name: Snogression
+  resort_id: null
+  kind:
+  - trampoline
+  - foam_pit
+  - dry_slope
+  state: UT
+  town: South Salt Lake
+  location:
+    lat: 40.70777778
+    lon: -111.88916667
+    precision: town
+    source_id: freestyle-os-wp-south-salt-lake
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the town center from Wikipedia.
+  programs:
+    value: Training facility for air awareness with super tramps, fly beds, foam pits and a synthetic snow ramp.
+    source_id: freestyle-os-skiutah-preseason-training
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened. The Ski Utah post is about nine years old; current operation needs a check before display.
+- id: snobahn-thornton-co
+  name: SNÖBAHN Thornton
+  resort_id: null
+  kind:
+  - dry_slope
+  - trampoline
+  - airbag
+  - skatepark
+  state: CO
+  town: Thornton
+  location:
+    lat: 39.91722222
+    lon: -104.96111111
+    precision: town
+    source_id: freestyle-os-wp-thornton-colorado
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the town center from Wikipedia.
+  programs:
+    value: Indoor center with five revolving slopes, a trampoline freestyle area, a big air jump with a giant airbag landing, and a skate, scooter and BMX park.
+    source_id: freestyle-os-coloradosun-snobahn-thornton
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: snobahn-centennial-co
+  name: SNÖBAHN Centennial
+  resort_id: null
+  kind:
+  - dry_slope
+  state: CO
+  town: Centennial
+  location:
+    lat: 39.60555556
+    lon: -104.76
+    precision: town
+    source_id: freestyle-os-wp-centennial-colorado
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the town center from Wikipedia.
+  programs:
+    value: Indoor ski and snowboard center with revolving carpet slopes whose pitch and speed adjust to mimic a mountainside.
+    source_id: freestyle-os-coloradosun-snobahn-thornton
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: shredder-boulder-co
+  name: Shredder Ski & Snowboard
+  resort_id: null
+  kind:
+  - trampoline
+  state: CO
+  town: Boulder
+  location:
+    lat: 39.99333333
+    lon: -105.245
+    precision: town
+    source_id: freestyle-os-wp-boulder-colorado
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the town center from Wikipedia.
+  programs:
+    value: Play based indoor gym for kids that specializes in ski training; children practice on trampolines with foam snowboards.
+    source_id: freestyle-os-5280-shredder
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: mbsef-training-facility-bend-or
+  name: MBSEF training facility
+  resort_id: null
+  kind:
+  - trampoline
+  state: OR
+  town: Bend
+  location:
+    lat: 44.05805556
+    lon: -121.31527778
+    precision: town
+    source_id: freestyle-os-wp-bend-oregon
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the town center from Wikipedia.
+  programs:
+    value: Bend base of the foundation's freeride programs, with trampoline sessions for air awareness and van transport to Mt. Bachelor.
+    source_id: freestyle-os-mbsef-off-season-training
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  serves_resorts:
+  - mt-bachelor
+  website:
+    value: https://mbsef.org/freeride-programs/
+    source_id: freestyle-os-mbsef-off-season-training
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: mt-bachelor-airbag-camps-or
+  name: Mt. Bachelor spring airbag camps
+  resort_id: mt-bachelor
+  kind:
+  - airbag
+  state: OR
+  town: Bend
+  location: null
+  programs:
+    value: MBSEF runs spring airbag camps at Mt. Bachelor on the last two weekends of April; full time athletes attend as part of membership.
+    source_id: freestyle-os-mbsef-off-season-training
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: northstar-team-foundation-trampoline-ca
+  name: Northstar Team Foundation trampoline training
+  resort_id: null
+  kind:
+  - trampoline
+  state: CA
+  town: Truckee
+  location:
+    lat: 39.35694444
+    lon: -120.185
+    precision: town
+    source_id: freestyle-os-wp-truckee-california
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the town center from Wikipedia. Town from the listing URL.
+  programs:
+    value: Seasonal trampoline training on a private trampoline, with midweek and weekend sessions from mid July through mid October.
+    source_id: freestyle-os-active-northstar-trampoline
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  serves_resorts:
+  - northstar

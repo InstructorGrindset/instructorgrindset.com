@@ -1,0 +1,1791 @@
+# Freeski and snowboard freestyle clubs, teams and academies, national lane. Contract: docs/map/FREESTYLE.md.
+# Organizations only. resort_ids are home hills a source names; a club without one carries a Wikipedia point instead.
+# confidence: reported = read on an opened page (Wikipedia); estimated = seen only in a search result.
+# disciplines use the ids of config/definitions.yaml freestyle.club_disciplines; the broad labels freeski, snowboard
+#   and freestyle stand in when the source names the program without its events.
+# note holds the sourced statements behind disciplines, the lead statement first: one cited block, or a list of blocks
+#   when the facts come from separate sources. USASA regional series are kind club.
+batch: freestyle-clubs-national
+researched_date: 2026-11-28
+sources:
+- id: freestyle-cl-wp-stratton-mountain-school
+  url: https://en.wikipedia.org/wiki/Stratton_Mountain_School
+  title: Stratton Mountain School (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-stratton-freeskiing-team
+  url: https://www.stratton.com/plan-your-trip/snowboarding-ski-lessons/seasonal-programs-camps/freeskiing-a-team
+  title: Freeskiing A Team (Stratton Mountain Resort)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-mountaintimes-kms-honors
+  url: https://mountaintimes.info/2016/03/30/kms-freestyle-program-and-coach-receive-top-ussa-honors
+  title: KMS freestyle program and coach receive top USSA honors (Mountain Times, March 30, 2016)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-oms-freeski
+  url: https://okemomountainschool.org/freeski-program
+  title: Freeski program (Okemo Mountain School)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-oms-snowboard
+  url: https://okemomountainschool.org/snowboard-program
+  title: Snowboard program (Okemo Mountain School)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-vermont-academy-mount-snow
+  url: https://vermontacademy.org/athletics/vermont-academy-mount-snow
+  title: Vermont Academy at Mount Snow (Vermont Academy)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-vermont-academy
+  url: https://en.wikipedia.org/wiki/Vermont_Academy
+  title: Vermont Academy (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-vermont-academy-mtsnow-campus
+  url: https://www.vermontacademy.org/mtsnow
+  title: Mount Snow campus (Vermont Academy)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-sugarbush-freeski-team
+  url: https://www.sugarbush.com/plan-your-trip/lessons-and-camps/freeski-team
+  title: Sugarbush Freeski Team (ages 8-18)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-sugarbush-mt-ellen-snowboard-team
+  url: https://sugarbush.com/plan-your-trip/lessons-and-camps/mt-ellen-snowboard-team
+  title: Mt Ellen Snowboard Team (Sugarbush)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-mad-river-glen-freeski-team
+  url: https://www.madriverglen.com/freeski-team/
+  title: Freeski Team (Mad River Glen)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-bromley-boc-freeski
+  url: https://bromley.com/seasonal-programs/boc-freeski
+  title: BOC Freeski (Bromley Mountain seasonal programs)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-uvm-snowboard-team
+  url: https://uvm.edu/~uvmst/about.html
+  title: About the team (University of Vermont snowboard team)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-university-of-vermont
+  url: https://en.wikipedia.org/wiki/University_of_Vermont
+  title: University of Vermont (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-wp-waterville-valley-resort
+  url: https://en.wikipedia.org/wiki/Waterville_Valley_Resort
+  title: Waterville Valley Resort (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-wp-waterville-valley-bbts
+  url: https://en.wikipedia.org/wiki/Waterville_Valley_BBTS
+  title: Waterville Valley BBTS (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-wvbbts-freestyle
+  url: https://www.wvbbts.org/builder/link/program/20602
+  title: WVABBTS Freestyle (Waterville Valley BBTS)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wvbbts-wva-freeski
+  url: https://www.wvbbts.org/program/wva-freeski/20626
+  title: WVA Freeski (Waterville Valley BBTS)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wvbbts-wva-snowboard
+  url: https://www.wvbbts.org/builder/link/program/21407
+  title: WVA Snowboard (Waterville Valley BBTS)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-holderness-snowboarding-freeskiing
+  url: https://www.holderness.org/athletics/snow-sports/snowboarding-freeskiing
+  title: Snowboarding and freeskiing (Holderness School)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-holderness-school
+  url: https://en.wikipedia.org/wiki/Holderness_School
+  title: Holderness School (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-wp-carrabassett-valley-academy
+  url: https://en.wikipedia.org/wiki/Carrabassett_Valley_Academy
+  title: Carrabassett Valley Academy (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-cva-freestyle-freeski
+  url: https://gocva.com/athletics/freestyle-freeski
+  title: Freestyle freeski (Carrabassett Valley Academy)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-cva-freestyle-moguls
+  url: https://www.gocva.com/athletics/freestyle-moguls
+  title: Freestyle moguls (Carrabassett Valley Academy)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-sunday-river
+  url: https://en.wikipedia.org/wiki/Sunday_River_(ski_resort)
+  title: Sunday River (ski resort) (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-wp-gould-academy
+  url: https://en.wikipedia.org/wiki/Gould_Academy
+  title: Gould Academy (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-gould-freestyle-program
+  url: https://gouldacademy.org/athletics/freestyle-program
+  title: Freestyle program (Gould Academy)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-gould-snowboard-program
+  url: https://gouldacademy.org/athletics/snowboard-program
+  title: Snowboard program (Gould Academy)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-bristol-mountain
+  url: https://en.wikipedia.org/wiki/Bristol_Mountain_Ski_Resort
+  title: Bristol Mountain Ski Resort (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-holiday-valley-snowboard-team
+  url: https://www.holidayvalley.com/explore/blog/henry-vanderwater
+  title: Sliding Rails and Building Character (Holiday Valley blog)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-postgazette-pa-freestyle
+  url: https://www.pressreader.com/usa/pittsburgh-post-gazette/20170407/282303909990778
+  title: Defying Gravity (Pittsburgh Post-Gazette, April 7, 2017)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-pocahontastimes-forever-wild
+  url: https://pocahontastimes.com/?p=80656
+  title: Forever Wild Freestyle Team story (Pocahontas Times)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-uscsa
+  url: https://en.wikipedia.org/wiki/United_States_Collegiate_Ski_and_Snowboard_Association
+  title: United States Collegiate Ski and Snowboard Association (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-liberty-ski-snowboard-team
+  url: https://www.liberty.edu/news/?MID=254204
+  title: Ski & snowboard team gearing up for season on the slopes (Liberty University)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-liberty-university
+  url: https://en.wikipedia.org/wiki/Liberty_University
+  title: Liberty University (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-wp-hyland-hills
+  url: https://en.wikipedia.org/wiki/Hyland_Hills_Ski_Area
+  title: Hyland Hills Ski Area (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-threerivers-hyland-ski-clubs
+  url: https://www.threeriversparks.org/node/404
+  title: Ski Clubs at Hyland Hills Ski Area (Three Rivers Park District)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-buckhill-freestyle-team
+  url: https://buckhill.com/teams-races/buck-hill-freestyle-team/
+  title: Buck Hill Freestyle Team
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-welch-village-freestyle-dteam
+  url: https://www.welchvillage.com/freestyle-dteam.cfm
+  title: Freestyle D Team (Welch Village)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-mount-kato-freestyle-development-team
+  url: https://www.mountkato.com/?p=4233
+  title: Freestyle Development Team Handbook (Mount Kato)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-team-boyne
+  url: https://www.boynemountain.com/seasonal-programs/team-boyne
+  title: Team Boyne (Boyne Mountain)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-sscv-snowboard
+  url: https://skiclubvail.org/snowboard
+  title: Snowboard (Ski & Snowboard Club Vail)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-sscv-freeski-park-pipe
+  url: https://skiclubvail.org/freeski-park-pipe
+  title: Freeski Park + Pipe (Ski & Snowboard Club Vail)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-vail-ski-and-snowboard-academy
+  url: https://en.wikipedia.org/wiki/Vail_Ski_%26_Snowboard_Academy
+  title: Vail Ski & Snowboard Academy (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-aspentimes-avsc-freestyle
+  url: https://www.aspentimes.com/news/freestylers-bump-to-top-finishes/
+  title: Freestylers bump to top finishes (The Aspen Times)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-aspen-colorado
+  url: https://en.wikipedia.org/wiki/Aspen,_Colorado
+  title: Aspen, Colorado (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-wpcc-freestyle
+  url: https://winterparkresort.com/things-to-do/competition-center/winter-programs/freestyle
+  title: Winter Park Freestyle Team (Winter Park Competition Center)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wpcc-freeski
+  url: https://www.winterparkresort.com/things-to-do/competition-center/winter-programs/freeski
+  title: Freeski Park and Pipe Team (Winter Park Competition Center)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wpcc-snowboard
+  url: https://winterparkresort.com/things-to-do/competition-center/winter-programs/snowboard
+  title: Winter Park Snowboard Team (Winter Park Competition Center)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-sswsc
+  url: https://en.wikipedia.org/wiki/Steamboat_Springs_Winter_Sports_Club
+  title: Steamboat Springs Winter Sports Club (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-usasa-rocky-mountain-series
+  url: https://usasarockymountainseries.teamapp.com/articles/9193494
+  title: 2026 Season USASA Rulebook (USASA Rocky Mountain Series)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-cu-freeskiing
+  url: https://www.colorado.edu/sportclubs/co-ed-sports/freeskiing/freeskiing-join-our-team
+  title: 'Freeskiing: Join Our Team (University of Colorado Boulder sport clubs)'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-university-of-colorado-boulder
+  url: https://en.wikipedia.org/wiki/University_of_Colorado_Boulder
+  title: University of Colorado Boulder (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-wp-western-colorado-university
+  url: https://en.wikipedia.org/wiki/Western_Colorado_University
+  title: Western Colorado University (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-wp-park-city-mountain-resort
+  url: https://en.wikipedia.org/wiki/Park_City_Mountain_Resort
+  title: Park City Mountain Resort (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-usss-snowbird-open
+  url: https://usskiandsnowboard.org/news/second-annual-snowbird-open-wraps
+  title: Second Annual Snowbird Open Wraps (U.S. Ski & Snowboard)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-kpcw-us-freestyle-team
+  url: https://www.kpcw.org/park-city/2025-10-17/local-athletes-named-to-u-s-freestyle-team
+  title: Local athletes named to U.S. Freestyle Team (KPCW)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wasatch-freestyle-full-time
+  url: https://wasatchfreestyle.com/?p=798
+  title: Full-Time Mogul Team (Wasatch Freestyle)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-westminster-university
+  url: https://en.wikipedia.org/wiki/Westminster_University_(Utah)
+  title: Westminster University (Utah) (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-eyeonsunvalley-svsef-usasa
+  url: https://eyeonsunvalley.com/Story_Reader/11376/SVSEF-Freeski-and-Snowboard-Athletes-Fight-Through-Adverse-Weather
+  title: SVSEF Freeski and Snowboard Athletes Fight Through Adverse Weather (Eye on Sun Valley)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-eyeonsunvalley-svsef-dollar
+  url: https://eyeonsunvalley.com/Story_Reader/10309/SVSEF-Kids-Catch-Air-on-Dollar-Mountain
+  title: SVSEF Kids Catch Air on Dollar Mountain (Eye on Sun Valley)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-jhsc-competition-team
+  url: https://jhskiclub.org/node/484
+  title: 'Competition Team: Snowboard & Freeski (Jackson Hole Ski & Snowboard Club)'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-jhsc-freeride-program
+  url: https://jhskiclub.org/node/467
+  title: Freeride Program (Jackson Hole Ski & Snowboard Club)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-snow-king-mountain
+  url: https://en.wikipedia.org/wiki/Snow_King_Mountain
+  title: Snow King Mountain (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-explorebigsky-bssef
+  url: https://www.explorebigsky.com/a-statement-year-for-bssef
+  title: A statement year for BSSEF (Explore Big Sky)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-skiwhitefish-freestyle-teams
+  url: https://skiwhitefish.com/?p=3423
+  title: Freestyle Teams (Whitefish Mountain Resort)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-um-freestyle-club
+  url: https://www.umt.edu/club-sports/co-ed-club-sports/freestyle-skiing-snowboarding/default.php
+  title: Freestyle Skiing and Snowboarding (University of Montana club sports)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-university-of-montana
+  url: https://en.wikipedia.org/wiki/University_of_Montana
+  title: University of Montana (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-mammoth-freeski-team
+  url: https://www.mammothmountain.com/discover-mammoth/camps-teams/ski-and-snowboard-teams/freeski-team
+  title: Freeski Team (Mammoth Mountain ski and snowboard teams)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-mammoth-snowboard-team
+  url: https://www.mammothmountain.com/discover-mammoth/camps-teams/ski-and-snowboard-teams/snowboard-team
+  title: Snowboard Team (Mammoth Mountain ski and snowboard teams)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-palisades-teams
+  url: https://www.palisadestahoe.com/events-and-activities/ski-and-snowboard-teams
+  title: Ski and snowboard teams (Palisades Tahoe)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-palisades-snowboard-team
+  url: https://www.palisadestahoe.com/events-and-activities/ski-and-snowboard-teams/palisade-tahoe-snowboard-team
+  title: Palisades Tahoe Snowboard Team
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-sba-freeski
+  url: https://www.sbacademy.org/freeski
+  title: Freeski (Sugar Bowl Academy)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-sba-snowboard
+  url: https://www.sbacademy.org/snowboard
+  title: Snowboard (Sugar Bowl Academy)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-sugar-bowl
+  url: https://en.wikipedia.org/wiki/Sugar_Bowl_Ski_Resort
+  title: Sugar Bowl Ski Resort (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-sierra-at-tahoe-competition-team
+  url: https://www.sierraattahoe.com/teams/competition-team
+  title: Competition Team (Sierra-at-Tahoe)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-usasa-north-tahoe-series
+  url: https://usasanorthtahoeseries.teamapp.com/articles/9369534-2026-usasa-north-tahoe-series-competition-schedule
+  title: 2026 USASA North Tahoe Series Competition Schedule
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-mbsef-freeski-snowboard
+  url: https://mbsef.org/freeski-snowboard/
+  title: Freeski & Snowboard Programs (MBSEF)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-mbsef-snowboard-program-info
+  url: https://mbsef.org/snowboarding/program-info
+  title: General Information 2026-2027 Season (MBSEF snowboarding)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-meadows-freeride-team
+  url: https://freeride.skihood.com/?p=42
+  title: Mt. Hood Meadows Freeride Team
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-activekids-meadows-freeski
+  url: https://www.activekids.com/mt-hood-or/winter-sports/skiing-camps/freeski-training-team-saturday-and-sunday-2025
+  title: Freeski Training Team, Saturday & Sunday (ActiveKids listing)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-highcascade-winter-training
+  url: https://highcascade.com/prog-team-winter
+  title: Winter on snow training (High Cascade Snowboard Camp)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wyeast-campus
+  url: https://wyeastacademy.com/campus
+  title: Campus (Wy'East Mountain Academy)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-homes-wyeast
+  url: https://homes.com/school/sandy-or/wyeast-mountain-academy-school/2wljb614qe530/
+  title: Wy'East Mountain Academy, Sandy, OR (Homes.com school listing)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-wp-sandy-oregon
+  url: https://en.wikipedia.org/wiki/Sandy,_Oregon
+  title: Sandy, Oregon (Wikipedia)
+  accessed_date: 2026-11-28
+- id: freestyle-cl-crystal-freeride-competition-team
+  url: https://www.crystalmountainresort.com/plan-your-trip/crystal-freeride/freeride-competition-team
+  title: Freeride Competition Team (Crystal Mountain)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-stevens-pass-alpine-club-freeride
+  url: https://www.stevenspass.com/plan-your-trip/more-options/stevens-pass-alpine-club---freeride.aspx
+  title: Stevens Pass Alpine Club - Freeride
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-alpental-freeride
+  url: https://www.summitatsnoqualmie.com/competition-programs/alpental-freeride
+  title: Alpental Freeride (The Summit at Snoqualmie competition programs)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-cl-adn-alyeska-freeride
+  url: https://adn.com/sports/skiing/2023/03/11/alyeska-ski-club-skiers-fly-high-at-junior-national-freeride-competition
+  title: Alyeska Ski Club skiers fly high at junior national freeride competition (Anchorage Daily News, March 11, 2023)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+clubs:
+- id: stratton-mountain-school
+  name: Stratton Mountain School
+  kind: academy
+  disciplines:
+  - freeski
+  - freestyle
+  - snowboard
+  resort_ids:
+  - stratton
+  state: VT
+  note:
+    value: Trains winter athletes with a focus on alpine skiing, including freeski and freestyle, snowboarding and Nordic skiing.
+    source_id: freestyle-cl-wp-stratton-mountain-school
+    as_of: 2026-11-28
+    confidence: reported
+- id: stratton-freeskiing-team
+  name: Stratton Freeskiing Team
+  kind: team
+  disciplines:
+  - freeski
+  resort_ids:
+  - stratton
+  state: VT
+  note:
+    value: Competitive freeskiing team run by the resort's seasonal programs, with an A team and a B team.
+    source_id: freestyle-cl-stratton-freeskiing-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  ages:
+    value: Ages 8 and up
+    source_id: freestyle-cl-stratton-freeskiing-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.stratton.com/plan-your-trip/snowboarding-ski-lessons/seasonal-programs-camps/freeskiing-a-team
+    source_id: freestyle-cl-stratton-freeskiing-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: killington-mountain-school
+  name: Killington Mountain School
+  kind: academy
+  disciplines:
+  - moguls
+  - freestyle
+  resort_ids:
+  - killington
+  state: VT
+  note:
+    value: Ski academy with a freestyle mogul program covered by the Mountain Times in 2015 and 2016.
+    source_id: freestyle-cl-mountaintimes-kms-honors
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened. Both stories are about ten years old; the current program lineup needs the school's own page.
+  sanctioning:
+    value: Named Freestyle Club Program of the Year by USSA in 2016
+    source_id: freestyle-cl-mountaintimes-kms-honors
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: okemo-mountain-school
+  name: Okemo Mountain School
+  kind: academy
+  disciplines:
+  - freeski
+  - snowboard
+  - slopestyle
+  - freeride
+  resort_ids:
+  - okemo
+  state: VT
+  town: Ludlow
+  note:
+  - value: Freeski program for freestyle and freeride skiing from entry level to elite; the terrain park is the slopestyle training area for the freeski and snowboard teams.
+    source_id: freestyle-cl-oms-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: The school runs a snowboard program beside its freeski and alpine programs.
+    source_id: freestyle-cl-oms-snowboard
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: Athletes pursue USASA and U.S. Ski & Snowboard competitions
+    source_id: freestyle-cl-oms-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://okemomountainschool.org/freeski-program
+    source_id: freestyle-cl-oms-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: vermont-academy-at-mount-snow
+  name: Vermont Academy at Mount Snow
+  kind: academy
+  disciplines:
+  - snowboard
+  - freeski
+  - freeride
+  resort_ids:
+  - mount-snow
+  state: VT
+  note:
+  - value: Winter sports boarding program in snowboard, freeski and freeride, with a Freeski team and a Jumpstart program.
+    source_id: freestyle-cl-vermont-academy-mount-snow
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: Winter athletics at Vermont Academy include freeski and snowboarding.
+    source_id: freestyle-cl-wp-vermont-academy
+    as_of: 2026-11-28
+    confidence: reported
+  - value: The Mount Snow campus has a 14 by 14 super max trampoline, an indoor skateboard ramp and a lit jib hill.
+    source_id: freestyle-cl-vermont-academy-mtsnow-campus
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  ages:
+    value: Jumpstart program for middle and high school athletes
+    source_id: freestyle-cl-vermont-academy-mount-snow
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://vermontacademy.org/athletics/vermont-academy-mount-snow
+    source_id: freestyle-cl-vermont-academy-mount-snow
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: sugarbush-freeski-team
+  name: Sugarbush Freeski Team
+  kind: team
+  disciplines:
+  - moguls
+  - park_and_pipe
+  - big_mountain
+  resort_ids:
+  - sugarbush
+  state: VT
+  note:
+    value: 'Trains for three disciplines: moguls, park and pipe, and big mountain.'
+    source_id: freestyle-cl-sugarbush-freeski-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  ages:
+    value: Ages 8 to 18
+    source_id: freestyle-cl-sugarbush-freeski-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: Moguls in U.S. Ski & Snowboard competitions, park and pipe in USASA competitions, big mountain in IFSA competitions
+    source_id: freestyle-cl-sugarbush-freeski-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.sugarbush.com/plan-your-trip/lessons-and-camps/freeski-team
+    source_id: freestyle-cl-sugarbush-freeski-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: sugarbush-mt-ellen-snowboard-team
+  name: Mt. Ellen Snowboard Team
+  kind: team
+  disciplines:
+  - snowboard
+  resort_ids:
+  - sugarbush
+  state: VT
+  note:
+    value: Seasonal snowboard team listed among the resort's lessons and camps.
+    source_id: freestyle-cl-sugarbush-mt-ellen-snowboard-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://sugarbush.com/plan-your-trip/lessons-and-camps/mt-ellen-snowboard-team
+    source_id: freestyle-cl-sugarbush-mt-ellen-snowboard-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: mad-river-glen-freeski-team
+  name: Mad River Glen Freeski Team
+  kind: team
+  disciplines:
+  - freeski
+  resort_ids:
+  - mad-river-glen
+  state: VT
+  note:
+    value: Freeski team run through the Mad River Glen Ski Club, meeting on Saturdays.
+    source_id: freestyle-cl-mad-river-glen-freeski-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.madriverglen.com/freeski-team/
+    source_id: freestyle-cl-mad-river-glen-freeski-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: bromley-boc-freeski
+  name: BOC Freeski at Bromley
+  kind: team
+  disciplines:
+  - slopestyle
+  - big_air
+  resort_ids:
+  - bromley-mountain-ski-resort-bromley-mountain
+  state: VT
+  note:
+    value: Seasonal freeski program at Bromley with an emphasis on slopestyle and big air events.
+    source_id: freestyle-cl-bromley-boc-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: Competes in USASA events
+    source_id: freestyle-cl-bromley-boc-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://bromley.com/seasonal-programs/boc-freeski
+    source_id: freestyle-cl-bromley-boc-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: university-of-vermont-snowboard-team
+  name: University of Vermont Snowboard Team
+  kind: college_team
+  disciplines:
+  - halfpipe
+  - slopestyle
+  resort_ids: []
+  state: VT
+  town: Burlington
+  location:
+    lat: 44.47777778
+    lon: -73.19638889
+    precision: venue
+    source_id: freestyle-cl-wp-university-of-vermont
+    as_of: 2026-11-28
+    confidence: reported
+    note: University campus point from Wikipedia; the home hill needs the team page.
+  note:
+    value: College snowboard team that trains in halfpipe and slopestyle with a professional coach on the hill seven days a week.
+    source_id: freestyle-cl-uvm-snowboard-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: waterville-valley-bbts
+  name: Waterville Valley BBTS (Black and Blue Trail Smashers)
+  kind: club
+  disciplines:
+  - freestyle
+  - moguls
+  - snowboard
+  - snowboard_cross
+  resort_ids:
+  - waterville-valley
+  state: NH
+  note:
+  - value: Ski club founded in 1934 at Waterville Valley; training covers ski racing, freestyle skiing, snowboarding and boardercross.
+    source_id: freestyle-cl-wp-waterville-valley-resort
+    as_of: 2026-11-28
+    confidence: reported
+  - value: Ski and snowboard club based in Waterville Valley, New Hampshire.
+    source_id: freestyle-cl-wp-waterville-valley-bbts
+    as_of: 2026-11-28
+    confidence: reported
+  - value: The club lists a WVABBTS Freestyle program with a moguls tier.
+    source_id: freestyle-cl-wvbbts-freestyle
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: USSA Club of the Year 2006
+    source_id: freestyle-cl-wp-waterville-valley-resort
+    as_of: 2026-11-28
+    confidence: reported
+- id: waterville-valley-academy
+  name: Waterville Valley Academy
+  kind: academy
+  disciplines:
+  - slopestyle
+  - big_air
+  - halfpipe
+  - rail_jam
+  - moguls
+  resort_ids:
+  - waterville-valley
+  state: NH
+  note:
+  - value: Freeski program covers slopestyle, big air, rail jams, halfpipe and moguls, with winter training at Waterville Valley Resort.
+    source_id: freestyle-cl-wvbbts-wva-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: Seasonal winter sports boarding school for skiers and snowboarders, a subsidiary of the Waterville Valley BBTS ski club.
+    source_id: freestyle-cl-wp-waterville-valley-resort
+    as_of: 2026-11-28
+    confidence: reported
+  - value: Snowboard program targets slopestyle, big air, halfpipe and rail jam.
+    source_id: freestyle-cl-wvbbts-wva-snowboard
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: Named U.S. Ski & Snowboard Freeski Club of the Year for 2019
+    source_id: freestyle-cl-wvbbts-wva-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.wvbbts.org/program/wva-freeski/20626
+    source_id: freestyle-cl-wvbbts-wva-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: holderness-school-snowboarding-freeskiing
+  name: Holderness School Snowboarding and Freeskiing
+  kind: academy
+  disciplines:
+  - snowboard
+  - freeski
+  resort_ids: []
+  state: NH
+  town: Holderness
+  location:
+    lat: 43.75888889
+    lon: -71.67444444
+    precision: venue
+    source_id: freestyle-cl-wp-holderness-school
+    as_of: 2026-11-28
+    confidence: reported
+    note: School campus point from Wikipedia; the home hill needs the school page.
+  note:
+    value: Boarding school with a snowboarding and freeskiing program among its snow sports.
+    source_id: freestyle-cl-holderness-snowboarding-freeskiing
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.holderness.org/athletics/snow-sports/snowboarding-freeskiing
+    source_id: freestyle-cl-holderness-snowboarding-freeskiing
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: carrabassett-valley-academy
+  name: Carrabassett Valley Academy
+  kind: academy
+  disciplines:
+  - freeski
+  - moguls
+  - snowboard
+  resort_ids:
+  - sugarloaf
+  state: ME
+  note:
+  - value: Private ski and snowboard academy at the base of Sugarloaf Mountain, established in 1982.
+    source_id: freestyle-cl-wp-carrabassett-valley-academy
+    as_of: 2026-11-28
+    confidence: reported
+  - value: Home to one of the longest running freestyle programs in the nation, with a freestyle freeski team.
+    source_id: freestyle-cl-cva-freestyle-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: The moguls group focuses on fundamentals and many athletes qualify for Junior National Championships.
+    source_id: freestyle-cl-cva-freestyle-moguls
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: Moguls group competes in U.S. Ski & Snowboard Eastern Freestyle ECS A level competitions
+    source_id: freestyle-cl-cva-freestyle-moguls
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://gocva.com/athletics/freestyle-freeski
+    source_id: freestyle-cl-cva-freestyle-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: gould-academy
+  name: Gould Academy Competition Program
+  kind: academy
+  disciplines:
+  - moguls
+  - freeride
+  - freeski
+  - halfpipe
+  - slopestyle
+  - snowboard_cross
+  resort_ids:
+  - sunday-river
+  state: ME
+  town: Bethel
+  note:
+  - value: Competition program at Sunday River for juniors in freestyle skiing (moguls and freeride) and snowboarding (halfpipe, slopestyle, boardercross and racing).
+    source_id: freestyle-cl-wp-sunday-river
+    as_of: 2026-11-28
+    confidence: reported
+  - value: Freestyle program covers moguls, freeride and freeski, with a dedicated mogul course at Sunday River.
+    source_id: freestyle-cl-gould-freestyle-program
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: Snowboard team riders compete from local USASA events up to Junior World Championships.
+    source_id: freestyle-cl-gould-snowboard-program
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  ages:
+    value: Winter term option for seventh and eighth grade competitive athletes in alpine and freestyle
+    source_id: freestyle-cl-wp-gould-academy
+    as_of: 2026-11-28
+    confidence: reported
+  website:
+    value: https://gouldacademy.org/athletics/freestyle-program
+    source_id: freestyle-cl-gould-freestyle-program
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: bristol-mountain-freestyle
+  name: Bristol Mountain Freestyle Program
+  kind: team
+  disciplines:
+  - moguls
+  - aerials
+  resort_ids:
+  - bristol-mountain-ski-resort
+  state: NY
+  note:
+    value: Resort freestyle program whose alumni reached Olympic moguls and aerials teams; it trains on the resort's water ramp in the off season.
+    source_id: freestyle-cl-wp-bristol-mountain
+    as_of: 2026-11-28
+    confidence: reported
+- id: holiday-valley-snowboard-team
+  name: Holiday Valley Snowboard Team
+  kind: team
+  disciplines:
+  - snowboard
+  - freestyle
+  resort_ids:
+  - holiday-valley
+  state: NY
+  note:
+    value: Resort snowboard team with a freestyle program; team trips go to Northeastern resorts for competitions.
+    source_id: freestyle-cl-holiday-valley-snowboard-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: pa-freestyle
+  name: Pennsylvania Freestyle Ski Association (PA Freestyle)
+  kind: club
+  disciplines:
+  - freestyle
+  resort_ids:
+  - seven-springs
+  state: PA
+  note:
+    value: Family friendly nonprofit freestyle ski team based at Seven Springs Mountain Resort.
+    source_id: freestyle-cl-postgazette-pa-freestyle
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened. The story dates from 2017; current status needs the club's own page.
+  ages:
+    value: Ages 8 to 18
+    source_id: freestyle-cl-postgazette-pa-freestyle
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: snowshoe-forever-wild-freestyle-team
+  name: Forever Wild Freestyle Team
+  kind: team
+  disciplines:
+  - freestyle
+  resort_ids:
+  - snowshoe
+  state: WV
+  note:
+    value: Youth freestyle team at Snowshoe that travels to competitions at other Mid Atlantic resorts.
+    source_id: freestyle-cl-pocahontastimes-forever-wild
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: Governed by USASA
+    source_id: freestyle-cl-pocahontastimes-forever-wild
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: liberty-university-ski-and-snowboard-team
+  name: Liberty University Ski & Snowboard Team
+  kind: college_team
+  disciplines:
+  - freeski
+  - snowboard
+  resort_ids:
+  - snowflex
+  state: VA
+  note:
+  - value: Listed by USCSA as national champion in FreeSki (men) and Snowboard Freestyle (men and women).
+    source_id: freestyle-cl-wp-uscsa
+    as_of: 2026-11-28
+    confidence: reported
+  - value: College club team that competes in the USCSA Southeast Conference.
+    source_id: freestyle-cl-liberty-ski-snowboard-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: Liberty Mountain Snowflex Centre, a synthetic ski slope, is part of the university's Liberty Mountain area.
+    source_id: freestyle-cl-wp-liberty-university
+    as_of: 2026-11-28
+    confidence: reported
+  sanctioning:
+    value: USCSA Southeast Conference
+    source_id: freestyle-cl-liberty-ski-snowboard-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: g-team
+  name: G Team
+  kind: club
+  disciplines:
+  - snowboard
+  resort_ids:
+  - hyland-hills
+  state: MN
+  note:
+    value: Hyland hosts the G Team, described as one of the leading snowboard clubs in the Midwest, beside USSA freestyle skiing teams.
+    source_id: freestyle-cl-wp-hyland-hills
+    as_of: 2026-11-28
+    confidence: reported
+- id: nybora-team-freestyle
+  name: Nybora Team Freestyle
+  kind: club
+  disciplines:
+  - freestyle
+  resort_ids:
+  - hyland-hills
+  state: MN
+  note:
+    value: Competitive freestyle skiing club listed among the ski clubs hosted at Hyland Hills.
+    source_id: freestyle-cl-threerivers-hyland-ski-clubs
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: Described as a USSA affiliated freestyle skiing program
+    source_id: freestyle-cl-threerivers-hyland-ski-clubs
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: buck-hill-freestyle-team
+  name: Buck Hill Freestyle Team
+  kind: team
+  disciplines:
+  - freestyle
+  resort_ids:
+  - buck-hill
+  state: MN
+  note:
+    value: Resort freestyle team that takes riders beyond the terrain park into competition.
+    source_id: freestyle-cl-buckhill-freestyle-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: Pathway listed as USASA regional and national, U.S. Ski & Snowboard national, FIS international
+    source_id: freestyle-cl-buckhill-freestyle-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://buckhill.com/teams-races/buck-hill-freestyle-team/
+    source_id: freestyle-cl-buckhill-freestyle-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: welch-village-freestyle-d-team
+  name: Welch Village Freestyle D Team
+  kind: team
+  disciplines:
+  - freestyle
+  resort_ids:
+  - welch-village
+  state: MN
+  note:
+    value: Six week youth terrain park program held entirely at the home hill.
+    source_id: freestyle-cl-welch-village-freestyle-dteam
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.welchvillage.com/freestyle-dteam.cfm
+    source_id: freestyle-cl-welch-village-freestyle-dteam
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: mount-kato-freestyle-development-team
+  name: Mount Kato Freestyle Development Team
+  kind: team
+  disciplines:
+  - freestyle
+  resort_ids:
+  - mount-kato-ski-area
+  state: MN
+  note:
+    value: Freestyle development team with a published team handbook.
+    source_id: freestyle-cl-mount-kato-freestyle-development-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: team-boyne-freestyle
+  name: Team Boyne Youth Freestyle
+  kind: team
+  disciplines:
+  - freestyle
+  resort_ids:
+  - boyne-mountain
+  state: MI
+  note:
+    value: Team Boyne lists a youth freestyle program beside its alpine racing programs.
+    source_id: freestyle-cl-team-boyne
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  ages:
+    value: Ages 7 to 14
+    source_id: freestyle-cl-team-boyne
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.boynemountain.com/seasonal-programs/team-boyne
+    source_id: freestyle-cl-team-boyne
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: ski-and-snowboard-club-vail
+  name: Ski & Snowboard Club Vail
+  kind: club
+  disciplines:
+  - park_and_pipe
+  - moguls
+  - snowboard_cross
+  - freeride
+  - big_mountain
+  - freeski
+  - snowboard
+  resort_ids:
+  - vail
+  state: CO
+  note:
+  - value: Programs in park and pipe, boardercross and freeride for snowboarders, freeski park and pipe teams and a moguls program; Golden Peak at Vail is the main venue.
+    source_id: freestyle-cl-sscv-snowboard
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: Freeski park and pipe teams train on Vail Mountain, from a weekend team to a postgraduate program.
+    source_id: freestyle-cl-sscv-freeski-park-pipe
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: Vail Ski & Snowboard Academy, a public school for grades 6 to 12 in Minturn, operates with the club and its students train at Vail.
+    source_id: freestyle-cl-wp-vail-ski-and-snowboard-academy
+    as_of: 2026-11-28
+    confidence: reported
+  ages:
+    value: Age 6 to postgraduate; moguls from age 7
+    source_id: freestyle-cl-sscv-snowboard
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://skiclubvail.org
+    source_id: freestyle-cl-sscv-snowboard
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: aspen-valley-ski-and-snowboard-club
+  name: Aspen Valley Ski & Snowboard Club
+  kind: club
+  disciplines:
+  - freestyle
+  resort_ids: []
+  state: CO
+  town: Aspen
+  location:
+    lat: 39.195
+    lon: -106.83666667
+    precision: town
+    source_id: freestyle-cl-wp-aspen-colorado
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the town center from Wikipedia; the club's home hills need its own page.
+  note:
+    value: Youth club of the Roaring Fork Valley with a freestyle team whose results the Aspen Times reports.
+    source_id: freestyle-cl-aspentimes-avsc-freestyle
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: winter-park-competition-center
+  name: Winter Park Competition Center
+  kind: club
+  disciplines:
+  - freestyle
+  - park_and_pipe
+  - slopestyle
+  - halfpipe
+  - snowboard
+  resort_ids:
+  - winter-park
+  state: CO
+  note:
+  - value: Freestyle team in several tiers, from a development team to a junior qualifier team.
+    source_id: freestyle-cl-wpcc-freestyle
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: Freeski park and pipe program for slopestyle and halfpipe skiers.
+    source_id: freestyle-cl-wpcc-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: The center also runs the Winter Park Snowboard Team.
+    source_id: freestyle-cl-wpcc-snowboard
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://winterparkresort.com/things-to-do/competition-center/winter-programs/freestyle
+    source_id: freestyle-cl-wpcc-freestyle
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: steamboat-springs-winter-sports-club
+  name: Steamboat Springs Winter Sports Club
+  kind: club
+  disciplines:
+  - moguls
+  - aerials
+  - halfpipe
+  - ski_cross
+  - freeski
+  - snowboard
+  - snowboard_cross
+  resort_ids:
+  - howelsen-hill
+  - steamboat
+  state: CO
+  note:
+  - value: Freestyle program in mogul skiing, aerials, halfpipe, skier cross and freeskiing; athletes train at Howelsen Hill and Mt. Werner in the Steamboat ski area.
+    source_id: freestyle-cl-wp-sswsc
+    as_of: 2026-11-28
+    confidence: reported
+  - value: Snowboard program covers freestyle snowboarding, alpine snowboarding and boardercross.
+    source_id: freestyle-cl-wp-sswsc
+    as_of: 2026-11-28
+    confidence: reported
+  ages:
+    value: Ages 7 through adult in the freestyle program
+    source_id: freestyle-cl-wp-sswsc
+    as_of: 2026-11-28
+    confidence: reported
+- id: usasa-rocky-mountain-series
+  name: USASA Rocky Mountain Series
+  kind: club
+  disciplines:
+  - halfpipe
+  - slopestyle
+  - snowboard_cross
+  resort_ids:
+  - copper-mountain
+  state: CO
+  note:
+    value: Regional USASA snowboard and freeski series with 2026 season halfpipe, slopestyle and boardercross dates at Copper Mountain.
+    source_id: freestyle-cl-usasa-rocky-mountain-series
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: USASA regional series
+    source_id: freestyle-cl-usasa-rocky-mountain-series
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: cu-boulder-freestyle-ski-team
+  name: University of Colorado Boulder Freeskiing (CUFST)
+  kind: college_team
+  disciplines:
+  - park_and_pipe
+  - rail_jam
+  - slopestyle
+  - halfpipe
+  resort_ids: []
+  state: CO
+  town: Boulder
+  location:
+    lat: 40.0073
+    lon: -105.2678
+    precision: venue
+    source_id: freestyle-cl-wp-university-of-colorado-boulder
+    as_of: 2026-11-28
+    confidence: reported
+    note: University campus point from Wikipedia; the home hill needs the team page.
+  note:
+    value: Club sport whose Park and Pipe program focuses on terrain park progression and competes in rail jams, slopestyle and pipe skiing.
+    source_id: freestyle-cl-cu-freeskiing
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.colorado.edu/sportclubs/co-ed-sports/freeskiing/freeskiing-join-our-team
+    source_id: freestyle-cl-cu-freeskiing
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: western-colorado-university-mountain-sports
+  name: Western Colorado University Mountain Sports
+  kind: college_team
+  disciplines:
+  - freeride
+  - freestyle
+  - snowboard
+  resort_ids: []
+  state: CO
+  town: Gunnison
+  location:
+    lat: 38.549
+    lon: -106.92
+    precision: venue
+    source_id: freestyle-cl-wp-western-colorado-university
+    as_of: 2026-11-28
+    confidence: reported
+    note: University campus point from Wikipedia; the home hill needs the program page.
+  note:
+    value: Club sport program with disciplines in freeride skiing and snowboarding and in freestyle skiing and snowboarding, funded for coaching and travel.
+    source_id: freestyle-cl-wp-western-colorado-university
+    as_of: 2026-11-28
+    confidence: reported
+- id: park-city-ski-and-snowboard
+  name: Park City Ski & Snowboard
+  kind: club
+  disciplines:
+  - moguls
+  - aerials
+  resort_ids:
+  - park-city
+  state: UT
+  note:
+  - value: Formed in 2017 when the individual clubs at Park City came together as one organization.
+    source_id: freestyle-cl-wp-park-city-mountain-resort
+    as_of: 2026-11-28
+    confidence: reported
+  - value: Club athletes competed in the moguls events of the Snowbird Open.
+    source_id: freestyle-cl-usss-snowbird-open
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: National freestyle team listings name the club for moguls and aerials athletes from Park City.
+    source_id: freestyle-cl-kpcw-us-freestyle-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened. The search result gave club names from athlete listings; the club's own program pages were out of reach.
+- id: wasatch-freestyle
+  name: Wasatch Freestyle
+  kind: club
+  disciplines:
+  - moguls
+  resort_ids:
+  - snowbird
+  - deer-valley
+  state: UT
+  note:
+    value: Nonprofit moguls club with roots in 1988; athletes on the full time mogul team receive a season pass at Snowbird and at Deer Valley.
+    source_id: freestyle-cl-wasatch-freestyle-full-time
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://wasatchfreestyle.com/?p=798
+    source_id: freestyle-cl-wasatch-freestyle-full-time
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: westminster-university-snowboard
+  name: Westminster University Snowboard
+  kind: college_team
+  disciplines:
+  - snowboard
+  resort_ids: []
+  state: UT
+  town: Salt Lake City
+  location:
+    lat: 40.7318
+    lon: -111.855
+    precision: venue
+    source_id: freestyle-cl-wp-westminster-university
+    as_of: 2026-11-28
+    confidence: reported
+    note: University campus point from Wikipedia; the home hill needs the team page.
+  note:
+    value: The university lists snowboard among its current sports outside the NCAA program.
+    source_id: freestyle-cl-wp-westminster-university
+    as_of: 2026-11-28
+    confidence: reported
+- id: sun-valley-ski-education-foundation
+  name: Sun Valley Ski Education Foundation
+  kind: club
+  disciplines:
+  - slopestyle
+  - rail_jam
+  - freeski
+  - snowboard
+  resort_ids:
+  - dollar-mountain
+  state: ID
+  town: Ketchum
+  note:
+  - value: Freeski and snowboard teams compete in USASA slopestyle events at Dollar Mountain; the freeski team also enters rail jams.
+    source_id: freestyle-cl-eyeonsunvalley-svsef-usasa
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: Local coverage shows the foundation's young athletes training jumps on Dollar Mountain.
+    source_id: freestyle-cl-eyeonsunvalley-svsef-dollar
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: Competes in USASA events
+    source_id: freestyle-cl-eyeonsunvalley-svsef-usasa
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: jackson-hole-ski-and-snowboard-club
+  name: Jackson Hole Ski & Snowboard Club
+  kind: club
+  disciplines:
+  - freeski
+  - snowboard
+  - freeride
+  resort_ids:
+  - snow-king-mountain
+  state: WY
+  note:
+  - value: Freeride program for youth skiers and snowboarders with Progression, Progression Plus and Competition teams in snowboard and freeski.
+    source_id: freestyle-cl-jhsc-freeride-program
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: A Competition Team serves snowboard and freeski athletes.
+    source_id: freestyle-cl-jhsc-competition-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: The Jackson Hole Ski Club was established in 1937, two years before lift served skiing began at Snow King.
+    source_id: freestyle-cl-wp-snow-king-mountain
+    as_of: 2026-11-28
+    confidence: reported
+    note: The Snow King link rests on this history; the club's current training hills need its own page.
+  website:
+    value: https://jhskiclub.org/node/467
+    source_id: freestyle-cl-jhsc-freeride-program
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: big-sky-ski-education-foundation
+  name: Big Sky Ski Education Foundation
+  kind: club
+  disciplines:
+  - freeride
+  resort_ids:
+  - big-sky
+  state: MT
+  note:
+    value: The foundation's freeride program qualified athletes for national events, beside its other main programs.
+    source_id: freestyle-cl-explorebigsky-bssef
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: whitefish-freestyle-teams
+  name: Whitefish Mountain Resort Freestyle Teams
+  kind: team
+  disciplines:
+  - freestyle
+  resort_ids:
+  - whitefish-mountain
+  state: MT
+  note:
+    value: Freestyle teams listed among the resort's programs.
+    source_id: freestyle-cl-skiwhitefish-freestyle-teams
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: university-of-montana-freestyle-skiing-snowboarding
+  name: University of Montana Freestyle Skiing and Snowboarding
+  kind: college_team
+  disciplines:
+  - freeski
+  - snowboard
+  resort_ids: []
+  state: MT
+  town: Missoula
+  location:
+    lat: 46.86
+    lon: -113.98527778
+    precision: venue
+    source_id: freestyle-cl-wp-university-of-montana
+    as_of: 2026-11-28
+    confidence: reported
+    note: University campus point from Wikipedia; the home hill needs the club page.
+  note:
+    value: Coed club sport for freestyle skiing and snowboarding.
+    source_id: freestyle-cl-um-freestyle-club
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.umt.edu/club-sports/co-ed-club-sports/freestyle-skiing-snowboarding/default.php
+    source_id: freestyle-cl-um-freestyle-club
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: mammoth-mountain-ski-and-snowboard-teams
+  name: Mammoth Mountain Ski & Snowboard Teams
+  kind: team
+  disciplines:
+  - freeski
+  - snowboard
+  resort_ids:
+  - mammoth-mountain
+  state: CA
+  note:
+  - value: Resort teams include a Freeski Team and a Snowboard Team.
+    source_id: freestyle-cl-mammoth-freeski-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: Snowboard team dryland includes workouts at the team's private gym and trampoline sessions at Mammoth Trampoline Club.
+    source_id: freestyle-cl-mammoth-snowboard-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.mammothmountain.com/discover-mammoth/camps-teams/ski-and-snowboard-teams/freeski-team
+    source_id: freestyle-cl-mammoth-freeski-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: palisades-tahoe-teams
+  name: Palisades Tahoe Ski & Snowboard Teams
+  kind: team
+  disciplines:
+  - freestyle
+  - freeride
+  - big_mountain
+  - snowboard
+  resort_ids:
+  - palisades-tahoe
+  state: CA
+  note:
+  - value: Competitive ski and snowboard programs for all ages in alpine racing, big mountain and freeride, and freestyle skills.
+    source_id: freestyle-cl-palisades-teams
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: The resort also runs the Palisades Tahoe Snowboard Team.
+    source_id: freestyle-cl-palisades-snowboard-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.palisadestahoe.com/events-and-activities/ski-and-snowboard-teams
+    source_id: freestyle-cl-palisades-teams
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: sugar-bowl-academy
+  name: Sugar Bowl Academy
+  kind: academy
+  disciplines:
+  - freeski
+  - snowboard
+  resort_ids:
+  - sugar-bowl
+  state: CA
+  note:
+  - value: College preparatory high school for competitive skiers, founded at Sugar Bowl in 1999.
+    source_id: freestyle-cl-wp-sugar-bowl
+    as_of: 2026-11-28
+    confidence: reported
+  - value: The academy lists a freeski park program.
+    source_id: freestyle-cl-sba-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: The academy lists a snowboard program.
+    source_id: freestyle-cl-sba-snowboard
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.sbacademy.org/freeski
+    source_id: freestyle-cl-sba-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: sierra-at-tahoe-competition-team
+  name: Sierra-at-Tahoe Competition Team
+  kind: team
+  disciplines:
+  - snowboard
+  resort_ids:
+  - sierra-at-tahoe-ski-resort
+  state: CA
+  note:
+    value: Freestyle snowboard team that trains in the resort's terrain parks with snowboard coaching.
+    source_id: freestyle-cl-sierra-at-tahoe-competition-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.sierraattahoe.com/teams/competition-team
+    source_id: freestyle-cl-sierra-at-tahoe-competition-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: usasa-north-tahoe-series
+  name: USASA North Tahoe Series
+  kind: club
+  disciplines:
+  - halfpipe
+  - freeski
+  - snowboard
+  resort_ids:
+  - northstar
+  - sugar-bowl
+  state: CA
+  note:
+    value: Regional USASA snowboard and freeski series; the 2026 schedule lists Futures Tour events at Northstar and Sugar Bowl, including halfpipe.
+    source_id: freestyle-cl-usasa-north-tahoe-series
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: USASA regional series
+    source_id: freestyle-cl-usasa-north-tahoe-series
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: mt-bachelor-sports-education-foundation
+  name: Mt. Bachelor Sports Education Foundation (MBSEF)
+  kind: club
+  disciplines:
+  - freeski
+  - snowboard
+  - halfpipe
+  - freeride
+  resort_ids:
+  - mt-bachelor
+  state: OR
+  town: Bend
+  note:
+    value: Freeski and snowboard programs; the Freeride Development Snowboard Team works on terrain park, halfpipe, rails and freeride skills.
+    source_id: freestyle-cl-mbsef-freeski-snowboard
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  ages:
+    value: Ages 8 to 14 for the Freeride Development Snowboard Team
+    source_id: freestyle-cl-mbsef-freeski-snowboard
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  sanctioning:
+    value: Freeride Competition Snowboard Team attends USASA regional events in the Mt. Hood Series
+    source_id: freestyle-cl-mbsef-snowboard-program-info
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://mbsef.org/freeski-snowboard/
+    source_id: freestyle-cl-mbsef-freeski-snowboard
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: mt-hood-meadows-freeride-team
+  name: Mt. Hood Meadows Freeride Team
+  kind: team
+  disciplines:
+  - freeride
+  - big_mountain
+  - freestyle
+  - freeski
+  resort_ids:
+  - mt-hood-meadows
+  state: OR
+  note:
+  - value: Team for skiers and riders that covers big mountain, powder, trees and freestyle; competition is optional.
+    source_id: freestyle-cl-meadows-freeride-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: A separate Freeski Training Team at Meadows groups riders ages 11 to 14 by age and ability.
+    source_id: freestyle-cl-activekids-meadows-freeski
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  ages:
+    value: Age 7 through high school
+    source_id: freestyle-cl-meadows-freeride-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://freeride.skihood.com/?p=42
+    source_id: freestyle-cl-meadows-freeride-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: high-cascade-snowboard-team
+  name: High Cascade Snowboard Camp team
+  kind: team
+  disciplines:
+  - snowboard
+  resort_ids:
+  - mt-hood-meadows
+  - timberline-lodge
+  - mt-hood-skibowl
+  state: OR
+  note:
+    value: Competitive snowboard team with winter training at Mt. Hood Meadows and some Timberline and Ski Bowl terrain.
+    source_id: freestyle-cl-highcascade-winter-training
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://highcascade.com/prog-team-winter
+    source_id: freestyle-cl-highcascade-winter-training
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: wyeast-mountain-academy
+  name: Wy'East Mountain Academy
+  kind: academy
+  disciplines:
+  - freeski
+  - snowboard
+  resort_ids: []
+  state: OR
+  town: Sandy
+  location:
+    lat: 45.3975
+    lon: -122.26638889
+    precision: town
+    source_id: freestyle-cl-wp-sandy-oregon
+    as_of: 2026-11-28
+    confidence: reported
+    note: Point is the Sandy town center from Wikipedia; the campus needs a venue point from its own page.
+  note:
+  - value: Boarding academy at the base of Mt. Hood whose 28 acre campus is shared with Windells Ski Camp and High Cascade Snowboard Camp.
+    source_id: freestyle-cl-wyeast-campus
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  - value: A school listing places the academy in Sandy, Oregon.
+    source_id: freestyle-cl-homes-wyeast
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://wyeastacademy.com/campus
+    source_id: freestyle-cl-wyeast-campus
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: crystal-mountain-freeride
+  name: Crystal Freeride
+  kind: team
+  disciplines:
+  - freeride
+  resort_ids:
+  - crystal-mountain
+  state: WA
+  note:
+    value: Freeride programs with a development team and a competition team for young competitive freeskiers and riders.
+    source_id: freestyle-cl-crystal-freeride-competition-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  ages:
+    value: Ages 8 to 18
+    source_id: freestyle-cl-crystal-freeride-competition-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+  website:
+    value: https://www.crystalmountainresort.com/plan-your-trip/crystal-freeride/freeride-competition-team
+    source_id: freestyle-cl-crystal-freeride-competition-team
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: stevens-pass-alpine-club-freeride
+  name: Stevens Pass Alpine Club Freeride
+  kind: club
+  disciplines:
+  - freeride
+  resort_ids:
+  - stevens-pass
+  state: WA
+  note:
+    value: Freeride program of the Stevens Pass Alpine Club, listed on the resort's site.
+    source_id: freestyle-cl-stevens-pass-alpine-club-freeride
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: alpental-freeride
+  name: Alpental Freeride
+  kind: team
+  disciplines:
+  - freeride
+  resort_ids:
+  - alpental
+  state: WA
+  note:
+    value: Freeride team listed among The Summit at Snoqualmie competition programs.
+    source_id: freestyle-cl-alpental-freeride
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
+- id: alyeska-ski-club
+  name: Alyeska Ski Club
+  kind: club
+  disciplines:
+  - freeride
+  - ski_cross
+  resort_ids:
+  - alyeska
+  state: AK
+  town: Girdwood
+  note:
+    value: Club at Alyeska Resort in Girdwood whose freeride team grew from 30 skiers in 2017/18 to more than 100 by 2023.
+    source_id: freestyle-cl-adn-alyeska-freeride
+    as_of: 2026-11-28
+    confidence: estimated
+    note: From a search result for this page; page not opened.
