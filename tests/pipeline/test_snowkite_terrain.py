@@ -321,16 +321,19 @@ def test_patch_wind_drag_fades_near_the_model_surface_and_takes_a_ratio():
 
 
 def test_bias_class_and_ratio():
-    assert st.bias_class("basin", -300, 1200) == "basin|below|rugged"
-    assert st.bias_class("bench", 20, 200) == "bench|level|smooth" and st.bias_class("crest", 400, None) == "crest|above|smooth"
-    table = {"basin|below|rugged": {"n": 30, "ratio_model": 1.6}, "basin|level|rugged": {"n": 3, "ratio_model": 9.0},
-             "basin|*|rugged": {"n": 40, "ratio_model": 1.4}, "basin|level|smooth": {"n": 200, "ratio_model": 1.04},
-             "crest|above|rugged": {"n": 12, "ratio_model": 4.0}, "bench|level|smooth": {"n": 20, "ratio_model": 0.5}}
-    assert st.bias_ratio(table, "basin|below|rugged") == 1.6
-    assert st.bias_ratio(table, "basin|level|rugged") == 1.4          # too few stations: the position at any height
-    assert st.bias_ratio(table, "basin|level|smooth") == 1.0          # inside the dead band
-    assert st.bias_ratio(table, "crest|above|rugged") == 2.5 and st.bias_ratio(table, "bench|level|smooth") == 0.7
-    assert st.bias_ratio(table, "crest|level|smooth") == 1.0 and st.bias_ratio(None, "basin|below|rugged") == 1.0
+    assert st.bias_class("basin", -300, 1200) == "basin|below|rugged|l48"
+    assert st.bias_class("bench", 20, 200, state="AK") == "bench|level|smooth|ak" and st.bias_class("crest", 400, None) == "crest|above|smooth|l48"
+    table = {"basin|below|rugged|l48": {"n": 30, "ratio_model": 1.6}, "basin|level|rugged|l48": {"n": 3, "ratio_model": 9.0},
+             "basin|*|rugged|l48": {"n": 40, "ratio_model": 1.4}, "basin|level|smooth|l48": {"n": 200, "ratio_model": 1.04},
+             "basin|below|smooth|l48": {"n": 50, "ratio_model": 1.2, "usable_measured": 0.70, "usable_model": 0.68},
+             "crest|above|rugged|l48": {"n": 12, "ratio_model": 4.0}, "bench|level|smooth|l48": {"n": 20, "ratio_model": 0.5}}
+    assert st.bias_ratio(table, "basin|below|rugged|l48") == 1.6
+    assert st.bias_ratio(table, "basin|level|rugged|l48") == 1.4      # too few stations: the position at any height
+    assert st.bias_ratio(table, "basin|level|smooth|l48") == 1.0      # inside the dead band
+    assert st.bias_ratio(table, "basin|below|smooth|l48") == 1.0      # the usable shares agree
+    assert st.bias_ratio(table, "crest|above|rugged|l48") == 2.5 and st.bias_ratio(table, "bench|level|smooth|l48") == 0.7
+    assert st.bias_ratio(table, "basin|below|rugged|ak") == 1.0       # Alaska has its own classes
+    assert st.bias_ratio(table, "crest|level|smooth|l48") == 1.0 and st.bias_ratio(None, "basin|below|rugged|l48") == 1.0
 
 
 def test_station_wind_takes_fitting_stations_weighted_by_distance():

@@ -33,21 +33,29 @@
       "note": "Wind at 850 to 600 hPa over cells with ground at 1,200 m or more; blended into exposed patches."
     },
     {
+      "id": "noaa-isd-lite",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+      "title": "NOAA NCEI Integrated Surface Database, ISD-Lite (data/raw/climate/isd_wind/us_station_wind_monthly.json)",
+      "accessed_date": "2026-11-28",
+      "license": "public domain (U.S. Government work, NOAA NCEI)",
+      "note": "Measured wind at weather stations: replaces the model wind near a station and corrects it elsewhere."
+    },
+    {
       "id": "natural-earth-10m",
       "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
-      "title": "Natural Earth 10 m cultural vectors: North America roads, populated places, airports",
+      "title": "Natural Earth 10 m cultural vectors: North America roads, populated places, airports, parks",
       "accessed_date": "2026-11-28",
       "license": "public domain",
-      "note": "Made with Natural Earth. Read from https://naturalearth.s3.amazonaws.com/10m_cultural/<layer>.zip. Road distance is to the nearest numbered highway (Interstate, Federal or State class, paved). Winter plowing is assumed for that class and never checked; seasonal closures are unknown to this layer."
+      "note": "Made with Natural Earth. Read from https://naturalearth.s3.amazonaws.com/10m_cultural/<layer>.zip. Road distance is to the nearest numbered highway (Interstate, Federal or State class, paved). Winter plowing is assumed for that class and never checked; seasonal closures are unknown to this layer. Land notes name National Park Service units only."
     }
   ],
-  "not_used": "Hansen Global Forest Change tree cover 2000 (CC BY 4.0, Hansen et al. 2013, Science 342:850) was considered for canopy percent; WorldCover overviews are far cheaper to read and newer. US Census TIGER roads, Geofabrik OpenStreetMap extracts and the Natural Earth CDN were not reachable from the build network; the Natural Earth S3 bucket was.",
+  "not_used": "Hansen Global Forest Change tree cover 2000 (CC BY 4.0, Hansen et al. 2013, Science 342:850) was considered for canopy percent; WorldCover overviews are far cheaper to read and newer. US Census TIGER roads, Geofabrik OpenStreetMap extracts and the Natural Earth CDN were not reachable from the build network; the Natural Earth S3 bucket was. No reachable layer holds reservations.",
   "known_gaps": [
     "Great Lakes bays that freeze (Green Bay, Chequamegon Bay, Saginaw Bay, Keweenaw Bay, Bays de Noc) are excluded with the open lake.",
     "Low hills under 1,200 m have no free air wind and keep the 10 m wind however exposed.",
     "Lakes under 30 m in coastal cells are dropped with the sea.",
-    "Gap and outflow winds (Thompson Pass) and basin floors where ERA5 reads calm are missed.",
-    "Land rules (wilderness, closures) are not applied here."
+    "Gap and outflow winds (Thompson Pass) are missed unless a station measures them.",
+    "Land rules (wilderness, closures) are not applied here; land_note names park units only."
   ],
   "confidence": "estimated",
   "as_of": "2026-11-28",
@@ -60,6 +68,30 @@
     4,
     5
   ],
+  "wind_basis_patches": {
+    "station": 38868,
+    "era5": 55870,
+    "era5_corrected": 44899,
+    "era5_free_air": 14623
+  },
+  "lists": {
+    "flat_ice": {
+      "ranked": 2052,
+      "outstanding": 206,
+      "good": 513
+    },
+    "flat_land": {
+      "ranked": 2526,
+      "outstanding": 253,
+      "good": 632
+    },
+    "freeride": {
+      "ranked": 1492,
+      "outstanding": 150,
+      "good": 373
+    }
+  },
+  "patches_note": "patches_<region>.json is no longer committed (nothing reads it); `fetch --patches` writes it.",
   "model": {
     "usable_wind_ms": [
       3.0,
@@ -99,8 +131,34 @@
         200.0
       ],
       "drag_factor": 0.65,
+      "free_air_depth_m": 500.0,
       "exposed_gust_ratio": 1.4,
       "min_levels_terrain_m": 1200.0
+    },
+    "station": {
+      "max_km": 30.0,
+      "max_elev_diff_m": 200.0,
+      "min_month_obs": 100
+    },
+    "bias": {
+      "min_stations": 8,
+      "bounds": [
+        0.7,
+        2.5
+      ],
+      "dead_band": 0.1,
+      "usable_dead_band": 0.05,
+      "rugged_relief_m": 600.0,
+      "above_model_m": [
+        -100.0,
+        100.0
+      ],
+      "core_months": [
+        12,
+        1,
+        2,
+        3
+      ]
     },
     "min_season_months": 2,
     "zone_gap_m": 300.0,
@@ -159,11 +217,35 @@
       },
       "terrain": {
         "area": 10.0,
-        "full_low_angle_acres": 988.0,
+        "area_floor_acres": 40.0,
+        "area_full_acres": 25000.0,
+        "shape_full_m": 2000.0,
+        "shape_full_fill": 0.5,
         "obstacles": 6.0,
         "shadow_zero": 0.3,
         "avalanche": 4.0,
         "runout_zero": 0.1
+      },
+      "freeride": {
+        "relief": 6.0,
+        "relief_floor_m": 150.0,
+        "relief_full_m": 1000.0,
+        "area": 5.0,
+        "area_floor_acres": 40.0,
+        "area_full_acres": 2500.0,
+        "upslope": 5.0,
+        "avalanche": 4.0
+      },
+      "expedition": {
+        "expanse": 40.0,
+        "expanse_floor_acres": 2500.0,
+        "expanse_full_acres": 2500000.0,
+        "season": 30.0,
+        "wind": 30.0
+      },
+      "lists": {
+        "block_deg": 0.25,
+        "per_region": 250
       },
       "access": 15.0,
       "season": {
@@ -250,76 +332,240 @@
       "min_m2": 4.0,
       "max_m2": 15.0
     },
-    "max_groups_per_region": 400,
-    "max_members_listed": 3,
+    "outlines": {
+      "lake_kinds": [
+        "lake",
+        "reservoir",
+        "river"
+      ],
+      "water_surfaces": [
+        "frozen_lake",
+        "frozen_river"
+      ],
+      "channel_px": 1,
+      "open_search_km": 3.0,
+      "lake_zoom": 11,
+      "lake_worldcover_level": 2,
+      "lake_search_km": 10.0,
+      "lake_reach_km": 25.0,
+      "open_reach_km": 8.0,
+      "max_points": 60,
+      "region_reach_km": 15.0,
+      "region_bands": {
+        "plateau": [
+          "crest",
+          "bench"
+        ],
+        "alpine_basin": [
+          "bench",
+          "crest",
+          "basin"
+        ],
+        "valley": [
+          "basin",
+          "bench"
+        ],
+        "prairie": [
+          "basin",
+          "bench"
+        ],
+        "glacier": [
+          "crest",
+          "bench",
+          "basin"
+        ],
+        "dunes": [
+          "basin",
+          "bench"
+        ],
+        "other": [
+          "crest",
+          "bench",
+          "basin"
+        ]
+      }
+    },
     "max_patches_per_region": 350,
+    "land_note_km": 25.0,
+    "calibration_points": [
+      [
+        "Skyline Drive crest, UT",
+        39.63,
+        -111.33
+      ],
+      [
+        "Fairfield (Camas Prairie), ID",
+        43.345,
+        -114.79
+      ],
+      [
+        "Valdez, AK",
+        61.13,
+        -146.35
+      ],
+      [
+        "Gunnison, CO",
+        38.54,
+        -106.93
+      ],
+      [
+        "Walden, CO",
+        40.73,
+        -106.28
+      ],
+      [
+        "Rawlins, WY",
+        41.79,
+        -107.24
+      ],
+      [
+        "Leadville, CO",
+        39.25,
+        -106.29
+      ],
+      [
+        "West Yellowstone, MT",
+        44.66,
+        -111.1
+      ],
+      [
+        "Big Hole Pass, MT",
+        45.2,
+        -113.19
+      ],
+      [
+        "Wisdom (Big Hole valley), MT",
+        45.62,
+        -113.45
+      ]
+    ],
     "max_outline_points": 40
   },
   "regions": {
     "alaska": {
       "groups": "groups_alaska.json",
-      "zones_found": 11984,
-      "zones_kept": 400,
-      "tiers": {
-        "outstanding": 288,
-        "good": 1104
+      "zones_kept": 728,
+      "lists": {
+        "flat_ice": {
+          "ranked": 646,
+          "kept": 250,
+          "outstanding": 10,
+          "good": 161
+        },
+        "flat_land": {
+          "ranked": 1073,
+          "kept": 250,
+          "outstanding": 78,
+          "good": 254
+        },
+        "freeride": {
+          "ranked": 628,
+          "kept": 250,
+          "outstanding": 7,
+          "good": 52
+        }
       },
-      "groups_bytes": 640991,
-      "patches": "patches_alaska.json",
-      "patches_kept": 350,
-      "patches_bytes": 466317
+      "bytes": 1084814
     },
     "midwest": {
       "groups": "groups_midwest.json",
-      "zones_found": 9414,
-      "zones_kept": 745,
-      "tiers": {
-        "outstanding": 745,
-        "good": 1118
+      "zones_kept": 501,
+      "lists": {
+        "flat_ice": {
+          "ranked": 936,
+          "kept": 250,
+          "outstanding": 168,
+          "good": 261
+        },
+        "flat_land": {
+          "ranked": 287,
+          "kept": 250,
+          "outstanding": 17,
+          "good": 34
+        },
+        "freeride": {
+          "ranked": 3,
+          "kept": 3,
+          "outstanding": 0,
+          "good": 1
+        }
       },
-      "groups_bytes": 1171194,
-      "patches": "patches_midwest.json",
-      "patches_kept": 350,
-      "patches_bytes": 468283
+      "bytes": 717269
     },
     "northeast": {
       "groups": "groups_northeast.json",
-      "zones_found": 2835,
-      "zones_kept": 400,
-      "tiers": {
-        "outstanding": 21,
-        "good": 174
+      "zones_kept": 331,
+      "lists": {
+        "flat_ice": {
+          "ranked": 200,
+          "kept": 200,
+          "outstanding": 6,
+          "good": 27
+        },
+        "flat_land": {
+          "ranked": 129,
+          "kept": 129,
+          "outstanding": 0,
+          "good": 15
+        },
+        "freeride": {
+          "ranked": 2,
+          "kept": 2,
+          "outstanding": 1,
+          "good": 1
+        }
       },
-      "groups_bytes": 621031,
-      "patches": "patches_northeast.json",
-      "patches_kept": 350,
-      "patches_bytes": 460925
+      "bytes": 453824
     },
     "pacific": {
       "groups": "groups_pacific.json",
-      "zones_found": 1297,
-      "zones_kept": 400,
-      "tiers": {
-        "outstanding": 9,
-        "good": 84
+      "zones_kept": 340,
+      "lists": {
+        "flat_ice": {
+          "ranked": 19,
+          "kept": 19,
+          "outstanding": 0,
+          "good": 1
+        },
+        "flat_land": {
+          "ranked": 208,
+          "kept": 208,
+          "outstanding": 7,
+          "good": 55
+        },
+        "freeride": {
+          "ranked": 173,
+          "kept": 173,
+          "outstanding": 15,
+          "good": 48
+        }
       },
-      "groups_bytes": 727536,
-      "patches": "patches_pacific.json",
-      "patches_kept": 350,
-      "patches_bytes": 456810
+      "bytes": 532397
     },
     "rockies": {
       "groups": "groups_rockies.json",
-      "zones_found": 8496,
-      "zones_kept": 400,
-      "tiers": {
-        "outstanding": 290,
-        "good": 901
+      "zones_kept": 675,
+      "lists": {
+        "flat_ice": {
+          "ranked": 251,
+          "kept": 250,
+          "outstanding": 22,
+          "good": 63
+        },
+        "flat_land": {
+          "ranked": 829,
+          "kept": 250,
+          "outstanding": 151,
+          "good": 274
+        },
+        "freeride": {
+          "ranked": 686,
+          "kept": 250,
+          "outstanding": 127,
+          "good": 271
+        }
       },
-      "groups_bytes": 718119,
-      "patches": "patches_rockies.json",
-      "patches_kept": 350,
-      "patches_bytes": 467414
+      "bytes": 1064683
     }
   }
 }

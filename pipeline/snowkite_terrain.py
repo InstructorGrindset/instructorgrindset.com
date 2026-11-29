@@ -17,7 +17,9 @@ Data route (each source allows small reads over large areas):
   10 percent canopy or more.
 * Climate: the monthly ERA5 surface extract (10 m wind, gust, snow, lake ice; pipeline/climate/era5_surface.py)
   and the free air winds at 850 to 600 hPa over high terrain (pipeline/climate/era5_levels.py).
-* Roads and towns: Natural Earth 10 m North America roads, populated places and airports (public domain).
+* Measured wind: NOAA ISD weather stations (pipeline/climate/isd_wind.py).
+* Roads, towns and parks: Natural Earth 10 m North America roads, populated places, airports and National Park
+  Service units (public domain).
 
 The model, step by step:
 
@@ -36,15 +38,22 @@ The model, step by step:
    heights: patch above the mean ground within 10 km, within 25 km, and above the ERA5 model surface. Exposure =
    standing / 300 m (0 to 1) x (1 - shelter), where shelter grows with the steepest rise to higher ground within
    10 km upwind: none at 1 in 20, complete at 1 in 10 (the ten heights rule).
-5. Patch wind per month = (1 - exposure) x the cell's 10 m wind + exposure x the free air wind at the patch's
-   pressure height (interpolated between levels) x 0.65 (surface drag over open snow). The candidate gate is then
-   applied per patch and month to this blended wind.
+5. Patch wind per month. Model wind = (1 - exposure) x the cell's 10 m wind + exposure x the free air wind at the
+   patch's pressure height (interpolated between levels, never under the model surface) x drag, the drag fading
+   from none at the model surface to 0.65 at 500 m above it. Measured wind (NOAA ISD stations) then enters in two
+   ways. ``station``: a station within 30 km, on the same terrain position and within 200 m of the patch height
+   replaces the model wind (several are weighted by distance; a lake takes basin stations). ``era5_corrected``:
+   elsewhere every speed is multiplied by the ratio the stations of the same class measured against the model
+   (class = terrain position x height against the model surface x rugged or smooth cell x Alaska or lower 48;
+   the ratio of upper quartile speeds, 0.7 to 2.5). ``era5`` or ``era5_free_air``: a class with no bias keeps the
+   model wind. The candidate gate is applied per patch and month to this wind. ``station_bias.json`` holds the
+   comparison.
 6. Patch metrics: size, slope classes, relief, extents along and across the wind, tree turbulence shadow, steep
    ground reach, aspect, the largest flat core and the best freeride face.
 7. Zones (``groups_<region>.json``): patches of the same kind within 300 m of each other in a cell, and patches
    that touch across cell edges, are joined inside blocks of 2 x 2 cells (0.5 degrees), so an entry stays a place
-   and never a whole state; ``expanse_acres`` keeps the full connected
-   acreage. Access is the distance to the nearest highway class road.
+   and never a whole state; ``expanse_acres`` keeps the full connected acreage. Access is the distance to the
+   nearest highway class road. A zone is named from the nearest Natural Earth town ("14 km S of Rawlins").
 8. Score, 100 points, weights from docs/map/snowkite-criteria.md section 8 (season means over the months in season):
 
        wind 35    = 21 x min(1, (usable share + ideal share) / 1.3)
@@ -53,13 +62,22 @@ The model, step by step:
        surface 20 = 8 x mean surface share, December to March
                     + 6 x surface type (lake ice 1.0, glacier 0.9, grass, bare or tundra 0.8, crop 0.7, shrub 0.5)
                     + 6 x (lake: mean ice share in season; land: share of days without thaw in season)
-       terrain 20 = 10 x min(1, low angle acres / 988) + 6 x (1 - tree shadow share / 0.30)
+       terrain 20 = 10 x root(size x shape) + 6 x (1 - tree shadow share / 0.30)
                     + 4 x (1 - share under steep ground / 0.10)
+                    size  = low angle acres on a log scale, 0 at 40 acres, 1 at 25,000
+                    shape = min(1, narrower extent of the main patch / 2 km) x min(1, share of its box filled / 0.5)
        access 15  = 15 x (1 at 1 km or less from a highway class road, 0 at 100 km, linear in log distance)
        season 10  = 10 x min(1, months in season / 4)
 
    Gates: at least two months in season, 160 acres, less than a quarter of the zone under steep ground, a road
-   distance. ``outstanding`` is the top tenth of the zones that pass every gate, ``good`` the top 35 percent.
+   distance. Three lists, each ranked on its own: ``flat_ice`` (lake and reservoir ice), ``flat_land`` (land with
+   a beginner or advanced class) and ``freeride`` (land with a face of 150 m relief whose wind blows up 40 percent
+   of it). The freeride list scores the face in place of the flat terrain term: 6 x relief (log, to 1,000 m)
+   + 5 x face area (log, to 2,500 acres) + 5 x upslope share + 4 x clear of steep ground. One zone is kept per
+   0.25 degree block and list; the others are recorded as ``also_in_block``. ``outstanding`` is the top tenth of
+   a list, ``good`` the top 35 percent. ``expedition_potential`` (0 to 100) ignores access: 40 x connected
+   expanse (log, 2,500 to 2.5 million acres) + 30 x months in season / 7 + 30 x wind (usable share and direction).
+   ``land_note`` names the National Park Service unit a zone lies in or near; it is a hook, never a rule.
 9. Kite size: see ``kite_size_m2``; reported inside 4 to 15 square metres, else as a light or strong wind note.
 
 Commands::
@@ -73,16 +91,19 @@ Commands::
 
 ``fetch`` needs numpy; the build does not import this module's raster code. Downloads are cached under
 ``data/raw/snowkite/terrain/download/`` (gitignored). The committed extract in ``data/raw/snowkite/terrain/`` is
-``groups_<region>.json``, ``patches_<region>.json``, ``cells_processed.json``, ``cell_elevation.json``,
-``calibration.json``, ``zone_outlines.json`` and ``source.json``.
+``groups_<region>.json``, ``station_bias.json``, ``cells_processed.json``, ``cell_elevation.json``,
+``calibration.json``, ``zone_outlines.json`` and ``source.json``. ``patches_<region>.json`` is written only by
+``fetch --patches`` and is not committed.
 
 Zone outlines (docs/map/SNOWKITE.md, "Zone outlines"). A lake, reservoir or river zone gets the WorldCover water
 body at its point or the nearest within 10 km, read at 40 m on pixels of about 55 m, cut at 25 km from the point
 when the water is larger than that (a bay of a big lake); a channel narrower than about 150 m does not join two
 water bodies. A zone whose only surfaces are frozen lake or river counts as a water zone whatever its kind. Any
 other zone gets the connected open ground under 25 degrees at its point or the nearest of 40 acres within 3 km,
-cut at 8 km from the point. Rings keep at most 60 points; holes
-and islands are dropped. A zone with no point, or a point that stands for a region, gets no outline.
+cut at 8 km from the point. A zone whose point stands for a region gets the largest open ground of the
+fitting terrain position within 15 km, ground the model finds in season first, with a note saying so; a water
+zone with such a point gets none. Rings keep at most 60 points; holes
+and islands are dropped. A zone with no point gets no outline.
 """
 
 from __future__ import annotations
@@ -183,8 +204,10 @@ SNOWKITE_TERRAIN: dict[str, Any] = {
     # Elsewhere the model wind is scaled by what the stations of the same class measured against it: the median
     # ratio of the upper quartile speeds (the quartile is untouched by the way airports report calms). A class is
     # terrain position x height against the model surface x whether the cell is rugged (600 m of relief or more).
-    # A class needs 8 stations; a ratio within 10 percent of 1 counts as no bias; ratios are held to 0.7 to 2.5.
-    "bias": {"min_stations": 8, "bounds": [0.7, 2.5], "dead_band": 0.10, "rugged_relief_m": 600.0,
+    # Alaska is classed apart from the lower 48: its stations show no such bias. A class needs 8 stations; it
+    # counts as unbiased when the ratio is within 10 percent of 1 or the usable shares agree within 0.05 (the
+    # plains); ratios are held to 0.7 to 2.5.
+    "bias": {"min_stations": 8, "bounds": [0.7, 2.5], "dead_band": 0.10, "usable_dead_band": 0.05, "rugged_relief_m": 600.0,
              "above_model_m": [-100.0, 100.0], "core_months": [12, 1, 2, 3]},
     "min_season_months": 2,                # a zone needs two months in season to pass the season gate
     # Patches of the same kind that lie within 300 m of each other in a cell belong to one zone: a tree line, a
@@ -291,8 +314,8 @@ SNOWKITE_TERRAIN: dict[str, Any] = {
         "lake_reach_km": 25.0,             # a huge lake is cut to the bay or basin within this distance of the point
         "open_reach_km": 8.0,              # open ground is cut here so a prairie zone does not become a whole basin
         "max_points": 60,
-        # A point that stands for a region (a town, a range): the open ground of the fitting terrain position
-        # within 15 km that the model finds in season for the most months, then the largest.
+        # A point that stands for a region (a town, a range): the largest open ground of the fitting terrain
+        # position within 15 km, ground the model finds in season first.
         "region_reach_km": 15.0,
         "region_bands": {"plateau": ["crest", "bench"], "alpine_basin": ["bench", "crest", "basin"], "valley": ["basin", "bench"],
                          "prairie": ["basin", "bench"], "glacier": ["crest", "bench", "basin"], "dunes": ["basin", "bench"],
@@ -1068,26 +1091,28 @@ def quantile_speed(sh: Optional[Sequence[float]], q: float) -> Optional[float]:
     return float(len(sh))
 
 
-def bias_class(band: str, above_model_m: float, relief_m: Optional[float], cfg: Optional[dict] = None) -> str:
+def bias_class(band: str, above_model_m: float, relief_m: Optional[float], cfg: Optional[dict] = None, state: str = "") -> str:
     """Class of a place for the station bias: terrain position | below, level or above the model surface |
-    rugged or smooth cell."""
+    rugged or smooth cell | ak (Alaska) or l48."""
     b = (cfg or SNOWKITE_TERRAIN)["bias"]
     low, high = b["above_model_m"]
     height = "below" if above_model_m < low else "above" if above_model_m > high else "level"
     rough = "rugged" if relief_m is not None and relief_m >= b["rugged_relief_m"] else "smooth"
-    return f"{band}|{height}|{rough}"
+    return f"{band}|{height}|{rough}|{'ak' if state == 'AK' else 'l48'}"
 
 
 def bias_ratio(table: Optional[dict], key: str, cfg: Optional[dict] = None) -> float:
     """Speed ratio (measured over model) to apply to a class: the class itself when it has enough stations, else
     the same terrain position and ruggedness at any height, else 1. Inside the dead band it is 1."""
     b = (cfg or SNOWKITE_TERRAIN)["bias"]
-    band, _, rough = key.split("|")
-    for k in (key, f"{band}|*|{rough}"):
+    band, _, rough, where = key.split("|")
+    for k in (key, f"{band}|*|{rough}|{where}"):
         row = (table or {}).get(k)
         if row and row["n"] >= b["min_stations"] and row.get("ratio_model") is not None:
             r = max(b["bounds"][0], min(b["bounds"][1], row["ratio_model"]))
-            return 1.0 if abs(r - 1.0) < b["dead_band"] else r
+            agree = (row.get("usable_measured") is not None and row.get("usable_model") is not None
+                     and abs(row["usable_measured"] - row["usable_model"]) < b["usable_dead_band"])
+            return 1.0 if abs(r - 1.0) < b["dead_band"] or agree else r
     return 1.0
 
 
@@ -1320,14 +1345,16 @@ def station_comparison(cells: dict, surface: dict, stations: list[dict], cfg: Op
         relief = cell["max_m"] - cell["min_m"] if cell["max_m"] is not None else None
         rows.append({"id": st["id"], "name": st["name"], "state": st["state"], "lat": st["lat"], "lon": st["lon"],
                      "elev_m": elev, "band": st["band"], "above_model_m": elev - cell["model_elev_m"], "relief_m": relief,
-                     "exposure": exposure, "class": bias_class(st["band"], elev - cell["model_elev_m"], relief, c),
+                     "exposure": exposure, "class": bias_class(st["band"], elev - cell["model_elev_m"], relief, c, st["state"]),
                      "usable": [band_share(x, lo, hi) for x in (measured, era5, model)],
                      "q75_ms": [quantile_speed(x, 0.75) for x in (measured, era5, model)], "_model": model})
     med = lambda v: float(np.median(v)) if len(v) else None  # noqa: E731
     classes: dict[str, dict] = {}
-    for key in sorted({r["class"] for r in rows} | {r["class"].split("|")[0] + "|*|" + r["class"].split("|")[2] for r in rows}):
-        band, height, rough = key.split("|")
-        group = [r for r in rows if r["band"] == band and r["class"].endswith(rough) and height in ("*", r["class"].split("|")[1])]
+    in_class = lambda r, key: all(a in ("*", b) for a, b in zip(key.split("|"), r["class"].split("|")))  # noqa: E731
+    any_height = lambda k: "|".join([k.split("|")[0], "*"] + k.split("|")[2:])  # noqa: E731
+    for key in sorted({r["class"] for r in rows} | {any_height(r["class"]) for r in rows}):
+        height = key.split("|")[1]
+        group = [r for r in rows if in_class(r, key)]
         classes[key] = {"n": len(group),
                         "ratio_era5": med([r["q75_ms"][0] / r["q75_ms"][1] for r in group if r["q75_ms"][1]]),
                         "ratio_model": med([r["q75_ms"][0] / r["q75_ms"][2] for r in group if r["q75_ms"][2]]),
@@ -1340,10 +1367,8 @@ def station_comparison(cells: dict, surface: dict, stations: list[dict], cfg: Op
         r["usable"].append(band_share(fixed, lo, hi))
         r["ratio_applied"] = ratio
     for key, row in classes.items():
-        band, height, rough = key.split("|")
-        group = [r for r in rows if r["band"] == band and r["class"].endswith(rough) and height in ("*", r["class"].split("|")[1])]
-        row["usable_corrected"] = med([r["usable"][3] for r in group])
-        row["ratio_applied"] = bias_ratio(classes, key, c) if height != "*" else None
+        row["usable_corrected"] = med([r["usable"][3] for r in rows if in_class(r, key)])
+        row["ratio_applied"] = bias_ratio(classes, key, c) if key.split("|")[1] != "*" else None
     return {"classes": classes, "stations": rows}
 
 
@@ -1396,7 +1421,7 @@ def load_model(cfg: Optional[dict] = None, recompute: bool = False, log: Any = p
                         "the free air by exposure), December to March where the station has data. ratio = measured upper "
                         "quartile speed over the other's; usable = share of hours at 3 to 11 m/s, in the order measured, "
                         "ERA5, model, model after the class correction. Classes: terrain position | height against the "
-                        "model surface | rugged or smooth cell; * = any height.",
+                        "model surface | rugged or smooth cell | Alaska or lower 48; * = any height.",
                 "classes": _r(table, 3), "stations": _r(result["stations"], 3)}, separators=(",", ":")) + "\n", encoding="utf-8")
             log(f"station comparison: {len(result['stations'])} stations, {len(table)} classes")
     c["_bias"] = table
@@ -1887,7 +1912,8 @@ def analyse_window(z: int, x0: int, y0: int, x1: int, y1: int, cell: dict, cfg: 
         exposure = exposure_weight(stand["standing_m"], stand["shelter"], c) if cell["levels"] else 0.0
         relief = cell["max_m"] - cell["min_m"] if cell.get("max_m") is not None else None
         above = elev_mean - cell["model_elev_m"] if cell.get("model_elev_m") is not None else 0.0
-        ratio = bias_ratio(c.get("_bias"), bias_class("basin" if band == len(BANDS) - 1 else BANDS[band], above, relief, c), c)
+        ratio = bias_ratio(c.get("_bias"), bias_class("basin" if band == len(BANDS) - 1 else BANDS[band], above, relief, c,
+                                                      cell["state"]), c)
         wind = patch_wind(cell, exposure, elev_mean, c, ratio)
         basis = "era5_corrected" if ratio != 1.0 else "era5_free_air" if exposure > 0.05 else "era5"
         center = _center_pixel(rr, cc)
@@ -2694,11 +2720,12 @@ def region_outline(zone: dict, model: tuple[dict, dict, dict]) -> dict:
     cx, cy = int(px_x(lon, z)), int(px_y(lat, z))
     res = analyse_window(z, cx - half, cy - half, cx + half, cy + half, cell, c, snow_rule=False)
     bands = o["region_bands"].get(zone.get("kind") or "other", o["region_bands"]["other"])
-    fits = [p for p in res["patches"] if p["band"] in bands]
+    fits = [p for p in res["patches"] if p["band"] in bands
+            and haversine_km(lat, lon, p["lat"], p["lon"]) <= o["region_reach_km"]]
     if not fits:
         return {**none, "note": f"The map point stands for a broad region; no open ground of the fitting kind lies within "
                                 f"{o['region_reach_km']:g} km of it."}
-    best = max(fits, key=lambda p: (len(p["season"]), -bands.index(p["band"]), p["acres"]))
+    best = max(fits, key=lambda p: (len(p["season"]) >= c["min_season_months"], -bands.index(p["band"]), p["acres"]))
     km = haversine_km(lat, lon, best["lat"], best["lon"])
     return {"method": "open_patch", "rings": [best["outline"]], "acres": round(best["acres"]),
             "note": (f"The map point is approximate (a region). The outline is the nearest open ground that fits: {best['band']} "
