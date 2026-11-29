@@ -1,0 +1,421 @@
+batch: events-freestyle-parks
+researched_date: 2026-11-29
+
+# Lane: freestyle park events (leads from the freestyle park research). Most resort and event sites could not be
+# opened, so facts read in a search result are `estimated`. Coordinates come from an opened Wikipedia article.
+# Leads already in other lanes are not repeated here: the Deer Valley and Waterville Valley World Cups, the Bear
+# Mountain Mogul Challenge, Carinthia Classic, Open Haugen Rail Jam, Dew After Dark, Moonlight Grind Rail Jam,
+# Middlebury Snow Bowl Rail Jam, CoreNation Rail Jam, Smith Jib & Jam, The Last Stand and the Unbound Series.
+
+sources:
+- id: events-fpark-loon-last-call-search
+  url: https://www.loonmtn.com/events/last-call
+  title: Last Call
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-loon-events-calendar-search
+  url: https://loonmtn.com/events
+  title: Loon Mountain Resort events
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened. The calendar lists Last Call with Eastern Boarder on Monday, March 22, 2027.
+- id: events-fpark-loon-bomb-hole-beat-down-search
+  url: https://www.loonmtn.com/events/bomb-hole-beat-down
+  title: Bomb Hole Beat Down
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-yardbarker-bomb-hole-beat-down-search
+  url: https://www.yardbarker.com/snowboarding/articles/loon_mountain_to_host_second_bomb_hole_beat_down/s1_17377_43021913
+  title: Loon Mountain to Host Second Bomb Hole Beat Down
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-townlift-uninvited-2026-search
+  url: https://townlift.com/2026/03/at-woodward-park-city-the-uninvited-is-building-more-than-a-contest/
+  title: At Woodward Park City, The Uninvited is building more than a contest
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-slush-uninvited-2026-recap-search
+  url: https://slushthemagazine.com/blogs/latest/recapping-the-uninvited-invitational-2026
+  title: Recapping The Uninvited Invitational 2026
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-slush-uninvited-japan-open-search
+  url: https://slushthemagazine.com/blogs/features/the-uninvited-japan-open-2026-recap-arrived-delivered
+  title: The Uninvited Japan Open Arrived & Delivered, 2026 Recap & Results
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-pleasuremag-uninvited-wildcard-search
+  url: https://www.pleasuremag.com/feed/you-miss-100-of-the-shots-you-dont-take-the-uninvited-wildcard-returns-for-2026
+  title: "You Miss 100% of the Shots You Don't Take: The Uninvited Wildcard Returns for 2026"
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-redbull-heavy-metal-boston-faq-search
+  url: https://www.redbull.com/us-en/events/red-bull-heavy-metal-boston/red-bull-heavy-metal-boston-faqs
+  title: Red Bull Heavy Metal Finals, Boston
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-slush-heavy-metal-2026-search
+  url: https://slushthemagazine.com/blogs/features/red-bull-heavy-metal-set-for-2026-return-with-expanded-qualifiers-and-boston-finale
+  title: Red Bull Heavy Metal Set for 2026 Return with Expanded Qualifiers and Boston Finale
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-redbull-heavy-metal-search
+  url: https://redbull.com/heavymetal
+  title: Red Bull Heavy Metal
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-gbh-heavy-metal-2025-search
+  url: https://www.wgbh.org/news/local/2025-02-24/street-snowboarders-take-over-boston-city-halls-plaza-for-single-day-competition
+  title: Street snowboarders take over Boston City Hall's plaza for single day competition
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-wikipedia-boston-city-hall
+  url: https://en.wikipedia.org/wiki/Boston_City_Hall
+  title: Boston City Hall
+  accessed_date: 2026-11-29
+  note: Article opened. Coordinates of Boston City Hall, which City Hall Plaza surrounds.
+- id: events-fpark-mammoth-world-quarterpipe-search
+  url: https://www.mammothmountain.com/things-to-do/events/world-quarterpipe-championships
+  title: World Quarterpipe Championships
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-slush-world-quarters-2025-recap-search
+  url: https://slushthemagazine.com/blogs/features/2025-world-quarterpipe-championships-recap-4
+  title: 2025 World Quarterpipe Championships Recap
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-bigbearvacations-burton-mystery-series-search
+  url: https://bigbearvacations.com/event/burton-mystery-series-at-bear-mountain
+  title: Burton Mystery Series at Bear Mountain
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-bbmr-burton-mystery-series-search
+  url: https://www.bigbearmountainresort.com/things-to-do/events/burton-mystery-series
+  title: Burton Mystery Series
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-burton-mystery-series-search
+  url: https://www.burton.com/mysteryseries
+  title: Burton Mystery Series
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-fullsail-meadows-banked-slalom-2026-search
+  url: https://fullsailbrewing.com/event/full-sail-banked-slalom-at-mt-hood-meadows-4/
+  title: Full Sail Banked Slalom at Mt. Hood Meadows
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened. The search returned two Full Sail Brewing listings for the 2026 race, this page and fullsailbrewing.com/?p=13323.
+- id: events-fpark-fullsail-meadows-banked-slalom-earlier-search
+  url: https://fullsailbrewing.com/?p=12771
+  title: Full Sail Banked Slalom at Mt. Hood Meadows (earlier listing)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened. An earlier listing of the same event on the Full Sail Brewing site (this page or fullsailbrewing.com/?p=11391). The search result gave no year for it.
+- id: events-fpark-snowstash-meadows-early-closure-search
+  url: https://snowstash.com/news/2026/03/mt-hood-meadows-early-closure-april-2026
+  title: Mt. Hood Meadows early closure April 2026
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+
+venues:
+- id: boston-ma-city-hall-plaza
+  name: Boston City Hall Plaza
+  kind: other
+  state: MA
+  town: Boston
+  location:
+    lat: 42.36027778
+    lon: -71.05805556
+    precision: venue
+    source_id: events-fpark-wikipedia-boston-city-hall
+    as_of: 2026-11-29
+    confidence: reported
+    note: Coordinates of Boston City Hall, from its Wikipedia article. City Hall Plaza surrounds the building.
+
+events:
+- id: loon-last-call
+  name: Last Call
+  discipline: slopestyle
+  levels: [open_amateur, elite]
+  venue: {resort_id: loon-mountain-resort}
+  organizer:
+    name: Loon Mountain Resort with Eastern Boarder
+    source_id: events-fpark-loon-events-calendar-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: The resort calendar titles the event Last Call with Eastern Boarder.
+  format:
+    value: Snowboard park contest for a $20,000 cash purse on a course of three zones built for the event, for riders of expert ability
+    source_id: events-fpark-loon-last-call-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: The resort calls it the longest running snowboard event in the East. The purse figure is from the resort events listing. Slopestyle is the closest discipline id.
+  edition_2026_27:
+    start: 2027-03-22
+    end: 2027-03-22
+    source_id: events-fpark-loon-events-calendar-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Monday, March 22, 2027 on the resort events calendar. The event page still showed the 2026 edition.
+  last_edition:
+    season: 2025/26
+    start: 2026-03-23
+    end: 2026-03-23
+    source_id: events-fpark-loon-last-call-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Monday, March 23, 2026 at Little Sister Park.
+  signup:
+    method: lottery
+    url:
+      value: https://www.loonmtn.com/events/last-call
+      source_id: events-fpark-loon-last-call-search
+      as_of: 2026-11-29
+      confidence: estimated
+    requirements:
+      value: Riders enter the Rider Lottery or ride by invitation; a valid lift ticket or season pass is required
+      source_id: events-fpark-loon-last-call-search
+      as_of: 2026-11-29
+      confidence: estimated
+  website:
+    value: https://www.loonmtn.com/events/last-call
+    source_id: events-fpark-loon-last-call-search
+    as_of: 2026-11-29
+    confidence: estimated
+- id: loon-bomb-hole-beat-down
+  name: Bomb Hole Beat Down
+  discipline: rail_jam
+  levels: [open_amateur, elite]
+  venue: {resort_id: loon-mountain-resort}
+  organizer:
+    name: Loon Mountain Resort
+    source_id: events-fpark-loon-bomb-hole-beat-down-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Listed on the resort's own event page.
+  format:
+    value: Snowboard rail jam with Grom (14 and under), Open and Pro classes; Pro riders compete for cash
+    source_id: events-fpark-loon-bomb-hole-beat-down-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Adults enter the Open or Pro class. The Grom class is for youth and carries no level here.
+  edition_2026_27: null
+  last_edition:
+    season: 2025/26
+    start: 2026-01-10
+    end: 2026-01-10
+    source_id: events-fpark-loon-bomb-hole-beat-down-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Saturday, January 10, 2026, the second annual edition.
+  signup:
+    method: null
+    url:
+      value: https://www.loonmtn.com/events/bomb-hole-beat-down
+      source_id: events-fpark-loon-bomb-hole-beat-down-search
+      as_of: 2026-11-29
+      confidence: estimated
+    fee_usd:
+      value: 0
+      note: The resort page describes a free snowboard rail jam (2026 edition).
+      source_id: events-fpark-loon-bomb-hole-beat-down-search
+      as_of: 2026-11-29
+      confidence: estimated
+    requirements:
+      value: Registration in advance; the 2026 edition held it on the Friday before the contest
+      source_id: events-fpark-loon-bomb-hole-beat-down-search
+      as_of: 2026-11-29
+      confidence: estimated
+  website:
+    value: https://www.loonmtn.com/events/bomb-hole-beat-down
+    source_id: events-fpark-loon-bomb-hole-beat-down-search
+    as_of: 2026-11-29
+    confidence: estimated
+- id: uninvited-invitational-woodward-park-city
+  name: The Uninvited Invitational
+  discipline: rail_jam
+  disciplines_also: [slopestyle]
+  levels: [elite]
+  venue: {resort_id: woodward-park-city}
+  organizer:
+    name: The Uninvited
+    source_id: events-fpark-townlift-uninvited-2026-search
+    as_of: 2026-11-29
+    confidence: estimated
+  format:
+    value: Women's street style snowboard contest over three days, followed by a community ride day
+    source_id: events-fpark-townlift-uninvited-2026-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Street style features; rail jam is the closest discipline id.
+  edition_2026_27: null
+  last_edition:
+    season: 2025/26
+    start: 2026-04-09
+    end: 2026-04-11
+    source_id: events-fpark-townlift-uninvited-2026-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Competition April 9 to 11, 2026, with a community ride day on April 12. Other reports give April 9 to 12.
+  signup:
+    method: invitation
+    requirements:
+      value: Riders earn an invitation at a qualifier such as The Uninvited Japan Open, or through the wildcard video entry
+      source_id: events-fpark-slush-uninvited-japan-open-search
+      as_of: 2026-11-29
+      confidence: estimated
+      note: The wildcard entry is from the Pleasure magazine report on its return for 2026.
+  website:
+    value: https://townlift.com/2026/03/at-woodward-park-city-the-uninvited-is-building-more-than-a-contest/
+    source_id: events-fpark-townlift-uninvited-2026-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: News page about the 2026 edition; the search results gave no event page for the Park City contest.
+- id: red-bull-heavy-metal-boston
+  name: Red Bull Heavy Metal
+  discipline: rail_jam
+  levels: [elite]
+  venue: {venue_id: boston-ma-city-hall-plaza}
+  organizer:
+    name: Red Bull
+    url: https://redbull.com/heavymetal
+    source_id: events-fpark-redbull-heavy-metal-search
+    as_of: 2026-11-29
+    confidence: estimated
+  format:
+    value: Street snowboarding final held in one afternoon on City Hall Plaza, after qualifier events in other cities
+    source_id: events-fpark-slush-heavy-metal-2026-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Boston also hosted the 2025 contest, per a GBH News report of February 24, 2025.
+  edition_2026_27: null
+  last_edition:
+    season: 2025/26
+    start: 2026-02-21
+    end: 2026-02-21
+    source_id: events-fpark-slush-heavy-metal-2026-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Saturday, February 21, 2026 at City Hall Plaza.
+  signup:
+    method: invitation
+    url:
+      value: https://www.redbull.com/us-en/events/red-bull-heavy-metal-boston/red-bull-heavy-metal-boston-faqs
+      source_id: events-fpark-redbull-heavy-metal-boston-faq-search
+      as_of: 2026-11-29
+      confidence: estimated
+    requirements:
+      value: Riders can apply to a qualifier event; the top man and woman at each qualifier earn a spot in the Boston final
+      source_id: events-fpark-redbull-heavy-metal-boston-faq-search
+      as_of: 2026-11-29
+      confidence: estimated
+      note: The 2026 qualifier ran in Pittsburgh on January 31. A Minneapolis qualifier was cancelled.
+  website:
+    value: https://redbull.com/heavymetal
+    source_id: events-fpark-redbull-heavy-metal-search
+    as_of: 2026-11-29
+    confidence: estimated
+- id: mammoth-world-quarterpipe-championships
+  name: Slush World Quarterpipe Championships
+  discipline: halfpipe
+  levels: [elite]
+  venue: {resort_id: mammoth-mountain}
+  organizer:
+    name: Slush The Magazine with Mammoth Mountain
+    source_id: events-fpark-slush-world-quarters-2025-recap-search
+    as_of: 2026-11-29
+    confidence: estimated
+  format:
+    value: Snowboard quarterpipe contest at Stump Alley, next to The Mill; the 2025 edition was its fifth year
+    source_id: events-fpark-slush-world-quarters-2025-recap-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Halfpipe is the closest discipline id for a quarterpipe contest. The location is from the Mammoth Mountain event page. Past champions are professional riders, hence the elite level.
+  edition_2026_27: null
+  last_edition:
+    season: 2024/25
+    start: 2025-04-25
+    end: 2025-04-25
+    source_id: events-fpark-mammoth-world-quarterpipe-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Friday, April 25, 2025. The search results showed no 2026 edition.
+  website:
+    value: https://www.mammothmountain.com/things-to-do/events/world-quarterpipe-championships
+    source_id: events-fpark-mammoth-world-quarterpipe-search
+    as_of: 2026-11-29
+    confidence: estimated
+- id: burton-mystery-series-bear-mountain
+  name: Burton Mystery Series at Bear Mountain
+  discipline: banked_slalom
+  levels: [open_amateur]
+  venue: {resort_id: bear-mountain}
+  series: {id: burton-mystery-series, name: Burton Mystery Series}
+  organizer:
+    name: Burton
+    url: https://www.burton.com/mysteryseries
+    source_id: events-fpark-burton-mystery-series-search
+    as_of: 2026-11-29
+    confidence: estimated
+  format:
+    value: Snowboard day for all ages and abilities with a banked slalom race for all levels, demos by team riders and product giveaways
+    source_id: events-fpark-burton-mystery-series-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: The banked slalom race is from Burton's description of a typical series stop.
+  edition_2026_27: null
+  last_edition:
+    season: 2025/26
+    start: 2026-03-07
+    end: 2026-03-07
+    source_id: events-fpark-bigbearvacations-burton-mystery-series-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Saturday, March 7, 2026, 8:30 a.m. to 4 p.m.
+  signup:
+    method: null
+    requirements:
+      value: Valid lift ticket or season pass for the activities on the hill
+      source_id: events-fpark-bigbearvacations-burton-mystery-series-search
+      as_of: 2026-11-29
+      confidence: estimated
+  website:
+    value: https://www.bigbearmountainresort.com/things-to-do/events/burton-mystery-series
+    source_id: events-fpark-bbmr-burton-mystery-series-search
+    as_of: 2026-11-29
+    confidence: estimated
+- id: mt-hood-meadows-full-sail-banked-slalom
+  name: Full Sail Banked Slalom
+  discipline: banked_slalom
+  levels: [open_amateur]
+  venue: {resort_id: mt-hood-meadows}
+  organizer:
+    name: Mt. Hood Meadows with Full Sail Brewing
+    source_id: events-fpark-fullsail-meadows-banked-slalom-2026-search
+    as_of: 2026-11-29
+    confidence: estimated
+  format:
+    value: Banked slalom race at Mt. Hood Meadows; open to skiers as well as snowboarders from 2026
+    source_id: events-fpark-fullsail-meadows-banked-slalom-2026-search
+    as_of: 2026-11-29
+    confidence: estimated
+  edition_2026_27: null
+  last_edition:
+    season: 2025/26
+    start: 2026-04-04
+    end: 2026-04-05
+    source_id: events-fpark-fullsail-meadows-banked-slalom-2026-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Listed for April 4 and 5, 2026. A second listing shows April 5 only. The resort kept the race on its calendar when it announced a season end of April 12.
+  signup:
+    method: online_registration
+    requirements:
+      value: Competitors age 18 or older; sign up online in advance; helmet and release form required
+      source_id: events-fpark-fullsail-meadows-banked-slalom-earlier-search
+      as_of: 2026-11-29
+      confidence: estimated
+      note: From an earlier listing of the same event. The search results gave no entry rules for 2026.
+  website:
+    value: https://skihood.com/explore/banked-slalom
+    source_id: events-fpark-fullsail-meadows-banked-slalom-2026-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: The resort page the Full Sail Brewing listing names for the race.
