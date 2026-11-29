@@ -29,6 +29,14 @@ from .webcams import Webcams
 
 import datetime as dt
 
+class ResortFreestyle(StrictModel):
+    """Resort.freestyle: the resort has park records in the Freestyle layer. `parks` counts the parks listed one by
+    one; it is null when a source gives only a summary of all its parks (the parks are unnamed in the sources, so
+    there is no count). The resort panel links to the park report from it without loading the layer's file."""
+
+    parks: Optional[int] = Field(default=None, ge=1)
+
+
 Criterion = Literal[
     "diehard", "luxury", "athlete_development", "heritage", "operator_compensation", "year_round_training", "owner_selection",
 ]
@@ -212,6 +220,7 @@ class Resort(StrictModel):
     housing_summary: Optional[HousingSummary] = None
     housing_search: Optional[HousingSearch] = None   # Furnished Finder link and ranked housing search tools (links only)
     events: Optional[ResortEvents] = None   # events this resort hosts (ROADMAP item 22; pipeline/events.py)
+    freestyle: Optional[ResortFreestyle] = None   # the resort has terrain park records (ROADMAP item 27; pipeline/freestyle.py)
     sources: list[Slug] = Field(default_factory=list)
 
     @field_validator("location_source_id")

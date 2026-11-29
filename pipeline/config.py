@@ -866,6 +866,80 @@ class SnowkiteDefs(StrictModel):
         return self
 
 
+class FreestyleSize(SnowkiteLabel):
+    short: str = Field(min_length=1, max_length=3)   # the letters on the park mark
+
+
+class FreestyleColors(StrictModel):
+    park: str = Field(pattern=HEX_COLOR)
+    offsnow: str = Field(pattern=HEX_COLOR)
+    club: str = Field(pattern=HEX_COLOR)
+
+
+class FreestyleLimits(StrictModel):
+    name_max_chars: int = Field(default=80, ge=20)
+    text_max_chars: int = Field(default=200, ge=40)
+    summary_max_chars: int = Field(default=320, ge=80)
+    fact_note_max_chars: int = Field(default=240, ge=40)
+    note_max_chars: int = Field(default=400, ge=80)
+
+
+class FreestyleDefs(StrictModel):
+    """Freestyle layer (data/raw/freestyle, ROADMAP item 27; docs/map/FREESTYLE.md)."""
+
+    difficulties: list[FreestyleSize] = Field(min_length=1)       # smallest first
+    uphill_methods: list[SnowkiteLabel] = Field(min_length=1)
+    quick_uphill: str = "rope_tow"                                 # the one tap uphill chip
+    feature_styles: list[SnowkiteLabel] = Field(min_length=1)
+    venue_kinds: list[SnowkiteLabel] = Field(min_length=1)
+    club_kinds: list[SnowkiteLabel] = Field(min_length=1)
+    club_disciplines: list[SnowkiteLabel] = Field(min_length=1)
+    colors: FreestyleColors
+    limits: FreestyleLimits = Field(default_factory=FreestyleLimits)
+    regions: SnowkiteRegions
+    event_disciplines: list[str] = Field(min_length=1)
+    offsnow_km: float = Field(default=80, gt=0, le=500)
+    offsnow_max: int = Field(default=8, ge=1)
+
+    @model_validator(mode="after")
+    def _check(self) -> "FreestyleDefs":
+        from .color import contrast
+        from .schemas.freestyle import CLUB_KINDS, DIFFICULTIES, FEATURE_STYLES, UPHILL_METHODS, VENUE_KINDS
+        exact = (("difficulties", self.difficulties, DIFFICULTIES), ("uphill_methods", self.uphill_methods, UPHILL_METHODS),
+                 ("feature_styles", self.feature_styles, FEATURE_STYLES), ("venue_kinds", self.venue_kinds, VENUE_KINDS),
+                 ("club_kinds", self.club_kinds, CLUB_KINDS))
+        for name, items, ids in exact + (("club_disciplines", self.club_disciplines, None),):
+            got = [x.id for x in items]
+            dup = sorted({i for i in got if got.count(i) > 1})
+            if dup:
+                raise ValueError(f"freestyle.{name}: ids listed twice: {dup}")
+            if ids is not None and sorted(got) != sorted(ids):
+                raise ValueError(f"freestyle.{name}: give exactly the ids {list(ids)}")
+        if [x.id for x in self.difficulties] != list(DIFFICULTIES):
+            raise ValueError(f"freestyle.difficulties: list them smallest first, as {list(DIFFICULTIES)}")
+        if self.quick_uphill not in UPHILL_METHODS:
+            raise ValueError(f"freestyle.quick_uphill: '{self.quick_uphill}' is no uphill method")
+        if len(set(self.event_disciplines)) != len(self.event_disciplines):
+            raise ValueError("freestyle.event_disciplines: a discipline is listed twice")
+        colors = self.colors.model_dump()
+        for k, c in colors.items():
+            ratio = contrast(c, EVENTS_SURFACE)
+            if ratio < EVENTS_MIN_CONTRAST:
+                raise ValueError(f"freestyle.colors.{k}: {c} has {ratio:.2f}:1 contrast on {EVENTS_SURFACE}; "
+                                 f"needs {EVENTS_MIN_CONTRAST}:1")
+        keys = list(colors)
+        for i, a in enumerate(keys):
+            for b in keys[i + 1:]:
+                d = delta_e(colors[a], colors[b])
+                if d < EVENTS_MIN_DELTA_E:
+                    raise ValueError(f"freestyle.colors {a} and {b}: {d:.1f} apart (OKLab x 100); "
+                                     f"keep them {EVENTS_MIN_DELTA_E} or more apart")
+        return self
+
+    def labels(self, name: str) -> dict[str, str]:
+        return {x.id: x.label for x in getattr(self, name)}
+
+
 class Definitions(StrictModel):
     version: int
     snow: SnowDefs
@@ -895,8 +969,19 @@ class Definitions(StrictModel):
     events: Optional[EventsDefs] = None   # Events and competitions (ROADMAP item 22)
     jetstream: Optional[JetstreamDefs] = None   # Jet stream layer (docs/map/JETSTREAM.md)
     snowkite: Optional[SnowkiteDefs] = None   # Snowkite layer (docs/map/SNOWKITE.md)
+    freestyle: Optional[FreestyleDefs] = None   # Freestyle layer (docs/map/FREESTYLE.md)
     # Phase 3 climate ETL block; validated by pipeline/climate/definitions.py.
     climate: Optional[dict[str, Any]] = None
+
+    @model_validator(mode="after")
+    def _freestyle_events(self) -> "Definitions":
+        """The freestyle layer's event disciplines are disciplines of the events config."""
+        if self.freestyle is not None and self.events is not None:
+            known = set(self.events.discipline_group())
+            bad = [d for d in self.freestyle.event_disciplines if d not in known]
+            if bad:
+                raise ValueError(f"freestyle.event_disciplines: {bad} are no disciplines of events.groups")
+        return self
 
 
 # ------------------------------------------------------------------- clusters

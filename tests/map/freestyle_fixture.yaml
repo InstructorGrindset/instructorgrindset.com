@@ -1,0 +1,164 @@
+# SYNTHETIC TEST FIXTURE for the map's Freestyle layer (tests only; never copied to data/). Fictional terrain parks,
+# off snow venues and clubs at the fictional fixture resorts; every source points at example.com.
+# make_fixtures.py and tests/pipeline/test_freestyle.py compile it with the real pipeline. The freestyle events come
+# from tests/map/events_fixture.yaml (a rail jam at Alpha Peak, a banked slalom at Foxtrot Basin).
+batch: freestyle-map-fixture
+researched_date: 2026-11-28
+sources:
+  - {id: fixture-fs-alpha-parks, url: https://example.com/fixture/freestyle/alpha/parks, title: "Synthetic fixture: Alpha Peak terrain parks page", accessed_date: 2026-11-28}
+  - {id: fixture-fs-alpha-news, url: https://example.com/fixture/freestyle/alpha/news, title: "Synthetic fixture: Alpha Peak park news", accessed_date: 2026-11-28, note: From a search result for this page; page not opened. Page inferred among the results listed.}
+  - {id: fixture-fs-alpha-rules, url: https://example.com/fixture/freestyle/alpha/rules, title: "Synthetic fixture: Alpha Peak park rules", accessed_date: 2026-11-28}
+  - {id: fixture-fs-bravo-parks, url: https://example.com/fixture/freestyle/bravo/parks, title: "Synthetic fixture: Bravo Bowl parks page", accessed_date: 2026-11-28}
+  - {id: fixture-fs-foxtrot-parks, url: https://example.com/fixture/freestyle/foxtrot/parks, title: "Synthetic fixture: Foxtrot Basin parks page", accessed_date: 2026-11-28}
+  - {id: fixture-fs-hotel-parks, url: https://example.com/fixture/freestyle/hotel/parks, title: "Synthetic fixture: Hotel Lake parks page", accessed_date: 2026-11-28}
+  - {id: fixture-fs-kilo-parks, url: https://example.com/fixture/freestyle/kilo/parks, title: "Synthetic fixture: Kilo Notch parks page", accessed_date: 2026-11-28}
+  - {id: fixture-fs-barn, url: https://example.com/fixture/freestyle/bounce-barn, title: "Synthetic fixture: Bounce Barn page", accessed_date: 2026-11-28}
+  - {id: fixture-fs-barn-story, url: https://example.com/fixture/freestyle/bounce-barn/story, title: "Synthetic fixture: Bounce Barn story", accessed_date: 2026-11-28}
+  - {id: fixture-fs-ramp, url: https://example.com/fixture/freestyle/water-ramp, title: "Synthetic fixture: water ramp page", accessed_date: 2026-11-28}
+  - {id: fixture-fs-slope, url: https://example.com/fixture/freestyle/dry-slope, title: "Synthetic fixture: dry slope page", accessed_date: 2026-11-28}
+  - {id: fixture-fs-old-gym, url: https://example.com/fixture/freestyle/old-gym, title: "Synthetic fixture: an old gym story", accessed_date: 2026-11-28}
+  - {id: fixture-fs-club, url: https://example.com/fixture/freestyle/freeski-club, title: "Synthetic fixture: freeski club page", accessed_date: 2026-11-28}
+  - {id: fixture-fs-academy, url: https://example.com/fixture/freestyle/ridge-academy, title: "Synthetic fixture: ridge academy page", accessed_date: 2026-11-28}
+  - {id: fixture-fs-shop, url: https://example.com/fixture/freestyle/shop-team, title: "Synthetic fixture: shop team page", accessed_date: 2026-11-28}
+parks:
+  # Alpha Peak: a full record, a rope tow park, a park with a theme only (its overview is a draft) and a resort summary.
+  - id: alpha-peak-fixture-main-line
+    resort_id: alpha-peak
+    name: Fixture Main Line
+    theme: {value: Fixture flagship park with a jump line and a rail garden, source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+    difficulty: {value: [medium, large, extra_large], source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+    size: {features: 40, acres: 12.5, length_ft: 2600, jumps: 6, rails: 20, note: Fixture count on opening day, source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+    halfpipe: {value: 18 ft fixture halfpipe, source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+    uphill: {method: chairlift, name: Fixture Park Chair, lap_note: A park only chair with five minute laps, source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+    jump_shape: {value: Step downs and tabletops with long decks, source_id: fixture-fs-alpha-news, as_of: 2026-11-28, confidence: estimated}
+    feature_style: {value: [slopestyle, big_air, halfpipe], source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+    limits: {value: Inverted tricks are allowed only in the fixture halfpipe, source_id: fixture-fs-alpha-rules, as_of: 2026-11-28, confidence: published}
+    insurance: {value: The fixture operator says its insurer set the 60 ft jump cap, source_id: fixture-fs-alpha-rules, as_of: 2026-11-28, confidence: reported}
+    park_pass: {value: Fixture park pass after a short online course, source_id: fixture-fs-alpha-rules, as_of: 2026-11-28, confidence: published}
+    builder: {name: Fixture Park Builders, source_id: fixture-fs-alpha-news, as_of: 2026-11-28, confidence: estimated}
+    night: {value: true, source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+    website: {value: https://example.com/fixture/freestyle/alpha/parks, source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+    overview:
+      status: reviewed
+      summary: Fixture Main Line anchors a fictional park scene. Fixture crews rebuild the jump line every week.
+      source_ids: [fixture-fs-alpha-parks, fixture-fs-alpha-news]
+  - id: alpha-peak-fixture-tow-park
+    resort_id: alpha-peak
+    name: Fixture Tow Park
+    theme: {value: Fixture rail park with fast laps, source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+    difficulty: {value: [small, medium], source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+    uphill: {method: rope_tow, name: Fixture Tow, lap_note: null, source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+    feature_style: {value: [jib, streetstyle], source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+    night: {value: true, source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+  - id: alpha-peak-fixture-start-park
+    resort_id: alpha-peak
+    name: Fixture Start Park
+    theme: {value: Fixture first timers park, source_id: fixture-fs-alpha-news, as_of: 2026-11-28, confidence: estimated}
+    size: {features: null, acres: null, length_ft: null, jumps: null, rails: null, note: null, source_id: fixture-fs-alpha-news, as_of: 2026-11-28, confidence: estimated}
+    overview:
+      status: draft
+      summary: FIXTURE DRAFT OVERVIEW that must never render.
+      source_ids: [fixture-fs-alpha-news]
+  - id: alpha-peak-terrain-parks
+    resort_id: alpha-peak
+    name: Alpha Peak terrain parks
+    scope: resort
+    size: {features: 55, acres: null, length_ft: null, jumps: null, rails: null, note: Fixture count for every park together, source_id: fixture-fs-alpha-parks, as_of: 2026-11-28, confidence: published}
+  # Bravo Bowl: one small park on a magic carpet. Its events (skimo, uphill) are no freestyle events.
+  - id: bravo-bowl-fixture-bowl-park
+    resort_id: bravo-bowl
+    name: Fixture Bowl Park
+    theme: {value: Fixture learning park beside the carpet, source_id: fixture-fs-bravo-parks, as_of: 2026-11-28, confidence: reported}
+    difficulty: {value: [extra_small, small], source_id: fixture-fs-bravo-parks, as_of: 2026-11-28, confidence: reported}
+    uphill: {method: magic_carpet, name: null, lap_note: null, source_id: fixture-fs-bravo-parks, as_of: 2026-11-28, confidence: reported}
+    feature_style: {value: [jib], source_id: fixture-fs-bravo-parks, as_of: 2026-11-28, confidence: reported}
+  # Foxtrot Basin: a pro park with a halfpipe on a T bar, and a second park with a theme only.
+  - id: foxtrot-basin-fixture-pro-park
+    resort_id: foxtrot-basin
+    name: Fixture Pro Park
+    theme: {value: Fixture contest venue, source_id: fixture-fs-foxtrot-parks, as_of: 2026-11-28, confidence: published}
+    difficulty: {value: [large, pro], source_id: fixture-fs-foxtrot-parks, as_of: 2026-11-28, confidence: published}
+    halfpipe: {value: 22 ft fixture superpipe, source_id: fixture-fs-foxtrot-parks, as_of: 2026-11-28, confidence: published}
+    uphill: {method: t_bar, name: Fixture T Bar, lap_note: null, source_id: fixture-fs-foxtrot-parks, as_of: 2026-11-28, confidence: published}
+    feature_style: {value: [slopestyle, halfpipe], source_id: fixture-fs-foxtrot-parks, as_of: 2026-11-28, confidence: published}
+  - id: foxtrot-basin-fixture-side-park
+    resort_id: foxtrot-basin
+    name: Fixture Side Park
+    theme: {value: Fixture natural hits beside the main run, source_id: fixture-fs-foxtrot-parks, as_of: 2026-11-28, confidence: published}
+    feature_style: {value: [natural], source_id: fixture-fs-foxtrot-parks, as_of: 2026-11-28, confidence: published}
+  # Hotel Lake: a source gives only a summary of all its parks, so the resort has a mark and no park count.
+  - id: hotel-lake-terrain-parks
+    resort_id: hotel-lake
+    name: Hotel Lake terrain parks
+    scope: resort
+    theme: {value: Fixture parks spread across three fictional runs, source_id: fixture-fs-hotel-parks, as_of: 2026-11-28, confidence: estimated}
+    size: {features: 30, acres: null, length_ft: null, jumps: null, rails: null, note: Fixture resort count, source_id: fixture-fs-hotel-parks, as_of: 2026-11-28, confidence: estimated}
+  # Kilo Notch: one park on a rope tow with no size label (the mark has no letter).
+  - id: kilo-notch-fixture-notch-park
+    resort_id: kilo-notch
+    name: Fixture Notch Park
+    theme: {value: Fixture hometown park, source_id: fixture-fs-kilo-parks, as_of: 2026-11-28, confidence: estimated}
+    uphill: {method: rope_tow, name: null, lap_note: Fixture laps take two minutes, source_id: fixture-fs-kilo-parks, as_of: 2026-11-28, confidence: estimated}
+venues:
+  - id: fixture-bounce-barn-co
+    name: Fixture Bounce Barn
+    resort_id: null
+    kind: [trampoline, foam_pit]
+    state: CO
+    town: Fixture Barn Town
+    location: {lat: 39.7, lon: -106.3, precision: venue, source_id: fixture-fs-barn, as_of: 2026-11-28, confidence: published}
+    programs: {value: Fixture trampoline sessions for skiers and snowboarders all year, source_id: fixture-fs-barn, as_of: 2026-11-28, confidence: published}
+    note: {value: A fixture story counts three trampolines and one foam pit, source_id: fixture-fs-barn-story, as_of: 2020-02-05, confidence: estimated}
+    website: {value: https://example.com/fixture/freestyle/bounce-barn, source_id: fixture-fs-barn, as_of: 2026-11-28, confidence: published}
+  - id: fixture-water-ramp-ut
+    name: Fixture Water Ramp
+    resort_id: golf-canyon
+    kind: [water_ramp]
+    state: UT
+    town: Fixture Canyon Town
+    location: null
+    programs: {value: Fixture summer water ramp sessions, source_id: fixture-fs-ramp, as_of: 2026-11-28, confidence: reported}
+    serves_resorts: [foxtrot-basin]
+  - id: fixture-dry-slope-vt
+    name: Fixture Dry Slope
+    resort_id: null
+    kind: [dry_slope, airbag]
+    state: VT
+    town: Fixture Slope Town
+    location: {lat: 43.2, lon: -72.9, precision: town, source_id: fixture-fs-slope, as_of: 2026-11-28, confidence: reported, note: Point is the fixture town center.}
+    programs: {value: Fixture dry slope with a landing airbag, source_id: fixture-fs-slope, as_of: 2026-11-28, confidence: reported}
+  # Held back whole: its programs note asks for a check before display.
+  - id: fixture-old-gym-co
+    name: Fixture Old Gym
+    resort_id: null
+    kind: [gymnastics]
+    state: CO
+    town: Fixture Old Town
+    location: {lat: 39.6, lon: -106.5, precision: town, source_id: fixture-fs-old-gym, as_of: 2026-11-28, confidence: estimated}
+    programs: {value: FIXTURE HELD VENUE that must never render, source_id: fixture-fs-old-gym, as_of: 2026-11-28, confidence: estimated, note: The fixture story is old; current operation needs a check before display.}
+clubs:
+  - id: fixture-freeski-club
+    name: Fixture Freeski Club
+    kind: club
+    disciplines: [slopestyle, big_air]
+    resort_ids: [alpha-peak, bravo-bowl]
+    ages: {value: Fixture programs for ages 8 to 18, source_id: fixture-fs-club, as_of: 2026-11-28, confidence: published}
+    sanctioning: {value: Fixture national federation member club, source_id: fixture-fs-club, as_of: 2026-11-28, confidence: published}
+    note:
+      - {value: The fixture club runs a spring camp on the Fixture Main Line, source_id: fixture-fs-club, as_of: 2026-11-28, confidence: published}
+    website: {value: https://example.com/fixture/freestyle/freeski-club, source_id: fixture-fs-club, as_of: 2026-11-28, confidence: published}
+  - id: fixture-ridge-academy
+    name: Fixture Ridge Academy
+    kind: academy
+    disciplines: [moguls, aerials]
+    resort_ids: []
+    state: VT
+    town: Fixture Ridge Town
+    location: {lat: 44.48, lon: -72.7, precision: town, source_id: fixture-fs-academy, as_of: 2026-11-28, confidence: reported}
+    website: {value: https://example.com/fixture/freestyle/ridge-academy, source_id: fixture-fs-academy, as_of: 2026-11-28, confidence: reported}
+  - id: fixture-shop-team
+    name: Fixture Shop Team
+    kind: shop_team
+    disciplines: [rail_jam]
+    resort_ids: [foxtrot-basin]
+    website: {value: https://example.com/fixture/freestyle/shop-team, source_id: fixture-fs-shop, as_of: 2026-11-28, confidence: estimated}
