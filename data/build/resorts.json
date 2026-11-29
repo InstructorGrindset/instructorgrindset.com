@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-10-21T15:45:00Z",
+  "generated_at": "2026-11-29T20:25:34Z",
   "resorts": [
     {
       "id": "49-north-mountain-resort",
@@ -140,6 +140,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ssk-ski49n-skijoring-search",
         "events-swbnw-ski49n-slush-cup",
@@ -250,6 +251,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-skiresort-abenaki",
         "openskimap-ski-areas"
@@ -338,6 +340,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -662,6 +665,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-afton-alps",
@@ -821,6 +827,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-givesignup-vertfest",
         "facts-gapfill-summit-alpental-2020",
@@ -1122,6 +1129,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-alpine-valley-ski-area-ohio",
@@ -1253,6 +1263,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-ots-alpine-valley-resort",
         "facts-midwest-wiki-alpine-valley-resort",
@@ -1383,6 +1394,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swms-alpinevalley-mi-nastar",
         "facts-midwest-ots-alpine-valley-ski-area",
@@ -1721,6 +1733,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "access-wikipedia-utah-transit-authority",
         "ed-west-wiki-alta-ski-area",
@@ -1829,6 +1842,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -2243,6 +2257,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "access-wikipedia-us-bus-transit-systems",
         "ed-west-wiki-alyeska-resort",
@@ -2381,6 +2398,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-ots-andes-tower-hills",
         "facts-midwest-wiki-comparison",
@@ -2549,6 +2567,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-angelfirechamber-2026-03-22",
         "events-swbsr-skinm-blog-2020-02",
@@ -2659,6 +2678,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-west3-skiresort-antelope-butte",
         "openskimap-ski-areas"
@@ -2795,6 +2815,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-anthonylakes-starbottle",
         "facts-gapfill-bendbulletin-anthony-2022",
@@ -2958,6 +2979,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-blowingrock-shred-for-the-cup",
         "events-swbma-exploreboone-sftc-big-air",
@@ -3464,6 +3486,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "access-wikipedia-bustang",
         "ed-west-wiki-arapahoe-basin",
@@ -3626,6 +3651,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-cwest-arcticvalley-shredfest-2026",
         "events-swbnw-arcticvalley-merry-marmot-calendar",
@@ -3834,6 +3860,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-cwest-snowbowl-slash-n-bash-2026",
         "events-swbsr-flagstaff-usasa-rail-jam-2026",
@@ -3929,6 +3956,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -4016,6 +4044,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -4470,6 +4499,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "access-wikipedia-rfta",
         "ed-west-wiki-aspen-colorado",
@@ -4954,6 +4984,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "access-wikipedia-rfta",
         "ed-west-wiki-aspen-colorado",
@@ -5340,6 +5371,9 @@
         "tools": []
       },
       "events": null,
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-attitash-mountain-resort",
@@ -5464,6 +5498,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-season-ausblick-ski-hill",
         "openskimap-ski-areas"
@@ -5584,6 +5619,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-badger",
         "facts-west2-wp-badger-mountain",
@@ -5738,6 +5774,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-badger",
         "facts-west2-wp-badger-pass",
@@ -5829,6 +5866,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -5948,6 +5986,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-skiresortcom-bald-id",
         "facts-west3-wp-bald-mountain-ski-area",
@@ -6037,6 +6076,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -6179,6 +6219,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-alpine-bearcreek-nastar-search",
         "facts-northeast2-bear-creek-mountain-resort-ski-slopes-ots",
@@ -6472,7 +6513,7 @@
         ]
       },
       "events": {
-        "count": 3,
+        "count": 4,
         "items": [
           {
             "id": "bear-mountain-corenation-rail-jam",
@@ -6499,6 +6540,18 @@
             "confidence": "estimated"
           },
           {
+            "id": "burton-mystery-series-bear-mountain",
+            "name": "Burton Mystery Series at Bear Mountain",
+            "discipline_label": "Banked slalom",
+            "start": "2026-03-07",
+            "end": "2026-03-07",
+            "season": "2025/26",
+            "published": false,
+            "source_id": "events-fpark-bigbearvacations-burton-mystery-series-search",
+            "as_of": "2026-11-29",
+            "confidence": "estimated"
+          },
+          {
             "id": "bear-mountain-bear-break-pond-skim",
             "name": "Bear Break Pond Skim",
             "discipline_label": "Pond skim",
@@ -6512,12 +6565,16 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "access-wikipedia-mountain-transit",
         "ed-west-wiki-bear-mountain-ski-area",
         "ed-west-wiki-big-bear-lake-california",
         "events-cwest-bigbear-corenation",
         "events-cwest-destinationbigbear-smith-jib-jam",
+        "events-fpark-bigbearvacations-burton-mystery-series-search",
         "events-swld-bigbear-bear-break",
         "facts-west2-bbmr-hours",
         "facts-west2-snowstash-big-bear",
@@ -6649,6 +6706,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-skiresortcom-bearpaw",
         "facts-west3-wp-bear-paw-ski-bowl",
@@ -6829,6 +6887,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-bearvalley-spring-full-swing",
         "facts-gapfill-bearvalley-close-2026",
@@ -6949,6 +7008,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-west3-wp-beartooth-basin",
         "openskimap-ski-areas"
@@ -7055,6 +7115,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast2-beartown-ski-area-skiresort-info",
         "openskimap-ski-areas"
@@ -7546,6 +7607,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "access-wikipedia-avon-colorado",
         "ed-west-vail-10k-fy2026",
@@ -7735,6 +7799,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-snowstash-beaver",
         "facts-west1-wiki-beaver-mountain",
@@ -7891,6 +7956,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-skisoutheast-beech-adult-race-series-2022",
         "events-swbma-aol-beech-season-rail-jam",
@@ -8032,6 +8098,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-orda-spring-events-2026",
         "facts-northeast2-belleayre-mountain-ski-center-ots",
@@ -8123,6 +8190,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -8380,6 +8448,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-east-wikipedia-berkshire-east-ski-resort",
         "ed-east-wikipedia-charlemont-massachusetts",
@@ -8495,6 +8566,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast2-big-bear-ots",
         "openskimap-ski-areas"
@@ -8818,6 +8890,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-jack-frost-big-boulder",
@@ -8953,6 +9028,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-season-big-creek-ski-area",
         "facts-midwest-wiki-comparison",
@@ -9060,6 +9136,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-big-moose",
         "openskimap-ski-areas"
@@ -9209,6 +9286,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-ots-big-powderhorn-mountain-resort",
         "facts-midwest-wiki-big-powderhorn-mountain-resort",
@@ -9334,6 +9412,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-wagm-vertical-challenge-bigrock",
         "facts-northeast1-skiresort-bigrock",
@@ -9774,6 +9853,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 6
+      },
       "sources": [
         "access-wikipedia-bozeman-montana",
         "ed-west-wiki-big-sky-montana",
@@ -10044,6 +10126,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "access-wikipedia-american-dream-mall",
         "ed-east-wikipedia-american-dream-mall",
@@ -10140,6 +10225,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -10245,6 +10331,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-skiresortcom-birchhill",
         "openskimap-ski-areas"
@@ -10365,6 +10452,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-ots-bittersweet",
         "facts-midwest-wiki-comparison",
@@ -10472,6 +10560,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-nh-close",
         "facts-northeast1-ots-nh-open",
@@ -10603,6 +10692,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "hs-frisco-renter-resources",
         "hs-frisco-workforce-inventory",
@@ -10828,6 +10918,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-east-wikipedia-black-mountain-of-maine",
         "ed-east-wikipedia-rumford-maine",
@@ -10970,6 +11063,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-season-black-river-basin",
         "facts-midwest-wiki-snowriver",
@@ -11060,6 +11154,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -11197,6 +11292,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-blacktail-family-cup",
         "facts-gapfill-fb-blacktail-2024",
@@ -11323,6 +11419,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "hs-coolworks-sunvalley",
         "hs-sunvalleymag-2017",
@@ -11438,6 +11535,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-ma-close",
         "facts-northeast1-ots-ma-open",
@@ -11546,6 +11644,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast2-blue-knob-ots",
         "openskimap-ski-areas"
@@ -11702,6 +11801,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-tnonline-blue-mtn-pond-skim-2026",
         "facts-northeast2-blue-mountain-resort-ots",
@@ -11860,6 +11960,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-bluewood-bash-2025",
         "events-swbnw-bluewood-skyline-rail-jam",
@@ -12086,6 +12187,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "access-ktvb-bogus-basin-bus",
         "ed-west-wiki-bogus-basin",
@@ -12242,6 +12346,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-backcountry-catamount-green-mountain-skimo-search",
         "events-swbne-boltonvalley-spring-thing-2026",
@@ -12439,6 +12544,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-snowstash-boreal",
         "facts-west2-opensnow-ca-nv-openings",
@@ -12786,6 +12892,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-boston-mills-brandywine",
@@ -12913,6 +13022,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-sri-bottineau",
         "facts-west3-wp-bottineau-winter-park",
@@ -13050,6 +13160,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbne-bousquet-adult-racing-league",
         "facts-northeast1-ots-ma-close",
@@ -13176,6 +13287,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-allegheny-spring-splash",
         "facts-northeast2-boyce-park-ski-area-county-2024",
@@ -13479,6 +13591,9 @@
             "confidence": "estimated"
           }
         ]
+      },
+      "freestyle": {
+        "parks": 5
       },
       "sources": [
         "ed-east-wikipedia-boyne-falls-michigan",
@@ -13816,6 +13931,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-boston-mills-brandywine",
@@ -13936,6 +14054,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast2-brantling-ski-slopes-ots",
         "openskimap-ski-areas"
@@ -14040,6 +14159,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbne-benningtonbanner-brattleboro-pond-skim-2026",
         "openskimap-ski-areas"
@@ -14528,6 +14648,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 4
+      },
       "sources": [
         "access-wikipedia-frisco-colorado",
         "career-followups-breckenridge-all-lessons",
@@ -14733,6 +14856,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-alpine-brettonwoods-tgif-search",
         "events-nordic-geschmossel-brettonwoods",
@@ -14919,6 +15043,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-cwest-skiutah-events-search",
         "events-instructor-psia-road-trip-spring-2024-search",
@@ -15272,6 +15397,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "access-streamline-bridger-bowl",
         "ed-west-wiki-bozeman-montana",
@@ -15623,6 +15751,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 4
+      },
       "sources": [
         "access-wikipedia-utah-transit-authority",
         "ed-west-wiki-brighton-ski-resort",
@@ -15810,6 +15941,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-alpine-bristol-league-search",
         "events-swbma-iskiny-bristol-spring-carnival-2026",
@@ -15959,6 +16091,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-backcountry-telemark-festivals-2025-26-search",
         "facts-northeast1-ots-vt-close",
@@ -16083,6 +16216,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-ots-bruce-mound-winter-sports-area",
         "facts-midwest-wiki-comparison",
@@ -16220,6 +16354,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-brundage-mountain-madness",
         "facts-gapfill-snowstash-brundage",
@@ -16358,6 +16493,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-skisoutheast-monday-funday",
         "facts-northeast2-bryce-resort-ots",
@@ -16750,6 +16886,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 5
+      },
       "sources": [
         "access-mvta-buck-hill",
         "ed-east-wikipedia-buck-hill",
@@ -16856,6 +16995,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -16975,6 +17115,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-ots-buena-vista-ski-area",
         "facts-midwest-wiki-comparison",
@@ -17082,6 +17223,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast2-buffalo-ski-club-ots",
         "openskimap-ski-areas"
@@ -17316,6 +17458,9 @@
             "confidence": "estimated"
           }
         ]
+      },
+      "freestyle": {
+        "parks": 3
       },
       "sources": [
         "ed-east-wikipedia-burke-mountain-academy",
@@ -17787,6 +17932,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "access-wikipedia-rfta",
         "ed-west-wiki-aspen-skiing-company",
@@ -17940,6 +18088,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-ots-caberfae-peaks",
         "facts-midwest-wiki-caberfae-peaks",
@@ -18062,6 +18211,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-camden-snow-bowl",
         "facts-northeast1-wp-camden-snow-bowl",
@@ -18228,6 +18378,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-camelback-vertical-challenge-event",
         "events-swbma-patch-camelback-2025-26",
@@ -18321,6 +18472,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -18426,6 +18578,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-season-camp-10",
         "openskimap-ski-areas"
@@ -18514,6 +18667,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -18628,6 +18782,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-campgaw",
         "openskimap-ski-areas",
@@ -18717,6 +18872,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -18837,6 +18993,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-canaan",
         "facts-northeast2-canaan-valley-ski-resort-wikipedia",
@@ -19112,6 +19269,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "ed-east-wikipedia-cannon-mountain-ski-area",
         "ed-east-wikipedia-franconia-new-hampshire",
@@ -19237,6 +19397,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "facts-midwest-ots-cannonsburg-ski-area",
         "facts-midwest-wiki-comparison",
@@ -19392,6 +19555,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "events-swbmw-cascade-luau",
         "events-swbmw-cascade-mtp-cup",
@@ -19518,6 +19684,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-tgr-cataloochee-65",
         "facts-northeast2-cataloochee-ski-area-wikipedia",
@@ -19667,6 +19834,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-catamount-blog",
         "facts-gapfill-snowstash-catamount",
@@ -19758,6 +19926,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -19845,6 +20014,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -19950,6 +20120,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-skiresortcom-chapman",
         "openskimap-ski-areas"
@@ -20105,6 +20276,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-skiutah-cherry-2022",
         "facts-gapfill-sri-cherry",
@@ -20232,6 +20404,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-chesterbowl-ski",
         "facts-midwest-wiki-comparison",
@@ -20378,6 +20551,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbmw-enjoyillinois-chestnut-big-air",
         "facts-midwest-ots-chestnut-mountain-resort",
@@ -20469,6 +20643,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -20630,6 +20805,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-abc30-chinapeak-2025",
         "facts-west2-ots-ca-openings",
@@ -20723,6 +20899,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -20842,6 +21019,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-ots-christie-mountain-ski-area",
         "facts-midwest-wiki-comparison",
@@ -20963,6 +21141,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-ots-christmas-mountain",
         "facts-midwest-wiki-comparison",
@@ -21046,6 +21225,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -21157,6 +21337,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-skiresortcom-cloudmont",
         "facts-northeast2-wikipedia-se-comparison",
@@ -21280,6 +21461,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbne-adminskiracing-cochrans-tgfs-2026",
         "facts-northeast1-nesh-cochrans",
@@ -21369,6 +21551,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -21488,6 +21671,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-indy-coffee-mill",
         "facts-midwest-ots-coffee-mill",
@@ -21626,6 +21810,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "hs-frisco-renter-resources",
         "hs-frisco-workforce-inventory",
@@ -21757,6 +21942,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-cooperspur",
         "facts-west2-wp-cooper-spur",
@@ -22278,6 +22464,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 9
+      },
       "sources": [
         "access-wikipedia-us-bus-transit-systems",
         "ed-west-wiki-copper-mountain-colorado",
@@ -22394,6 +22583,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -22481,6 +22671,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -22568,6 +22759,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -22687,6 +22879,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-sri-cottonwood",
         "facts-gapfill-wrw-idaho-2022",
@@ -22777,6 +22970,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -23055,6 +23249,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 4
+      },
       "sources": [
         "ed-east-wikipedia-conway-new-hampshire",
         "ed-east-wikipedia-cranmore-mountain-resort",
@@ -23158,6 +23355,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -23277,6 +23475,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-crescent",
         "facts-midwest-wiki-comparison",
@@ -23696,6 +23895,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "ed-west-vail-10k-fy2026",
         "ed-west-wiki-crested-butte-colorado",
@@ -24030,6 +24232,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-bennington-new-hampshire",
@@ -24489,6 +24694,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": null
+      },
       "sources": [
         "ed-west-wiki-crystal-mountain-washington",
         "events-alpine-crystal-wa-league-search",
@@ -24652,6 +24860,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swms-crystal-spring-carnival",
         "facts-midwest-wiki-crystal-mountain-mi",
@@ -24766,6 +24975,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-season-crystal-ridge-rock-snowpark",
         "facts-midwest-wiki-comparison",
@@ -24855,6 +25065,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -24972,6 +25183,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-unofficial-colorado-june-skiing",
         "facts-west1-wiki-cuchara",
@@ -25085,6 +25297,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-nh-close",
         "facts-northeast1-ots-nh-open",
@@ -25610,6 +25823,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "access-wikipedia-park-city-transit",
         "ed-west-wiki-deer-valley",
@@ -25767,6 +25981,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbmw-dlonline-detroit-pond-skim-2025",
         "facts-midwest-season-detroit-mountain",
@@ -25889,6 +26104,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-snowpak-wisconsin-best",
         "facts-midwest-wiki-devils-head-ski-area",
@@ -26070,6 +26286,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-gotahoenorth-dummy-downhill",
         "facts-gapfill-ots-diamond",
@@ -26208,6 +26425,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-discovery-open-2024",
         "facts-gapfill-ots-discovery",
@@ -26299,6 +26517,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -26510,6 +26729,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-dodgeridge-dustys-rail-jam-2024",
         "events-swbnw-dodgeridge-pond-skim-2025",
@@ -26817,6 +27037,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "access-wikipedia-us-bus-transit-systems",
         "ed-west-wiki-dollar-mountain",
@@ -26991,6 +27214,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-donner",
         "facts-west2-wp-donner-ski-ranch",
@@ -27084,6 +27308,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -27189,6 +27414,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-dryhill",
         "openskimap-ski-areas"
@@ -27325,6 +27551,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "hs-frisco-renter-resources",
         "hs-frisco-workforce-inventory",
@@ -27415,6 +27642,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -27520,6 +27748,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-eaglepoint",
         "facts-west1-kpcw-utah-openings-2025",
@@ -27609,6 +27838,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -27744,6 +27974,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-eaglecrest-slush-cup-2024",
         "facts-west2-wp-eaglecrest",
@@ -27833,6 +28064,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -28010,6 +28242,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-skiracing-wpst-echo",
         "facts-gapfill2-dirco-echo",
@@ -28127,6 +28360,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-sri-echo-valley",
         "facts-west2-wp-echo-valley",
@@ -28349,6 +28583,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-backcountry-telemark-skiing-nationals-2026-search",
         "events-swbsr-level1-rail-jam-tour-eldora",
@@ -28477,6 +28712,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-elk",
         "facts-northeast2-elk-mountain-ski-resort-wikipedia",
@@ -28566,6 +28802,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -28701,6 +28938,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-sled-eagle-cap-obbg",
         "facts-gapfill-fergi-home",
@@ -28791,6 +29029,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -28910,6 +29149,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-fourlakes",
         "facts-midwest-wiki-comparison",
@@ -28999,6 +29239,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -29086,6 +29327,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -29221,6 +29463,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-nordic-pepsi-challenge-runsignup",
         "facts-gapfill-ots-giants",
@@ -29330,6 +29573,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-gladstone",
         "openskimap-ski-areas"
@@ -29509,6 +29753,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-adktaste-gore-pond-skim-2026",
         "events-swbma-orda-spring-events-2026",
@@ -29720,6 +29965,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-cwest-playwinterpark-rail-rodeo-barrel-racers",
         "events-cwest-playwinterpark-rail-rodeo-bull-riders",
@@ -30152,6 +30398,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "access-grand-targhee-teton-valley-shuttle",
         "ed-west-wiki-alta-wyoming",
@@ -30296,6 +30545,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-skiresort-granite-gorge",
         "openskimap-ski-areas",
@@ -30465,6 +30715,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "events-swbmw-wsaw-granite-final-events-2025",
         "events-swbmw-wsaw-granite-pond-skim-2025",
@@ -30611,6 +30864,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-granlibakken",
         "hs-kunr-slt-2022",
@@ -30721,6 +30975,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-skiresortcom-greatbear",
         "openskimap-ski-areas"
@@ -30872,6 +31127,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-backcountry-big-sky-skimo-cup-2026-search",
         "events-swbnw-skigd-snow-report",
@@ -31032,6 +31288,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-yahoo-greek-peak-spring-2025",
         "facts-northeast2-greek-peak-mountain-resort-wikipedia",
@@ -31117,6 +31374,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -31204,6 +31462,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -31434,6 +31693,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "ed-east-wikipedia-gilford-new-hampshire",
         "ed-east-wikipedia-gunstock-mountain-resort",
@@ -31548,6 +31810,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-skiresort-hardack",
         "openskimap-ski-areas"
@@ -31636,6 +31899,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -31779,6 +32043,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-skisoutheast-wet-and-wild-wednesday",
         "facts-gapfill-ots-hatley",
@@ -31872,6 +32137,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -32286,6 +32552,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "ed-west-vail-10k-fy2026",
         "ed-west-wiki-heavenly-mountain-resort",
@@ -32396,6 +32665,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -32676,6 +32946,9 @@
         "tools": []
       },
       "events": null,
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "access-wikipedia-southeast-vermont-transit",
         "ed-east-wikipedia-haystack-mountain-ski-area",
@@ -32792,6 +33065,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-new-hermon",
         "openskimap-ski-areas"
@@ -32912,6 +33186,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-dirco-hesperus",
         "facts-west1-wiki-hesperus",
@@ -33025,6 +33300,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ticker-hickory-holiday-2026",
         "facts-gapfill-ticker-hickory-slow",
@@ -33115,6 +33391,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -33428,6 +33705,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-hidden-valley-ski-area-missouri",
@@ -33731,6 +34011,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": null
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-hidden-valley-pennsylvania",
@@ -33833,6 +34116,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -33982,6 +34266,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-hilltop-methodology",
         "events-swbnw-hilltop-photo-galleries",
@@ -34074,6 +34359,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -34193,6 +34479,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-hogadon",
         "facts-west3-wp-hogadon-basin-ski-area",
@@ -34300,6 +34587,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-holidaymtn",
         "openskimap-ski-areas"
@@ -34445,6 +34733,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-holidayvalley-pond-skimming",
         "facts-gapfill-snowstash-holiday-valley",
@@ -34564,6 +34853,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-holimont",
         "facts-northeast2-ots-buffalo-openings",
@@ -34730,6 +35020,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-homewood-open-2025",
         "facts-gapfill-yahoo-homewood-2026",
@@ -34894,6 +35185,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-hoodoo-past-events",
         "facts-gapfill-snowstash-hoodoo",
@@ -35123,6 +35415,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-west-wiki-howelsen-hill-ski-area",
         "ed-west-wiki-steamboat-springs-colorado",
@@ -35221,6 +35516,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -35326,6 +35622,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-hunthollow",
         "openskimap-ski-areas"
@@ -35687,6 +35984,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "access-timeout-ourbus-ski-routes",
         "ed-east-vail-10k-fy2026",
@@ -35819,6 +36119,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-nps-hurricane-2016",
         "facts-west2-wp-hurricane-ridge",
@@ -36002,6 +36303,9 @@
             "confidence": "estimated"
           }
         ]
+      },
+      "freestyle": {
+        "parks": 1
       },
       "sources": [
         "access-wikipedia-us-bus-transit-systems",
@@ -36327,6 +36631,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-jack-frost-big-boulder",
@@ -36469,6 +36776,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-jacksoncreek",
         "facts-midwest-wiki-snowriver",
@@ -36942,6 +37250,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 4
+      },
       "sources": [
         "access-wikipedia-start-bus",
         "ed-west-wiki-jackson-hole-mountain-resort",
@@ -37311,6 +37622,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 5
+      },
       "sources": [
         "access-jay-peak-employee-housing",
         "career-followups-jaypeak-private-lessons",
@@ -37471,6 +37785,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-stride-100k-vertical",
         "facts-northeast1-ots-ma-close",
@@ -37911,6 +38226,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "access-wikipedia-june-lake-california",
         "ed-west-wiki-june-lake-california",
@@ -38019,6 +38337,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -38186,6 +38505,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-kelly",
         "facts-west3-wp-kelly-canyon-ski-resort",
@@ -38327,6 +38647,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-cwest-venture-silverton-banked-slalom",
         "facts-gapfill2-ouray-kendall-2019",
@@ -38436,6 +38757,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-kettlebowl",
         "openskimap-ski-areas"
@@ -38524,6 +38846,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -38637,6 +38960,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-keyespeak",
         "facts-midwest-wiki-comparison",
@@ -39077,6 +39401,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "access-wikipedia-us-bus-transit-systems",
         "ed-west-vail-10k-fy2026",
@@ -39504,6 +39831,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 6
+      },
       "sources": [
         "access-wikipedia-marble-valley-rtd",
         "ed-east-wikipedia-killington-ski-resort",
@@ -39654,6 +39984,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbne-weirs-2022-03",
         "facts-northeast1-ots-nh-close",
@@ -39982,6 +40313,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-west-vail-10k-fy2026",
         "ed-west-wiki-kirkwood-california",
@@ -40132,6 +40466,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-iskiny-kissing-bridge-rail-jam",
         "facts-gapfill-wivb-kb-2026",
@@ -40241,6 +40576,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-labrador",
         "openskimap-ski-areas"
@@ -40347,6 +40683,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-dg-other-hills-2017",
         "openskimap-ski-areas"
@@ -40504,6 +40841,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "access-lakeplacid-xprss-trolley",
         "ed-east-wikipedia-lake-placid-new-york",
@@ -40599,6 +40937,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -40885,6 +41224,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "access-wikipedia-laurel-mountain-state-park",
         "ed-east-wikipedia-laurel-mountain-ski-resort",
@@ -41018,6 +41358,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-backcountry-skileavenworth-pond-skim-2026-search",
         "facts-gapfill2-sri-leavenworth",
@@ -41134,6 +41475,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-leecanyon",
         "openskimap-ski-areas",
@@ -41223,6 +41565,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -41561,6 +41904,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-liberty-mountain-resort",
@@ -41689,6 +42035,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-littleskihill",
         "facts-west3-wp-little-ski-hill",
@@ -41810,6 +42157,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-little-switzerland",
         "facts-midwest-wiki-little-switzerland",
@@ -41899,6 +42247,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -42004,6 +42353,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-skiresort-lonesome-pine",
         "openskimap-ski-areas"
@@ -42148,6 +42498,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-skilookout-rail-jam",
         "facts-west3-wp-lookout-pass",
@@ -42269,8 +42620,20 @@
       "housing_summary": null,
       "housing_search": null,
       "events": {
-        "count": 2,
+        "count": 4,
         "items": [
+          {
+            "id": "loon-last-call",
+            "name": "Last Call",
+            "discipline_label": "Slopestyle",
+            "start": "2027-03-22",
+            "end": "2027-03-22",
+            "season": "2026/27",
+            "published": true,
+            "source_id": "events-fpark-loon-events-calendar-search",
+            "as_of": "2026-11-29",
+            "confidence": "estimated"
+          },
           {
             "id": "loon-cease-and-desist-rail-jam",
             "name": "Cease & Desist Rail Jam",
@@ -42281,6 +42644,18 @@
             "published": false,
             "source_id": "events-ceast-loon-cease-and-desist",
             "as_of": "2026-10-20",
+            "confidence": "estimated"
+          },
+          {
+            "id": "loon-bomb-hole-beat-down",
+            "name": "Bomb Hole Beat Down",
+            "discipline_label": "Rail jam",
+            "start": "2026-01-10",
+            "end": "2026-01-10",
+            "season": "2025/26",
+            "published": false,
+            "source_id": "events-fpark-loon-bomb-hole-beat-down-search",
+            "as_of": "2026-11-29",
             "confidence": "estimated"
           },
           {
@@ -42297,8 +42672,11 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-loon-cease-and-desist",
+        "events-fpark-loon-bomb-hole-beat-down-search",
+        "events-fpark-loon-events-calendar-search",
         "events-swbne-loon-slushpool-party",
         "facts-northeast1-ots-nh-close",
         "facts-northeast1-ots-nh-open",
@@ -42456,6 +42834,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-cwest-localfreshies-banked-slalom-showcase",
         "events-swbnw-losttrail-skiesta",
@@ -42572,6 +42951,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-lost-valley",
         "facts-northeast1-wp-lost-valley-ski-area",
@@ -42693,6 +43073,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-west2-wp-loup-loup",
         "openskimap-ski-areas"
@@ -42886,6 +43267,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-ticketsignup-loveland-rail-jam",
         "facts-gapfill-loveland-dates",
@@ -43059,6 +43441,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-skiloveland-derby-2026",
         "facts-west1-wiki-loveland",
@@ -43221,6 +43604,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-lutsen-north-shore-rail-jam",
         "facts-gapfill-fox21-lutsen-2025",
@@ -43314,6 +43698,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -43666,6 +44051,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "access-gmta-2014-report",
         "ed-east-wikipedia-fayston-vermont",
@@ -43922,6 +44308,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-mad-river-mountain",
@@ -44255,6 +44644,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-east-wikipedia-londonderry-vermont",
         "ed-east-wikipedia-magic-mountain-ski-area",
@@ -44386,6 +44778,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-kmvt-magic-2026",
         "facts-gapfill-sri-magic",
@@ -44880,7 +45273,7 @@
         ]
       },
       "events": {
-        "count": 5,
+        "count": 6,
         "items": [
           {
             "id": "us-alpine-championships",
@@ -44904,6 +45297,18 @@
             "published": false,
             "source_id": "events-cwest-localfreshies-banked-slalom-showcase",
             "as_of": "2026-10-17",
+            "confidence": "estimated"
+          },
+          {
+            "id": "mammoth-world-quarterpipe-championships",
+            "name": "Slush World Quarterpipe Championships",
+            "discipline_label": "Halfpipe",
+            "start": "2025-04-25",
+            "end": "2025-04-25",
+            "season": "2024/25",
+            "published": false,
+            "source_id": "events-fpark-mammoth-world-quarterpipe-search",
+            "as_of": "2026-11-29",
             "confidence": "estimated"
           },
           {
@@ -44938,12 +45343,16 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 5
+      },
       "sources": [
         "access-wikipedia-eastern-sierra-transit",
         "ed-west-wiki-mammoth-lakes-california",
         "ed-west-wiki-mammoth-mountain-resort",
         "events-alpine-townlift-2027-nationals-search",
         "events-cwest-localfreshies-banked-slalom-showcase",
+        "events-fpark-mammoth-world-quarterpipe-search",
         "events-swpa-mammoth-pond-skim-blog",
         "events-swpa-mammoth-unbound-rail-jam-1",
         "events-swpa-mammothsnowman-events",
@@ -45073,6 +45482,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-skiresortcom-maple",
         "openskimap-ski-areas"
@@ -45202,6 +45612,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-marquette",
         "facts-midwest-wiki-marquette-mountain",
@@ -45349,6 +45760,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-skisoutheast-massanutten-2025-26",
         "facts-gapfill-ots-massanutten",
@@ -45489,6 +45901,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-backcountry-big-sky-skimo-cup-2026-search",
         "facts-gapfill-sri-maverick",
@@ -45597,6 +46010,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-mccauley",
         "openskimap-ski-areas"
@@ -45731,6 +46145,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-yahoo-mcintyre-rail-jam",
         "events-swbne-slush-chair-46-rail-jam-2023",
@@ -45839,6 +46254,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-meadowlark",
         "openskimap-ski-areas"
@@ -45951,6 +46367,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-meany",
         "facts-west2-wp-meany-lodge",
@@ -46037,6 +46454,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "metroslopes-ziprecruiter",
         "owner-decisions-2026-10-11",
@@ -46367,6 +46785,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "access-tri-valley-snow-bowl-shuttle",
         "ed-east-wikipedia-hancock-vermont",
@@ -46486,6 +46905,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-skiresortcom-missaukee",
         "openskimap-ski-areas"
@@ -46615,6 +47035,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-west2-fox13-wa-openings",
         "facts-west2-ots-wa-closing",
@@ -46739,6 +47160,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-ct-close",
         "facts-northeast1-ots-ct-open",
@@ -46895,6 +47317,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-coloradopolitics-spring-2023",
         "facts-gapfill-krdo-monarch-2022",
@@ -47019,6 +47442,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-montdulac",
         "facts-midwest-wiki-comparison",
@@ -47140,6 +47564,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-wiki-mont-ripley",
         "facts-midwest-wiki-mont-ripley-ski-area",
@@ -47289,6 +47714,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-alpine-montage-league-search",
         "events-swbma-montage-mountainfest-2026",
@@ -47520,6 +47946,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-west-wiki-missoula-montana",
         "ed-west-wiki-montana-snowbowl",
@@ -47636,6 +48065,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-moose-about",
         "facts-west2-wp-moose-mountain",
@@ -47776,6 +48206,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbne-mtabram-spring-bash-2026",
         "events-swbne-ultrasignup-uphill-will-2026",
@@ -47924,6 +48355,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-mtashland-2023-24-review",
         "facts-west2-wp-mount-ashland",
@@ -48104,6 +48536,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "ed-east-wikipedia-keweenaw-county-michigan",
         "ed-east-wikipedia-lac-la-belle-michigan",
@@ -48388,6 +48821,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": null
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-mount-brighton",
@@ -48497,6 +48933,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-west2-wp-mount-eyak",
         "openskimap-ski-areas"
@@ -48585,6 +49022,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -48672,6 +49110,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -48777,6 +49216,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-mt-jefferson",
         "openskimap-ski-areas"
@@ -48897,6 +49337,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-kato",
         "facts-midwest-wiki-mount-kato-ski-area",
@@ -49018,6 +49459,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-sri-lemmon",
         "facts-west1-wiki-mount-lemmon",
@@ -49134,6 +49576,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-mountpeter",
         "facts-northeast2-ots-northeast-openings",
@@ -49242,6 +49685,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-mtpisgah",
         "openskimap-ski-areas"
@@ -49348,6 +49792,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-mtpleasant-pa",
         "openskimap-ski-areas"
@@ -49436,6 +49881,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -49615,6 +50061,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-skirose-pond-skim",
         "facts-gapfill-skirose-info",
@@ -49743,6 +50190,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-skiresortcom-skigull",
         "facts-midwest-wiki-comparison",
@@ -50157,6 +50605,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 4
+      },
       "sources": [
         "access-wikipedia-southeast-vermont-transit",
         "ed-east-vail-10k-fy2026",
@@ -50326,6 +50777,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-alpine-southington-league-search",
         "events-ceast-cisc-race-league",
@@ -50705,6 +51157,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 4
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-mount-sunapee-resort",
@@ -50842,6 +51297,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-sri-waterman",
         "facts-west2-wp-mount-waterman",
@@ -50983,6 +51439,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-sled-cor-xc-2026-snowgoer",
         "events-sled-snocross-2025-26-release",
@@ -51133,6 +51590,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-mountaincreek-legacy-rail-jam",
         "events-swbma-wrnj-mountain-creek-pond-skim",
@@ -51260,6 +51718,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "hs-alta-employee-housing",
         "hs-kpcw-werip-2024",
@@ -51430,6 +51889,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-mthigh-open-season-rail-jam",
         "events-swbnw-mthigh-spring-a-ma-jig-0420",
@@ -51888,6 +52348,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "access-ktvz-mt-bachelor-shuttle",
         "ed-west-wiki-bend-oregon",
@@ -52253,6 +52716,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-west-wiki-glacier-washington",
         "ed-west-wiki-mt-baker-ski-area",
@@ -52414,6 +52880,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-mt-baldy",
         "facts-west2-wp-mount-baldy-ski-lifts",
@@ -52505,6 +52972,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -52624,6 +53092,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-mtholiday",
         "facts-midwest-wiki-comparison",
@@ -52737,6 +53206,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "facts-gapfill-ots-mtholly",
         "facts-midwest-wiki-comparison",
@@ -52985,8 +53457,20 @@
         "tools": []
       },
       "events": {
-        "count": 2,
+        "count": 3,
         "items": [
+          {
+            "id": "mt-hood-meadows-full-sail-banked-slalom",
+            "name": "Full Sail Banked Slalom",
+            "discipline_label": "Banked slalom",
+            "start": "2026-04-04",
+            "end": "2026-04-05",
+            "season": "2025/26",
+            "published": false,
+            "source_id": "events-fpark-fullsail-meadows-banked-slalom-2026-search",
+            "as_of": "2026-11-29",
+            "confidence": "estimated"
+          },
           {
             "id": "mt-hood-meadows-mazotfest",
             "name": "Mazotfest",
@@ -53011,10 +53495,14 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "ed-west-wiki-government-camp-oregon",
         "ed-west-wiki-hood-river-oregon",
         "ed-west-wiki-mount-hood-meadows",
+        "events-fpark-fullsail-meadows-banked-slalom-2026-search",
         "events-swpa-columbiagorgenews-meadows-spring",
         "events-swpa-sin-meadows-spring-events",
         "facts-west2-koin-meadows-openings",
@@ -53180,6 +53668,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-skibowl-calendar",
         "facts-west2-wp-skibowl",
@@ -53302,6 +53791,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-news8000-lacrosse-2025",
         "facts-gapfill-ots-lacrosse",
@@ -53416,6 +53906,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-mcsauba",
         "facts-midwest-wiki-comparison",
@@ -53586,6 +54077,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-skipark-closing-day",
         "events-swbnw-skipark-pond-skim",
@@ -53735,6 +54227,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-mtspokane-pond-skim",
         "facts-gapfill-krem-mtspokane-2024",
@@ -53859,6 +54352,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-mulligans",
         "facts-midwest-wiki-comparison",
@@ -53966,6 +54460,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-mystic-pa",
         "openskimap-ski-areas"
@@ -54107,6 +54602,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-nashoba-racing",
         "events-ceast-nashoba-vertical-challenge",
@@ -54199,6 +54695,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -54286,6 +54783,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -54414,6 +54912,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-nordic-mountain",
         "facts-midwest-wiki-comparison",
@@ -54604,6 +55103,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-nordicvalley-2022-recap",
         "facts-gapfill-sltrib-utah-2021",
@@ -54701,6 +55201,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -54812,6 +55313,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-skiresort-northeast-slopes",
         "facts-northeast1-wp-northeast-slopes",
@@ -55242,6 +55744,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 5
+      },
       "sources": [
         "access-truckee-tart-winter-2026",
         "ed-west-vail-10k-fy2026",
@@ -55387,6 +55892,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-norway",
         "facts-gapfill-wluc-norway-2025",
@@ -55545,6 +56051,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-nubsnob-calendar",
         "events-instructor-psia-2024-25-calendar-search",
@@ -55643,6 +56150,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-wiki-comparison",
         "openskimap-ski-areas"
@@ -55758,6 +56266,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-oakmtn",
         "openskimap-ski-areas",
@@ -55905,6 +56414,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-mountainpress-ober-spring-fling-2026",
         "events-swbma-skisoutheast-ober-back-in-blue",
@@ -56015,6 +56525,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-skiresortcom-oglebay",
         "openskimap-ski-areas"
@@ -56347,6 +56858,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "access-wikipedia-southeast-vermont-transit",
         "ed-east-vail-10k-fy2026",
@@ -56477,6 +56991,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-ma-close",
         "facts-northeast1-ots-ma-open",
@@ -56599,6 +57114,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-sri-otsego",
         "facts-midwest-wiki-comparison",
@@ -56748,6 +57264,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-skinm-blog-2020-02",
         "events-swbsr-skinm-make-the-most-of-spring",
@@ -57256,6 +57773,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "access-tart-route-hwy89",
         "career-followups-palisades-child-private",
@@ -57601,6 +58121,9 @@
         ]
       },
       "events": null,
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-west-wiki-alpine-meadows-ski-resort",
         "ed-west-wiki-lake-tahoe",
@@ -57935,6 +58458,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-paoli-peaks",
@@ -58420,6 +58946,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 6
+      },
       "sources": [
         "ed-west-vail-10k-fy2026",
         "ed-west-wiki-park-city-mountain-resort",
@@ -58608,6 +59137,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-alpine-patspeak-league-search",
         "events-ceast-patspeak-vertical-challenge",
@@ -58702,6 +59232,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -58845,6 +59376,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-pebblecreek-montucky",
         "facts-gapfill-ots-pebble-creek",
@@ -58984,6 +59516,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-pknpk-spring-fest-2026",
         "facts-gapfill2-ots-peeknpeak",
@@ -59177,6 +59710,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "events-ceast-perfectnorth-winter-welcome-rail-jam",
         "events-swms-perfectnorth-big-air",
@@ -59290,6 +59826,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-skiresortcom-petoskey",
         "openskimap-ski-areas"
@@ -59573,6 +60110,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "access-thebus-rkc-winter-2023-24",
         "ed-east-wikipedia-killington-ski-resort",
@@ -59704,6 +60244,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-skiresortcom-pinecreek",
         "openskimap-ski-areas",
@@ -59817,6 +60358,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-pineknob",
         "facts-midwest-wiki-comparison",
@@ -59954,6 +60496,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-nordic-pine-mountain-2026-9and10",
         "facts-gapfill-ots-pine-mountain",
@@ -60044,6 +60587,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -60166,6 +60710,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-plattekill",
         "facts-gapfill-plattekill-about",
@@ -60281,6 +60826,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-pleasant-mountain",
         "facts-northeast1-wp-pleasant-mountain",
@@ -60370,6 +60916,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -60457,6 +61004,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -60544,6 +61092,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -60678,6 +61227,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-pomerelle-splash",
         "facts-gapfill-ots-pomerelle",
@@ -60801,6 +61351,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-sri-porkies",
         "facts-midwest-wiki-porcupine-mountains-winter-sports-complex",
@@ -60884,6 +61435,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -61211,6 +61763,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "access-wikipedia-utah-transit-authority",
         "ed-west-wiki-eden-utah",
@@ -61365,6 +61920,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-alpine-powderridge-league-search",
         "facts-gapfill-ots-powder-ridge",
@@ -61496,6 +62052,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-ct-close",
         "facts-northeast1-ots-ct-open",
@@ -61644,6 +62201,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-powderhorn-pond-skim",
         "facts-gapfill-kjct-powderhorn-2022",
@@ -61736,6 +62294,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -61841,6 +62400,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-powersbluff",
         "openskimap-ski-areas"
@@ -61929,6 +62489,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -62073,6 +62634,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-ksut-purgatory-pond-skim-2026",
         "facts-gapfill-sin-purgatory-60",
@@ -62165,6 +62727,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -62270,6 +62833,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-skiresort-quoggy-jo",
         "openskimap-ski-areas"
@@ -62401,6 +62965,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbne-stayworkplay-ragged-pond-skim",
         "facts-northeast1-ots-nh-close",
@@ -62492,6 +63057,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -62671,6 +63237,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-backcountry-big-sky-skimo-cup-2026-search",
         "events-cwest-redlodge-events-week-2026-02-21",
@@ -62820,6 +63387,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-skinm-one-last-run",
         "facts-gapfill-ots-redriver",
@@ -62912,6 +63480,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -62999,6 +63568,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -63138,6 +63708,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-eye-rotarun-2026",
         "facts-gapfill2-mtx-rotarun-close",
@@ -63419,6 +63990,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 4
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-roundtop-mountain-resort",
@@ -63539,6 +64113,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-royal",
         "openskimap-ski-areas"
@@ -63720,6 +64295,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-saddleback-back-to-the-banks",
         "events-swbne-mainepublic-kotm-2023",
@@ -63813,6 +64389,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -63894,6 +64471,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -64013,6 +64591,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-snowstash-sandia",
         "facts-west1-wiki-sandia",
@@ -64134,6 +64713,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-sapphire",
         "facts-northeast2-wikipedia-se-comparison",
@@ -64346,6 +64926,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "ed-east-wikipedia-saskadena-six",
         "ed-east-wikipedia-woodstock-vermont",
@@ -64441,6 +65024,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -64528,6 +65112,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -64642,6 +65227,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-schuss",
         "openskimap-ski-areas",
@@ -65056,6 +65642,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "access-schweitzer-directions",
         "ed-west-wiki-sandpoint-idaho",
@@ -65162,6 +65751,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -65281,6 +65871,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-sri-seven-oaks",
         "facts-midwest-wiki-comparison",
@@ -65652,6 +66243,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 7
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-seven-springs-mountain-resort",
@@ -65789,6 +66383,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast2-shawnee-mountain-wikipedia",
         "openskimap-ski-areas",
@@ -65910,6 +66505,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-west3-skiresort-showdown",
         "facts-west3-wp-showdown",
@@ -66101,6 +66697,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-backcountry-sierraattahoe-pond-skim-search",
         "events-cwest-sierraattahoe-king-queen",
@@ -66198,6 +66795,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -66342,6 +66940,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-silvermt-pond-skim-waiver-2025",
         "facts-gapfill-ots-silver-mountain",
@@ -66562,6 +67161,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "ed-west-wiki-silverton-colorado",
         "ed-west-wiki-silverton-mountain",
@@ -66723,6 +67323,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-ladailypost-sipapu-cardboard-pond",
         "facts-gapfill2-krqe-nm-closing-2024",
@@ -66815,6 +67416,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -66902,6 +67504,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -67023,6 +67626,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-backcountry-skeetawk-skimo-search",
         "facts-gapfill2-skiresortcom-skeetawk",
@@ -67153,6 +67757,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-skiapache-faq",
         "facts-west1-wiki-comparison-new-mexico",
@@ -67268,6 +67873,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-ma-close",
         "facts-northeast1-ots-ma-open",
@@ -67390,6 +67996,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-brule",
         "facts-gapfill-wluc-brule-2023",
@@ -67521,6 +68128,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-butternut-vertical-challenge-page",
         "facts-northeast1-ots-ma-close",
@@ -67644,6 +68252,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-skiresortcom-cloudcroft",
         "facts-west1-wiki-ski-cloudcroft",
@@ -67910,6 +68519,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "access-summit-daily-ski-cooper-shuttle",
         "ed-west-wiki-leadville-colorado",
@@ -68026,6 +68638,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-wiki-skiland",
         "openskimap-ski-areas"
@@ -68114,6 +68727,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -68201,6 +68815,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -68355,6 +68970,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-sfnm-special-events-2020",
         "facts-gapfill-skisantafe-2025",
@@ -68474,6 +69090,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-sawmill",
         "openskimap-ski-areas",
@@ -68595,6 +69212,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-wqad-snowstar-2016",
         "facts-gapfill2-ots-il-closing",
@@ -68724,6 +69342,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-cisc-race-league",
         "facts-northeast1-ots-ct-close",
@@ -68833,6 +69452,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-ma-close",
         "facts-northeast1-ots-ma-open",
@@ -68971,6 +69591,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-west2-wp-sky-tavern",
         "hs-kunr-slt-2022",
@@ -69063,6 +69684,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -69150,6 +69772,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -69243,6 +69866,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-wiki-comparison",
         "openskimap-ski-areas"
@@ -69382,6 +70006,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbne-happyvermont-smuggs-pond-skim",
         "facts-northeast1-ots-vt-close",
@@ -69492,6 +70117,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-elko",
         "openskimap-ski-areas"
@@ -69739,6 +70365,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-snow-creek-ski-resort",
@@ -69946,6 +70575,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-sled-hillclimb-snowdevils",
         "facts-gapfill-buckrail-snowking-2024",
@@ -70041,6 +70671,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -70169,6 +70800,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-nyskiblog-flower-rail-jam-2026",
         "facts-gapfill-ots-snowridge",
@@ -70283,6 +70915,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-snowsnake",
         "facts-midwest-wiki-comparison",
@@ -70575,6 +71208,9 @@
         ]
       },
       "events": null,
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "access-wikipedia-mountain-transit",
         "ed-west-wiki-big-bear-lake-california",
@@ -70709,6 +71345,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-snowtrails",
         "facts-gapfill-snowtrails-cams",
@@ -71073,6 +71710,9 @@
         ]
       },
       "events": null,
+      "freestyle": {
+        "parks": null
+      },
       "sources": [
         "access-wikipedia-mountain-transit",
         "ed-west-wiki-running-springs-california",
@@ -71418,6 +72058,9 @@
             "confidence": "estimated"
           }
         ]
+      },
+      "freestyle": {
+        "parks": 4
       },
       "sources": [
         "access-wikipedia-utah-transit-authority",
@@ -71842,6 +72485,9 @@
         ]
       },
       "events": null,
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "access-wikipedia-utah-transit-authority",
         "ed-west-wiki-powdr",
@@ -71950,6 +72596,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -72069,6 +72716,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-snowhaven",
         "facts-west3-wp-snowhaven",
@@ -72573,6 +73221,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "access-wikipedia-rfta",
         "ed-west-wiki-aspen-colorado",
@@ -73005,6 +73656,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 4
+      },
       "sources": [
         "access-coolworks-snowshoe",
         "ed-east-wikipedia-pocahontas-county-west-virginia",
@@ -73155,6 +73809,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-snowstash-snowy-range",
         "facts-west3-wp-snowy-range",
@@ -73312,6 +73967,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-abc7-tahoe-closing-2425",
         "facts-gapfill-ots-soda",
@@ -73497,6 +74153,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-sled-rmsha-soldier",
         "facts-gapfill-idahonews-soldier-2025",
@@ -73833,6 +74490,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "access-wikipedia-utah-transit-authority",
         "ed-west-wiki-solitude-mountain-resort",
@@ -73958,6 +74618,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-song",
         "openskimap-ski-areas"
@@ -74114,6 +74775,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "events-sled-snocross-2025-26-release",
         "events-swbmw-northernnewsnow-smash-2025",
@@ -74238,6 +74902,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-springmountain-we-ride-for-chris",
         "facts-gapfill2-ots-springmtn",
@@ -74345,6 +75010,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-skiresort-spruce",
         "openskimap-ski-areas"
@@ -74433,6 +75099,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-midwest-wiki-comparison",
         "openskimap-ski-areas"
@@ -74858,6 +75525,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "access-steamboat-springs-transit-winter",
         "ed-west-wiki-steamboat-ski-resort",
@@ -74986,6 +75656,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-steeplechase",
         "openskimap-ski-areas"
@@ -75336,6 +76007,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-west-vail-10k-fy2026",
         "ed-west-wiki-stevens-pass-ski-area",
@@ -75458,6 +76132,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-skiresort-storrs-hill",
         "openskimap-ski-areas"
@@ -75893,6 +76568,9 @@
             "confidence": "estimated"
           }
         ]
+      },
+      "freestyle": {
+        "parks": 3
       },
       "sources": [
         "access-wikipedia-green-mountain-transit-authority",
@@ -76392,6 +77070,9 @@
             "confidence": "estimated"
           }
         ]
+      },
+      "freestyle": {
+        "parks": 4
       },
       "sources": [
         "access-stratton-public-transit",
@@ -76899,6 +77580,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "access-tart-sugar-bowl-shuttle",
         "career-followups-sugarbowl-privates",
@@ -77057,6 +77741,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-blowingrocknews-sugar-adult-race-league-2023",
         "facts-gapfill2-ots-sugarmtn",
@@ -77464,6 +78149,9 @@
             "confidence": "estimated"
           }
         ]
+      },
+      "freestyle": {
+        "parks": 2
       },
       "sources": [
         "access-wikipedia-green-mountain-transit-authority",
@@ -77914,6 +78602,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 4
+      },
       "sources": [
         "access-sugarloaf-shuttles",
         "ed-east-wikipedia-carrabassett-valley-academy",
@@ -78017,6 +78708,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -78113,6 +78805,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas",
         "webcams-shanty-creek-search"
@@ -78230,6 +78923,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "hs-kunr-slt-2022",
         "hs-placer-lease-to-locals",
@@ -78377,6 +79071,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-cwest-summit-pacwest-banked-slalom",
         "facts-west2-fox13-wa-openings",
@@ -78843,6 +79538,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "access-wikipedia-us-bus-transit-systems",
         "ed-west-wiki-bald-mountain-idaho",
@@ -78987,6 +79685,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-wi-openings",
         "facts-gapfill-skiresortcom-sunburst",
@@ -79136,6 +79835,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-snowstash-sundance",
         "facts-west1-kpcw-utah-openings-2025",
@@ -79570,6 +80270,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 4
+      },
       "sources": [
         "access-sun-journal-sunday-river-staff-housing",
         "career-followups-sundayriver-private-lessons",
@@ -79736,6 +80439,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbmw-kwwl-winter-iowa-games-2026",
         "facts-gapfill-kcrg-sundown-2025",
@@ -79928,6 +80632,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-backcountry-runsignup-heathen-challenge-search",
         "events-swbsr-runsignup-moonlight-race-series",
@@ -80072,6 +80777,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-sunrise-pond-skimming-2025",
         "facts-west1-wiki-sunrise-park",
@@ -80179,6 +80885,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-swain",
         "facts-northeast2-ots-buffalo-openings",
@@ -80286,6 +80993,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-swissvalley",
         "openskimap-ski-areas"
@@ -80441,6 +81149,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-tahoedonner",
         "facts-west2-wp-tahoe-donner",
@@ -80589,6 +81298,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-tamarack-winter-guide-2024-25",
         "facts-gapfill-sri-tamarack",
@@ -80900,6 +81610,9 @@
             "confidence": "estimated"
           }
         ]
+      },
+      "freestyle": {
+        "parks": 1
       },
       "sources": [
         "access-wikipedia-taos-new-mexico",
@@ -81346,6 +82059,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "access-wikipedia-telluride-colorado",
         "career-followups-telluride-ski-school",
@@ -81506,6 +82222,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-lakesregion-tenney-grind-into-26",
         "events-ceast-lakesregion-vertical-challenge-tenney",
@@ -81631,6 +82348,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-terrypeak",
         "facts-gapfill-terrypeak-about",
@@ -81770,6 +82488,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-backcountry-runsignup-jack-n-jill-search",
         "facts-gapfill-ots-tetonpass",
@@ -81860,6 +82579,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -82127,6 +82847,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "ed-east-wikipedia-boyne-mountain-resort",
         "ed-east-wikipedia-harbor-springs-michigan",
@@ -82262,6 +82985,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-homestead-mi",
         "facts-gapfill2-sri-homestead-mi",
@@ -82384,6 +83108,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-sri-homestead",
         "facts-northeast2-wikipedia-se-comparison",
@@ -82505,6 +83230,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-grandgeneva",
         "facts-midwest-wiki-comparison",
@@ -82594,6 +83320,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -82694,6 +83421,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "hs-steamboat-chamber-yvha",
         "hs-steamboatpilot-yvha",
@@ -82783,6 +83511,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -82888,6 +83617,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-skiresortcom-thrillhills",
         "openskimap-ski-areas"
@@ -83009,6 +83739,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-thunderridge",
         "facts-northeast2-thunder-ridge-wikipedia",
@@ -83093,6 +83824,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -83213,6 +83945,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-sri-timber-ridge-mi",
         "facts-midwest-wiki-comparison",
@@ -83598,6 +84331,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 5
+      },
       "sources": [
         "access-wikipedia-mount-hood-express",
         "ed-west-wiki-government-camp-oregon",
@@ -83736,6 +84472,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-timberline-wv",
         "facts-northeast2-timberline-mountain-wikipedia",
@@ -83925,6 +84662,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "access-wikipedia-mount-hood-express",
         "ed-west-wiki-palmer-glacier",
@@ -84054,6 +84794,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-skiresort-titcomb",
         "facts-northeast1-wp-titcomb-mountain",
@@ -84194,6 +84935,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-adktaste-titus-madness-2025",
         "facts-gapfill-snowstash-titus",
@@ -84317,6 +85059,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-treetops-about",
         "facts-gapfill2-ots-treetops",
@@ -84407,6 +85150,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -84542,6 +85286,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 2
+      },
       "sources": [
         "events-ceast-fox9-trollhaugen-open-haugen-2026",
         "facts-gapfill-ots-trollhaugen",
@@ -84632,6 +85379,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -84745,6 +85493,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-tw-turner-2013",
         "facts-gapfill2-sri-turner",
@@ -84859,6 +85608,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-tussey",
         "facts-northeast2-tussey-mountain-wikipedia",
@@ -84942,6 +85692,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -85074,6 +85825,9 @@
             "confidence": "estimated"
           }
         ]
+      },
+      "freestyle": {
+        "parks": null
       },
       "sources": [
         "events-swbmw-madison-tyrol-pond-skim-2024",
@@ -85284,6 +86038,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "access-wikipedia-park-city-transit",
         "ed-west-wiki-united-states-ski-team",
@@ -85576,6 +86331,9 @@
             "confidence": "estimated"
           }
         ]
+      },
+      "freestyle": {
+        "parks": 1
       },
       "sources": [
         "access-utah-olympic-legacy-residences",
@@ -85986,6 +86744,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 3
+      },
       "sources": [
         "access-wikipedia-vail-colorado",
         "ed-west-vail-10k-fy2026",
@@ -86099,6 +86860,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -86186,6 +86948,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -86273,6 +87036,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -86392,6 +87156,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-villaolivia",
         "facts-midwest-wiki-comparison",
@@ -86499,6 +87264,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-sri-villaroma",
         "openskimap-ski-areas"
@@ -86654,6 +87420,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-alpine-wiki-nastar",
         "events-swbne-lake-wachusett-pond-skim-2026",
@@ -86779,6 +87546,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-kobi-warner-tentative",
         "facts-gapfill-sri-warner",
@@ -86904,6 +87672,7 @@
         ]
       },
       "events": null,
+      "freestyle": null,
       "sources": [
         "hs-alta-employee-housing",
         "hs-kpcw-werip-2024",
@@ -87194,6 +87963,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 4
+      },
       "sources": [
         "access-waterville-resort-shuttle",
         "ed-east-wikipedia-waterville-valley-new-hampshire",
@@ -87339,6 +88111,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-ceast-welch-warp",
         "facts-gapfill-welch-hours",
@@ -87457,6 +88230,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-adktaste-west-mtn-slush-cup-2026",
         "facts-gapfill2-gfbj-westmtn-2020",
@@ -87607,6 +88381,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbne-unofficial-whaleback-2025",
         "facts-northeast1-ots-nh-close",
@@ -87779,6 +88554,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-whitepass-castle-jam",
         "events-swbnw-whitepass-night-ski-party",
@@ -87891,6 +88667,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-west3-wp-white-pine",
         "openskimap-ski-areas"
@@ -88005,6 +88782,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill-ots-whitecap",
         "facts-midwest-wiki-comparison",
@@ -88391,6 +89169,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 5
+      },
       "sources": [
         "access-lakeplacid-mountain-valley-shuttle",
         "ed-east-wikipedia-lake-placid-new-york",
@@ -88753,6 +89534,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 4
+      },
       "sources": [
         "access-snow-bus-winter-2025-26",
         "ed-west-wiki-whitefish-montana",
@@ -89103,6 +89887,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-mercersburg-pennsylvania",
@@ -89252,6 +90039,9 @@
             "confidence": "estimated"
           }
         ]
+      },
+      "freestyle": {
+        "parks": 2
       },
       "sources": [
         "events-ceast-wildmountain-race-league",
@@ -89637,6 +90427,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "ed-east-wikipedia-jackson-new-hampshire",
         "ed-east-wikipedia-north-conway-new-hampshire",
@@ -89798,6 +90589,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbnw-willamettepass-rail-jam",
         "facts-gapfill-snowstash-willamette",
@@ -89907,6 +90699,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-willard",
         "openskimap-ski-areas"
@@ -90221,6 +91014,9 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": {
+        "parks": 4
+      },
       "sources": [
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-wilmot-mountain",
@@ -90381,6 +91177,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-gnc-windham-washout",
         "facts-gapfill-ots-windham",
@@ -90877,6 +91674,9 @@
           }
         ]
       },
+      "freestyle": {
+        "parks": 5
+      },
       "sources": [
         "access-wikipedia-winter-park-colorado",
         "ed-west-wiki-fraser-colorado",
@@ -91038,6 +91838,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-skisoutheast-wet-and-wild-wednesday",
         "facts-gapfill-12oys-wintergreen-2024",
@@ -91185,6 +91986,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-skisoutheast-winterplace-news",
         "facts-gapfill-ots-winterplace",
@@ -91324,6 +92126,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbma-blueridgeoutdoors-blackstrap",
         "facts-gapfill-ots-wisp",
@@ -91415,6 +92218,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -91567,6 +92371,7 @@
           }
         ]
       },
+      "freestyle": null,
       "sources": [
         "events-swbsr-ladailypost-wolf-creek-fun-race",
         "events-swbsr-wolfcreek-races",
@@ -91678,6 +92483,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-gapfill2-ots-woodsvalley-tickets",
         "openskimap-ski-areas"
@@ -91872,6 +92678,9 @@
         ]
       },
       "events": null,
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "access-wikipedia-us-bus-transit-systems",
         "ed-west-wiki-copper-mountain-colorado",
@@ -92204,7 +93013,7 @@
         ]
       },
       "events": {
-        "count": 1,
+        "count": 2,
         "items": [
           {
             "id": "woodward-park-city-crusher-cup",
@@ -92217,14 +93026,30 @@
             "source_id": "events-cwest-townlift-woodward-rail-jam-2025",
             "as_of": "2026-10-20",
             "confidence": "estimated"
+          },
+          {
+            "id": "uninvited-invitational-woodward-park-city",
+            "name": "The Uninvited Invitational",
+            "discipline_label": "Rail jam",
+            "start": "2026-04-09",
+            "end": "2026-04-11",
+            "season": "2025/26",
+            "published": false,
+            "source_id": "events-fpark-townlift-uninvited-2026-search",
+            "as_of": "2026-11-29",
+            "confidence": "estimated"
           }
         ]
+      },
+      "freestyle": {
+        "parks": 1
       },
       "sources": [
         "access-hvt-route-108",
         "ed-west-wiki-park-city-utah",
         "ed-west-wiki-powdr",
         "events-cwest-townlift-woodward-rail-jam-2025",
+        "events-fpark-townlift-uninvited-2026-search",
         "facts-gapfill2-kpcw-woodward-2024",
         "facts-gapfill2-snowstash-woodward-pc",
         "hs-alta-employee-housing",
@@ -92518,6 +93343,9 @@
         ]
       },
       "events": null,
+      "freestyle": {
+        "parks": 5
+      },
       "sources": [
         "access-truckee-chamber-tart",
         "ed-west-wiki-boreal-mountain-resort",
@@ -92613,6 +93441,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "openskimap-ski-areas"
       ]
@@ -92732,6 +93561,7 @@
       "housing_summary": null,
       "housing_search": null,
       "events": null,
+      "freestyle": null,
       "sources": [
         "facts-northeast1-ots-yawgoo-valley",
         "facts-northeast1-wp-yawgoo-valley-ski-area",
@@ -93047,6 +93877,9 @@
         "tools": []
       },
       "events": null,
+      "freestyle": {
+        "parks": 1
+      },
       "sources": [
         "access-dol-yellowstone-club-transportation-driver",
         "ed-west-wiki-big-sky-montana",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-11-28T20:04:39Z",
+  "generated_at": "2026-11-29T20:27:40Z",
   "sources": [
     {
       "id": "access-coolworks-snowshoe",
@@ -3489,10 +3489,24 @@
       "note": "u_component_of_wind and v_component_of_wind at 250 hPa, read with HTTP range requests from https://storage.googleapis.com/gcp-public-data-arco-era5/raw/date-variable-pressure_level/YYYY/MM/DD/<variable>/250.nc. Hersbach et al. (2020), ERA5, doi:10.24381/cds.bd0915c6. Contains modified Copernicus Climate Change Service information."
     },
     {
+      "id": "era5-arco-levels",
+      "url": "https://cloud.google.com/storage/docs/public-datasets/era5",
+      "title": "ERA5 free air wind extract (data/raw/climate/era5_levels/us_high_cells_monthly.json)",
+      "accessed_date": "2026-11-28",
+      "note": "Wind at 850 to 600 hPa over cells with ground at 1,200 m or more; blended into exposed patches. License: Copernicus licence (CC BY 4.0 compatible); attribution required."
+    },
+    {
+      "id": "era5-arco-surface",
+      "url": "https://cloud.google.com/storage/docs/public-datasets/era5",
+      "title": "ERA5 monthly surface extract (data/raw/climate/era5_surface/us_cells_monthly.json)",
+      "accessed_date": "2026-11-28",
+      "note": "10 m wind, gust, snow, lake ice and thaw days per 0.25 degree cell and month. License: Copernicus licence (CC BY 4.0 compatible); attribution required."
+    },
+    {
       "id": "esa-worldcover-2021",
       "url": "https://esa-worldcover.org/en/data-access",
       "title": "ESA WorldCover 10 m 2021 v200",
-      "accessed_date": "2026-11-28",
+      "accessed_date": "2026-11-29",
       "note": "Zanaga, D., Van De Kerchove, R., Daems, D., et al. (2022). ESA WorldCover 10 m 2021 v200. doi:10.5281/zenodo.7254221. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. Read as overview 3 (80 m pixels) of the cloud optimized files at https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/<tile>. License: CC BY 4.0."
     },
     {
@@ -5152,6 +5166,153 @@
       "url": "https://www.winterparkresort.com/things-to-do/events/spring-bash-and-splash",
       "title": "Spring Bash and Splash",
       "accessed_date": "2026-10-20",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-bbmr-burton-mystery-series-search",
+      "url": "https://www.bigbearmountainresort.com/things-to-do/events/burton-mystery-series",
+      "title": "Burton Mystery Series",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-bigbearvacations-burton-mystery-series-search",
+      "url": "https://bigbearvacations.com/event/burton-mystery-series-at-bear-mountain",
+      "title": "Burton Mystery Series at Bear Mountain",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-burton-mystery-series-search",
+      "url": "https://www.burton.com/mysteryseries",
+      "title": "Burton Mystery Series",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-fullsail-meadows-banked-slalom-2026-search",
+      "url": "https://fullsailbrewing.com/event/full-sail-banked-slalom-at-mt-hood-meadows-4/",
+      "title": "Full Sail Banked Slalom at Mt. Hood Meadows",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. The search returned two Full Sail Brewing listings for the 2026 race, this page and fullsailbrewing.com/?p=13323."
+    },
+    {
+      "id": "events-fpark-fullsail-meadows-banked-slalom-earlier-search",
+      "url": "https://fullsailbrewing.com/?p=12771",
+      "title": "Full Sail Banked Slalom at Mt. Hood Meadows (earlier listing)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. An earlier listing of the same event on the Full Sail Brewing site (this page or fullsailbrewing.com/?p=11391). The search result gave no year for it."
+    },
+    {
+      "id": "events-fpark-gbh-heavy-metal-2025-search",
+      "url": "https://www.wgbh.org/news/local/2025-02-24/street-snowboarders-take-over-boston-city-halls-plaza-for-single-day-competition",
+      "title": "Street snowboarders take over Boston City Hall's plaza for single day competition",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-loon-bomb-hole-beat-down-search",
+      "url": "https://www.loonmtn.com/events/bomb-hole-beat-down",
+      "title": "Bomb Hole Beat Down",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-loon-events-calendar-search",
+      "url": "https://loonmtn.com/events",
+      "title": "Loon Mountain Resort events",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. The calendar lists Last Call with Eastern Boarder on Monday, March 22, 2027."
+    },
+    {
+      "id": "events-fpark-loon-last-call-search",
+      "url": "https://www.loonmtn.com/events/last-call",
+      "title": "Last Call",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-mammoth-world-quarterpipe-search",
+      "url": "https://www.mammothmountain.com/things-to-do/events/world-quarterpipe-championships",
+      "title": "World Quarterpipe Championships",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-pleasuremag-uninvited-wildcard-search",
+      "url": "https://www.pleasuremag.com/feed/you-miss-100-of-the-shots-you-dont-take-the-uninvited-wildcard-returns-for-2026",
+      "title": "You Miss 100% of the Shots You Don't Take: The Uninvited Wildcard Returns for 2026",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-redbull-heavy-metal-boston-faq-search",
+      "url": "https://www.redbull.com/us-en/events/red-bull-heavy-metal-boston/red-bull-heavy-metal-boston-faqs",
+      "title": "Red Bull Heavy Metal Finals, Boston",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-redbull-heavy-metal-search",
+      "url": "https://redbull.com/heavymetal",
+      "title": "Red Bull Heavy Metal",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-slush-heavy-metal-2026-search",
+      "url": "https://slushthemagazine.com/blogs/features/red-bull-heavy-metal-set-for-2026-return-with-expanded-qualifiers-and-boston-finale",
+      "title": "Red Bull Heavy Metal Set for 2026 Return with Expanded Qualifiers and Boston Finale",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-slush-uninvited-2026-recap-search",
+      "url": "https://slushthemagazine.com/blogs/latest/recapping-the-uninvited-invitational-2026",
+      "title": "Recapping The Uninvited Invitational 2026",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-slush-uninvited-japan-open-search",
+      "url": "https://slushthemagazine.com/blogs/features/the-uninvited-japan-open-2026-recap-arrived-delivered",
+      "title": "The Uninvited Japan Open Arrived & Delivered, 2026 Recap & Results",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-slush-world-quarters-2025-recap-search",
+      "url": "https://slushthemagazine.com/blogs/features/2025-world-quarterpipe-championships-recap-4",
+      "title": "2025 World Quarterpipe Championships Recap",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-snowstash-meadows-early-closure-search",
+      "url": "https://snowstash.com/news/2026/03/mt-hood-meadows-early-closure-april-2026",
+      "title": "Mt. Hood Meadows early closure April 2026",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-townlift-uninvited-2026-search",
+      "url": "https://townlift.com/2026/03/at-woodward-park-city-the-uninvited-is-building-more-than-a-contest/",
+      "title": "At Woodward Park City, The Uninvited is building more than a contest",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "events-fpark-wikipedia-boston-city-hall",
+      "url": "https://en.wikipedia.org/wiki/Boston_City_Hall",
+      "title": "Boston City Hall",
+      "accessed_date": "2026-11-29",
+      "note": "Article opened. Coordinates of Boston City Hall, which City Hall Plaza surrounds."
+    },
+    {
+      "id": "events-fpark-yardbarker-bomb-hole-beat-down-search",
+      "url": "https://www.yardbarker.com/snowboarding/articles/loon_mountain_to_host_second_bomb_hole_beat_down/s1_17377_43021913",
+      "title": "Loon Mountain to Host Second Bomb Hole Beat Down",
+      "accessed_date": "2026-11-29",
       "note": "From a search result for this page; page not opened."
     },
     {
@@ -17461,6 +17622,4073 @@
       "note": null
     },
     {
+      "id": "freestyle-cl-activekids-meadows-freeski",
+      "url": "https://www.activekids.com/mt-hood-or/winter-sports/skiing-camps/freeski-training-team-saturday-and-sunday-2025",
+      "title": "Freeski Training Team, Saturday & Sunday (ActiveKids listing)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-ade-us-freestyle-team-2020",
+      "url": "https://www.adirondackdailyenterprise.com/sports/local-sports/2020/11/u-s-freestyle-ski-team-announced/",
+      "title": "U.S. Freestyle Ski Team announced (Adirondack Daily Enterprise, November 2020)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-adn-alyeska-freeride",
+      "url": "https://adn.com/sports/skiing/2023/03/11/alyeska-ski-club-skiers-fly-high-at-junior-national-freeride-competition",
+      "title": "Alyeska Ski Club skiers fly high at junior national freeride competition (Anchorage Daily News, March 11, 2023)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-alpental-freeride",
+      "url": "https://www.summitatsnoqualmie.com/competition-programs/alpental-freeride",
+      "title": "Alpental Freeride (The Summit at Snoqualmie competition programs)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-appskimtn-snowboard-club",
+      "url": "https://appskimtn.com/snowboard-club",
+      "title": "Snowboard club (Appalachian Ski Mtn.)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-aspentimes-avsc-freestyle",
+      "url": "https://www.aspentimes.com/news/freestylers-bump-to-top-finishes/",
+      "title": "Freestylers bump to top finishes (The Aspen Times)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-bbsef-park-team",
+      "url": "https://www.bbsef.org/program/park-pipe-ski-snowboard/3484",
+      "title": "Freeski/Snowboard Park Team (Bogus Basin Ski Education Foundation)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-berkshire-school-freestyle",
+      "url": "https://www.berkshireschool.org/athletics/our-teams/team-landing-pages/~athletics-team-id/114",
+      "title": "Freestyle Ski & Board, Coed (Berkshire School)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-boyne-freestyle-program",
+      "url": "https://www.boynemountain.com/seasonal-programs/seasonal-programs-freestyle-program",
+      "title": "Freestyle Program (Boyne Mountain seasonal programs)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-bromley-boc-freeski",
+      "url": "https://bromley.com/seasonal-programs/boc-freeski",
+      "title": "BOC Freeski (Bromley Mountain seasonal programs)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-buckhill-freestyle-team",
+      "url": "https://buckhill.com/teams-races/buck-hill-freestyle-team/",
+      "title": "Buck Hill Freestyle Team",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-buckhill-x-team",
+      "url": "https://www.buckhill.com/teams-races/buck-hill-x-team/",
+      "title": "Buck Hill X-Team",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-cbs-help-boardshop-g-team",
+      "url": "https://www.cbsnews.com/minnesota/news/twin-cities-gets-trampoline-zone-to-help-action-sports-athletes-hone-their-skills",
+      "title": "Twin Cities Gets Trampoline Zone To Help Action Sports Athletes Hone Their Skills (CBS Minnesota)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-crystal-freeride-competition-team",
+      "url": "https://www.crystalmountainresort.com/plan-your-trip/crystal-freeride/freeride-competition-team",
+      "title": "Freeride Competition Team (Crystal Mountain)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-cu-freeskiing",
+      "url": "https://www.colorado.edu/sportclubs/co-ed-sports/freeskiing/freeskiing-join-our-team",
+      "title": "Freeskiing: Join Our Team (University of Colorado Boulder sport clubs)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-cva-freestyle-freeski",
+      "url": "https://gocva.com/athletics/freestyle-freeski",
+      "title": "Freestyle freeski (Carrabassett Valley Academy)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-cva-freestyle-moguls",
+      "url": "https://www.gocva.com/athletics/freestyle-moguls",
+      "title": "Freestyle moguls (Carrabassett Valley Academy)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-enrichment-telluride-club",
+      "url": "https://enrichment.kids/co/telluride/telluride-ski-and-snowboard-club-youth-programs",
+      "title": "Telluride Ski and Snowboard Club youth programs (enrichment.kids listing)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-explorebigsky-bridger-bump-off",
+      "url": "https://www.explorebigsky.com/bridger-bump-off-freestyle-comp-is-march-23/10812",
+      "title": "Bridger Bump-Off freestyle comp is March 23 (Explore Big Sky)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-explorebigsky-bssef",
+      "url": "https://www.explorebigsky.com/a-statement-year-for-bssef",
+      "title": "A statement year for BSSEF (Explore Big Sky)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-eyeonsunvalley-svsef-dollar",
+      "url": "https://eyeonsunvalley.com/Story_Reader/10309/SVSEF-Kids-Catch-Air-on-Dollar-Mountain",
+      "title": "SVSEF Kids Catch Air on Dollar Mountain (Eye on Sun Valley)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-eyeonsunvalley-svsef-usasa",
+      "url": "https://eyeonsunvalley.com/Story_Reader/11376/SVSEF-Freeski-and-Snowboard-Athletes-Fight-Through-Adverse-Weather",
+      "title": "SVSEF Freeski and Snowboard Athletes Fight Through Adverse Weather (Eye on Sun Valley)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-fis-telluride-noram-2012",
+      "url": "https://www.fis-ski.com/DB/pdf/2012/FS/8283/2012FS8283PROG.pdf",
+      "title": "2012 freestyle NorAm Cup program, Telluride (FIS)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-frontporchforum-green-mountain-academy",
+      "url": "https://frontporchforum.com/d/green-mountain-academy-stowe",
+      "title": "Green Mountain Academy, Stowe (Front Porch Forum directory)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-gould-freestyle-program",
+      "url": "https://gouldacademy.org/athletics/freestyle-program",
+      "title": "Freestyle program (Gould Academy)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-gould-snowboard-program",
+      "url": "https://gouldacademy.org/athletics/snowboard-program",
+      "title": "Snowboard program (Gould Academy)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-hcpress-usasa-southeastern",
+      "url": "https://www.hcpress.com/front-page/high-country-residents-bring-home-gold-medals-from-usasa-2022-national-championship-including-blake-broussard-from-banner-elk.html",
+      "title": "High Country Residents Bring Home Gold Medals From USASA 2022 National Championship (High Country Press)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-highcascade-winter-training",
+      "url": "https://highcascade.com/prog-team-winter",
+      "title": "Winter on snow training (High Cascade Snowboard Camp)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-holderness-snowboarding-freeskiing",
+      "url": "https://www.holderness.org/athletics/snow-sports/snowboarding-freeskiing",
+      "title": "Snowboarding and freeskiing (Holderness School)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-holiday-valley-snowboard-team",
+      "url": "https://www.holidayvalley.com/explore/blog/henry-vanderwater",
+      "title": "Sliding Rails and Building Character (Holiday Valley blog)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-homes-wyeast",
+      "url": "https://homes.com/school/sandy-or/wyeast-mountain-academy-school/2wljb614qe530/",
+      "title": "Wy'East Mountain Academy, Sandy, OR (Homes.com school listing)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-jhsc-comp-team-slope",
+      "url": "https://jhskiclub.org/programs/COMP-TEAM-SLOPE",
+      "title": "Comp Team Slope (Jackson Hole Ski & Snowboard Club)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-jhsc-competition-team",
+      "url": "https://jhskiclub.org/node/484",
+      "title": "Competition Team: Snowboard & Freeski (Jackson Hole Ski & Snowboard Club)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-jhsc-competition-team-program",
+      "url": "https://jhskiclub.org/programs/competition-team",
+      "title": "Competition team (Jackson Hole Ski & Snowboard Club)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-jhsc-freeride-program",
+      "url": "https://jhskiclub.org/node/467",
+      "title": "Freeride Program (Jackson Hole Ski & Snowboard Club)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-kpcw-us-freestyle-team",
+      "url": "https://www.kpcw.org/park-city/2025-10-17/local-athletes-named-to-u-s-freestyle-team",
+      "title": "Local athletes named to U.S. Freestyle Team (KPCW)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-ladailypost-pajarito-freeride",
+      "url": "https://ladailypost.com/?p=417235",
+      "title": "Pajarito Mountain Freeride Team story (Los Alamos Daily Post)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-liberty-ski-snowboard-team",
+      "url": "https://www.liberty.edu/news/?MID=254204",
+      "title": "Ski & snowboard team gearing up for season on the slopes (Liberty University)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-loon-seasonal-program-update",
+      "url": "https://www.loonmtn.com/seasonal-programs/seasonal-program-updates/25-26-seasonal-program-update-03-11-26",
+      "title": "25/26 seasonal program update, March 11, 2026 (Loon Mountain)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-mad-river-glen-freeski-team",
+      "url": "https://www.madriverglen.com/freeski-team/",
+      "title": "Freeski Team (Mad River Glen)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-mammoth-freeski-team",
+      "url": "https://www.mammothmountain.com/discover-mammoth/camps-teams/ski-and-snowboard-teams/freeski-team",
+      "title": "Freeski Team (Mammoth Mountain ski and snowboard teams)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-mammoth-snowboard-team",
+      "url": "https://www.mammothmountain.com/discover-mammoth/camps-teams/ski-and-snowboard-teams/snowboard-team",
+      "title": "Snowboard Team (Mammoth Mountain ski and snowboard teams)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-mbsef-freeski-snowboard",
+      "url": "https://mbsef.org/freeski-snowboard/",
+      "title": "Freeski & Snowboard Programs (MBSEF)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-mbsef-snowboard-program-info",
+      "url": "https://mbsef.org/snowboarding/program-info",
+      "title": "General Information 2026-2027 Season (MBSEF snowboarding)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-meadows-freeride-team",
+      "url": "https://freeride.skihood.com/?p=42",
+      "title": "Mt. Hood Meadows Freeride Team",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-missoula-freestyle-team",
+      "url": "https://missoulafreestyle.submittable.com/",
+      "title": "Missoula Freestyle Team (registration site)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-mmsc-freestyle-programs",
+      "url": "https://www.mansfieldskiclub.com/?p=1206",
+      "title": "Freestyle Programs (Mt. Mansfield Ski & Snowboard Club)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-mount-kato-freestyle-development-team",
+      "url": "https://www.mountkato.com/?p=4233",
+      "title": "Freestyle Development Team Handbook (Mount Kato)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-mountaintimes-kms-honors",
+      "url": "https://mountaintimes.info/2016/03/30/kms-freestyle-program-and-coach-receive-top-ussa-honors",
+      "title": "KMS freestyle program and coach receive top USSA honors (Mountain Times, March 30, 2016)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-oms-freeski",
+      "url": "https://okemomountainschool.org/freeski-program",
+      "title": "Freeski program (Okemo Mountain School)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-oms-snowboard",
+      "url": "https://okemomountainschool.org/snowboard-program",
+      "title": "Snowboard program (Okemo Mountain School)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-palisades-snowboard-team",
+      "url": "https://www.palisadestahoe.com/events-and-activities/ski-and-snowboard-teams/palisade-tahoe-snowboard-team",
+      "title": "Palisades Tahoe Snowboard Team",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-palisades-teams",
+      "url": "https://www.palisadestahoe.com/events-and-activities/ski-and-snowboard-teams",
+      "title": "Ski and snowboard teams (Palisades Tahoe)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-pcss-devo-freestyle",
+      "url": "https://parkcityss.sportngin.com/page/show/5021529-devo-freestyle",
+      "title": "Devo Freestyle (Park City Ski & Snowboard)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-pcss-freeski-park-and-pipe",
+      "url": "https://parkcityss.sportngin.com/page/show/5049860-freeski-park-and-pipe",
+      "title": "Freeski Park and Pipe (Park City Ski & Snowboard)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-pocahontastimes-forever-wild",
+      "url": "https://pocahontastimes.com/?p=80656",
+      "title": "Forever Wild Freestyle Team story (Pocahontas Times)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-postgazette-pa-freestyle",
+      "url": "https://www.pressreader.com/usa/pittsburgh-post-gazette/20170407/282303909990778",
+      "title": "Defying Gravity (Pittsburgh Post-Gazette, April 7, 2017)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-sba-freeski",
+      "url": "https://www.sbacademy.org/freeski",
+      "title": "Freeski (Sugar Bowl Academy)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-sba-snowboard",
+      "url": "https://www.sbacademy.org/snowboard",
+      "title": "Snowboard (Sugar Bowl Academy)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-sierra-at-tahoe-competition-team",
+      "url": "https://www.sierraattahoe.com/teams/competition-team",
+      "title": "Competition Team (Sierra-at-Tahoe)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-skiwhitefish-freestyle-teams",
+      "url": "https://skiwhitefish.com/?p=3423",
+      "title": "Freestyle Teams (Whitefish Mountain Resort)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-skytavern-freestyle-team",
+      "url": "https://www.skytavern.org/freestyle-ski-team",
+      "title": "Freestyle Ski & Snowboard (Sky Tavern)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-spac-freeride-team",
+      "url": "https://www.spacracing.com/?p=5094",
+      "title": "Freeride Team (Stevens Pass Alpine Club)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-sscv-freeski-park-pipe",
+      "url": "https://skiclubvail.org/freeski-park-pipe",
+      "title": "Freeski Park + Pipe (Ski & Snowboard Club Vail)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-sscv-snowboard",
+      "url": "https://skiclubvail.org/snowboard",
+      "title": "Snowboard (Ski & Snowboard Club Vail)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-stevens-pass-alpine-club-freeride",
+      "url": "https://www.stevenspass.com/plan-your-trip/more-options/stevens-pass-alpine-club---freeride.aspx",
+      "title": "Stevens Pass Alpine Club - Freeride",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-stratton-freeskiing-team",
+      "url": "https://www.stratton.com/plan-your-trip/snowboarding-ski-lessons/seasonal-programs-camps/freeskiing-a-team",
+      "title": "Freeskiing A Team (Stratton Mountain Resort)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-sugarbush-freeski-team",
+      "url": "https://www.sugarbush.com/plan-your-trip/lessons-and-camps/freeski-team",
+      "title": "Sugarbush Freeski Team (ages 8-18)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-sugarbush-mt-ellen-snowboard-team",
+      "url": "https://sugarbush.com/plan-your-trip/lessons-and-camps/mt-ellen-snowboard-team",
+      "title": "Mt Ellen Snowboard Team (Sugarbush)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-team-boyne",
+      "url": "https://www.boynemountain.com/seasonal-programs/team-boyne",
+      "title": "Team Boyne (Boyne Mountain)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-threerivers-hyland-ski-clubs",
+      "url": "https://www.threeriversparks.org/node/404",
+      "title": "Ski Clubs at Hyland Hills Ski Area (Three Rivers Park District)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-um-freestyle-club",
+      "url": "https://www.umt.edu/club-sports/co-ed-club-sports/freestyle-skiing-snowboarding/default.php",
+      "title": "Freestyle Skiing and Snowboarding (University of Montana club sports)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-usasa-north-tahoe-series",
+      "url": "https://usasanorthtahoeseries.teamapp.com/articles/9369534-2026-usasa-north-tahoe-series-competition-schedule",
+      "title": "2026 USASA North Tahoe Series Competition Schedule",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-usasa-rocky-mountain-series",
+      "url": "https://usasarockymountainseries.teamapp.com/articles/9193494",
+      "title": "2026 Season USASA Rulebook (USASA Rocky Mountain Series)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-usss-snowbird-open",
+      "url": "https://usskiandsnowboard.org/news/second-annual-snowbird-open-wraps",
+      "title": "Second Annual Snowbird Open Wraps (U.S. Ski & Snowboard)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-uvm-snowboard-team",
+      "url": "https://uvm.edu/~uvmst/about.html",
+      "title": "About the team (University of Vermont snowboard team)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-vaildaily-team-summit",
+      "url": "https://local.vaildaily.com/frisco-us-co/team-summit-colorado-970-968-3080/2020-03-11-11034220-the-official-team-of-summit-county-resorts-a-b-star-keystone-e-team-summit-colorado-breck-rourtain-elevating-youth-park-and-pipe-alpine-and-moguls-big-mountain-registration-is-now-open-for-the-2020-slash-21-season-team-summit-colorado-i",
+      "title": "Team Summit Colorado, Frisco (Vail Daily local listing, March 11, 2020)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-vermont-academy-mount-snow",
+      "url": "https://vermontacademy.org/athletics/vermont-academy-mount-snow",
+      "title": "Vermont Academy at Mount Snow (Vermont Academy)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-vermont-academy-mtsnow-campus",
+      "url": "https://www.vermontacademy.org/mtsnow",
+      "title": "Mount Snow campus (Vermont Academy)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-visitbozeman-bsf",
+      "url": "https://blog.visit-bozeman.com/blog/bridger-ski-foundation-inspiring-a-lifelong-love-of-skiing",
+      "title": "Bridger Ski Foundation: Inspiring a Lifelong Love of Skiing (Visit Bozeman blog)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-wasatch-freestyle-full-time",
+      "url": "https://wasatchfreestyle.com/?p=798",
+      "title": "Full-Time Mogul Team (Wasatch Freestyle)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-welch-village-freestyle-dteam",
+      "url": "https://www.welchvillage.com/freestyle-dteam.cfm",
+      "title": "Freestyle D Team (Welch Village)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-wild-mountain-freestyle-teams",
+      "url": "https://www.wildmountain.com/wild-mountain/camps-teams/freestyle-ski-snowboard-teams",
+      "title": "Freestyle ski and snowboard teams (Wild Mountain)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-wp-aspen-colorado",
+      "url": "https://en.wikipedia.org/wiki/Aspen,_Colorado",
+      "title": "Aspen, Colorado (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-bristol-mountain",
+      "url": "https://en.wikipedia.org/wiki/Bristol_Mountain_Ski_Resort",
+      "title": "Bristol Mountain Ski Resort (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-carrabassett-valley-academy",
+      "url": "https://en.wikipedia.org/wiki/Carrabassett_Valley_Academy",
+      "title": "Carrabassett Valley Academy (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-frisco-colorado",
+      "url": "https://en.wikipedia.org/wiki/Frisco,_Colorado",
+      "title": "Frisco, Colorado (Wikipedia)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-gould-academy",
+      "url": "https://en.wikipedia.org/wiki/Gould_Academy",
+      "title": "Gould Academy (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-holderness-school",
+      "url": "https://en.wikipedia.org/wiki/Holderness_School",
+      "title": "Holderness School (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-hyland-hills",
+      "url": "https://en.wikipedia.org/wiki/Hyland_Hills_Ski_Area",
+      "title": "Hyland Hills Ski Area (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-liberty-university",
+      "url": "https://en.wikipedia.org/wiki/Liberty_University",
+      "title": "Liberty University (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-park-city-mountain-resort",
+      "url": "https://en.wikipedia.org/wiki/Park_City_Mountain_Resort",
+      "title": "Park City Mountain Resort (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-sandy-oregon",
+      "url": "https://en.wikipedia.org/wiki/Sandy,_Oregon",
+      "title": "Sandy, Oregon (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-snow-king-mountain",
+      "url": "https://en.wikipedia.org/wiki/Snow_King_Mountain",
+      "title": "Snow King Mountain (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-sswsc",
+      "url": "https://en.wikipedia.org/wiki/Steamboat_Springs_Winter_Sports_Club",
+      "title": "Steamboat Springs Winter Sports Club (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-stowe-mountain-resort",
+      "url": "https://en.wikipedia.org/wiki/Stowe_Mountain_Resort",
+      "title": "Stowe Mountain Resort (Wikipedia)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-stowe-vermont",
+      "url": "https://en.wikipedia.org/wiki/Stowe,_Vermont",
+      "title": "Stowe, Vermont (Wikipedia)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-stratton-mountain-school",
+      "url": "https://en.wikipedia.org/wiki/Stratton_Mountain_School",
+      "title": "Stratton Mountain School (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-sugar-bowl",
+      "url": "https://en.wikipedia.org/wiki/Sugar_Bowl_Ski_Resort",
+      "title": "Sugar Bowl Ski Resort (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-sunday-river",
+      "url": "https://en.wikipedia.org/wiki/Sunday_River_(ski_resort)",
+      "title": "Sunday River (ski resort) (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-university-of-colorado-boulder",
+      "url": "https://en.wikipedia.org/wiki/University_of_Colorado_Boulder",
+      "title": "University of Colorado Boulder (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-university-of-montana",
+      "url": "https://en.wikipedia.org/wiki/University_of_Montana",
+      "title": "University of Montana (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-university-of-vermont",
+      "url": "https://en.wikipedia.org/wiki/University_of_Vermont",
+      "title": "University of Vermont (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-uscsa",
+      "url": "https://en.wikipedia.org/wiki/United_States_Collegiate_Ski_and_Snowboard_Association",
+      "title": "United States Collegiate Ski and Snowboard Association (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-vail-ski-and-snowboard-academy",
+      "url": "https://en.wikipedia.org/wiki/Vail_Ski_%26_Snowboard_Academy",
+      "title": "Vail Ski & Snowboard Academy (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-vermont-academy",
+      "url": "https://en.wikipedia.org/wiki/Vermont_Academy",
+      "title": "Vermont Academy (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-waterville-valley-bbts",
+      "url": "https://en.wikipedia.org/wiki/Waterville_Valley_BBTS",
+      "title": "Waterville Valley BBTS (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-waterville-valley-resort",
+      "url": "https://en.wikipedia.org/wiki/Waterville_Valley_Resort",
+      "title": "Waterville Valley Resort (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-western-colorado-university",
+      "url": "https://en.wikipedia.org/wiki/Western_Colorado_University",
+      "title": "Western Colorado University (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wp-westminster-university",
+      "url": "https://en.wikipedia.org/wiki/Westminster_University_(Utah)",
+      "title": "Westminster University (Utah) (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-cl-wpcc-freeski",
+      "url": "https://www.winterparkresort.com/things-to-do/competition-center/winter-programs/freeski",
+      "title": "Freeski Park and Pipe Team (Winter Park Competition Center)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-wpcc-freestyle",
+      "url": "https://winterparkresort.com/things-to-do/competition-center/winter-programs/freestyle",
+      "title": "Winter Park Freestyle Team (Winter Park Competition Center)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-wpcc-snowboard",
+      "url": "https://winterparkresort.com/things-to-do/competition-center/winter-programs/snowboard",
+      "title": "Winter Park Snowboard Team (Winter Park Competition Center)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-wvbbts-freestyle",
+      "url": "https://www.wvbbts.org/builder/link/program/20602",
+      "title": "WVABBTS Freestyle (Waterville Valley BBTS)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-wvbbts-wva-freeski",
+      "url": "https://www.wvbbts.org/program/wva-freeski/20626",
+      "title": "WVA Freeski (Waterville Valley BBTS)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-wvbbts-wva-snowboard",
+      "url": "https://www.wvbbts.org/builder/link/program/21407",
+      "title": "WVA Snowboard (Waterville Valley BBTS)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-wyeast-campus",
+      "url": "https://wyeastacademy.com/campus",
+      "title": "Campus (Wy'East Mountain Academy)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-cl-wyeast-freeski",
+      "url": "https://www.wyeastacademy.com/freeski",
+      "title": "Freeski (Wy'East Mountain Academy)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-afton-terrain-parks",
+      "url": "https://www.aftonalps.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "Terrain Parks (Afton Alps)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-alpine-valley-oh-onthesnow",
+      "url": "https://www.onthesnow.com/ohio/alpine-valley/travel.html",
+      "title": "Alpine Valley Ski Resort (OnTheSnow)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ms-alpine-valley-oh-trail-map",
+      "url": "https://www.alpinevalleyohio.com/trail-map",
+      "title": "Alpine Valley trail map",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-bmbw-first-timers",
+      "url": "https://bmbw.com/plan-your-trip/more-options/first-timers-guide.aspx",
+      "title": "Pre-Arrival Information (Boston Mills Brandywine first timers guide)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-bmbw-mountain-info",
+      "url": "https://www.bmbw.com/the-mountain/about-the-mountain/mountain-info.aspx",
+      "title": "Boston Mills Brandywine mountain info",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ms-boyne-mountain-stats",
+      "url": "https://boynemountain.com/mountain-stats",
+      "title": "Mountain Stats (Boyne Mountain)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-boyne-skiinfo",
+      "url": "https://www.skiinfo.fr/michigan/boyne-mountain-resort/photos-station.html",
+      "title": "Boyne Mountain Resort Présentation de la station (Skiinfo)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-boyne-terrain-parks",
+      "url": "https://boynemountain.com/terrain-parks",
+      "title": "Terrain Parks (Boyne Mountain)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-buck-hill-heavy-metal",
+      "url": "https://buckhill.com/red-bull-heavy-metal-rails-at-buck-hill/",
+      "title": "RED BULL HEAVY METAL RAILS AT BUCK HILL",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-buck-hill-parks-update-2024",
+      "url": "https://buckhill.com/terrain-parks-update-1-25-2024/",
+      "title": "TERRAIN PARKS UPDATE 1/25/2024 (Buck Hill)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-buck-hill-tgr",
+      "url": "https://www.tetongravity.com/feature-ipos-2-buck-hill",
+      "title": "IPOS 2: Buck Hill (Teton Gravity Research)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-cannonsburg-j2ski",
+      "url": "https://us.j2ski.com/american_ski_resorts/USA/Cannonsburg.html",
+      "title": "Cannonsburg (J2Ski)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ms-cascade-travelwisconsin-listing",
+      "url": "https://www.travelwisconsin.com/outdoors/winter-activities/downhill-skiing-snowboarding/cascade-mountain",
+      "title": "Cascade Mountain (Travel Wisconsin listing)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ms-freeskier-small-but-mighty",
+      "url": "https://www.freeskier.com/small-but-mighty-the-best-terrain-parks-in-the-midwest",
+      "title": "Small But Mighty: The Best Terrain Parks in the Midwest (Freeskier, 2023)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-granite-newschoolers",
+      "url": "https://www.newschoolers.com/news/amp/45063",
+      "title": "Granite Peak: A Diamond in the Rough (Newschoolers)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-granite-terrain-parks",
+      "url": "https://www.skigranitepeak.com/terrain-parks",
+      "title": "Terrain Parks (Granite Peak)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ms-hidden-valley-terrain-parks",
+      "url": "https://www.hiddenvalleyski.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "Terrain Parks (Hidden Valley)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-highlands-park-smart",
+      "url": "https://www.highlandsharborsprings.com/terrain-park-safety",
+      "title": "PARK SMART (The Highlands at Harbor Springs)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-highlands-petoskey",
+      "url": "https://petoskeyarea.com/places/the-highlands-ski-resort/",
+      "title": "The Highlands Ski Resort (Petoskey Area)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ms-highlands-terrain-parks",
+      "url": "https://highlandsharborsprings.com/our-terrain/terrain-parks",
+      "title": "Terrain Parks (The Highlands at Harbor Springs)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-holly-mycitymag",
+      "url": "https://www.mycitymag.com/?p=70361",
+      "title": "Where Michigan Learns to Ski: The Enduring Magic of Mt. Holly (My City Magazine)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ms-holly-oakland-blog",
+      "url": "https://oaklandcountyblog.com/2019/01/07/oakland-county-skiing-and-snowboarding-at-mt-holly/",
+      "title": "Oakland County Skiing and Snowboarding at Mt. Holly (Oakland County Blog, 2019)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ms-hyland-explore-minnesota",
+      "url": "https://www.exploreminnesota.com/profile/hyland-hills-ski-area/2426",
+      "title": "Hyland Hills Ski Area (Explore Minnesota)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ms-hyland-threerivers-runs",
+      "url": "https://www.threeriversparks.org/node/1311",
+      "title": "Ski Runs & Terrain Park (Three Rivers Park District)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-mad-river-freeskier",
+      "url": "https://www.freeskier.com/mad-river-mtn-oh",
+      "title": "Mad River Mtn, OH (Freeskier)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-mad-river-mountain-info",
+      "url": "https://www.skimadriver.com/the-mountain/about-the-mountain/mountain-info.aspx",
+      "title": "Mountain info (Mad River Mountain)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-mad-river-onlyinyourstate",
+      "url": "https://www.onlyinyourstate.com//ohio/amazing-winter-park-oh",
+      "title": "If You Live In Ohio, You'll Want To Visit This Amazing Park This Winter (Only In Your State)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ms-mad-river-onthesnow-passes",
+      "url": "https://www.onthesnow.com/ohio/mad-river-mountain/season-passes.html",
+      "title": "Mad River Mountain Ski Resort (OnTheSnow)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-mt-brighton-mountain-info",
+      "url": "https://www.mtbrighton.com/the-mountain/about-the-mountain/mountain-info.aspx",
+      "title": "Mt Brighton mountain info",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-mt-brighton-roadtrippers",
+      "url": "https://maps.roadtrippers.com/us/brighton-mi/attractions/mt-brighton-ski-area-brighton",
+      "title": "Mt. Brighton Ski Area (Roadtrippers)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-mt-brighton-snowbrains",
+      "url": "https://snowbrains.com/hometown-mountain-shoutouti-mt-brighton-mi-southeast-michigans-mini-mountain",
+      "title": "Hometown Mountain Shoutout: Mt. Brighton, MI (SnowBrains)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-paoli-j2ski",
+      "url": "https://uk.j2ski.com/american_ski_resorts/USA/Paoli_Peaks.html",
+      "title": "Paoli Peaks (J2Ski)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-paoli-stats",
+      "url": "https://www.paolipeaks.com/trail-map-and-stats",
+      "title": "Paoli Peaks trail map and stats",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-perfect-north-terrain-parks",
+      "url": "https://perfectnorth.com/terrain-parks/",
+      "title": "TERRAIN PARKS (Perfect North Slopes)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-snow-creek-snow-online",
+      "url": "https://snow-online.com/ski-resort/snow-creek-ski-area.html",
+      "title": "Snow Creek Ski Area (Snow Online)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-snow-creek-stats",
+      "url": "https://www.skisnowcreek.com/stats",
+      "title": "SnowCreek Stats",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-snowshoe-blueridge",
+      "url": "https://blueridgeoutdoors.com/?p=153912",
+      "title": "Slopes and Summits at Snowshoe Resort, WV (Blue Ridge Outdoors)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-snowshoe-mountain-stats",
+      "url": "https://www.snowshoemtn.com/mountain-info/mountain-stats",
+      "title": "Mountain stats (Snowshoe Mountain)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-snowshoe-mountaineer-page",
+      "url": "https://snowshoemtn.com/things-to-do/activities/mountaineer-terrain-park",
+      "title": "Mountaineer Terrain Park (Snowshoe Mountain)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-snowshoe-wvtourism",
+      "url": "https://wvtourism.com/9-awesome-terrain-parks/",
+      "title": "Master show-stopping stunts at these 9 awesome terrain parks (West Virginia Tourism)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-spirit-explore-minnesota",
+      "url": "https://www.exploreminnesota.com/profile/spirit-mountain-ski-recreation-area/1080",
+      "title": "Spirit Mountain Ski & Recreation Area (Explore Minnesota)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-spirit-startribune",
+      "url": "https://www.startribune.com/top-five-reasons-to-ski-at-duluth-s-spirit-mountain/573263211",
+      "title": "Top five reasons to ski at Duluth's Spirit Mountain (Star Tribune)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-spirit-terrain-park",
+      "url": "https://spiritmt.com/winter/terrain-park/",
+      "title": "Terrain park (Spirit Mountain)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-travelwisconsin-5-parks",
+      "url": "https://www.travelwisconsin.com/stories/5-great-snowboarding-parks-in-wisconsin",
+      "title": "5 Great Snowboarding Parks in Wisconsin (Travel Wisconsin)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-troll-indy-article",
+      "url": "https://www.indyskipass.com/this-is-indy/news/ready-to-troll-a-new-ski-resort-check-out-wis-trollhaugen",
+      "title": "Ready to 'Troll' a New Ski Resort? Check Out WI's Trollhaugen (Indy Pass)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-troll-newschoolers-poll-2018",
+      "url": "https://www.newschoolers.com/news/read/Newschoolers-Park-Poll-2018-Top-Midwest-Parks",
+      "title": "Newschoolers Park Poll 2018 Top Midwest Parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ms-troll-snowbrains",
+      "url": "https://snowbrains.com/trollhaugen-wi-hosting-terrain-park-sessions-and-rail-jam-on-october-4-5/",
+      "title": "Trollhaugen, WI, Hosting Terrain Park Sessions and Rail Jam on October 4 & 5 (SnowBrains)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-tyrol-onthesnow",
+      "url": "https://www.onthesnow.com/wisconsin/tyrol-basin/ski-resort.html",
+      "title": "Tyrol Basin Ski Resort (OnTheSnow)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ms-tyrol-snow-online",
+      "url": "https://www.snow-online.com/ski-resort/tyrol-basin.html",
+      "title": "Ski Resort Tyrol Basin (Snow Online)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-tyrol-travelwisconsin-listing",
+      "url": "https://www.travelwisconsin.com/outdoors/winter-activities/downhill-skiing-snowboarding/tyrol-basin",
+      "title": "Tyrol Basin (Travel Wisconsin listing)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-wiki-afton-alps",
+      "url": "https://en.wikipedia.org/wiki/Afton_Alps",
+      "title": "Afton Alps",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-alpine-valley-oh",
+      "url": "https://en.wikipedia.org/wiki/Alpine_Valley_Ski_Area",
+      "title": "Alpine Valley Ski Area",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-boston-mills-brandywine",
+      "url": "https://en.wikipedia.org/wiki/Boston_Mills/Brandywine_Ski_Resorts",
+      "title": "Boston Mills/Brandywine Ski Resorts",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-boyne-mountain",
+      "url": "https://en.wikipedia.org/wiki/Boyne_Mountain_Resort",
+      "title": "Boyne Mountain Resort",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-buck-hill",
+      "url": "https://en.wikipedia.org/wiki/Buck_Hill",
+      "title": "Buck Hill",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-cascade-mountain",
+      "url": "https://en.wikipedia.org/wiki/Cascade_Mountain_(ski_area)",
+      "title": "Cascade Mountain (ski area)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-granite-peak",
+      "url": "https://en.wikipedia.org/wiki/Granite_Peak_Ski_Area",
+      "title": "Granite Peak Ski Area",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-hidden-valley-mo",
+      "url": "https://en.wikipedia.org/wiki/Hidden_Valley_Ski_Area",
+      "title": "Hidden Valley Ski Area",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-hyland-hills",
+      "url": "https://en.wikipedia.org/wiki/Hyland_Hills_Ski_Area",
+      "title": "Hyland Hills Ski Area",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-mad-river-mountain",
+      "url": "https://en.wikipedia.org/wiki/Mad_River_Mountain",
+      "title": "Mad River Mountain",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-mount-brighton",
+      "url": "https://en.wikipedia.org/wiki/Mount_Brighton",
+      "title": "Mount Brighton",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-paoli-peaks",
+      "url": "https://en.wikipedia.org/wiki/Paoli_Peaks",
+      "title": "Paoli Peaks",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-perfect-north",
+      "url": "https://en.wikipedia.org/wiki/Perfect_North_Slopes",
+      "title": "Perfect North Slopes",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-snowshoe",
+      "url": "https://en.wikipedia.org/wiki/Snowshoe_Mountain",
+      "title": "Snowshoe Mountain",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-spirit-mountain",
+      "url": "https://en.wikipedia.org/wiki/Spirit_Mountain_(ski_area)",
+      "title": "Spirit Mountain (ski area)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-the-highlands",
+      "url": "https://en.wikipedia.org/wiki/The_Highlands_at_Harbor_Springs",
+      "title": "The Highlands at Harbor Springs",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-trollhaugen",
+      "url": "https://en.wikipedia.org/wiki/Trollhaugen",
+      "title": "Trollhaugen",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-tyrol-basin",
+      "url": "https://en.wikipedia.org/wiki/Tyrol_Basin",
+      "title": "Tyrol Basin",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-wild-mountain",
+      "url": "https://en.wikipedia.org/wiki/Wild_Mountain",
+      "title": "Wild Mountain",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wiki-wilmot-mountain",
+      "url": "https://en.wikipedia.org/wiki/Wilmot_Mountain",
+      "title": "Wilmot Mountain",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-ms-wild-freeskier-2013",
+      "url": "https://freeskier.com/the-wire/wild-mountain-minnesota-opens-201314-ski-season",
+      "title": "Wild Mountain, Minnesota opens for the 2013/14 ski season (Freeskier)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ms-wild-sam-2022",
+      "url": "https://www.saminfo.com/news/sam-headline-news/wild-mountain-edges-out-andes-tower-hills-as-first-to-open",
+      "title": "Wild Mountain edges out Andes Tower Hills as first to open (Ski Area Management)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-wild-unofficial-rail-jam",
+      "url": "https://unofficialnetworks.com/2023/05/17/wild-mountain-may-rail-jam/",
+      "title": "Wild Mountain May rail jam (Unofficial Networks, 2023)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ms-wilmot-terrain-parks",
+      "url": "https://www.wilmotmountain.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "Terrain Parks (Wilmot Mountain)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-attitash-official-parks",
+      "url": "https://www.attitash.com/abenaki-terrain-park",
+      "title": "Ski and Snowboard Parks for All Abilities",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-attitash-official-stats",
+      "url": "https://www.attitash.com/mountain-stats/",
+      "title": "Attitash Mountain (mountain stats)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-attitash-peakrankings",
+      "url": "https://peakrankings.com/content/attitash",
+      "title": "Mountain Review: Attitash",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-attitash-snow-forecast",
+      "url": "https://www.snow-forecast.com/resorts/Attitash-Bear-Park",
+      "title": "Attitash Bear Peak resort guide (Snow-Forecast)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-attitash-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Attitash_Mountain_Resort",
+      "title": "Attitash Mountain Resort",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-na-berkshire-east-snow-forecast",
+      "url": "https://www.snow-forecast.com/resorts/Berkshire-East",
+      "title": "Berkshire East Resort Guide",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-berkshire-east-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Berkshire_East_Ski_Resort",
+      "title": "Berkshire East Ski Resort",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-na-big-boulder-cbs-guide",
+      "url": "https://www.cbsnews.com/philadelphia/news/guide-to-big-boulder-in-the-poconos",
+      "title": "Guide to Big Boulder in the Poconos (CBS News Philadelphia)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-big-boulder-cbs-guide-2",
+      "url": "https://www.cbsnews.com/philadelphia/news/a-guide-to-big-boulder",
+      "title": "A Guide to Big Boulder (CBS News Philadelphia)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-big-boulder-official-park",
+      "url": "https://www.jfbb.com/big-boulder-park",
+      "title": "Mountain Information (Big Boulder Park)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-big-boulder-onthesnow",
+      "url": "https://www.onthesnow.com/pennsylvania/big-boulder/ski-resort.html",
+      "title": "Big Boulder Ski Resort",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-big-snow-outside",
+      "url": "https://www.outsideonline.com/outdoor-adventure/snow-sports/big-snow-american-dream-indoor-skiing-new-jersey/",
+      "title": "Big Snow American Dream indoor skiing in New Jersey (Outside)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-big-snow-peakrankings",
+      "url": "https://www.peakrankings.com/content/big-snow-american-dream",
+      "title": "Mountain Review: Big Snow American Dream",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-big-snow-skiresort-info",
+      "url": "https://www.skiresort.info/ski-resort/big-snow-american-dream/test-result/snow-park",
+      "title": "snow park (Big Snow American Dream)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-big-snow-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Big_Snow_American_Dream",
+      "title": "Big Snow American Dream",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-na-black-mountain-maine-indy-pass",
+      "url": "https://indyskipass.com/our-resorts/black-mountain-of-maine",
+      "title": "black mountain of maine (Indy Pass)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-black-mountain-maine-skicentral",
+      "url": "https://skicentral.com/blackmountainmaine.html",
+      "title": "Black Mountain of Maine",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-black-mountain-maine-sunjournal",
+      "url": "https://www.sunjournal.com/?p=1625069",
+      "title": "Sun Journal article on Black Mountain of Maine",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-black-mountain-maine-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Black_Mountain_of_Maine",
+      "title": "Black Mountain of Maine",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-na-burke-bostonglobe-sponsored",
+      "url": "https://sponsored.bostonglobe.com/burkemountain/hidden-ski/",
+      "title": "This content is sponsored by Burke Mountain Resort",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-burke-nyskiblog",
+      "url": "https://nyskiblog.com/?p=32954",
+      "title": "Burke Mountain (NY Ski Blog)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-burke-wikipedia-mountain",
+      "url": "https://en.wikipedia.org/wiki/Burke_Mountain_(Vermont)",
+      "title": "Burke Mountain (Vermont)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-na-burke-wikipedia-ski-area",
+      "url": "https://en.wikipedia.org/wiki/Burke_Mountain_Ski_Area",
+      "title": "Burke Mountain Ski Area",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-na-cannon-alpinezone",
+      "url": "https://alpinezone.com/wp-json/wp/v2/posts/2239",
+      "title": "AlpineZone article on Cannon Mountain",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-cannon-official-guest-services",
+      "url": "https://cannonmt.com/mountain/updates/guest-services",
+      "title": "Cannon Mountain guest services update",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-cannon-official-parks",
+      "url": "https://www.cannonmt.com/mountain/terrain-parks",
+      "title": "Terrain parks (Cannon Mountain)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-cannon-skinh-parks",
+      "url": "https://www.skinh.com/activities/terrain-parks",
+      "title": "Terrain Parks (Ski NH)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-cannon-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cannon_Mountain_Ski_Area",
+      "title": "Cannon Mountain Ski Area",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-na-cranmore-snow-report",
+      "url": "https://cranmore.com/snow-report",
+      "title": "Snow Report (Cranmore)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-cranmore-snowmagazine",
+      "url": "https://snowmagazine.com/ski-resort-guide/usa/cranmore-mountain-resort",
+      "title": "cranmore mountain resort (Snow Magazine)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-cranmore-tickets",
+      "url": "https://www.cranmore.com/tickets",
+      "title": "Cranmore Lift Tickets & Ski Ticket Prices",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-crotched-blog-hidden-gem",
+      "url": "https://www.crotchedmtn.com/blog/hidden-gem-new-hampshire-skiing.aspx",
+      "title": "Why Crotched Mountain: A Hidden Gem of New Hampshire Ski Resorts",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-crotched-onthesnow-reviews",
+      "url": "https://www.onthesnow.com/new-hampshire/crotched-mountain/reviews",
+      "title": "Reviews for Crotched Mountain",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-crotched-snowbrains-night",
+      "url": "https://snowbrains.com/crotched-mountain-stunning-fall-views-or-the-best-night-skiing-in-new-hampshire",
+      "title": "Crotched Mountain: stunning fall views or the best night skiing in New Hampshire (SnowBrains)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-crotched-tip-sheet-2324",
+      "url": "https://news.vailresorts.com/press-kit?item=29991",
+      "title": "Crotched Mountain 2023/24 Winter Tip Sheet",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-gunstock-official-night",
+      "url": "https://gunstock.com/winter/night-sessions",
+      "title": "night sessions (Gunstock)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-gunstock-official-parks",
+      "url": "https://gunstock.com/winter/terrain-parks",
+      "title": "terrain parks (Gunstock)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-gunstock-peakrankings",
+      "url": "https://www.peakrankings.com/content/gunstock",
+      "title": "Mountain Review: Gunstock",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-gunstock-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gunstock_Mountain_Resort",
+      "title": "Gunstock Mountain Resort",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-na-hermitage-official-mountain",
+      "url": "https://www.hermitageclub.com/mountain",
+      "title": "Haystack Mountain (Hermitage Club)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-hidden-valley-pa-official-info",
+      "url": "https://hiddenvalleyresort.com/the-mountain/about-the-mountain/mountain-info.aspx",
+      "title": "Hidden Valley Resort, PA",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-hidden-valley-pa-trail-map-2024",
+      "url": "https://hiddenvalleyresort.com/-/aemasset/sitecore/hidden-valley-pa/trail-base-maps/20241022_HP_winter-trail_map_001.pdf",
+      "title": "20241022 HP winter trail map 001",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-hidden-valley-pa-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hidden_Valley_Resort_(Pennsylvania)",
+      "title": "Hidden Valley Resort (Pennsylvania)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-na-hunter-official-parks",
+      "url": "https://www.huntermtn.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "Empire Terrain Parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-hunter-tip-sheet",
+      "url": "https://news.vailresorts.com/hunter-mountain-tip-sheet",
+      "title": "hunter mountain tip sheet",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-hunter-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hunter_Mountain_(ski_area)",
+      "title": "Hunter Mountain (ski area)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-na-jack-frost-cbs-guide",
+      "url": "https://www.cbsnews.com/philadelphia/news/a-guide-to-jack-frost-mountain",
+      "title": "A Guide to Jack Frost Mountain (CBS News Philadelphia)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-jay-peak-official-parks",
+      "url": "https://jaypeakresort.com/node/137",
+      "title": "jaypeakresort.com (terrain parks)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-jay-peak-official-rail-jam-2021",
+      "url": "https://jaypeakresort.com/node/1435",
+      "title": "jaypeakresort.com (2021 rail jam)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-jay-peak-official-stats",
+      "url": "https://jaypeakresort.com/node/12",
+      "title": "jaypeakresort.com (mountain stats)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-jay-peak-ski-com",
+      "url": "https://ski.com/ski-resorts/vermont/jay-peak",
+      "title": "About Jay Peak",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-jay-peak-trail-map-2526",
+      "url": "https://jaypeakresort.com/sites/default/files/2026-02/JPR_TrailMap_Winter_2025%2B2026_ToPRINT.pdf",
+      "title": "JPR TrailMap Winter 2025+2026 ToPRINT",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-jfbb-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jack_Frost%E2%80%93Big_Boulder_Ski_Resort",
+      "title": "Jack Frost–Big Boulder Ski Resort",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-na-killington-freeskier-beast",
+      "url": "https://freeskier.com/?p=64373",
+      "title": "The Beast of the East",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-killington-mountaintimes-superpipe",
+      "url": "https://mountaintimes.info/big-air-at-bear-mountain/",
+      "title": "Big air at Bear Mountain",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-killington-new-2425",
+      "url": "https://killington.helpjuice.com/winter-2223/new-for-the-season-2425",
+      "title": "New for the Season 24/25",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-killington-official-parks",
+      "url": "https://killington.com/killington-parks",
+      "title": "killington parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-killington-onthesnow-trailmap",
+      "url": "https://www.onthesnow.com/vermont/killington-resort/trailmap.html",
+      "title": "Killington Resort Trail Map",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-killington-peakrankings",
+      "url": "https://peakrankings.com/content/killington",
+      "title": "Mountain Review: Killington",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-killington-skiresort-info",
+      "url": "https://www.skiresort.info/ski-resort/killington/test-result/snow-park/",
+      "title": "Snow park/fun park Killington",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-killington-vermontbiz-woodward",
+      "url": "https://vermontbiz.com/node/233859",
+      "title": "Woodward Mountain Parks to debut at Killington",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-na-killington-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Killington_Ski_Resort",
+      "title": "Killington Ski Resort",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-na-liberty-islands-guide",
+      "url": "https://www.islands.com/1761062/pennsylvania-stunning-year-round-liberty-mountain-resort-innovative-winter-paradise-diverse-terrain",
+      "title": "Pennsylvania's Year-Round Mountain Resort Is An Innovative Winter Paradise With Diverse Terrain",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-liberty-official-info",
+      "url": "https://www.libertymountainresort.com/the-mountain/about-the-mountain/mountain-info.aspx",
+      "title": "Liberty Mountain Resort (mountain info)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-liberty-onthesnow-trailmap",
+      "url": "https://www.onthesnow.com/pennsylvania/liberty/trailmap.html",
+      "title": "Liberty Trail Map",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-na-liberty-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Liberty_Mountain_Resort",
+      "title": "Liberty Mountain Resort",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-7springs-cbs-halfpipe",
+      "url": "https://www.cbsnews.com/pittsburgh/news/seven-springs-mountain-resort-halfpipe-attraction",
+      "title": "Seven Springs Mountain Resort brings back popular halfpipe attraction",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-7springs-freeskier-streets",
+      "url": "https://freeskier.com/streets-seven-springs",
+      "title": "The Streets at Seven Springs (Freeskier)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-nb-7springs-golaurelhighlands",
+      "url": "https://www.golaurelhighlands.com/listing/seven-springs-mountain-resort/7901/",
+      "title": "Seven Springs Mountain Resort (GO Laurel Highlands listing)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-nb-7springs-snowbrains-halfpipe",
+      "url": "https://snowbrains.com/seven-springs-pa-13-foot-halfpipe-is-officially-open-for-the-2025-26-season/",
+      "title": "Seven Springs, PA, 13-Foot Halfpipe is Officially Open for the 2025-26 Season",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-7springs-terrain-parks",
+      "url": "https://www.7springs.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-7springs-triblive-halfpipe-2026",
+      "url": "https://development.triblive.com/?p=3987210",
+      "title": "Trib Live report on the Seven Springs halfpipe (2026)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-magic-daily-tickets",
+      "url": "https://magicmtn.com/daily-tickets",
+      "title": "Daily tickets (magicmtn.com)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-nb-magic-mountain-facts",
+      "url": "https://magicmtn.com/?p=958",
+      "title": "MOUNTAIN FACTS",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-nb-mountsnow-carinthia",
+      "url": "https://mountsnow.com/carinthia",
+      "title": "Carinthia (mountsnow.com)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-mountsnow-freeskier-guide",
+      "url": "https://www.freeskier.com/resort/mount-snow",
+      "title": "Mount Snow Ski Resort Guide | FREESKIER",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-nb-mountsnow-sevendays-2020",
+      "url": "https://www.sevendaysvt.com/arts-culture/the-2020-challenge-mount-snow-week-9-2145252",
+      "title": "The 2020 Challenge: Mount Snow, week 9 (Seven Days)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-mountsnow-vail-tip-sheet",
+      "url": "https://news.vailresorts.com/mount-snow-tip-sheet",
+      "title": "Mount Snow tip sheet",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-okemo-epic-training",
+      "url": "https://epictraining.vailresorts.com/lessons/okemo-mountain-activities",
+      "title": "Mountain Activities",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-okemo-freeskier-spt-2014",
+      "url": "https://www.freeskier.com/okemo-ups-park-game-vt-resort-partners-snow-park-technologies-2014-15-season",
+      "title": "Okemo ups park game: VT resort partners with Snow Park Technologies for 2014-15 season",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-okemo-mountain-info",
+      "url": "https://www.okemo.com/the-mountain/about-the-mountain/mountain-info.aspx",
+      "title": "Mountain info",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-okemo-mountaintimes-superpipe",
+      "url": "https://mountaintimes.info/only-superpipe-in-the-east-now-open-at-okemo/",
+      "title": "Only superpipe in the East now open at Okemo",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-nb-okemo-terrain-parks",
+      "url": "https://okemo.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-okemo-vail-halfpipe-2020",
+      "url": "https://news.vailresorts.com/2020-02-05-Okemo-Builds-Halfpipe-to-Complement-Four-Terrain-Parks",
+      "title": "Okemo Builds Halfpipe to Complement Four Terrain Parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-roundtop-snow-online-webcam",
+      "url": "https://www.snow-online.com/ski-resort/ski-roundtop/webcam/terrain-park-roundtop-mountain-resort.htm",
+      "title": "Terrain park Roundtop Mountain Resort (webcam listing)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-roundtop-terrain-parks",
+      "url": "https://www.skiroundtop.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "Terrain Park",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-saskadena-woodstock-inn",
+      "url": "https://www.woodstockinn.com/do/things-to-do/snowboarding",
+      "title": "Snowboarding (Woodstock Inn)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-nb-saskadena-woodstockvt-blog",
+      "url": "https://www.woodstockvt.com/the-town/blog/a-trip-to-suicide-six-ski-area",
+      "title": "A trip to Suicide Six ski area",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-stowe-parks",
+      "url": "https://www.stowe.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "Stowe Parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-stratton-blog-2022-parks",
+      "url": "https://blog.stratton.com/2022/09/employee-community-fabricating-features-and-a-future-of-freestyle-with-our-new-terrain-park-supervisor",
+      "title": "Employee Community: Fabricating Features And A Future Of Freestyle With Our New Terrain Park Supervisor",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-stratton-capex-2023",
+      "url": "https://blog.stratton.com/2023/07/stratton-mountain-announces-6-9-million-in-capital-expenditures/",
+      "title": "Stratton Mountain Announces $6.9 Million In Capital Expenditures",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-stratton-terrain-parks",
+      "url": "https://www.stratton.com/the-mountain/terrain-parks",
+      "title": "Southern Vermont's Famous Terrain Parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-stratton-unofficial-2022",
+      "url": "https://unofficialnetworks.com/2022/09/12/stratton-terrain-park-expansion/",
+      "title": "Stratton terrain park expansion (Unofficial Networks, 2022)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-sugarbush-parks",
+      "url": "https://www.sugarbush.com/mountain/parks",
+      "title": "Sugarbush Parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-sugarloaf-pick-your-park",
+      "url": "https://www.sugarloaf.com/blog/pick-your-park",
+      "title": "Pick Your Park",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-sugarloaf-terrain-parks",
+      "url": "https://sugarloaf.com/terrain-parks",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-sugarloaf-tgr-guide",
+      "url": "https://www.tetongravity.com/Local39s-Guideto-Sugarloaf-6562990",
+      "title": "Sugarloaf: Local's Guide (Teton Gravity Research)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-nb-sugarloaf-wikipedia-snapshot",
+      "url": "https://bafybeiemxf5abjwjbikoz4mc3a3dla6ual3jsgpdr4cjr3oz3evfyavhwq.ipfs.4everland.io/wiki/Sugarloaf_(ski_resort).html",
+      "title": "Sugarloaf (ski resort), archived Wikipedia snapshot",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-nb-sunapee-about",
+      "url": "https://mountsunapee.com/explore-the-resort/about-the-resort/about-mount-sunapee.aspx",
+      "title": "About Mount Sunapee",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-sunapee-vail-tip-sheet",
+      "url": "https://news.vailresorts.com/press-kit?item=29988",
+      "title": "Mount Sunapee Winter 2023/24 Tip Sheet",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-nb-sundayriver-mountain-stats",
+      "url": "https://sundayriver.com/mountain-stats",
+      "title": "Mountain Stats",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-sundayriver-sunjournal-2013",
+      "url": "https://www.sunjournal.com/2013/12/06/sunday-river-open-new-terrain-park-saturday/",
+      "title": "Sunday River to open new terrain park Saturday (Sun Journal, 2013)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-nb-sundayriver-terrain-parks",
+      "url": "https://sundayriver.com/terrain-parks",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-waterville-t-bar-2025",
+      "url": "https://www.waterville.com/2025-t-bar-project",
+      "title": "2025 T-BAR PROJECT",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-waterville-terrain-parks",
+      "url": "https://www.waterville.com/terrain-parks",
+      "title": "Waterville Valley Terrain Parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-waterville-worldsnowboardguide",
+      "url": "https://worldsnowboardguide.com/usa/waterville-valley/waterville-valley-riding-guide.html",
+      "title": "Waterville Valley riding guide (World Snowboard Guide)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-whiteface-region-2021",
+      "url": "https://www.whitefaceregion.com/story/2021/high-flying-terrain",
+      "title": "High Flying Terrain",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-whiteface-skiresort-info",
+      "url": "https://www.skiresort.info/ski-resort/whiteface-lake-placid/test-result/snow-park",
+      "title": "Snow park Whiteface",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-whiteface-terrain-parks",
+      "url": "https://whiteface.com/todo/terrain-parks/",
+      "title": "Terrain parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-whitetail-terrain-parks",
+      "url": "https://www.skiwhitetail.com/terrain-parks",
+      "title": "Terrain parks",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-nb-wp-magic-mountain",
+      "url": "https://en.wikipedia.org/wiki/Magic_Mountain_Ski_Area",
+      "title": "Magic Mountain Ski Area",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-mount-snow",
+      "url": "https://en.wikipedia.org/wiki/Mount_Snow",
+      "title": "Mount Snow",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-mount-sunapee",
+      "url": "https://en.wikipedia.org/wiki/Mount_Sunapee_Resort",
+      "title": "Mount Sunapee Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-okemo",
+      "url": "https://en.wikipedia.org/wiki/Okemo_Mountain",
+      "title": "Okemo Mountain",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-pico",
+      "url": "https://en.wikipedia.org/wiki/Pico_Mountain",
+      "title": "Pico Mountain",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-roundtop",
+      "url": "https://en.wikipedia.org/wiki/Roundtop_Mountain_Resort",
+      "title": "Roundtop Mountain Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-saskadena-six",
+      "url": "https://en.wikipedia.org/wiki/Saskadena_Six",
+      "title": "Saskadena Six",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-seven-springs",
+      "url": "https://en.wikipedia.org/wiki/Seven_Springs_Mountain_Resort",
+      "title": "Seven Springs Mountain Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-stowe",
+      "url": "https://en.wikipedia.org/wiki/Stowe_Mountain_Resort",
+      "title": "Stowe Mountain Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-stratton",
+      "url": "https://en.wikipedia.org/wiki/Stratton_Mountain_Resort",
+      "title": "Stratton Mountain Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-sugarbush",
+      "url": "https://en.wikipedia.org/wiki/Sugarbush_Resort",
+      "title": "Sugarbush Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-sugarloaf",
+      "url": "https://en.wikipedia.org/wiki/Sugarloaf_(ski_resort)",
+      "title": "Sugarloaf (ski resort)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-sunday-river",
+      "url": "https://en.wikipedia.org/wiki/Sunday_River_(ski_resort)",
+      "title": "Sunday River (ski resort)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-waterville-valley",
+      "url": "https://en.wikipedia.org/wiki/Waterville_Valley_Resort",
+      "title": "Waterville Valley Resort",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-whiteface",
+      "url": "https://en.wikipedia.org/wiki/Whiteface_Mountain",
+      "title": "Whiteface Mountain",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-nb-wp-whitetail",
+      "url": "https://en.wikipedia.org/wiki/Whitetail_Ski_Resort",
+      "title": "Whitetail Ski Resort",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-5280-shredder",
+      "url": "https://5280.com/outdoors-introducing-shredder-kids-play-ski-gym",
+      "title": "Introducing Shredder, a kids play ski gym (5280)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-active-northstar-trampoline",
+      "url": "https://www.active.com/truckee-ca/winter-sports/skiing-camps/trampoline-training-2026",
+      "title": "Trampoline Training 2026, Truckee, CA (active.com listing)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-bigbear-airbag-camp",
+      "url": "https://www.bigbearmountainresort.com/ski-and-snowboard/airbag-training-camp",
+      "title": "Airbag Training Camp (Big Bear Mountain Resort)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-carrabassettvalley-agc",
+      "url": "https://www.carrabassettvalley.org/?p=307",
+      "title": "Anti-Gravity Complex (Town of Carrabassett Valley)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-cbs-buck-hill-synthetic",
+      "url": "https://www.cbsnews.com/minnesota/news/buck-hill-synthetic-slopes",
+      "title": "Buck Hill Introduces Year-Round Synthetic Slopes (CBS Minnesota)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-cbs-help-boardshop",
+      "url": "https://www.cbsnews.com/minnesota/news/twin-cities-gets-trampoline-zone-to-help-action-sports-athletes-hone-their-skills",
+      "title": "Twin Cities Gets Trampoline Zone To Help Action Sports Athletes Hone Their Skills (CBS Minnesota)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-coloradosun-snobahn-thornton",
+      "url": "https://coloradosun.com/2024/03/15/indoor-skiing-snobahn-thornton/",
+      "title": "Indoor skiing at SNÖBAHN Thornton (The Colorado Sun, March 15, 2024)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-eyeonsunvalley-sagewillow",
+      "url": "https://eyeonsunvalley.com/Story_Reader/4091/Treadmill-to-Take-Nordic-Program-into-New-Frontiers/",
+      "title": "Treadmill to Take Nordic Program into New Frontiers (Eye on Sun Valley)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-freeskier-mammoth-airbags",
+      "url": "https://freeskier.com/stories/mammoth-mountain-air-bags",
+      "title": "Committed to Big Air(Bags) (Freeskier)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-freeskier-woodward-barn",
+      "url": "https://freeskier.com/stories/team-freeskier-takes-of-the-woodward-barn-amidst-the-2016-park-ski-test-heres-how-to-get-in-on-the-summer-action",
+      "title": "Team Freeskier takes over the Woodward Barn amidst the 2016 Park Ski Test (Freeskier)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-highcascade-winter-training",
+      "url": "https://highcascade.com/prog-team-winter",
+      "title": "Winter on snow training (High Cascade Snowboard Camp)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-holderness-air-bag",
+      "url": "https://www.holderness.org/story/~board/news/post/no-snow-no-problem-air-bag-lets-holderness-skiers-flip-spin-and-grab-all-summer-long",
+      "title": "No snow, no problem: air bag lets Holderness skiers flip, spin and grab all summer long (Holderness School)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-homes-wyeast",
+      "url": "https://homes.com/school/sandy-or/wyeast-mountain-academy-school/2wljb614qe530/",
+      "title": "Wy'East Mountain Academy, Sandy, OR (Homes.com school listing)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-iloveny-bristol-water-ramp",
+      "url": "https://www.iloveny.com/thebeat/post/bristol-mountain-welcomes-killington-mountain-school-athletes-to-its-unique-water-ramp/",
+      "title": "Bristol Mountain Welcomes Killington Mountain School Athletes to Its Unique Water Ramp (I Love NY)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-ktvb-svsef-air-barn",
+      "url": "https://ktvb.com/article/sports/olympics/olympic-dreams-take-flight-in-sun-valleys-air-barn/277-518358795",
+      "title": "Olympic dreams take flight in Sun Valley's Air Barn (KTVB)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-lakeminnetonkamag-twisters",
+      "url": "https://archive.lakeminnetonkamag.com/node/7925",
+      "title": "Minnetonka's Minnesota Twisters Trampoline and Tumbling Club (Lake Minnetonka Magazine)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-liberty-snowflex-airbag",
+      "url": "https://liberty.edu/news/2014/06/10/new-airbag-unveiled-at-liberty-mountain-snowflex-centre/",
+      "title": "New airbag unveiled at Liberty Mountain Snowflex Centre (Liberty University)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-macaronikid-infinity-slopes",
+      "url": "https://fortcollins.macaronikid.com/articles/663bbff050fbe43acb16c38a/unlock-the-wonders-of-winter-sports-at-infinity-slopes-summer-camps",
+      "title": "Unlock the wonders of winter sports at Infinity Slopes summer camps (Macaroni KID Fort Collins)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-mbsef-off-season-training",
+      "url": "https://mbsef.org/freeride-programs/",
+      "title": "Off Season Training (MBSEF)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-mountaintimes-kms-soft-place",
+      "url": "https://mountaintimes.info/2017/10/11/killington-mountain-school-news-a-soft-place-to-land",
+      "title": "Killington Mountain School news: a soft place to land (Mountain Times, October 11, 2017)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-nbcmontana-bsf-headquarters",
+      "url": "https://nbcmontana.com/news/local/bridger-ski-foundation-opens-first-permanent-headquarters-in-90-year-history",
+      "title": "Bridger Ski Foundation opens first permanent headquarters in 90-year history (NBC Montana)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-olympics-utah-olympic-park",
+      "url": "https://olympics.com/en/news/utah-olympic-park",
+      "title": "Utah Olympic Park (olympics.com)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-sevendays-bounce-of-prevention",
+      "url": "https://www.sevendaysvt.com/arts-culture/bounce-of-prevention-2145099/",
+      "title": "Bounce of Prevention (Seven Days)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-skiutah-preseason-training",
+      "url": "https://www.skiutah.com/blog/authors/andrew-muse/preseason-season-training-at/@@index.html",
+      "title": "Preseason training blog post (Ski Utah)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-skiutah-woodward-park-city",
+      "url": "https://skiutah.com/members/woodward-park-city-action-sports",
+      "title": "Woodward Park City action sports: Indoor Action Sports Hub (Ski Utah)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-snowboardmag-vermont-academy-airbag",
+      "url": "https://snowboardmag.com/stories/vermont-academy-adding-airbag-jump",
+      "title": "Vermont Academy adding airbag jump (Snowboard Magazine)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-sswsc-facilities",
+      "url": "https://www.sswsc.org/parent-athlete-resources/need-to-know/facilities/",
+      "title": "Howelsen Hill: facilities (Steamboat Springs Winter Sports Club)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-sswsc-ramp-campaign",
+      "url": "https://www.sswsc.org/get-involved/special-projects/steamboat-water-ramp-and-trampoline-training-facility-capital-campaign/",
+      "title": "Water Ramps: Steamboat water ramp and trampoline training facility capital campaign (SSWSC)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-sswsc-water-ramps",
+      "url": "https://sswsc.org/summer-programs/water-ramps",
+      "title": "Water ramps (Steamboat Springs Winter Sports Club)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-sugarloaf-anti-gravity-complex",
+      "url": "https://sugarloaf.com/anti-gravity-complex",
+      "title": "Anti-Gravity Complex (Sugarloaf)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-tahoecom-woodward-tahoe",
+      "url": "https://tahoe.com/truckee/listings/woodward-tahoe",
+      "title": "Woodward Tahoe (Tahoe.com listing)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-tahoequarterly-aerial-advancements",
+      "url": "https://tahoequarterly.com/winter-2016-2017/aerial-advancements",
+      "title": "Aerial Advancements (Tahoe Quarterly)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-timberline-ftc",
+      "url": "https://timberlinelodge.com/mountain/freestyle-training-center/",
+      "title": "Freestyle Training Center (Timberline Lodge)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-unofficialnetworks-ski-ward-summer-park",
+      "url": "https://unofficialnetworks.com/2025/08/19/ski-ward-summer-park/",
+      "title": "Ski Ward summer park (Unofficial Networks, August 19, 2025)",
+      "accessed_date": "2026-11-29",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-ussa-mammoth-airbag",
+      "url": "https://my.ussa.org/news/us-snowboarding-utilizes-mammoths-airbag",
+      "title": "U.S. Snowboarding Utilizes Mammoth's Airbag (U.S. Ski & Snowboard)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-vermont-academy-air-camp",
+      "url": "https://www.vermontacademy.org/vermont-summer-vams-air-and-progression-camp",
+      "title": "Vermont Summer: VAMS Air and Progression Camp (Vermont Academy)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-visitparkcity-water-ramp-lessons",
+      "url": "https://www.visitparkcity.com/blog/stories/post/summer-water-ramp-lessons-at-the-utah-olympic-park/",
+      "title": "Summer water ramp lessons at the Utah Olympic Park (Visit Park City)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-vtsports-elevate",
+      "url": "https://vtsports.com/the-new-ninja-warrior-gym-in-town",
+      "title": "The New Ninja Warrior Gym in Town (Vermont Sports)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-wp-aerials-water-ramps",
+      "url": "https://en.wikipedia.org/wiki/Aerials_water_ramps",
+      "title": "Aerials water ramps (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-bend-oregon",
+      "url": "https://en.wikipedia.org/wiki/Bend,_Oregon",
+      "title": "Bend, Oregon (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-big-snow",
+      "url": "https://en.wikipedia.org/wiki/Big_Snow_American_Dream",
+      "title": "Big Snow American Dream (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-boreal",
+      "url": "https://en.wikipedia.org/wiki/Boreal_Mountain_Resort",
+      "title": "Boreal Mountain Resort (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-boulder-colorado",
+      "url": "https://en.wikipedia.org/wiki/Boulder,_Colorado",
+      "title": "Boulder, Colorado (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-bozeman-montana",
+      "url": "https://en.wikipedia.org/wiki/Bozeman,_Montana",
+      "title": "Bozeman, Montana (Wikipedia)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-bristol-mountain",
+      "url": "https://en.wikipedia.org/wiki/Bristol_Mountain_Ski_Resort",
+      "title": "Bristol Mountain Ski Resort (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-carrabassett-valley-maine",
+      "url": "https://en.wikipedia.org/wiki/Carrabassett_Valley,_Maine",
+      "title": "Carrabassett Valley, Maine (Wikipedia)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-centennial-colorado",
+      "url": "https://en.wikipedia.org/wiki/Centennial,_Colorado",
+      "title": "Centennial, Colorado (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-copper-mountain",
+      "url": "https://en.wikipedia.org/wiki/Copper_Mountain_(Colorado)",
+      "title": "Copper Mountain (Colorado) (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-edina-minnesota",
+      "url": "https://en.wikipedia.org/wiki/Edina,_Minnesota",
+      "title": "Edina, Minnesota (Wikipedia)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-fort-collins-colorado",
+      "url": "https://en.wikipedia.org/wiki/Fort_Collins,_Colorado",
+      "title": "Fort Collins, Colorado (Wikipedia)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-gould-academy",
+      "url": "https://en.wikipedia.org/wiki/Gould_Academy",
+      "title": "Gould Academy (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-holderness-school",
+      "url": "https://en.wikipedia.org/wiki/Holderness_School",
+      "title": "Holderness School (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-killington-vermont",
+      "url": "https://en.wikipedia.org/wiki/Killington,_Vermont",
+      "title": "Killington, Vermont (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-lake-placid-jumping-complex",
+      "url": "https://en.wikipedia.org/wiki/Lake_Placid_Olympic_Ski_Jumping_Complex",
+      "title": "Lake Placid Olympic Ski Jumping Complex (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-liberty-university",
+      "url": "https://en.wikipedia.org/wiki/Liberty_University",
+      "title": "Liberty University (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-minnetonka-minnesota",
+      "url": "https://en.wikipedia.org/wiki/Minnetonka,_Minnesota",
+      "title": "Minnetonka, Minnesota (Wikipedia)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-powder-ridge",
+      "url": "https://en.wikipedia.org/wiki/Powder_Ridge_Ski_Area",
+      "title": "Powder Ridge Ski Area (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-sandy-oregon",
+      "url": "https://en.wikipedia.org/wiki/Sandy,_Oregon",
+      "title": "Sandy, Oregon (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-ski-ward",
+      "url": "https://en.wikipedia.org/wiki/Ski_Ward",
+      "title": "Ski Ward (Wikipedia)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-south-salt-lake",
+      "url": "https://en.wikipedia.org/wiki/South_Salt_Lake,_Utah",
+      "title": "South Salt Lake, Utah (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-steamboat-springs",
+      "url": "https://en.wikipedia.org/wiki/Steamboat_Springs,_Colorado",
+      "title": "Steamboat Springs, Colorado (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-stowe-vermont",
+      "url": "https://en.wikipedia.org/wiki/Stowe,_Vermont",
+      "title": "Stowe, Vermont (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-stratton-mountain-school",
+      "url": "https://en.wikipedia.org/wiki/Stratton_Mountain_School",
+      "title": "Stratton Mountain School (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-sun-valley-idaho",
+      "url": "https://en.wikipedia.org/wiki/Sun_Valley,_Idaho",
+      "title": "Sun Valley, Idaho (Wikipedia)",
+      "accessed_date": "2026-11-29",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-sunday-river",
+      "url": "https://en.wikipedia.org/wiki/Sunday_River_(ski_resort)",
+      "title": "Sunday River (ski resort) (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-thornton-colorado",
+      "url": "https://en.wikipedia.org/wiki/Thornton,_Colorado",
+      "title": "Thornton, Colorado (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-truckee-california",
+      "url": "https://en.wikipedia.org/wiki/Truckee,_California",
+      "title": "Truckee, California (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-united-states-ski-team",
+      "url": "https://en.wikipedia.org/wiki/United_States_Ski_Team",
+      "title": "United States Ski Team (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-utah-olympic-park",
+      "url": "https://en.wikipedia.org/wiki/Utah_Olympic_Park",
+      "title": "Utah Olympic Park (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-vermont-academy",
+      "url": "https://en.wikipedia.org/wiki/Vermont_Academy",
+      "title": "Vermont Academy (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-waterville-valley-nh",
+      "url": "https://en.wikipedia.org/wiki/Waterville_Valley,_New_Hampshire",
+      "title": "Waterville Valley, New Hampshire (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wp-williston-vermont",
+      "url": "https://en.wikipedia.org/wiki/Williston,_Vermont",
+      "title": "Williston, Vermont (Wikipedia)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-os-wvbbts-wva-snowboard",
+      "url": "https://www.wvbbts.org/builder/link/program/21407",
+      "title": "WVA Snowboard (Waterville Valley BBTS)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-wweek-wyeast-dry-slope",
+      "url": "https://www.wweek.com/sports/2025/06/21/wyeast-mountain-academy-reveals-record-breaking-dry-slope-training-facility/",
+      "title": "Wy'East Mountain Academy Reveals Record Breaking Dry Slope Training Facility (Willamette Week)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-os-wyeast-campus",
+      "url": "https://wyeastacademy.com/campus",
+      "title": "Campus (Wy'East Mountain Academy)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-alyeska-mountainyahoos",
+      "url": "https://dcmpx.remotevs.com/com/mountainyahoos/www/PL/SkiResorts/Alyeska-AK.html",
+      "title": "Alyeska Ski Resort in Alaska (US)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-alyeska-night",
+      "url": "https://www.alyeskaresort.com/?p=10607",
+      "title": "Night Skiing & Riding - Alyeska Resort",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-alyeska-snowmagazine",
+      "url": "https://www.snowmagazine.com/ski-resort-guide/usa/alyeska",
+      "title": "Alyeska ski resort guide (Snow Magazine)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-alyeska-winter-guide-2526",
+      "url": "https://www.alyeskaresort.com/wp-content/uploads/2025/10/Alyeska-WinterActivitiesGuide-2025-26-edit-1.pdf",
+      "title": "Alyeska WinterActivitiesGuide 2025 26 edit 1",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-bendmagazine-bachelor-parks",
+      "url": "https://bendmagazine.com/exploring-mt-bachelors-terrain-parks/",
+      "title": "exploring mt bachelors terrain parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-bigbear-first-timers-guide",
+      "url": "https://www.bigbearmountainresort.com/our-mountains/snow-summit-summer",
+      "title": "First Timers Guide",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-bigbear-red-bull-plaza-party",
+      "url": "https://www.bigbearmountainresort.com/things-to-do/events/party-in-the-red-bull-plaza",
+      "title": "party in the red bull plaza",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-bigbear-terrain-parks",
+      "url": "https://www.bigbearmountainresort.com/terrain-parks",
+      "title": "Tradition Meets Progression",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-bigbear-terrain-parks-basics",
+      "url": "https://www.bigbearmountainresort.com/terrain-parks/basics",
+      "title": "Terrain parks basics (bigbearmountainresort.com)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-cascadiadaily-baker-banked-slalom-2025",
+      "url": "https://www.cascadiadaily.com/2025/feb/04/mt-baker-ski-area-prepares-for-world-famous-snowboard-race/",
+      "title": "mt baker ski area prepares for world famous snowboard race",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-crystal-trail-map-2526",
+      "url": "https://www.crystalmountainresort.com/-/media/crystal/pdf-files/trail-maps/2025-trail-maps/crystal_2526_smartwool_map.pdf?rev=a8b85630fceb457c84e920dd24d3bffd",
+      "title": "Crystal Mountain 2025 26 trail map",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-evo-mt-hood-meadows",
+      "url": "https://www.evo.com/travel-guides/ski-snowboard/oregon/mount-hood-meadows",
+      "title": "Mount Hood Meadows Skiing & Snowboarding",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-evo-palisades-alpine",
+      "url": "https://www.evo.com/travel-guides/ski-snowboard/tahoe/squaw-alpine",
+      "title": "Palisades and Alpine Meadows",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-evo-timberline",
+      "url": "https://www.evo.com/travel-guides/ski-snowboard/oregon/timberline-lodge",
+      "title": "timberline lodge",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-firsttracks-red-bull-plaza-2011",
+      "url": "https://www.firsttracksonline.com/2011/12/09/riders-are-set-to-hit-the-streets-on-bear-mountain%e2%80%99s-new-red-bull-plaza/",
+      "title": "Riders are set to hit the streets on Bear Mountain's new Red Bull Plaza",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-freeskier-mammoth-unbound-20-years",
+      "url": "https://www.freeskier.com/mammoth-unbound-celebrates-20-years-of-awesomeness",
+      "title": "Mammoth Unbound celebrates 20 years of awesomeness",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-freeskier-stevens-pass",
+      "url": "https://freeskier.com/?p=12140",
+      "title": "STEVENS PASS, WA",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-gotahoenorth-boreal",
+      "url": "https://gotahoenorth.com/listing/boreal",
+      "title": "Boreal (Go Tahoe North)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-gotahoenorth-sugar-bowl",
+      "url": "https://www.gotahoenorth.com/?p=2838",
+      "title": "Sugar Bowl Resort",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-heavenly-terrain-parks",
+      "url": "https://www.skiheavenly.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "TERRAIN PARKS",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-june-trail-map-2020",
+      "url": "https://piste-maps.co.uk/Piste-Maps/USA/June-Mountain-Piste-Ski-Trail-Map-2020.pdf",
+      "title": "June Mountain Piste Ski Trail Map 2020",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-kirkwood-terrain-parks",
+      "url": "https://www.kirkwood.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "terrain parks & learning terrain",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-mammoth-unbound",
+      "url": "https://www.mammothmountain.com/unbound-terrain-parks",
+      "title": "Unbound Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-mammoth-unbound-fact-sheet-2526",
+      "url": "https://www.mammothmountain.com/-/media/project/mammoth/library/pdfs/Fact-Sheets/25-26_Marketing_Unbound_Fact-Sheets_85x11",
+      "title": "25 26 Marketing Unbound Fact Sheets 85x11",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-mammoth-unbound-park-map",
+      "url": "https://www.mammothmountain.com/unbound-terrain-parks/unbound-park-map",
+      "title": "25+ Years of Progression",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-mtbaker-cutters-program-2026",
+      "url": "https://online.flippingbook.com/view/658048374/27/",
+      "title": "2026 Cutters Program",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-mtbaker-sticks-feature-zone",
+      "url": "https://www.mtbaker.us/the-mountain/sticks-feature-zone/",
+      "title": "The Sticks Freestyle Feature Zone (mtbaker.us)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-northstar-terrain-guide-2026",
+      "url": "https://www.lodgingcompany.com/blog/post/northstar/northstar-california-resort-terrain-guide",
+      "title": "northstar california resort terrain guide",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-northstar-terrain-parks",
+      "url": "https://www.northstarcalifornia.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "TERRAIN PARKS",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-northstar-trail-map-2020",
+      "url": "https://www.northstarcalifornia.com/-/media/northstar/products/brochure/the-mountain/about-the-mountain/trail-map/nor_winter_trail_map_12nov2020_web.ashx",
+      "title": "nor winter trail map 12nov2020 web",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-onthesnow-stevens-pass",
+      "url": "https://www.onthesnow.com/washington/stevens-pass-resort/trailmap",
+      "title": "Stevens Pass Resort Trail Map",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-onthesnow-sugar-bowl",
+      "url": "https://www.onthesnow.com/california/sugar-bowl-resort/ski-resort.html",
+      "title": "Sugar Bowl Resort Ski Resort",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-palisades-blog-tiegel-update",
+      "url": "https://blog.palisadestahoe.com/?p=11388",
+      "title": "Terrain parks update (blog.palisadestahoe.com)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-palisades-parks-update-feb-2",
+      "url": "https://blog.palisadestahoe.com/operations/terrain-parks-update-february-2nd/",
+      "title": "terrain parks update february 2nd",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-palisades-parks-update-jan-25",
+      "url": "https://blog.palisadestahoe.com/operations/terrain-parks-update-january-25th/",
+      "title": "terrain parks update january 25th",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-peakrankings-kirkwood",
+      "url": "https://www.peakrankings.com/content/kirkwood",
+      "title": "Mountain Review: Kirkwood",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-powderhounds-alpine-meadows",
+      "url": "https://www.powderhounds.com/usa/california/alpinemeadows/ski-resort.aspx",
+      "title": "Alpine Meadows Lifts & Terrain",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-powderhounds-bachelor",
+      "url": "https://www.powderhounds.com/usa/oregon/mt-bachelor/skiing.aspx",
+      "title": "Mt Bachelor Lifts & Terrain",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-powderhounds-kirkwood",
+      "url": "https://www.powderhounds.com/usa/california/kirkwood/ski-resort.aspx",
+      "title": "Kirkwood Lifts & Terrain",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-powderhounds-meadows",
+      "url": "https://www.powderhounds.com/usa/oregon/mt-hood-meadows/ski-resort.aspx",
+      "title": "Mt Hood Meadows Skiing",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-powderhounds-sugar-bowl",
+      "url": "https://www.powderhounds.com/usa/california/sugar-bowl/ski-resort.aspx",
+      "title": "Sugarbowl Lifts & Terrain",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-powdr-woodward-mountain-parks-2019",
+      "url": "https://skiutah.com/news/powdr-to-reimagine-the-ski-and-ride",
+      "title": "powdr to reimagine the ski and ride",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-rideboreal-home",
+      "url": "https://www.rideboreal.com/",
+      "title": "Boreal Mountain (rideboreal.com)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-saminfo-terrain-park-contest-2025",
+      "url": "https://www.saminfo.com/archives/2020-2029/2025/november-2025/terrain-park-contest-2025",
+      "title": "terrain park contest 2025",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-skiresort-info-heavenly",
+      "url": "https://skiresort.info/ski-resort/heavenly/test-result/snow-park",
+      "title": "snow park (Heavenly)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-skiresort-info-june",
+      "url": "https://www.skiresort.info/ski-resort/june-mountain/test-result/snow-park",
+      "title": "snow park (June Mountain)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-snow-forecast-meadows",
+      "url": "https://www.snow-forecast.com/resorts/Mt-Hood-Meadows",
+      "title": "Mt Hood Meadows (Snow-Forecast)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-snowboardingprofiles-meadows",
+      "url": "https://snowboardingprofiles.com/?p=1461",
+      "title": "Mt. Hood Meadows rider guide (snowboardingprofiles.com)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-snowbrains-bachelor-parks",
+      "url": "https://snowbrains.com/spotlight-on-mt-bachelor-terrain-park-playground-for-freestyle-enthusiasts",
+      "title": "Spotlight on Mt. Bachelor: Terrain Park Playground for Freestyle Enthusiasts",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-snowstash-snow-summit",
+      "url": "https://snowstash.com/usa/california/snow-summit",
+      "title": "Snow Summit (SnowStash)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-stevens-pass-terrain-parks",
+      "url": "https://stevenspass.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-tahoe-com-boreal",
+      "url": "https://tahoe.com/listings/attractions/boreal-mountain-resort",
+      "title": "boreal mountain resort",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated."
+    },
+    {
+      "id": "freestyle-pa-timberline-conditions",
+      "url": "https://www.timberlinelodge.com/conditions",
+      "title": "Current Conditions On the Mountain",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-timberline-freestyle-training-center",
+      "url": "https://timberlinelodge.com/mountain/freestyle-training-center/",
+      "title": "freestyle training center",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-timberline-summer-skiing",
+      "url": "https://timberlinelodge.com/things-to-do/summer-skiing-snowboarding/",
+      "title": "summer skiing snowboarding",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-timberline-terrain-parks",
+      "url": "https://timberlinelodge.com/things-to-do/terrain-parks/",
+      "title": "terrain parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-travelnevada-sugar-bowl",
+      "url": "https://travelnevada.com/snow-sports/sugar-bowl-ski-resort/",
+      "title": "sugar bowl ski resort",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-traveloregon-timberline-spring",
+      "url": "https://traveloregon.com/things-to-do/outdoor-recreation/snow-sports/downhill-skiing-snowboarding/know-spring-skiing-riding-timberline-ski-area",
+      "title": "know spring skiing riding timberline ski area",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-usfs-bachelor-peace-park",
+      "url": "https://www.fs.usda.gov/r06/deschutes/projects/archive/56750",
+      "title": "Mt. Bachelor Peace Park Terrain Park",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-vail-northstar-tip-sheet-2425",
+      "url": "https://news.vailresorts.com/Northstar-California-2024-25-Winter-Tip-Sheet",
+      "title": "Northstar California 2024 25 Winter Tip Sheet",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-pa-wiki-alpine-meadows",
+      "url": "https://en.wikipedia.org/wiki/Alpine_Meadows_(ski_resort)",
+      "title": "Alpine Meadows (ski resort)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-alyeska",
+      "url": "https://en.wikipedia.org/wiki/Alyeska_Resort",
+      "title": "Alyeska Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-bear-mountain",
+      "url": "https://en.wikipedia.org/wiki/Bear_Mountain_(ski_area)",
+      "title": "Bear Mountain (ski area)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-boreal",
+      "url": "https://en.wikipedia.org/wiki/Boreal_Mountain_Resort",
+      "title": "Boreal Mountain Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-crystal-mountain",
+      "url": "https://en.wikipedia.org/wiki/Crystal_Mountain_(Washington)",
+      "title": "Crystal Mountain (Washington)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-heavenly",
+      "url": "https://en.wikipedia.org/wiki/Heavenly_Mountain_Resort",
+      "title": "Heavenly Mountain Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-june-mountain",
+      "url": "https://en.wikipedia.org/wiki/June_Mountain_ski_area",
+      "title": "June Mountain ski area",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-kirkwood",
+      "url": "https://en.wikipedia.org/wiki/Kirkwood_Mountain_Resort",
+      "title": "Kirkwood Mountain Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-mammoth",
+      "url": "https://en.wikipedia.org/wiki/Mammoth_Mountain_Resort",
+      "title": "Mammoth Mountain Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-mt-bachelor",
+      "url": "https://en.wikipedia.org/wiki/Mount_Bachelor_ski_area",
+      "title": "Mount Bachelor ski area",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-mt-baker",
+      "url": "https://en.wikipedia.org/wiki/Mt._Baker_Ski_Area",
+      "title": "Mt. Baker Ski Area",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-mt-hood-meadows",
+      "url": "https://en.wikipedia.org/wiki/Mount_Hood_Meadows",
+      "title": "Mount Hood Meadows",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-northstar",
+      "url": "https://en.wikipedia.org/wiki/Northstar_California",
+      "title": "Northstar California",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-snow-summit",
+      "url": "https://en.wikipedia.org/wiki/Snow_Summit",
+      "title": "Snow Summit",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-stevens-pass",
+      "url": "https://en.wikipedia.org/wiki/Stevens_Pass_Ski_Area",
+      "title": "Stevens Pass Ski Area",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-pa-wiki-timberline",
+      "url": "https://en.wikipedia.org/wiki/Timberline_Lodge_ski_area",
+      "title": "Timberline Lodge ski area",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-ra-abasin-blog-terrain-parks",
+      "url": "https://www.arapahoebasin.com/blog/terrain-parks",
+      "title": "Terrain parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-beaver-creek-skiresort-info",
+      "url": "https://www.skiresort.info/ski-resort/beaver-creek/test-result/snow-park",
+      "title": "Snow park Beaver Creek",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ra-beaver-creek-terrain-parks",
+      "url": "https://www.beavercreek.com/The%20Mountain/About%20the%20Mountain/Terrain%20Parks",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ra-big-sky-mountain-info",
+      "url": "https://www.bigskyresort.com/mountain-info",
+      "title": "Mountain info",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-big-sky-skiresort-info",
+      "url": "https://www.skiresort.info/ski-resort/big-sky-resort/test-result/snow-park",
+      "title": "Snow park Big Sky Resort",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-big-sky-terrain-parks",
+      "url": "https://bigskyresort.com/terrain-parks",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-bogus-clarion-terrain-parks",
+      "url": "https://www.peninsulaclarion.com/life/the-only-sexy-thing-on-the-hill-ski-resorts-add-terrain-parks",
+      "title": "The only sexy thing on the hill: ski resorts add terrain parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ra-bogus-night-ops-release",
+      "url": "https://bogusbasin.org/about-bogus/culture/limited-night-operations-begin-at-bogus-basin-press-release",
+      "title": "Limited Night Operations Begin at Bogus Basin | Press Release",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-bogus-peakrankings",
+      "url": "https://www.peakrankings.com/content/bogus-basin",
+      "title": "Mountain Review: Bogus Basin",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ra-bogus-terrain-park-page",
+      "url": "https://bogusbasin.org/your-mountain/things-to-do/winter-activities/alpine-skiing-snowboarding/terrain-park",
+      "title": "Alpine Skiing & Snowboarding: Terrain Park",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-breck-beaverrun-parks",
+      "url": "https://beaverrun.com/?p=7791",
+      "title": "Beaver Run Resort page on Breckenridge terrain parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-breck-freeskier-new-season",
+      "url": "https://freeskier.com/stories/new-breck-season",
+      "title": "New Breck season",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-breck-skiresort-info",
+      "url": "https://www.skiresort.info/ski-resort/breckenridge/test-result/snow-park",
+      "title": "Snow park Breckenridge",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ra-bridger-safety",
+      "url": "https://bridgerbowl.com/safety",
+      "title": "Mountain Safety",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-bridger-trail-map-2020",
+      "url": "https://bridgerbowl.com/pdfs/mountain/trail-map2020.pdf",
+      "title": "Bridger Bowl trail map 2020",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-brighton-onthesnow",
+      "url": "https://www.onthesnow.com/utah/brighton-resort/ski-resort",
+      "title": "Brighton Resort Ski Resort",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-brighton-skiutah-lights-on",
+      "url": "https://www.skiutah.com/blog/resorts-that-keep-the-lights-on",
+      "title": "Resorts that keep the lights on",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-brighton-skiutah-park-tour",
+      "url": "https://www.skiutah.com/blog/brighton-terrain-park-tour",
+      "title": "Brighton terrain park tour",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ra-brighton-terrain-parks",
+      "url": "https://brightonresort.com/terrain-parks",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-brighton-visitutah-resort",
+      "url": "https://www.visitutah.com/things-to-do/skiing-snowsports/utah-ski-resorts/brighton-ski-resort",
+      "title": "Brighton Ski Resort",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ra-brighton-visitutah-right-place",
+      "url": "https://www.visitutah.com/articles/everything-in-its-right-place",
+      "title": "Everything in its Right Place",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-buttermilk-aspensnowmass-parks",
+      "url": "https://www.aspensnowmass.com/our-mountains/buttermilk/parks-and-pipes",
+      "title": "Buttermilk Parks and Pipes",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-buttermilk-aspensojo-explainer",
+      "url": "https://www.aspensojo.com/travel-and-outdoors/2024/12/buttermilk-how-to-ski-terrain-parks",
+      "title": "The Explainer: Buttermilk terrain parks (Aspen Sojourner, 2024)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-buttermilk-snowpak",
+      "url": "https://www.snowpak.com/colorado/aspen/buttermilk/ski-and-terrain",
+      "title": "Buttermilk Terrain Status",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-copper-coloradosun-woodward",
+      "url": "https://coloradosun.com/2019/10/03/woodward-terrain-parks-eldora-copper-colorado/",
+      "title": "Woodward terrain parks at Eldora and Copper (Colorado Sun, 2019)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ra-copper-kift-superpipe",
+      "url": "https://alwaysmountaintime.com/kift/local-news/woodward-copper-opens-dew-tour-modified-superpipe-to-the-public",
+      "title": "Woodward Copper opens Dew Tour modified superpipe to the public",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-copper-kspn-reimagines",
+      "url": "https://alwaysmountaintime.com/kspn/local-news/woodward-copper-reimagines-its-terrain-parks",
+      "title": "Woodward Copper reimagines its terrain parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ra-copper-onthesnow-best-parks",
+      "url": "https://www.onthesnow.com/news/onthesnow-users-rate-copper-mountain-best-resort-for-terrain-parks-for-2025-26-season/",
+      "title": "OnTheSnow Users Rate Copper Mountain Best Resort for Terrain Parks for 2025-26 Season",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-crested-butte-snow-online",
+      "url": "https://snow-online.com/ski-resort/crested-butte.html",
+      "title": "Crested Butte ski resort",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-crested-butte-terrain-parks",
+      "url": "https://www.skicb.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-dollar-freeskier-sun-valley",
+      "url": "https://www.freeskier.com/destination-sun-valley-idaho-the-revival-of-a-true-original",
+      "title": "Destination Sun Valley, Idaho: the revival of a true original",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-dollar-sunvalley-terrain-parks",
+      "url": "https://sunvalley.com/The-Mountain/Terrain-Parks",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-dollar-visitidaho",
+      "url": "https://visitidaho.org/things-to-do/alpine-skiing-snowboarding/sun-valley-dollar-mountain/",
+      "title": "Sun Valley Dollar Mountain",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-howelsen-sswsc-facilities",
+      "url": "https://www.sswsc.org/parent-athlete-resources/need-to-know/facilities/",
+      "title": "Howelsen Hill",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-howelsen-steamboatmag-2018",
+      "url": "https://www.steamboatmagazine.com/2018/01/10/164509/hang-at-howelsen-hill",
+      "title": "Hang at Howelsen Hill",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-jackson-hole-skiresort-info",
+      "url": "https://www.skiresort.info/ski-resort/jackson-hole/test-result/snow-park",
+      "title": "Snow park Jackson Hole",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ra-jackson-hole-terrain-parks",
+      "url": "https://www.jacksonhole.com/terrain-parks",
+      "title": "Stash & Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ra-targhee-history",
+      "url": "https://www.grandtarghee.com/plan-your-trip/discover/about-targhee/history-of-targhee",
+      "title": "History of Targhee",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-targhee-skiresort-info",
+      "url": "https://www.skiresort.info/ski-resort/grand-targhee/test-result/snow-park",
+      "title": "Snow park Grand Targhee",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-ra-woodward-copper-freeskier-2016",
+      "url": "https://freeskier.com/woodward-copper-variety-new-surprises-summer-shred-2k16",
+      "title": "Woodward Copper: variety, new surprises, summer shred 2k16",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-woodward-copper-snowbrains-summer",
+      "url": "https://snowbrains.com/the-best-summer-on-snow-park-in-the-u-s-is-at-woodward-copper",
+      "title": "The Best Summer On-Snow Park In The U.S. Is At Woodward Copper",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-woodward-copper-summitdaily-summer",
+      "url": "https://www.summitdaily.com/news/woodward-copper-announces-slate-of-summer-offerings-including-public-hike-to-terrain-park",
+      "title": "Woodward Copper announces slate of summer offerings including public hike to terrain park",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-ra-wp-beaver-creek",
+      "url": "https://en.wikipedia.org/wiki/Beaver_Creek_Resort",
+      "title": "Beaver Creek Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-ra-wp-big-sky",
+      "url": "https://en.wikipedia.org/wiki/Big_Sky_Resort",
+      "title": "Big Sky Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-ra-wp-bogus-basin",
+      "url": "https://en.wikipedia.org/wiki/Bogus_Basin",
+      "title": "Bogus Basin",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-ra-wp-breckenridge",
+      "url": "https://en.wikipedia.org/wiki/Breckenridge_Ski_Resort",
+      "title": "Breckenridge Ski Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-ra-wp-buttermilk",
+      "url": "https://en.wikipedia.org/wiki/Buttermilk_(ski_area)",
+      "title": "Buttermilk (ski area)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-ra-wp-copper-mountain",
+      "url": "https://en.wikipedia.org/wiki/Copper_Mountain_(Colorado)",
+      "title": "Copper Mountain (Colorado)",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-ra-wp-grand-targhee",
+      "url": "https://en.wikipedia.org/wiki/Grand_Targhee_Resort",
+      "title": "Grand Targhee Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-ra-wp-howelsen-hill",
+      "url": "https://en.wikipedia.org/wiki/Howelsen_Hill_Ski_Area",
+      "title": "Howelsen Hill Ski Area",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-rb-keystone-liftblog-a51",
+      "url": "https://liftblog.com/a-51-keystone-co/",
+      "title": "A 51 Keystone CO (Lift Blog)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-keystone-powderhounds",
+      "url": "https://www.powderhounds.com/USA/Colorado/Keystone/Ski-Resort.aspx",
+      "title": "Keystone Ski Area Terrain",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-keystone-trail-map-2021",
+      "url": "https://keystoneresort.com/-/media/keystone/files/kys-trail-map-2021-compressed-final.ashx",
+      "title": "Keystone trail map 2021",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-keystone-usfs-a51-lift",
+      "url": "https://www.fs.usda.gov/r02/whiteriver/projects/68482",
+      "title": "Keystone A51 Lift Replacement",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-keystone-westword-2018",
+      "url": "https://westword.com/best-of/2018/sports-and-recreation/best-terrain-park-10134559",
+      "title": "Best Terrain Park (Westword Best Of 2018)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-keystone-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Keystone_Resort",
+      "title": "Keystone Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-rb-montana-snowbowl-nbc",
+      "url": "https://nbcmontana.com/sports/content/snowbowl-hosts-its-first-ever-slopestyle-competition",
+      "title": "Snowbowl hosts its first-ever Slopestyle competition",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-montana-snowbowl-powderhounds",
+      "url": "https://www.powderhounds.com/USA/Montana/Snowbowl/Ski-Resort.aspx",
+      "title": "Snowbowl Lifts & Terrain",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-montana-snowbowl-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Montana_Snowbowl",
+      "title": "Montana Snowbowl",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-rb-park-city-official-parks",
+      "url": "https://www.parkcitymountain.com/the-mountain/about-the-mountain/terrain-parks.aspx",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-park-city-skiutah-parks",
+      "url": "https://skiutah.com/explore/utah-terrain-parks",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-park-city-vail-resorts-2026",
+      "url": "https://news.vailresorts.com/2026-01-09-Park-City-Mountain-Unveils-Larger-Than-Life-a-Bold-Vision-for-the-Resorts-Next-Chapter",
+      "title": "Park City Mountain Unveils Larger Than Life, a Bold Vision for the Resort's Next Chapter",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-park-city-vail-resorts-opening",
+      "url": "https://news.vailresorts.com/parkcityopening",
+      "title": "News Releases (Park City opening)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-park-city-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Park_City_Mountain_Resort",
+      "title": "Park City Mountain Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-rb-powder-mountain-official-parks",
+      "url": "https://powdermountain.com/activities/powder-mountain-terrain-parks",
+      "title": "Powder Mountain Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-powder-mountain-official-sundown",
+      "url": "https://powdermountain.com/activities/sundown-terrain-park",
+      "title": "Sundown Terrain Park",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-powder-mountain-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Powder_Mountain",
+      "title": "Powder Mountain",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-rb-schweitzer-official-parks",
+      "url": "https://schweitzer.com/play/terrain-parks",
+      "title": "Schweitzer's Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-schweitzer-official-parks-new",
+      "url": "https://www.schweitzer.com/things-to-do/activities/terrain-park",
+      "title": "Terrain Park",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-ski-cooper-hipcamp",
+      "url": "https://www.hipcamp.com//places/ski-resorts/ski-cooper-24dzh6wr",
+      "title": "Ski Cooper",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-snowbasin-onthesnow",
+      "url": "https://www.onthesnow.com/utah/snowbasin/ski-resort.html",
+      "title": "Snowbasin Ski Resort",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-snowbasin-skiutah-parks",
+      "url": "https://www.skiutah.com/explore/~utah-terrain-parks/index.html",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-snowbasin-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Snowbasin",
+      "title": "Snowbasin",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-rb-snowbird-skiutah-parks",
+      "url": "https://skiutah.com/explore/utah-terrain-parks",
+      "title": "Terrain Parks (Snowbird entry)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-snowbird-woodward-event",
+      "url": "https://snowbird.com/event/woodward-mountain-park",
+      "title": "Woodward Mountain Park",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-snowmass-gosnowmass",
+      "url": "https://gosnowmass.com/things-to-do/ski-area/parks-pipes",
+      "title": "Parks & Pipes",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-snowmass-official-parks",
+      "url": "https://www.aspensnowmass.com/our-mountains/snowmass/parks-and-pipes",
+      "title": "Parks & Pipes",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-snowmass-skiresort-info",
+      "url": "https://www.skiresort.info/ski-resort/snowmass/test-result/snow-park",
+      "title": "Snow park Snowmass",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-solitude-blog-2024",
+      "url": "https://blog.solitudemountain.com/2024/ambers-updates-soliparks/",
+      "title": "Amber's Updates: SoliParks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-solitude-skiutah-new-park",
+      "url": "https://skiutah.com/blog/old-bird-new-tricks",
+      "title": "Old Bird, New Tricks | Solitude's New Terrain Park",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-solitude-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Solitude_Mountain_Resort",
+      "title": "Solitude Mountain Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-rb-steamboat-freeride",
+      "url": "https://www.freeride.com/ski-resorts/steamboat/",
+      "title": "Steamboat",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-steamboat-snow-online",
+      "url": "https://www.snow-online.com/ski-resort/steamboat_freestyle.html",
+      "title": "Steamboat freestyle",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-steamboat-trail-map-2022",
+      "url": "https://snowscene.com.au/wp-content/uploads/2023/01/w2223-steamboattrailmap-final.pdf",
+      "title": "Steamboat trail map, winter 2022 to 2023 (copy)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-steamboat-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Steamboat_Ski_Resort",
+      "title": "Steamboat Ski Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-rb-sun-valley-mtexpress-2003",
+      "url": "https://archives.mtexpress.com/2003/03-12-24/03-12-24halfpipe.htm",
+      "title": "Idaho Mountain Express archive, December 24, 2003 (halfpipe)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-sun-valley-official-parks",
+      "url": "https://www.sunvalley.com/The-Mountain/Terrain-Parks",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-taos-skicentral",
+      "url": "https://www.skicentral.com/taos.html",
+      "title": "Taos Ski Valley",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-taos-ultimate-ski",
+      "url": "https://www.ultimate-ski.com/?p=3810",
+      "title": "Taos Ski Area",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-telluride-guide-2018",
+      "url": "https://www.telluride.com/plan/blog/our-guide-to-skiing-at-telluride-ski-resort/",
+      "title": "Our Guide to Skiing at Telluride Ski Resort (August 10th, 2018)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-telluride-official-mountain",
+      "url": "https://tellurideskiresort.com/mountain/",
+      "title": "THE MOUNTAIN",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-uop-kpcw-2023",
+      "url": "https://www.kpcw.org/park-city/2023-02-27/opening-ceremony-for-utah-olympic-park-expansion-is-wednesday",
+      "title": "Opening ceremony for Utah Olympic Park expansion is Wednesday",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-uop-kpcw-night-2022",
+      "url": "https://www.kpcw.org/sports/2022-07-26/new-alpine-night-training-area-will-open-this-winter",
+      "title": "New alpine night training area will open this winter",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-uop-sltrib-2019",
+      "url": "https://sltrib.com/news/2019/07/23/utah-olympic-park",
+      "title": "Utah Olympic Park (July 23, 2019)",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-uop-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Utah_Olympic_Park",
+      "title": "Utah Olympic Park",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-rb-vail-official-parks",
+      "url": "https://vail.com/mountain/explore-mountain/terrain-parks.aspx",
+      "title": "TERRAIN PARKS",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-vail-resorts-superpipe-2013",
+      "url": "https://news.vailresorts.com/2013-01-14-Vail-Opens-New-22-Foot-Superpipe-Designed-for-the-Upcoming-Burton-U-S-Open-Snowboarding-Championships-at-Vail",
+      "title": "Vail Opens New 22-Foot Superpipe Designed for the Upcoming Burton U.S. Open Snowboarding Championships at Vail",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-vail-skiresort-info",
+      "url": "https://www.skiresort.info/ski-resort/vail/test-result/snow-park/",
+      "title": "Snow park/fun park Vail",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-vail-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vail_Ski_Resort",
+      "title": "Vail Ski Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-rb-whitefish-official-parks",
+      "url": "https://skiwhitefish.com/terrain-parks/",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-winter-park-freeskier-2010",
+      "url": "https://www.freeskier.com/20-new-rails-expected-winter-park-resort-2010-11-season",
+      "title": "20 new rails expected at Winter Park Resort for the 2010-11 season",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-winter-park-official-parks",
+      "url": "https://winterparkresort.com/the-mountain/terrain-parks",
+      "title": "Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-winter-park-onthesnow",
+      "url": "https://www.onthesnow.com/colorado/winter-park-resort/ski-resort.html",
+      "title": "Winter Park Ski Resort",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-winter-park-visitwinterpark-2016",
+      "url": "https://www.visitwinterpark.com/2016/01/winter-park-ski-resort-terrain-parks/",
+      "title": "Winter Park Ski Resort Terrain Parks",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-winter-park-wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Winter_Park_Resort",
+      "title": "Winter Park Resort",
+      "accessed_date": "2026-11-28",
+      "note": null
+    },
+    {
+      "id": "freestyle-rb-woodward-pc-liftblog-hot-laps",
+      "url": "https://liftblog.com/hot-laps-woodward-park-city-ut/",
+      "title": "Hot Laps – Woodward Park City, UT",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-woodward-pc-skiutah-resort",
+      "url": "https://www.skiutah.com/resorts/woodward-park-city",
+      "title": "Woodward Park City",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-woodward-pc-snowstash",
+      "url": "https://snowstash.com/usa/utah/woodward-park-city",
+      "title": "Woodward Park City",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+    },
+    {
+      "id": "freestyle-rb-woodward-pc-townlift-2025",
+      "url": "https://townlift.com/2025/12/hot-laps-lift-opens-for-the-season-at-woodward-park-city/",
+      "title": "Hot Laps lift opens for the season at Woodward Park City",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-woodward-pc-visitutah-resort",
+      "url": "https://www.visitutah.com/places-to-go/utah-ski-resorts/woodward-resort",
+      "title": "Woodward Resort",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-yellowstone-club-park-job",
+      "url": "https://builtin.com/job/terrain-park-supervisor-winter-2026-2027/9833158",
+      "title": "Terrain Park Supervisor Winter 2026/2027",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "freestyle-rb-yellowstone-club-trail-map",
+      "url": "https://yellowstoneclub.com/wp-content/uploads/flippingbook/trail-maps-calendars/files/assets/basic-html/page2.html",
+      "title": "Trail Map & Calendars - page 2",
+      "accessed_date": "2026-11-28",
+      "note": "From a search result for this page; page not opened."
+    },
+    {
       "id": "gtfs-avon-transit",
       "url": "https://www.avon.org/DocumentCenter/View/25051/TownOfAvon_gtfs",
       "title": "Avon Transit GTFS",
@@ -19561,6 +23789,13 @@
       "note": "From a search result for this page; page not opened. Killington bought the Mendon Mountain View Lodge in 2018 for employee housing; a 30 room lodge in that report."
     },
     {
+      "id": "natural-earth-10m",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+      "title": "Natural Earth 10 m cultural vectors: North America roads, populated places, airports, parks",
+      "accessed_date": "2026-11-29",
+      "note": "Made with Natural Earth. Read from https://naturalearth.s3.amazonaws.com/10m_cultural/<layer>.zip. Road distance is to the nearest numbered highway (Interstate, Federal or State class, paved). Winter plowing is assumed for that class and never checked; seasonal closures are unknown to this layer. Land notes name National Park Service units only. License: public domain."
+    },
+    {
       "id": "natural-earth-ne1-hr-lc-sr-w",
       "url": "https://www.naturalearthdata.com/downloads/10m-raster-data/10m-natural-earth-1/",
       "title": "Natural Earth I with Shaded Relief, Water and Drainages (1:10m, large size, version 2.0.0)",
@@ -19573,6 +23808,13 @@
       "title": "NOAA Climate Prediction Center, Relative Oceanic Niño Index (RONI), historical El Niño and La Niña episodes",
       "accessed_date": "2026-11-28",
       "note": "RONI.ascii.txt (official ENSO index since February 2026, NWS Public Information Statement 26-05) and the legacy oni.ascii.txt. The most recent values are preliminary. Public domain (US government work)."
+    },
+    {
+      "id": "noaa-isd-lite",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database",
+      "title": "NOAA NCEI Integrated Surface Database, ISD-Lite (data/raw/climate/isd_wind/us_station_wind_monthly.json)",
+      "accessed_date": "2026-11-28",
+      "note": "Measured wind at weather stations: replaces the model wind near a station and corrects it elsewhere. License: public domain (U.S. Government work, NOAA NCEI)."
     },
     {
       "id": "noaa-ncei-normals-1991-2020",
