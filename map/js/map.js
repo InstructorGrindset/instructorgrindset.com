@@ -420,7 +420,8 @@ export function createMap(container, index, maplibregl, { onPick, getPadding, on
     const pad = 6;
     const box = [[point.x - pad, point.y - pad], [point.x + pad, point.y + pad]];
     // The Snowkite layer's zones and events (kite.js) answer first: they sit under the resort dots but are small marks.
-    if (extraPick && mode !== 'events') { const k = extraPick(point, box); if (k) return k; }
+    // The Freestyle layer's park, venue and club marks (freestyle.js) answer the same way, after the kite marks.
+    if (mode !== 'events') for (const fn of extraPicks.values()) { const k = fn(point, box); if (k) return k; }
     // EVENTS mode: only event venues answer (events map hooks); states, clusters and resorts stay quiet.
     if (mode === 'events') return modeHooks && modeHooks.pick ? modeHooks.pick(point, box) : null;
     if (detail) {
@@ -639,7 +640,8 @@ export function createMap(container, index, maplibregl, { onPick, getPadding, on
   // resort, cluster and heat layer is hidden while it lasts and comes back as it was; picking goes to the hooks.
   let mode = 'resorts';
   let lowPick = null;   // kite.js: (point) -> { kind: 'zone', id, name, tip } for a point inside a zone outline, or null
-  let extraPick = null; // kite.js: (point, box) -> { kind: 'zone' | 'kevent' | 'kpin', id, name, tip } | null
+  // kite.js and freestyle.js, each under its own key: (point, box) -> { kind: 'zone' | 'kevent' | 'kpin' | 'park' | 'offsnow' | 'club', id, name, tip } | null
+  const extraPicks = new Map();
   let modeHooks = null; // { pick(point, box) -> { kind: 'venue', id, name, tip } | null }
   const modeHidden = new Set();
   const RESORT_LAYER = (id) => id.startsWith('resorts') || id.startsWith('clusters-') || id.startsWith('heat-');
@@ -863,7 +865,7 @@ export function createMap(container, index, maplibregl, { onPick, getPadding, on
     /** A second, lower priority hook (kite.js): a click inside a zone outline, after the resort dots and kite marks. */
     setLowPick(fn) { lowPick = typeof fn === 'function' ? fn : null; },
     /** The Snowkite layer's picking (kite.js): fn(point, box) returns a { kind: 'zone' | 'kevent', id, name, tip } or null. */
-    setExtraPick(fn) { extraPick = typeof fn === 'function' ? fn : null; },
+    setExtraPick(fn, key = 'kite') { if (typeof fn === 'function') extraPicks.set(key, fn); else extraPicks.delete(key); },
     /** 'resorts' (the default) or 'events': EVENTS mode hides the resort layers and picks through hooks.pick. */
     setMode(next, hooks = null) {
       const m = next === 'events' ? 'events' : 'resorts';
@@ -877,7 +879,7 @@ export function createMap(container, index, maplibregl, { onPick, getPadding, on
 }
 
 function hoverKey(t) {
-  const source = { resort: 'resorts', cluster: 'clusters', state: 'states', housing: 'detail-housing', lift: 'detail-lifts', base: 'detail-base', stop: 'detail-transit-stops', venue: 'event-venues', zone: 'kite-zones', kevent: 'kite-events', kpin: 'kite-videos' }[t.kind];
+  const source = { resort: 'resorts', cluster: 'clusters', state: 'states', housing: 'detail-housing', lift: 'detail-lifts', base: 'detail-base', stop: 'detail-transit-stops', venue: 'event-venues', zone: 'kite-zones', kevent: 'kite-events', kpin: 'kite-videos', park: 'park-resorts', offsnow: 'park-offsnow', club: 'park-clubs' }[t.kind];
   return { source, id: t.id };
 }
 

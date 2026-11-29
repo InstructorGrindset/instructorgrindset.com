@@ -1,0 +1,133 @@
+/* Freestyle layer (docs/map/FREESTYLE.md; map/js/freestyle.js): the Freestyle box in the Layers panel, its filters
+   and lists, the park report in the side panel and the legend items. Loaded with freestyle.js, or when the closed
+   box is first opened. The mark colors come from the file (config freestyle.colors) through --c. */
+
+/* ── The box ── */
+.park-box > summary .park-on {
+  margin-left: auto; padding: 0 .35rem; border: 1px solid rgba(68,255,136,.45); border-radius: 2px;
+  font-size: .62rem; letter-spacing: .08em; color: var(--wm-green);
+}
+.park-box > summary .park-on[hidden] { display: none; }
+.park-switch { padding: .3rem .7rem 0; }
+.park-body { padding: .1rem .7rem .65rem; }
+.park-note { margin: .45rem 0 0; font-size: .72rem; line-height: 1.45; color: var(--wm-text-2); }
+.park-note p { margin: 0; }
+.park-controls[hidden] { display: none; }
+.park-status { margin: .5rem 0 0; font-size: .72rem; line-height: 1.45; color: var(--wm-text-2); }
+.park-none { margin: .4rem 0 0; font-size: .74rem; color: var(--wm-text-2); }
+.park-layers .lp-opt { padding-top: .3rem; }
+.park-opt { align-items: center; }
+.park-opt .lp-text { flex: 1; }
+.park-n { margin-left: auto; padding-left: .5rem; font-size: .7rem; font-weight: 400; color: var(--wm-dim); font-variant-numeric: tabular-nums; }
+
+.park-search-box { margin-top: .35rem; }
+.park-search-label { display: block; }
+.park-search {
+  box-sizing: border-box; width: 100%; min-height: 30px; padding: .2rem .5rem; font: inherit; font-size: .78rem;
+  color: var(--wm-text); background: var(--wm-bg-2); border: 1px solid var(--wm-border-strong); border-radius: 2px;
+}
+.park-search:focus-visible { outline: 2px solid var(--wm-green); outline-offset: 1px; }
+
+/* The marks as the map draws them: an orange sign for parks, a square for off snow, a shield for clubs. */
+.park-swatch { display: inline-block; flex-shrink: 0; background: var(--c); }
+.park-swatch-park { width: 14px; height: 9px; border-radius: 5px; }
+.park-swatch-sign {
+  width: auto; min-width: 16px; height: 12px; padding: 0 3px; border-radius: 6px; box-sizing: border-box;
+  font-size: 8.5px; font-weight: 800; line-height: 12px; text-align: center; letter-spacing: 0; color: #0a0a0a;
+}
+.park-swatch-offsnow { width: 10px; height: 10px; border-radius: 2px; }
+.park-swatch-club { width: 10px; height: 11px; clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+
+.park-group { margin-top: .15rem; }
+.park-chips { display: flex; flex-wrap: wrap; gap: .25rem; padding-bottom: .1rem; }
+.park-chip {
+  display: inline-flex; align-items: center; gap: .35rem; min-height: 26px; min-width: 38px; padding: .1rem .45rem; font: inherit;
+  font-size: .64rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--wm-text-2); background: transparent; border: 1px solid var(--wm-border-strong); border-radius: 2px; cursor: pointer;
+}
+.park-chip-n { font-weight: 400; color: var(--wm-dim); font-variant-numeric: tabular-nums; }
+.park-chip:hover:not(:disabled) { color: #ffffff; }
+.park-chip:disabled { cursor: default; opacity: .55; }
+.park-chip[aria-pressed="true"] { color: var(--wm-green); border-color: rgba(68,255,136,.6); background: rgba(68,255,136,.08); }
+.park-chip[aria-pressed="true"] .park-chip-n { color: var(--wm-green); }
+.park-chip:focus-visible, .park-reset:focus-visible { outline: 2px solid var(--wm-green); outline-offset: 2px; }
+.park-reset {
+  display: block; margin: .5rem 0 0; min-height: 28px; padding: .15rem .55rem; text-align: left; font: inherit; font-size: .68rem;
+  font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--wm-green); background: transparent;
+  border: 1px solid rgba(68,255,136,.45); border-radius: 2px; cursor: pointer;
+}
+.park-reset[hidden] { display: none; }
+.park-reset:hover { color: #ffffff; border-color: var(--wm-text-2); }
+
+/* ── The lists ── */
+.park-states { list-style: none; margin: .5rem 0 0; padding: 0; }
+.park-state { border-top: 1px solid var(--wm-border); }
+.park-state-box > summary { cursor: pointer; list-style: none; }
+.park-state-box > summary::-webkit-details-marker { display: none; }
+.park-state-name {
+  display: flex; align-items: baseline; gap: .4rem; margin: 0; padding: .35rem 0; min-height: 28px; box-sizing: border-box;
+  font-size: .78rem; font-weight: 700; color: var(--wm-text);
+}
+.park-state-box > summary::before {
+  content: ""; align-self: center; width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+  border-left: 5px solid var(--wm-dim);
+}
+.park-state-box[open] > summary::before { transform: rotate(90deg); }
+.park-extra-box { margin-top: .5rem; border-top: 1px solid var(--wm-border); }
+.park-venues + .park-clubs .park-extra-box { margin-top: 0; }
+.park-rows { list-style: none; margin: 0 0 .3rem .75rem; padding: 0; }
+.park-row { display: grid; grid-template-columns: 14px 1fr; column-gap: .45rem; align-items: baseline; padding: .12rem 0; font-size: .76rem; }
+.park-row .park-swatch { align-self: center; justify-self: center; }
+.park-row .park-meta { grid-column: 2; font-size: .68rem; color: var(--wm-dim); }
+.park-link { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.park-link:hover { color: #ffffff; }
+.park-link[aria-current="page"] { color: #ffffff; font-weight: 700; }
+
+/* ── The park report, venue and club (side panel) ── */
+.park-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0 .6rem; }
+.park-tag { border-color: var(--c); color: var(--c); background: transparent; }
+.park-resort { margin: 0 0 .5rem; font-size: .9rem; }
+.park-resort a, .park-more a, .park-near a, .park-card-title a { color: var(--accent); }
+.park-group-note { margin: .5rem 0; }
+.park-facts { margin-top: .3rem; }
+.park-missing .not-verified { font-style: normal; }
+.park-section .event-card { margin-top: .6rem; }
+.park-section .event-card:first-of-type { margin-top: .2rem; }
+.park-card-title { display: flex; align-items: center; gap: .45rem; margin: 0 0 .2rem; font-size: .95rem; }
+.park-card-kind { margin: 0 0 .35rem; font-size: .78rem; color: var(--wm-text-2); }
+.park-distance { margin: 0 0 .35rem; font-size: .82rem; }
+.park-signup { margin: .5rem 0 0; }
+.park-more { margin: .45rem 0 0; font-size: .82rem; }
+.park-overview { margin-top: .6rem; }
+.park-summary { margin: 0 0 .4rem; line-height: 1.5; }
+.park-near { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; gap: .4rem; }
+.park-back { margin: .8rem 0 0; font-size: .85rem; }
+
+/* ── Legend strip: the Freestyle marks take a row of their own, as the snowkite and jet stream items do ── */
+.ml-park-row[hidden] { display: none; }
+.map-legend.has-park { display: grid; grid-template-columns: auto auto; justify-content: safe center; align-content: end; row-gap: 6px; }
+.map-legend .ml-park-row { grid-column: 1 / -1; width: 0; min-width: 100%; display: flex; justify-content: center; pointer-events: none; }
+.map-legend.has-park:not(.has-jet):not(.has-kite) .ml-park-row { grid-row: 1; }
+.map-legend .ml-park-row > .ml-park { pointer-events: auto; }
+.map-legend .ml-items.ml-park { flex-wrap: wrap; max-width: 100%; white-space: normal; margin: 0; padding-left: .65rem; border-left: 1px solid var(--wm-border); border-radius: 3px; }
+.ml-park li { white-space: nowrap; display: inline-flex; align-items: center; gap: .3rem; }
+.ml-park-title { color: var(--wm-dim); font-weight: 700; letter-spacing: .14em; }
+body.events-mode .map-legend .ml-park-row { display: none; }
+
+@media (min-width: 760px) and (max-width: 1199.98px) {
+  .map-stage.park-legend .layers-panel { max-height: calc(100% - var(--lp-inset) - 96px); }
+}
+@media (max-width: 759.98px) {
+  .park-chip { min-height: 36px; min-width: 44px; }
+  .park-state-name { min-height: 36px; font-size: .84rem; }
+  .park-row { font-size: .84rem; padding: .25rem 0; }
+  .park-reset { min-height: 36px; }
+  .park-search { min-height: 38px; font-size: 16px; }
+  .map-legend.has-park {
+    display: flex; flex-wrap: nowrap; padding-right: 28px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+  .map-legend.has-park > * { flex-shrink: 0; }
+  .map-legend .ml-park-row { display: contents; }
+  .map-legend .ml-items.ml-park { order: -1; flex-wrap: nowrap; flex-shrink: 0; max-width: none; margin-right: 6px; }
+}

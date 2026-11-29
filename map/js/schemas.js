@@ -272,6 +272,7 @@ const SKZone = z.object({
   access: opt(z.object({ road: opt(z.string()), parking: opt(z.string()), fees: opt(z.string()), permit: opt(z.string()), ...Cited })),
   website: opt(SUrl),
   events: strList,
+  ideal_zone_ids: strList,   // computed ideal zones at this zone (docs/map/SNOWKITE.md "Ideal zones"), ids only
   report: opt(z.object({ summary: z.string().min(1), source_ids: z.array(Slug).min(1) })),
   // Zone outlines (docs/map/SNOWKITE.md "Zone outlines"): rings of [lon, lat], traced from land cover and elevation data.
   outline: opt(z.object({
@@ -306,8 +307,49 @@ const SKEvent = z.object({
   months: z.array(z.number().int().min(1).max(12)).nullish().transform((v) => v ?? []),
   program: z.boolean().nullish().transform((v) => Boolean(v)),
 });
+// ── Ideal snowkite zones (docs/map/SNOWKITE.md "Ideal zones"; pipeline/snowkite_ideal.py) ── computed estimates. The
+// `ideal` block of snowkite.json names the lists, marks and files; snowkite_ideal.json loads when a list is turned on.
+const HexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+const Compass = z.enum(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']);
+const SKIdealList = z.object({ id: z.string().min(1), label: z.string().min(1), color: HexColor, shape: z.enum(['ring', 'square', 'triangle']),
+  counts: z.record(z.string(), z.number().int()).nullish().transform((v) => v ?? {}), ranked: opt(z.number().int()) });
+const SKIdealMark = z.object({ size_px: z.number().positive(), stroke_px: z.number().positive(), second_tier_scale: z.number().positive() });
+const SKIdealFiles = z.record(z.string(), z.string().regex(/^[a-z0-9_]+\.json$/));
+const SKIdealHead = z.object({ as_of: IsoDate, confidence: Confidence, files: SKIdealFiles, tiers: z.array(Label).min(1), lists: z.array(SKIdealList).min(1), mark: SKIdealMark });
+const KiteCell = z.union([z.tuple([z.number(), z.number()]), z.string(), z.null()]);
+const KiteRow = z.union([z.string(), z.array(KiteCell)]).nullish().transform((v) => v ?? null);
+const SKIdealZone = z.object({
+  id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), name: z.string().min(1), state: z.string().length(2),
+  lat: SkLat, lon: z.number().min(-180).max(180),
+  lists: z.record(z.string(), z.object({ score: z.number(), rank: z.number().int().positive(), tier: opt(z.string()) })),
+  score: z.object({ wind: z.number(), surface: z.number(), terrain: z.number(), access: z.number(), season: z.number(), face: opt(z.number()) }),
+  acres: z.number().positive(), expanse_acres: opt(z.number().positive()), size: opt(z.string()),
+  surface: z.string(), band: z.string(), classes: strList, elev_m: z.tuple([z.number(), z.number(), z.number()]),
+  face: opt(z.object({ aspect: Compass, relief_m: z.number(), slope_deg: z.number(), upslope_share: z.number() })),
+  season: z.array(z.number().int().min(1).max(12)), prevailing: opt(Compass), wind_basis: z.string(),
+  station: opt(z.object({ name: z.string().min(1), km: z.number(), stations: opt(z.number().int()) })),
+  wind: z.object({ usable: z.array(z.number().nullable()), from: opt(z.array(Compass.nullable())) }),
+  kite: KiteRow, kite_face: KiteRow,
+  access: z.object({ road_km: z.number(), airport: opt(z.string()), airport_km: opt(z.number()) }),
+  land_note: opt(z.object({ unit: z.string().min(1), relation: z.enum(['inside', 'near']), km: z.number() })),
+  established_zone_id: opt(z.string()),
+  outline: z.array(z.tuple([z.number().min(-180).max(180), SkLat])).min(3),
+});
+export const SnowkiteIdealFile = z.object({
+  ...Envelope,
+  as_of: IsoDate, confidence: Confidence, source_ids: z.array(Slug).min(1),
+  tier: opt(z.string()), files: SKIdealFiles,
+  months: z.array(z.number().int().min(1).max(12)).min(1),
+  weights: z.object({ wind: z.number(), surface: z.number(), terrain: z.number(), access: z.number(), season: z.number() }),
+  rider_kg: z.number().positive(),
+  tiers: z.array(Label).min(1), lists: z.array(SKIdealList).min(1),
+  labels: z.record(z.string(), z.record(z.string(), z.string())),
+  mark: SKIdealMark,
+  zones: keepValid(SKIdealZone),
+});
 export const SnowkiteFile = z.object({
   ...Envelope,
+  ideal: opt(SKIdealHead),
   kinds: z.array(Label), surfaces: z.array(Label.extend({ color: z.string().regex(/^#[0-9a-fA-F]{6}$/) })),
   month_order: z.array(z.number().int().min(1).max(12)).length(12),
   season: opt(z.string()),
@@ -317,6 +359,64 @@ export const SnowkiteFile = z.object({
   video: opt(z.object({ color: z.string().regex(/^#[0-9a-fA-F]{6}$/), label: z.string().min(1) })),
   videos: keepValid(SKVideo),
   summaries_waiting: z.number().int().nullish().transform((v) => v ?? 0),
+});
+
+// ── Freestyle layer (docs/map/FREESTYLE.md; pipeline/freestyle.py), loaded when the Freestyle layer is turned on ──
+// A bad park, venue, club or event drops only that record; a bad block only the block.
+const FsId = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const FsIds = z.array(z.string()).nullish().transform((v) => v ?? []);
+const FsCount = z.number().nonnegative().nullish().transform((v) => v ?? null);
+const FsPark = z.object({
+  id: FsId, name: z.string().min(1),
+  theme: opt(SText), difficulty: opt(z.object({ value: z.array(z.string()).min(1), ...Cited })),
+  size: opt(z.object({ features: FsCount, acres: FsCount, length_ft: FsCount, jumps: FsCount, rails: FsCount, ...Cited })),
+  halfpipe: opt(SText),
+  uphill: opt(z.object({ method: z.string().nullish(), name: z.string().nullish(), lap_note: z.string().nullish(), ...Cited })),
+  jump_shape: opt(SText), feature_style: opt(z.object({ value: z.array(z.string()).min(1), ...Cited })),
+  limits: opt(SText), insurance: opt(SText), park_pass: opt(SText), builder: opt(OrgName),
+  night: opt(z.object({ value: z.boolean(), ...Cited })), website: opt(SUrl),
+  overview: opt(z.object({ summary: z.string().min(1), source_ids: z.array(Slug).min(1) })),
+});
+const FsPoint = z.object({ lat: SkLat, lon: z.number().min(-180).max(180), precision: z.enum(['venue', 'town']), from: z.string().nullish() });
+const FsLocation = z.object({ lat: SkLat, lon: z.number().min(-180).max(180), precision: z.enum(['venue', 'town']), ...Cited });
+const FsResort = z.object({
+  id: FsId, name: z.string().min(1), state: z.string().length(2), lat: SkLat, lon: z.number().min(-180).max(180),
+  park_count: z.number().int().positive().nullish().transform((v) => v ?? null),
+  parks: keepValid(FsPark), summary: keepValid(FsPark), events: FsIds, clubs: FsIds,
+  offsnow: keepValid(z.object({ id: FsId, km: z.number().nonnegative().nullish().transform((v) => v ?? null), tied: z.boolean().nullish().transform((v) => Boolean(v)) })),
+});
+const FsVenue = z.object({
+  id: FsId, name: z.string().min(1), kind: z.array(z.string()).min(1), state: z.string().length(2), town: z.string().nullish(),
+  resort_id: z.string().nullish(), point: FsPoint, location: opt(FsLocation), programs: opt(SText), notes: keepValid(SText),
+  website: opt(SUrl), serves_resorts: FsIds,
+});
+const FsClub = z.object({
+  id: FsId, name: z.string().min(1), kind: z.string().min(1), disciplines: FsIds, resort_ids: FsIds,
+  state: z.string().length(2).nullish(), town: z.string().nullish(), point: opt(FsPoint), location: opt(FsLocation),
+  ages: opt(SText), sanctioning: opt(SText), notes: keepValid(SText), website: opt(SUrl),
+});
+const FsEvent = z.object({
+  id: Slug, name: z.string().min(1), discipline: z.string(), disciplines_also: FsIds, resort_id: FsId,
+  series: opt(z.object({ id: Slug, name: z.string().min(1) })), organizer: opt(OrgName), format: opt(SText),
+  edition_2026_27: opt(z.object({ start: IsoDate, end: opt(IsoDate), ...Cited })),
+  last_edition: opt(z.object({ season: z.string(), start: opt(IsoDate), end: opt(IsoDate), ...Cited })),
+  usual_timing: opt(SText), season_long: opt(z.object({ value: z.literal(true), ...Cited })),
+  signup: opt(z.object({ method: opt(z.string()), url: opt(SUrl), opens: opt(SDate), deadline: opt(SDate) })),
+  website: opt(SUrl),
+  program: z.boolean().nullish().transform((v) => Boolean(v)),
+});
+const FsHex = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+export const FreestyleFile = z.object({
+  ...Envelope,
+  difficulties: z.array(Label.extend({ short: z.string().min(1) })), uphill_methods: z.array(Label),
+  quick_uphill: z.string().nullish(), feature_styles: z.array(Label), venue_kinds: z.array(Label), club_kinds: z.array(Label),
+  club_disciplines: z.array(Label), event_disciplines: z.array(Label),
+  colors: z.object({ park: FsHex, offsnow: FsHex, club: FsHex }),
+  offsnow_km: z.number().positive().nullish(),
+  season: opt(z.string()),
+  states: z.record(z.string(), z.string()).nullish().transform((v) => v ?? {}),
+  resorts: keepValid(FsResort), events: keepValid(FsEvent), venues: keepValid(FsVenue), clubs: keepValid(FsClub),
+  overviews_waiting: z.number().int().nullish().transform((v) => v ?? 0),
 });
 
 // ── Jet stream layer (docs/map/JETSTREAM.md; pipeline/jetstream.py), loaded on the first use of its Layers box ──
@@ -434,6 +534,8 @@ export const Resort = z.object({
   passes: keepValid(PassMembership),
   housing_search: HousingSearch,
   events: ResortEvents,
+  // The resort has terrain park records in the Freestyle layer; parks is null when the sources name no park.
+  freestyle: z.object({ parks: z.number().int().positive().nullish().transform((v) => v ?? null) }).nullish().catch(null).transform((v) => v ?? null),
   housing_summary: z.object({
     site_count: z.number().int().nonnegative().nullish(),
     cheapest_rent_monthly_low: numOrNull,

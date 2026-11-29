@@ -39,9 +39,9 @@ export function score(key, q) {
   return key.includes(q) ? 4 : null;
 }
 
-// Ties of match quality go states, clusters, resorts, then events; in EVENTS mode events come first.
-const KIND_ORDER = { state: 0, cluster: 1, resort: 2, event: 3 };
-const EVENTS_FIRST = { event: 0, state: 1, cluster: 2, resort: 3 };
+// Ties of match quality go states, clusters, resorts, terrain parks, then events; in EVENTS mode events come first.
+const KIND_ORDER = { state: 0, cluster: 1, resort: 2, park: 3, event: 4 };
+const EVENTS_FIRST = { event: 0, state: 1, cluster: 2, resort: 3, park: 4 };
 
 /** Every state, cluster and resort the router can show, with the text each result displays. */
 export function buildItems(index) {
@@ -102,6 +102,29 @@ export function eventItems(file) {
 }
 
 /**
+ * Terrain park results from freestyle-search.json (pipeline/freestyle.py search_index): { resorts: [[resort id,
+ * resort name, state, [park names]]] }. Checked by hand; a bad row is skipped. Each resort gives one result found by
+ * the resort's name ("Terrain parks at Alpha Peak") and one for each park found by the park's name ("Fixture Main
+ * Line", "Terrain park at Alpha Peak, Colorado"). All open the resort's park report in the Freestyle layer.
+ */
+export function parkItems(file, stateName = (code) => code) {
+  if (!file || typeof file !== 'object' || !Array.isArray(file.resorts)) return [];
+  const text = (x) => typeof x === 'string' && x.trim() !== '';
+  const items = [];
+  for (const row of file.resorts) {
+    if (!Array.isArray(row) || !SLUG.test(row[0]) || !text(row[1])) continue;
+    const names = Array.isArray(row[3]) ? row[3].filter(text) : [];
+    const place = text(row[2]) ? `, ${stateName(row[2])}` : '';
+    items.push({ kind: 'park', id: row[0], resortId: row[0], name: `Terrain parks at ${row[1]}`, keys: keysOf(row[1]),
+      meta: `${names.length ? plural(names.length, 'terrain park', 'terrain parks') : 'Terrain parks'} in the Freestyle layer${place}` });
+    for (const n of names) {
+      items.push({ kind: 'park', id: `${row[0]}:${n}`, resortId: row[0], name: n, keys: keysOf(n), meta: `Terrain park at ${row[1]}${place}` });
+    }
+  }
+  return items;
+}
+
+/**
  * Ranked matches for a query: prefix matches first, then states, clusters, resorts and events (events first when
  * eventsFirst), catch all clusters last, Tier A first, shorter names first, then by name.
  */
@@ -131,6 +154,7 @@ export function search(items, query, limit = MAX_RESULTS, { eventsFirst = false 
 /** The view a result opens, with the same state rule as a click on the map (keep the current state when it fits). */
 export function viewFor(index, item, cur) {
   if (item.kind === 'event') return { level: 'events', venueId: item.venueId, eventId: item.id };
+  if (item.kind === 'park') return { level: 'park', parkResortId: item.resortId };
   if (item.kind === 'state') return { level: 'state', stateCode: item.id };
   const c = index.clusters.get(item.kind === 'cluster' ? item.id : item.clusterId);
   const keep = cur && cur.stateCode && c.states.includes(cur.stateCode) ? cur.stateCode : null;
@@ -142,9 +166,10 @@ export function viewFor(index, item, cur) {
 /**
  * Wire the combobox in `root` (an input[role=combobox], a ul[role=listbox], an empty message and a status region).
  * opts: onSelect(view, item), current() for the current view, listBottom() for the lowest y the list may reach,
- * events() resolving to events-search.json (or null; resorts, clusters and states work without it).
+ * events() resolving to events-search.json (or null; resorts, clusters and states work without it), parks()
+ * resolving to freestyle-search.json (or null).
  */
-export function createSearch(root, index, { onSelect, current = () => null, listBottom = () => window.innerHeight - 16, events = null } = {}) {
+export function createSearch(root, index, { onSelect, current = () => null, listBottom = () => window.innerHeight - 16, events = null, parks = null } = {}) {
   const input = root.querySelector('[role="combobox"]');
   const list = root.querySelector('[role="listbox"]');
   const empty = root.querySelector('.map-search-empty');
@@ -280,7 +305,15 @@ export function createSearch(root, index, { onSelect, current = () => null, list
     return found.length;
   }).catch((err) => { console.warn('[map] search events', err.message); return 0; });
 
+  // Terrain parks join the same way from freestyle-search.json (opts.parks).
+  const parksReady = (parks ? Promise.resolve().then(parks) : Promise.resolve(null)).then((file) => {
+    const found = parkItems(file, (code) => (index.states.get(code) || { name: code }).name);
+    items.push(...found);
+    if (found.length && input.value && document.activeElement === input && (isOpen() || !empty.hidden)) update({ keep: true });
+    return found.length;
+  }).catch((err) => { console.warn('[map] search parks', err.message); return 0; });
+
   // Text typed while this module loaded.
   if (document.activeElement === input && input.value) update();
-  return { input, update, close, eventsReady, get results() { return results.slice(); } };
+  return { input, update, close, eventsReady, parksReady, get results() { return results.slice(); } };
 }

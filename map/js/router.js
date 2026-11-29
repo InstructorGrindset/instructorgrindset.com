@@ -4,7 +4,9 @@
 // on, the active one last; docs/map/JETSTREAM.md). Links in the page leave it out; the router adds it to every
 // history entry, so the Link button and the address bar carry it. ?kite=1 turns the Snowkite layer on (docs/map/
 // SNOWKITE.md); ?zone=<id> shows one zone's report, ?kevent=<id> one snowkite event and ?kpin=<lat>_<lon> the videos at one pin (level 'kite' at /map/), and
-// both imply the layer.
+// both imply the layer. ?park=1 turns the Freestyle layer on (docs/map/FREESTYLE.md); ?parkat=<resort id> shows a
+// resort's park report, ?offsnow=<id> an off snow venue and ?club=<id> a club or team (level 'park' at /map/), and
+// each implies the layer.
 import { config } from './config.js';
 
 /** The first path segment of EVENTS mode (pipeline/routes.py EVENTS_PATH). */
@@ -29,19 +31,28 @@ export function parsePath(pathname) {
  */
 export function resolve(index, segments, search = '') {
   const [s, c, r] = segments;
-  const view = { level: 'national', stateCode: null, clusterId: null, resortId: null, compare: [], venueId: null, eventId: null, zoneId: null, kiteEventId: null, pinId: null, fellBack: false };
+  const view = { level: 'national', stateCode: null, clusterId: null, resortId: null, compare: [], venueId: null, eventId: null, zoneId: null, kiteEventId: null, pinId: null, parkResortId: null, offsnowId: null, clubId: null, fellBack: false };
   if (segments.length > 3) view.fellBack = true;
   if (!s) {
     // The Snowkite layer's zone report or event card: the national path with ?zone= or ?kevent=. The ids are shape
     // checked here; kite.js checks them against snowkite.json and falls back to the layer with a note.
     const q = new URLSearchParams(search);
     const slug = (k) => { const v = (q.get(k) || '').trim().toLowerCase(); return SLUG.test(v) ? v : null; };
+    // A computed ideal zone (docs/map/SNOWKITE.md "Ideal zones"): ?izone=<id>, checked against snowkite_ideal.json by kiteideal.js.
+    const idealId = slug('izone');
+    if (idealId) { view.level = 'kite'; view.idealId = idealId; return view; }
     const zoneId = slug('zone');
     const kiteEventId = zoneId ? null : slug('kevent');
     // A video pin: ?kpin=<lat>_<lon>, the pin's point to 4 decimals (-93.6000_46.2000 style, lat first).
     const pin = (q.get('kpin') || '').trim();
     const pinId = zoneId || kiteEventId || !PIN.test(pin) ? null : pin;
-    if (zoneId || kiteEventId || pinId) { view.level = 'kite'; view.zoneId = zoneId; view.kiteEventId = kiteEventId; view.pinId = pinId; }
+    if (zoneId || kiteEventId || pinId) { view.level = 'kite'; view.zoneId = zoneId; view.kiteEventId = kiteEventId; view.pinId = pinId; return view; }
+    // The Freestyle layer's park report, off snow venue or club: shape checked here, then checked against
+    // freestyle.json by freestyle.js, which falls back to the layer with a note.
+    const parkResortId = slug('parkat');
+    const offsnowId = parkResortId ? null : slug('offsnow');
+    const clubId = parkResortId || offsnowId ? null : slug('club');
+    if (parkResortId || offsnowId || clubId) { view.level = 'park'; view.parkResortId = parkResortId; view.offsnowId = offsnowId; view.clubId = clubId; }
     return view;
   }
   if (s === EVENTS_SEGMENT) {
@@ -110,9 +121,15 @@ export function hrefFor(view) {
     if (view.eventId) q.set('event', view.eventId);
   }
   if (view.level === 'kite') {
-    if (view.zoneId) q.set('zone', view.zoneId);
+    if (view.idealId) q.set('izone', view.idealId);
+    else if (view.zoneId) q.set('zone', view.zoneId);
     else if (view.kiteEventId) q.set('kevent', view.kiteEventId);
     else if (view.pinId) q.set('kpin', view.pinId);
+  }
+  if (view.level === 'park') {
+    if (view.parkResortId) q.set('parkat', view.parkResortId);
+    else if (view.offsnowId) q.set('offsnow', view.offsnowId);
+    else if (view.clubId) q.set('club', view.clubId);
   }
   const qs = q.toString().replace(/%2C/g, ',').replace(/%2F/g, '/');
   return pathFor(view) + (qs ? `?${qs}` : '');
@@ -130,6 +147,25 @@ let jetParam = '';
 export function jetLayers() { return jetParam ? jetParam.split(',') : []; }
 export function setJetLayers(ids) { jetParam = (ids || []).filter((x) => LAYER_ID.test(x)).join(','); }
 
+// Ideal snowkite zones (docs/map/SNOWKITE.md "Ideal zones"): ?ideal=<list>,<list> turns lists of computed zones on,
+// &itier=<tier> widens the tier (itier=good: outstanding and good), ?izone=<id> opens one zone. Ids are shape checked
+// here; kite.js checks them against the lists and tiers of the build.
+let idealParam = { lists: [], tier: '' };
+export function parseIdeal(search) {
+  try {
+    const q = new URLSearchParams(search);
+    const lists = [...new Set((q.get('ideal') || '').split(',').map((x) => x.trim().toLowerCase()).filter((x) => LAYER_ID.test(x)))].slice(0, 8);
+    const tier = (q.get('itier') || '').trim().toLowerCase();
+    return { lists, tier: lists.length && LAYER_ID.test(tier) ? tier : '' };
+  } catch { return { lists: [], tier: '' }; }
+}
+/** The ideal zone lists that are on and the widest tier asked for ('' for the default tier). */
+export function idealState() { return { lists: [...idealParam.lists], tier: idealParam.tier }; }
+export function setIdealState(lists, tier = '') {
+  const ids = (lists || []).filter((x) => LAYER_ID.test(x));
+  idealParam = { lists: ids, tier: ids.length && LAYER_ID.test(tier || '') ? tier : '' };
+}
+
 let kiteParam = false;
 /** True when the Snowkite layer is on (?kite=1, or a zone or event link). */
 export function kiteOn() { return kiteParam; }
@@ -138,7 +174,19 @@ export function setKiteOn(on) { kiteParam = Boolean(on); }
 export function parseKite(search) {
   try {
     const q = new URLSearchParams(search);
-    return q.get('kite') === '1' || q.has('zone') || q.has('kevent') || q.has('kpin');
+    return q.get('kite') === '1' || q.has('zone') || q.has('kevent') || q.has('kpin') || q.has('izone') || parseIdeal(search).lists.length > 0;
+  } catch { return false; }
+}
+
+let parkParam = false;
+/** True when the Freestyle layer is on (?park=1, or a park report, off snow venue or club link). */
+export function parkOn() { return parkParam; }
+export function setParkOn(on) { parkParam = Boolean(on); }
+/** The Freestyle layer state of a query string: ?park=1, or a ?parkat=, ?offsnow= or ?club= link. */
+export function parsePark(search) {
+  try {
+    const q = new URLSearchParams(search);
+    return q.get('park') === '1' || q.has('parkat') || q.has('offsnow') || q.has('club');
   } catch { return false; }
 }
 
@@ -147,22 +195,27 @@ export function locationFor(view) {
   let href = hrefFor(view);
   const add = (kv) => { href += `${href.includes('?') ? '&' : '?'}${kv}`; };
   if (kiteParam || view.level === 'kite') add('kite=1');
+  if (parkParam || view.level === 'park') add('park=1');
   if (jetParam) add(`jet=${jetParam}`);
+  if ((kiteParam || view.level === 'kite') && idealParam.lists.length) add(`ideal=${idealParam.lists.join(',')}${idealParam.tier ? `&itier=${idealParam.tier}` : ''}`);
   return href;
 }
 
 export function sameView(a, b) {
-  return a && b && a.level === b.level && a.stateCode === b.stateCode && a.clusterId === b.clusterId
+  return a && b && a.level === b.level && a.stateCode === b.stateCode && a.clusterId === b.clusterId && (a.idealId || null) === (b.idealId || null)
     && a.resortId === b.resortId && (a.compare || []).join() === (b.compare || []).join()
     && (a.venueId || null) === (b.venueId || null) && (a.eventId || null) === (b.eventId || null)
     && (a.zoneId || null) === (b.zoneId || null) && (a.kiteEventId || null) === (b.kiteEventId || null)
-    && (a.pinId || null) === (b.pinId || null);
+    && (a.pinId || null) === (b.pinId || null) && (a.parkResortId || null) === (b.parkResortId || null)
+    && (a.offsnowId || null) === (b.offsnowId || null) && (a.clubId || null) === (b.clubId || null);
 }
 
 export function createRouter(index, onChange) {
   let current = null;
+  { const i = parseIdeal(window.location.search); setIdealState(i.lists, i.tier); }
   setJetLayers(parseJet(window.location.search));
   setKiteOn(parseKite(window.location.search));
+  setParkOn(parsePark(window.location.search));
 
   function fromLocation() {
     return resolve(index, parsePath(window.location.pathname), window.location.search);
@@ -173,11 +226,14 @@ export function createRouter(index, onChange) {
       // Rewrite unknown or non canonical paths (and /map/index.html) to the resolved view. Back and forward keep
       // the overlays as they are, so an older entry's ?jet= is rewritten to the current one.
       if (view.level === 'kite') setKiteOn(true);
+      if (view.level === 'park') setParkOn(true);
       const href = locationFor(view);
       if (view.fellBack || window.location.pathname !== href.split('?')[0]
         || (view.level === 'events' && window.location.search !== (href.includes('?') ? href.slice(href.indexOf('?')) : ''))
         || (view.level === 'kite' && window.location.search !== (href.includes('?') ? href.slice(href.indexOf('?')) : ''))
         || parseKite(window.location.search) !== kiteParam
+        || (view.level === 'park' && window.location.search !== (href.includes('?') ? href.slice(href.indexOf('?')) : ''))
+        || parsePark(window.location.search) !== parkParam
         || parseJet(window.location.search).join(',') !== jetParam) {
         window.history.replaceState({ href }, '', href);
       }
@@ -196,6 +252,7 @@ export function createRouter(index, onChange) {
     go(view, { replace = false } = {}) {
       const next = { ...view, fellBack: false };
       if (next.level === 'kite') setKiteOn(true);
+      if (next.level === 'park') setParkOn(true);
       if (sameView(next, current)) return;
       const href = locationFor(next);
       if (replace) window.history.replaceState({ href }, '', href);

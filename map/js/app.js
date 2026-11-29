@@ -9,7 +9,7 @@
 //    After the WebGL map loads: the full data, the recolor control and the state outlines.
 import { config, isPhone, savedTone } from './config.js';
 import { isFiltered, loadAll, loadOptional, loadStateOutlines, matchesFilter, NO_FILTER, postingsRaw, whenPainted } from './data.js';
-import { createRouter, jetLayers, setJetLayers, kiteOn, setKiteOn } from './router.js';
+import { createRouter, jetLayers, setJetLayers, kiteOn, setKiteOn, parkOn, setParkOn } from './router.js';
 import { createPanel, isoDay, officialMapFile } from './panel.js';
 import { createSheet } from './sheet.js';
 import { createListView } from './listview.js';
@@ -40,6 +40,10 @@ function viewTitle(index, view) {
     case 'kite': {
       const z = kiteApi && kiteApi.loaded ? kiteApi.titleOf(view) : null;
       return ['Snowkite', z || 'Zones and events'];
+    }
+    case 'park': {
+      const t = parkApi && parkApi.loaded ? parkApi.titleOf(view) : null;
+      return ['Freestyle', t || 'Terrain parks'];
     }
     case 'state': return ['State', index.states.get(view.stateCode).name];
     case 'cluster': return ['Cluster', index.clusters.get(view.clusterId).name];
@@ -112,6 +116,7 @@ const TRAIL_CSS = 'trailmap.css?v=2';
 const EVENTS_CSS = 'events.css?v=1';   // EVENTS mode: the event panel, filters and calendar list
 const JET_CSS = 'jetstream.css?v=1';   // the Jet stream box, its card and legend items
 const KITE_CSS = 'kite.css?v=1';       // the Snowkite box, its list, the zone report and legend items
+const PARK_CSS = 'freestyle.css?v=1';  // the Freestyle box, its lists, the park report and legend items
 const cssLoads = new Map();
 /** Add a stylesheet from map/css once; resolves when it has loaded (or failed). */
 function loadCss(name) {
@@ -167,6 +172,7 @@ let listOn = false;
 // EVENTS mode (ROADMAP item 22): events.js and events.json load only when the mode or an events link is used.
 let eventsMode = false;
 let kiteApi = null;   // the Snowkite layer (kite.js), once loaded
+let parkApi = null;   // the Freestyle layer (freestyle.js), once loaded
 let eventsApi = null;
 function setListView(on) {
   listOn = on;
@@ -207,6 +213,7 @@ function summary(index, view) {
   switch (view.level) {
     case 'events': return eventsApi && eventsApi.loaded ? eventsApi.summary(view) : 'Showing events.';
     case 'kite': return kiteApi && kiteApi.loaded ? kiteApi.summary(view) : 'Showing the snowkite layer.';
+    case 'park': return parkApi && parkApi.loaded ? parkApi.summary(view) : 'Showing the freestyle layer.';
     case 'state': return `Showing ${index.states.get(view.stateCode).name}.`;
     case 'cluster': return `Showing the ${index.clusters.get(view.clusterId).name} cluster.`;
     case 'resort': return `Showing ${index.resorts.get(view.resortId).name}.`;
@@ -350,6 +357,7 @@ async function main() {
     onSourcesNeeded: () => { if (idleReached) loadSources(); else sourcesWanted = true; },
     renderEvents: (view, kit) => (eventsApi && eventsApi.loaded ? eventsApi.renderPanel(view, kit) : null),
     renderKite: (view, kit) => (kiteApi && kiteApi.loaded ? kiteApi.renderPanel(view, kit) : null),
+    renderPark: (view, kit) => (parkApi && parkApi.loaded ? parkApi.renderPanel(view, kit) : null),
     // The jet stream line under the heading of a state, cluster or resort while a path is on.
     onRendered: (view) => { if (jetApi && jetApi.loaded) jetApi.panelNote(view); },
   });
@@ -391,6 +399,7 @@ async function main() {
     if (eventsApi) eventsApi.setActive(on);
     else if (mapCtl) mapCtl.setMode(on ? 'events' : 'resorts');
     if (kiteApi && kiteApi.loaded) kiteApi.syncMode();
+    if (parkApi && parkApi.loaded) parkApi.syncMode();
     if (listOn) setListView(true);
   }
   /** Render an events view once events.json is in (the panel shows "Loading events" or the stub's list until then). */
@@ -450,7 +459,7 @@ async function main() {
   }).catch((err) => { console.warn('[map] controls', err.message); return null; });
   router = createRouter(index, (view, { initial, fellBack }) => {
     const toEvents = view.level === 'events';
-    if (!toEvents && view.level !== 'kite') lastResortsView = view;
+    if (!toEvents && view.level !== 'kite' && view.level !== 'park') lastResortsView = view;
     setEventsMode(toEvents);
     if (trailFor && (view.level !== 'resort' || view.resortId !== trailFor.id)) setTrailControl(null);
     if (trail) trail.close();
@@ -488,6 +497,9 @@ async function main() {
     if (view.level === 'kite') {
       if (kiteApi && kiteApi.loaded) kiteApi.select(view); else showKiteView(view, { initial });
     } else if (kiteApi && kiteApi.loaded) kiteApi.select(view);
+    if (view.level === 'park') {
+      if (parkApi && parkApi.loaded) parkApi.select(view); else showParkView(view, { initial });
+    } else if (parkApi && parkApi.loaded) parkApi.select(view);
   });
   function setViewTitle(view) {
     if (!els.viewTitle) return;
@@ -571,6 +583,84 @@ async function main() {
     }
   }
 
+  // ── Freestyle layer (docs/map/FREESTYLE.md) ── A closed box with one checkbox, off by default. freestyle.js, its
+  // stylesheet and freestyle.json load the first time the checkbox is turned on, or after the first paint with a
+  // ?park=1, ?parkat=, ?offsnow= or ?club= link (the stylesheet alone when the closed box is opened). The layer on
+  // stays in the address bar (router.js) across views.
+  let parkPromise = null;
+  const parkBox = els.layersBox ? h('details', { id: 'park-box', class: 'lp-box park-box' },
+    h('summary', { class: 'lp-summary' }, h('span', null, 'Freestyle')),
+    h('div', { class: 'park-switch' }, h('label', { class: 'lp-opt lp-checkbox', for: 'park-toggle' },
+      h('input', { type: 'checkbox', id: 'park-toggle', dataset: { parkToggle: '' } }), h('span', { class: 'lp-text' }, 'Terrain parks, off snow and clubs'))),
+    h('div', { class: 'park-body', id: 'park-body' })) : null;
+  const ensurePark = () => (parkPromise ||= Promise.all([import('./freestyle.js'), loadCss(PARK_CSS)]).then(([m]) => {
+    parkApi = m.createFreestyle({
+      index, box: parkBox, legend: els.legend, announce, initialOn: true,
+      current: () => router.current, setOn: setParkOn,
+      onChange: () => { router.syncUrl(); onViewChange(); },
+    });
+    return parkApi.ready;
+  }).then((api) => {
+    if (mapCtl) api.attachMap(mapCtl);
+    if (api.model && api.model.error) throw new Error(`freestyle ${api.model.error}`);
+    fillAll();
+    return api;
+  }).catch((err) => {
+    parkPromise = null;
+    console.warn('[map] freestyle', err.message);
+    const t = parkBox && parkBox.querySelector('#park-toggle');
+    if (t && !parkApi) { t.checked = false; setParkOn(false); }
+    if (parkBox && !parkApi) $('park-body').replaceChildren(h('p', { class: 'park-note', role: 'status' }, 'The terrain parks could not load. Try again.'));
+    return null;
+  }));
+  /** Render a park report, venue or club view once freestyle.json is in (the panel shows "Loading the park report" until then). */
+  function showParkView(view, { initial = false } = {}) {
+    const t = parkBox && parkBox.querySelector('#park-toggle');
+    if (t) t.checked = true;
+    ensurePark().then((api) => {
+      if (!api || router.current !== view) return;
+      const headingEl = panel.render(view);
+      api.select(view);
+      setViewTitle(view);
+      announce(summary(index, view));
+      if (mapCtl) mapCtl.show(view, { animate: !initial }); else onViewChange();
+      if (!initial && headingEl) headingEl.focus({ preventScroll: true });
+    });
+  }
+  if (parkBox) {
+    (kiteBox || els.layersBox).after(parkBox);
+    const parkToggle = parkBox.querySelector('#park-toggle');
+    const revealPark = () => {
+      if (isPhone() && els.layers.scrollHeight > els.layers.clientHeight) {
+        const head = els.layers.querySelector('.lp-sheet-head');
+        els.layers.scrollTop = parkBox.offsetTop - (head ? head.offsetHeight : 0);
+      }
+    };
+    parkToggle.addEventListener('change', () => {
+      if (parkToggle.checked) {
+        if (parkApi && parkApi.loaded) { parkApi.set(true, { say: true }); return; }
+        parkBox.open = true;
+        parkBox.setAttribute('aria-busy', 'true');
+        ensurePark().then((api) => { if (api) { api.set(true, { say: true }); revealPark(); } });
+      } else {
+        if (parkApi) parkApi.set(false, { say: true });
+        setParkOn(false);
+        router.syncUrl();
+        if (router.current && router.current.level === 'park') router.go({ level: 'national' });
+      }
+    });
+    parkBox.addEventListener('toggle', () => {
+      if (parkBox.open) loadCss(PARK_CSS);   // the switch row's own style, before the layer is used
+      if (parkBox.open && !isPhone() && narrowStage() && els.layersBox.open) els.layersBox.open = false;
+      if (!isPhone() && narrowStage()) { if (mapCtl) mapCtl.refit(); else onViewChange(); }
+    });
+    if (parkOn()) {
+      parkToggle.checked = true;
+      if (!narrowStage()) parkBox.open = true;
+      afterFirstPaint(ensurePark);
+    }
+  }
+
   // ── Jet stream overlay (docs/map/JETSTREAM.md) ── A closed box in the Layers panel. jetstream.js, its stylesheet and
   // jetstream.json load the first time it opens, or after the first paint with a ?jet= link (which opens the box only
   // where the panel sits beside the map; phones and narrow desktops show the paths and keep the box closed). The
@@ -595,7 +685,7 @@ async function main() {
     if (!jetApi) $('jet-body').replaceChildren(h('p', { class: 'jet-note' }, 'The jet stream paths could not load. Try reloading the page.'));
   }));
   if (jetBox) {
-    (kiteBox || els.layersBox).after(jetBox);
+    (parkBox || kiteBox || els.layersBox).after(jetBox);
     jetBox.addEventListener('toggle', () => {
       if (jetBox.open) {
         // Narrow desktops: fold LAYERS so the open box stays short. Phones: the sheet scrolls to the box.
@@ -774,6 +864,7 @@ async function main() {
       searchMod ||= import('./search.js').then(({ createSearch }) => createSearch(searchEl, index, {
         current: () => router.current,
         events: () => loadOptional('events-search.json'),
+        parks: () => loadOptional('freestyle-search.json'),
         onSelect: (view) => {
           router.go(view);
           if (view.level !== 'events') { showListRow(); return; }
@@ -814,6 +905,7 @@ async function main() {
     const pic = (() => { try { return drawPreview(els.map, index, router.current, padding(router.current), keep, underlay, tone, points); } catch (err) { console.warn('[map] preview', err.message); return null; } })();
     if (pic && jetApi) jetApi.drawPreview(pic, keep, { rings: !eventsMode });
     if (pic && kiteApi && kiteApi.loaded && !eventsMode) kiteApi.drawPreview(pic);
+    if (pic && parkApi && parkApi.loaded && !eventsMode) parkApi.drawPreview(pic);
     if (preview) preview.remove();
     preview = pic;
     if (preview) els.map.insertBefore(preview, startBtn);
@@ -828,7 +920,7 @@ async function main() {
   drawFrame();
   const state = { index, router, mapCtl: null, panelReady: true, ready: true, mapStarted: false,
     get layersSheet() { return layersSheet; }, get chromeReady() { return chromeReady; },
-    get events() { return eventsApi; }, get eventsMode() { return eventsMode; }, get jet() { return jetApi; }, get kite() { return kiteApi; } };
+    get events() { return eventsApi; }, get eventsMode() { return eventsMode; }, get jet() { return jetApi; }, get kite() { return kiteApi; }, get park() { return parkApi; } };
   window.__careerMap = state;
   onViewChange = () => { if (!mapCtl) drawFrame(); };
   let resizeTimer = null;
@@ -907,6 +999,9 @@ async function main() {
           if (target.kind === 'zone') { router.go({ level: 'kite', zoneId: target.id }); return; }
           if (target.kind === 'kevent') { router.go({ level: 'kite', kiteEventId: target.id }); return; }
           if (target.kind === 'kpin') { router.go({ level: 'kite', pinId: target.id }); return; }
+          if (target.kind === 'park') { router.go({ level: 'park', parkResortId: target.id }); return; }
+          if (target.kind === 'offsnow') { router.go({ level: 'park', offsnowId: target.id }); return; }
+          if (target.kind === 'club') { router.go({ level: 'park', clubId: target.id }); return; }
           if (target.kind === 'state') {
             if (cur.stateCode === target.id && cur.level === 'state') return;
             router.go({ level: 'state', stateCode: target.id });
@@ -940,6 +1035,7 @@ async function main() {
     if (eventsApi && eventsApi.loaded) eventsApi.attachMap(mapCtl);
     if (jetApi && jetApi.loaded) jetApi.attachMap(mapCtl);
     if (kiteApi && kiteApi.loaded) kiteApi.attachMap(mapCtl);
+    if (parkApi && parkApi.loaded) parkApi.attachMap(mapCtl);
     if (isFiltered(filter)) mapCtl.setFilter(filter, onlyIds(filter));
     if (index.hiringIds) mapCtl.setHiring(index.hiringIds);
     if (detailFor) applyDetail();

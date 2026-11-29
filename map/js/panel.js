@@ -105,7 +105,7 @@ function navLink(view, attrs, ...children) {
 
 export function createPanel(root, index, {
   onCompare, onDetail = () => {}, onSiteSelect = () => {}, onTrailMap = null, onResort = () => {}, onSourcesNeeded = () => {},
-  onShowHousing = null, renderEvents = null, renderKite = null, onRendered = () => {},
+  onShowHousing = null, renderEvents = null, renderKite = null, renderPark = null, onRendered = () => {},
 }) {
   let token = 0;
   let siteButtons = new Map();
@@ -403,7 +403,8 @@ export function createPanel(root, index, {
       fact('Intermediate', r.terrain.intermediate_pct, fmt.pct),
       fact('Advanced', r.terrain.advanced_pct, fmt.pct),
       fact('Expert', r.terrain.expert_pct, fmt.pct)),
-      r.terrain.character_tags.length ? tags(r.terrain.character_tags) : null));
+      r.terrain.character_tags.length ? tags(r.terrain.character_tags) : null,
+      parksLine(r)));
     const fitBits = [
       ['Client profile', r.clients.profile_tags],
       ['Best suited for skiers and riders', r.fit.enthusiast_types],
@@ -457,6 +458,17 @@ export function createPanel(root, index, {
         m.note ? h('span', { class: 'fact-note' }, m.note) : null,
         h('span', { class: 'fact-meta' }, `${meta.join(' · ')} · `, sourceLink(m.source_id))));
     }))));
+  }
+
+  /**
+   * "Terrain parks" (ROADMAP item 27): a resort with park records links to its park report in the Freestyle layer.
+   * The count comes with the resort record, so the layer's files load only when the link is used.
+   */
+  function parksLine(r) {
+    if (!r.freestyle) return null;
+    const n = r.freestyle.parks;
+    return h('p', { class: 'parks-here' }, h('span', { class: 'sub' }, 'Terrain parks'), ' ',
+      navLink({ level: 'park', parkResortId: r.id }, null, n ? `Park report: ${plural(n, 'terrain park', 'terrain parks')}` : 'Park report: a summary of the parks'));
   }
 
   /** "Events here" (ROADMAP item 22; eventshere.js, loaded the first time a resort with events renders). */
@@ -1063,6 +1075,13 @@ export function createPanel(root, index, {
       // The Snowkite layer's zone report or event card: kite.js renders it once its file has loaded.
       body = renderKite ? renderKite(view, kit()) : null;
       root.append(...(body || [...heading('Snowkite', 'Snowkite zone'), h('p', { class: 'loading' }, 'Loading the zone report')]).flat().filter(Boolean), footer());
+      if (!body) root.setAttribute('aria-busy', 'true');
+      return root.querySelector('#panel-heading');
+    }
+    if (view.level === 'park') {
+      // The Freestyle layer's park report, off snow venue or club: freestyle.js renders it once its file has loaded.
+      body = renderPark ? renderPark(view, kit()) : null;
+      root.append(...(body || [...heading('Freestyle', 'Terrain parks'), h('p', { class: 'loading' }, 'Loading the park report')]).flat().filter(Boolean), footer());
       if (!body) root.setAttribute('aria-busy', 'true');
       return root.querySelector('#panel-heading');
     }

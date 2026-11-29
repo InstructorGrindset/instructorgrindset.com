@@ -762,3 +762,7 @@ body.events-mode .recolor + .lp-box { border-top: 0; }
 .ev-here-link { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .ev-here-all { margin: .6rem 0 0; }
 .ev-here-all a { color: var(--accent); }
+/* "Terrain parks" on a resort panel (ROADMAP item 27): a link to the park report of the Freestyle layer. */
+.parks-here { margin: .7rem 0 0; font-size: .85rem; }
+.parks-here .sub { margin: 0; }
+.parks-here a { color: var(--accent); }
