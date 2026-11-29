@@ -530,3 +530,296 @@ def test_events_link_by_venue_id_prefix(tmp_path, cfg, defs):
     assert errors == []
     z = next(z for z in got.zones if z.id == "fixture-kite-lake")
     assert z.events == ["fixture-snowkite-fest"]   # venue fixture-kite-lake-launch starts with the zone id
+
+
+# ---------------------------------------------------------------- zone outlines and video pins
+
+import json as _json
+import re as _re
+
+TERRAIN = REPO / "tests" / "map" / "snowkite_terrain_fixture"
+VIDEOS = REPO / "tests" / "map" / "snowkite_videos_fixture.yaml"
+
+
+def outlines_raw() -> dict:
+    return _json.loads((TERRAIN / "zone_outlines.json").read_text())
+
+
+def videos_raw() -> dict:
+    return yaml.safe_load(VIDEOS.read_text())
+
+
+def load_x(tmp_path, cfg, outlines=None, videos=None, zones=None, terrain_source=True):
+    """Zones, plus an outlines file and a video file when given (dicts), compiled with the real loaders."""
+    write_tree(tmp_path, zones if zones is not None else raw())
+    t = tmp_path / "snowkite" / "terrain"
+    if outlines is not None:
+        t.mkdir(exist_ok=True)
+        (t / "zone_outlines.json").write_text(outlines if isinstance(outlines, str) else _json.dumps(outlines))
+        if terrain_source:
+            shutil.copy(TERRAIN / "source.json", t / "source.json")
+    if videos is not None:
+        (tmp_path / "snowkite" / "videos_fixture.yaml").write_text(videos if isinstance(videos, str) else yaml.safe_dump(videos, sort_keys=False))
+    reg = SourceRegistry()
+    edata, e1, _ = ev.load_events(tmp_path, reg, PLACES, cfg.definitions.events, rel=lambda p: p.name)
+    data, errors, warnings = sk.load_snowkite(tmp_path, reg, edata, PLACES, cfg.definitions.snowkite, rel=lambda p: p.name)
+    return data, errors, warnings, reg, ev.compile_events(edata, PLACES, cfg.definitions.events, HEADER)
+
+
+def compiled(data, defs, events):
+    return sk.compile_snowkite(data, defs, events, HEADER)
+
+
+def omut(fn):
+    d = outlines_raw()
+    fn(d)
+    return d
+
+
+# -- outlines
+
+def test_no_outlines_file_is_nothing(tmp_path, cfg, defs):
+    data, errors, warnings, reg, events = load_x(tmp_path, cfg)
+    assert errors == [] and data.outlines == {} and not any("outline" in w for w in warnings)
+    out = compiled(data, defs, events)
+    assert not any("outline" in z for z in out["zones"]) and out["counts"]["outlines"] == 0
+
+
+def test_outlines_compile_onto_zones(tmp_path, cfg, defs):
+    data, errors, warnings, reg, events = load_x(tmp_path, cfg, outlines=outlines_raw())
+    assert errors == [] and not any("outline" in w for w in warnings)
+    out = compiled(data, defs, events)
+    by = {z["id"]: z for z in out["zones"]}
+    o = by["fixture-flat-lake-mn"]["outline"]
+    assert o["method"] == "lake" and o["acres"] == 42500 and o["confidence"] == "estimated" and o["as_of"] == "2026-11-28"
+    assert o["source_ids"] == ["fixture-terrain-landcover", "fixture-terrain-elevation"] and o["note"].startswith("The lake at")
+    assert all(r[0] == r[-1] for r in o["rings"]) and len(o["rings"][0]) == 8
+    assert "note" not in by["fixture-glacier-field-ak"]["outline"]
+    assert "outline" not in by["fixture-prairie-flats-sd"]          # method none: the zone keeps its mark
+    assert "outline" not in by["fixture-river-valley-mt"]
+    assert out["counts"]["outlines"] == 3
+    # the terrain sources join the registry (the license joins the note); a source the file does not cite does not
+    assert "fixture-terrain-landcover" in reg and "fixture-terrain-unused" not in reg
+    assert reg.get("fixture-terrain-elevation").note == "License: synthetic."
+    assert reg.get("fixture-terrain-landcover").note.endswith("License: synthetic.")
+    assert {"fixture-terrain-landcover", "fixture-terrain-elevation"} <= sk.source_ids(out)
+
+
+def test_an_open_ring_is_closed(tmp_path, cfg, defs):
+    d = omut(lambda x: x["outlines"]["fixture-alpine-bowl-ut"]["rings"][0].append(x["outlines"]["fixture-alpine-bowl-ut"]["rings"][0][0]))
+    data, errors, _, _, events = load_x(tmp_path, cfg, outlines=d)
+    assert errors == []
+    ring = data.outlines["fixture-alpine-bowl-ut"]["rings"][0]
+    assert ring[0] == ring[-1] and len(ring) == 6
+
+
+def test_outline_for_an_unknown_zone_warns(tmp_path, cfg):
+    d = omut(lambda x: x["outlines"].update({"fixture-no-such-zone": copy.deepcopy(x["outlines"]["fixture-flat-lake-mn"])}))
+    data, errors, warnings, _, _ = load_x(tmp_path, cfg, outlines=d)
+    assert errors == [] and any("fixture-no-such-zone" in w and "matches no zone" in w for w in warnings)
+    assert "fixture-no-such-zone" not in data.outlines
+
+
+def test_outline_rules(tmp_path, cfg, defs):
+    lake = lambda d: d["outlines"]["fixture-flat-lake-mn"]
+    def errs(fn, **kw):
+        return load_x(tmp_path, cfg, outlines=omut(fn), **kw)[1]
+    n = defs.outlines.max_points
+    assert has(errs(lambda d: lake(d).update(rings=[[[-93.6 + i * 0.001, 46.2 + (i % 2) * 0.001] for i in range(n + 1)]])), "fixture-flat-lake-mn", f"{n + 1} points", f"keep it to {n}")
+    assert errs(lambda d: lake(d).update(rings=[[[-93.6 + i * 0.001, 46.2 + (i % 2) * 0.001] for i in range(n)]])) == []
+    m = defs.outlines.max_rings
+    assert has(errs(lambda d: lake(d).update(rings=[lake(d)["rings"][0]] * (m + 1))), f"{m + 1} rings")
+    assert has(errs(lambda d: lake(d).update(rings=[[[-93.6, 46.2], [-93.5, 46.2]]])), "3 or more")
+    assert has(errs(lambda d: lake(d).update(rings=[])), "needs at least one ring")
+    assert has(errs(lambda d: lake(d).pop("acres")), "needs acres")
+    assert has(errs(lambda d: lake(d).update(acres=0)), "acres")
+    assert has(errs(lambda d: lake(d).update(acres=-5)), "acres")
+    assert has(errs(lambda d: lake(d).update(method="river")), "method")
+    assert has(errs(lambda d: d["outlines"]["fixture-prairie-flats-sd"].update(acres=5)), "method none has no rings and no acres")
+    assert has(errs(lambda d: lake(d).update(extra=1)), "extra")
+    assert has(errs(lambda d: lake(d).update(note="x" * (defs.outlines.note_max_chars + 1))), "note is")
+    # points outside the zone's box: swapped [lat, lon], a flipped sign, a lower 48 ring on an Alaska zone, and the other way round
+    swapped = [[p[1], p[0]] for p in lake(outlines_raw())["rings"][0]]
+    assert has(errs(lambda d: lake(d).update(rings=[swapped])), "outside the lower 48", "[lon, lat]")
+    assert has(errs(lambda d: lake(d).update(rings=[[[-p[0], p[1]] for p in lake(d)["rings"][0]]])), "outside the lower 48")
+    assert has(errs(lambda d: d["outlines"]["fixture-glacier-field-ak"].update(rings=lake(d)["rings"])), "fixture-glacier-field-ak", "outside Alaska")
+    assert has(errs(lambda d: lake(d).update(rings=copy.deepcopy(d["outlines"]["fixture-glacier-field-ak"]["rings"]))), "outside the lower 48")
+    assert has(errs(lambda d: d.update(confidence="published")), "confidence")
+    assert has(errs(lambda d: d.update(source_ids=[])), "source_ids")
+    assert has(errs(lambda d: d.update(source_ids=["fixture-terrain-nowhere"])), "not defined")
+    assert has(errs(lambda d: d.update(source_ids=["fixture-terrain-landcover", "fixture-terrain-landcover"])), "listed twice")
+    assert has(errs(lambda d: d.update(as_of="yesterday")), "as_of")
+    assert has(errs(lambda d: d.update(extra=1)), "extra")
+    assert has(errs(lambda d: d["outlines"].update({"Bad Id": {"method": "none"}})), "outlines")
+
+
+def test_outline_source_needs_the_terrain_source_file(tmp_path, cfg):
+    _, errors, _, _, _ = load_x(tmp_path, cfg, outlines=outlines_raw(), terrain_source=False)
+    assert has(errors, "fixture-terrain-landcover", "not defined")
+
+
+def test_outline_file_errors(tmp_path, cfg):
+    assert has(load_x(tmp_path, cfg, outlines="{not json")[1], "not valid JSON")
+    assert has(load_x(tmp_path, cfg, outlines="[1, 2]")[1], "expected an object")
+
+
+def test_bad_zone_with_an_outline_does_not_crash(tmp_path, cfg):
+    z = raw()
+    z["zones"] = [x for x in z["zones"] if x["id"] != "fixture-flat-lake-mn"]
+    z["sources"] = [s for s in z["sources"] if s["id"] != "fixture-kz-wiki"]
+    data, errors, warnings, _, _ = load_x(tmp_path, cfg, outlines=outlines_raw(), zones=z)
+    assert any("fixture-flat-lake-mn" in w for w in warnings)   # a zone not in the build warns like an unknown one
+
+
+# -- videos
+
+def test_no_video_files_is_nothing(tmp_path, cfg, defs):
+    data, errors, warnings, _, events = load_x(tmp_path, cfg)
+    assert errors == [] and data.videos == [] and not any("video" in w for w in warnings)
+    out = compiled(data, defs, events)
+    assert out["videos"] == [] and out["video"] == {"color": defs.video.color, "label": "Video"} and out["counts"]["videos"] == 0
+
+
+def test_videos_resolve_their_points(tmp_path, cfg, defs):
+    data, errors, warnings, reg, events = load_x(tmp_path, cfg, videos=videos_raw())
+    assert errors == []
+    out = compiled(data, defs, events)
+    by = {v["id"]: v for v in out["videos"]}
+    assert sorted(by) == [f"yt-FixtureVid{i}" for i in range(1, 7)]
+    # a zone's point when the video has none; its own when it has one; none when neither
+    assert by["yt-FixtureVid1"]["point_from"] == "zone" and by["yt-FixtureVid1"]["point"] == {"lat": 46.2, "lon": -93.6, "precision": "area"}
+    assert by["yt-FixtureVid3"]["point_from"] == "video" and by["yt-FixtureVid3"]["point"]["source_id"] == "fixture-vid-wiki-pass"
+    assert by["yt-FixtureVid5"]["point_from"] == "video" and by["yt-FixtureVid5"]["point"]["lat"] == 40.69   # its own beats the zone's
+    assert by["yt-FixtureVid5"]["zone_id"] == "fixture-alpine-bowl-ut" and by["yt-FixtureVid3"].get("zone_id") is None
+    assert by["yt-FixtureVid6"]["point_from"] == "none" and "point" not in by["yt-FixtureVid6"]
+    assert any("1 video(s) have no map point" in w for w in warnings)
+    assert by["yt-FixtureVid1"]["year"] == 2021 and "year" not in by["yt-FixtureVid2"] and by["yt-FixtureVid1"]["note"].startswith("From a search result")
+    assert by["yt-FixtureVid1"]["accessed_date"] == "2026-11-28" and by["yt-FixtureVid1"]["confidence"] == "estimated"
+    assert out["counts"]["videos"] == 6 and out["counts"]["video_pins"] == 5
+    # sorted by state name, place, title
+    assert [v["state"] for v in out["videos"]] == ["AK", "MN", "MN", "UT", "WA", "WA"]
+    assert "fixture-vid-wiki-pass" in reg and "fixture-vid-wiki-pass" in sk.source_ids(out)
+    # no channel, author or player data anywhere
+    assert not _re.search(r"channel|author|embed|thumbnail", _json.dumps(out), _re.I)
+
+
+def test_a_video_may_point_to_a_zone_without_a_map_point(tmp_path, cfg, defs):
+    z = raw()
+    zone(z, "fixture-flat-lake-mn").pop("location")
+    data, errors, warnings, _, events = load_x(tmp_path, cfg, videos=videos_raw(), zones=z)
+    by = {v["id"]: v for v in compiled(data, defs, events)["videos"]}
+    assert by["yt-FixtureVid1"]["point_from"] == "none"
+
+
+def vmut(fn):
+    d = videos_raw()
+    fn(d)
+    return d
+
+
+def verrs(tmp_path, cfg, fn):
+    return load_x(tmp_path, cfg, videos=vmut(fn))[1]
+
+
+def video(d, n):
+    return next(v for v in d["videos"] if v["id"] == f"yt-FixtureVid{n}")
+
+
+def test_video_ids_and_urls(tmp_path, cfg):
+    assert has(verrs(tmp_path, cfg, lambda d: d["videos"].append(copy.deepcopy(video(d, 1)))), "also used in", "video ids are unique")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 2).update(id="FixtureVid2")), "id")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 2).update(id="yt-short")), "id")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 2).update(id="yt-FixtureVid9")), "does not match the video id")
+    for bad in ("http://www.youtube.com/watch?v=FixtureVid2", "https://vimeo.com/watch?v=FixtureVid2", "https://www.youtube.com/watch?v=FixtureVid2&t=30s",
+                "https://youtu.be/FixtureVid2", "https://www.youtube.com/embed/FixtureVid2", "https://www.youtube.com/watch?v=short"):
+        assert has(verrs(tmp_path, cfg, lambda d, bad=bad: video(d, 2).update(url=bad)), "url"), bad
+    assert verrs(tmp_path, cfg, lambda d: video(d, 2).update(url="https://youtube.com/watch?v=FixtureVid2")) == []
+
+
+def test_video_places_and_zones(tmp_path, cfg, defs):
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 1).update(state="ZZ")), "state ZZ is not a US state code")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 1).update(state="mn")), "state")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 1).update(zone_id="fixture-no-such-zone")), "fixture-no-such-zone", "no zone")
+    def swap(d):
+        loc = video(d, 3)["location"]
+        loc["lat"], loc["lon"] = loc["lon"], loc["lat"]
+    assert has(verrs(tmp_path, cfg, swap), "location.lat")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 3)["location"].update(lon=121.1)), "outside the lower 48")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 3)["location"].update(lat=50.5, lon=-97.1)), "outside the lower 48")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 6).update(location={"lat": 47.45, "lon": -121.1, "precision": "spot", "source_id": "fixture-vid-wiki-pass", "as_of": "2026-11-28", "confidence": "reported"})), "outside Alaska")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 3)["location"].update(precision="exact")), "precision")
+    for key in ("source_id", "as_of", "confidence"):
+        assert has(verrs(tmp_path, cfg, lambda d, key=key: video(d, 3)["location"].pop(key)), f"location.{key}"), key
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 3)["location"].update(source_id="fixture-nowhere")), "not defined")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 3).update(location=None) or video(d, 4).update(location=None)), "fixture-vid-wiki-pass", "no video location cites it")
+
+
+def test_video_text_limits_and_fields(tmp_path, cfg, defs):
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 1).update(title="x kite " * 40)), "title is", f"keep it to {defs.video.title_max_chars}")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 1).update(place="x" * (defs.video.place_max_chars + 1))), "place is")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 1).update(title="")), "title")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 1).update(year=1850)), "year")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 1).update(year=2400)), "year")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 1).pop("accessed_date")), "accessed_date")
+    assert has(verrs(tmp_path, cfg, lambda d: video(d, 1).update(confidence="sure")), "confidence")
+    # a channel or a person is never recorded
+    for key in ("channel", "author", "uploader", "views", "thumbnail"):
+        assert has(verrs(tmp_path, cfg, lambda d, key=key: video(d, 1).update({key: "x"})), key), key
+    assert has(verrs(tmp_path, cfg, lambda d: d.update(batch="events-fixture")), "batch")
+    assert has(verrs(tmp_path, cfg, lambda d: d.update(extra=1)), "extra")
+
+
+def test_video_title_without_snowkiting_warns(tmp_path, cfg):
+    d = vmut(lambda x: video(x, 2).update(title="Fixture winter day on the ice"))
+    _, errors, warnings, _, _ = load_x(tmp_path, cfg, videos=d)
+    assert errors == [] and any("yt-FixtureVid2" in w and "names none of" in w for w in warnings)
+
+
+def test_unused_video_source_is_an_error(tmp_path, cfg):
+    def mutate(d):
+        d["sources"].append({"id": "fixture-vid-unused", "url": "https://example.com/fixture/unused", "title": "Unused", "accessed_date": "2026-11-28"})
+    assert has(verrs(tmp_path, cfg, mutate), "fixture-vid-unused", "no video location cites it")
+
+
+def test_video_yaml_error_and_empty_file(tmp_path, cfg):
+    assert has(load_x(tmp_path, cfg, videos="videos: [unclosed")[1], "YAML parse error")
+    data, errors, _, _, _ = load_x(tmp_path, cfg, videos="")
+    assert errors == [] and data.videos == []
+
+
+def test_videos_load_without_zone_files(tmp_path, cfg, defs):
+    (tmp_path / "snowkite").mkdir()
+    (tmp_path / "snowkite" / "videos_x.yaml").write_text(yaml.safe_dump(videos_raw(), sort_keys=False))
+    data, errors, warnings = sk.load_snowkite(tmp_path, SourceRegistry(), ev.EventsData(), PLACES, defs, rel=lambda p: p.name)
+    assert has(errors, "zone_id", "no zone")     # the zone ids need zones
+    assert any("no snowkite zone files" in w for w in warnings)
+
+
+def test_video_pink_stands_apart_from_every_map_color(defs):
+    from pipeline.color import contrast, delta_e
+    pink = defs.video.color
+    assert contrast(pink, "#1e1e1e") >= 4.5
+    colors: dict[str, str] = {}
+    for f in ["config/definitions.yaml", "map/js/config.js", "map/css/map.css", "map/css/map-live.css", "map/css/jetstream.css",
+              "map/css/events.css", "map/css/trailmap.css"]:
+        for m in _re.findall(r"#[0-9a-fA-F]{6}\b", (REPO / f).read_text()):
+            colors[m.lower()] = f
+    colors.pop(pink.lower(), None)
+    near = sorted((delta_e(pink, c), c, f) for c, f in colors.items())[:3]
+    assert near[0][0] >= 8.0, f"{pink} is only {near[0][0]:.1f} from {near[0][1]} in {near[0][2]}"
+
+
+def test_video_config_rejects_bad_settings(cfg):
+    base = cfg.definitions.snowkite.model_dump()
+    def make(video):
+        d = copy.deepcopy(base)
+        d["video"] = {**d["video"], **video}
+        return SnowkiteDefs.model_validate(d)
+    with pytest.raises(ValueError, match="contrast"):
+        make({"color": "#101010"})
+    with pytest.raises(ValueError, match="surface"):
+        make({"color": base["surfaces"][0]["color"]})
+    with pytest.raises(ValueError):
+        make({"color": "pink"})
+    with pytest.raises(ValueError):
+        make({"title_words": []})

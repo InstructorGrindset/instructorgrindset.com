@@ -822,6 +822,16 @@ snowkite:
   regions:
     lower48: {south: 24.0, north: 49.6, west: -125.0, east: -66.5}
     alaska: {south: 51.0, north: 71.6, west: -180.0, east: -129.0}
+  # Video pins (data/raw/snowkite/videos_*.yaml): a deep pink no other map color comes within 8 OKLab (x 100) of: not the
+  # jet stream pinks (El Nino, snowmobile events), not a surface, not a heat color. The map links to YouTube and embeds nothing.
+  video:
+    color: "#ff1493"
+    label: Video
+    title_max_chars: 200
+    place_max_chars: 100
+    title_words: [snowkit, snow kit, kiteski, kite ski, kite, kiting, kiter]
+  # Zone outlines (data/raw/snowkite/terrain/zone_outlines.json): at most this many points in a ring and rings in an outline.
+  outlines: {max_points: 60, max_rings: 12, note_max_chars: 240}
   # An established zone needs a source that names snowkiting there: a word below is in the title, address or note of a
   # source it cites, or in one of its cited texts (a source about a lake may say only that kiters use it).
   source_words: [snowkit, snow kit, kiteski, kite ski, kiteboard, kite, kiting]

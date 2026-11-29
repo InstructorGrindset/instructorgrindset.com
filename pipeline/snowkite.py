@@ -19,6 +19,13 @@ Warnings (the build goes on): no ``data/raw/snowkite`` folder or no zone file (a
 zone (phase 25, left out for now), a listed event with its venue far from the zone or abroad, a snowkite event near
 a zone that does not list it, and report summaries still in draft.
 
+Zone outlines (data/raw/snowkite/terrain/zone_outlines.json, docs/map/SNOWKITE.md "Zone outlines") join the zone as `outline`:
+a missing file is nothing, an id that matches no zone warns, a ring outside the zone's box or over the point and ring
+limits is an error.
+
+Video pins (data/raw/snowkite/videos_*.yaml, docs/map/SNOWKITE.md "Video pins"): every file is validated, a video takes
+its own location, else its zone's point, else none, and `videos` joins snowkite.json.
+
 The output has the zone facts and their sources, never a draft summary: a report summary is written only when its
 status is ``reviewed`` (drafts never render in production), and ``summaries_waiting`` says how many wait for review.
 """
@@ -32,12 +39,16 @@ from pydantic import ValidationError
 
 from .config import SnowkiteDefs
 from .events import EventsData, ResortPlace, _km, event_dates
-from .schemas.snowkite import ZoneIn, ZonesBatch
+from .schemas.common import Source
+from .schemas.snowkite import OutlinesFile, VideosBatch, ZoneIn, ZonesBatch
 from .sources import SourceRegistry
 from .states import STATE_NAMES
 
 RAW_SUBDIR = "snowkite"
 FILE_GLOB = "zones_*.yaml"
+VIDEO_GLOB = "videos_*.yaml"
+OUTLINES_PATH = ("terrain", "zone_outlines.json")   # under data/raw/snowkite
+TERRAIN_SOURCES = ("terrain", "source.json")
 OUT_NAME = "snowkite.json"
 # Keys of an event kept in the layer's file: enough for its line in a zone report and its mark on the map.
 EVENT_KEYS = ("id", "name", "discipline", "series", "organizer", "format", "edition_2026_27", "last_edition",
@@ -50,6 +61,9 @@ class SnowkiteData:
     candidates: int = 0                                    # candidate zones left out (phase 25)
     files: int = 0
     files_seen: list[str] = field(default_factory=list)
+    outlines: dict[str, dict] = field(default_factory=dict)   # zone id -> outline for snowkite.json
+    videos: list[dict] = field(default_factory=list)          # videos with their resolved points, for snowkite.json
+    video_files: int = 0
 
 
 def _label(path: str, z: Any) -> str:
@@ -134,7 +148,8 @@ def load_snowkite(raw_dir: Path, registry: SourceRegistry, events: EventsData, p
     files = sorted(p for p in folder.glob(FILE_GLOB) if p.is_file()) if folder.is_dir() else []
     if not files:
         warnings.append(f"no snowkite zone files in {rel(folder)} ({FILE_GLOB}); an empty snowkite.json is written")
-        return data, errors, warnings
+        v_errors, v_warnings = load_videos(folder, registry, data, defs, rel)
+        return data, errors + v_errors, warnings + v_warnings
 
     raws: dict[Path, Any] = {}
     for p in files:
@@ -228,10 +243,198 @@ def load_snowkite(raw_dir: Path, registry: SourceRegistry, events: EventsData, p
         if near and near[0][0] <= defs.event_zone_km:
             warnings.append(f"snowkite event '{e.id}' is {near[0][0]:.0f} km from zone '{near[0][1]}' but no zone lists "
                             "it; add its id to the zone's events if it is held there")
+    o_errors, o_warnings = load_outlines(folder, registry, data, defs, rel)
+    v_errors, v_warnings = load_videos(folder, registry, data, defs, rel)
+    errors += o_errors + v_errors
+    warnings += o_warnings + v_warnings
     waiting = sum(1 for z in data.zones if z.report is not None and z.report.status == "draft")
     if waiting:
         warnings.append(f"{waiting} zone report summar{'y' if waiting == 1 else 'ies'} wait for review (status draft)")
     return data, errors, warnings
+
+
+# ---------------------------------------------------------------- outlines
+
+def _register_terrain_sources(folder: Path, wanted: list[str], registry: SourceRegistry, rel) -> list[str]:
+    """Register the terrain sources an outlines file cites (data/raw/snowkite/terrain/source.json), the way every
+    raw file registers its own. The record has a license the Source model has no field for; it joins the note."""
+    import json
+    errors: list[str] = []
+    path = folder.joinpath(*TERRAIN_SOURCES)
+    if not path.is_file():
+        return errors
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        return [f"{rel(path)}: not valid JSON: {e}"]
+    from .sources import SourceConflictError
+    for rec in raw.get("sources", []) if isinstance(raw, dict) else []:
+        if not isinstance(rec, dict) or rec.get("id") not in wanted or rec["id"] in registry:
+            continue
+        rec = dict(rec)
+        lic = rec.pop("license", None)
+        if lic:
+            rec["note"] = f"{rec['note'].rstrip()} License: {lic}." if rec.get("note") else f"License: {lic}."
+        try:
+            registry.add(Source.model_validate(rec), rel(path))
+        except (ValueError, SourceConflictError) as e:
+            errors.append(f"{rel(path)}: source '{rec.get('id')}': {e}")
+    return errors
+
+
+def load_outlines(folder: Path, registry: SourceRegistry, data: SnowkiteData, defs: SnowkiteDefs, rel=str) -> tuple[list[str], list[str]]:
+    """Read data/raw/snowkite/terrain/zone_outlines.json when present and put each zone's outline into data.outlines.
+    A missing file is nothing: no outlines, no warning. Returns (errors, warnings)."""
+    import json
+    path = folder.joinpath(*OUTLINES_PATH)
+    if not path.is_file():
+        return [], []
+    label = rel(path)
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        return [f"{label}: not valid JSON: {e}"], []
+    if not isinstance(raw, dict):
+        return [f"{label}: expected an object at the top level"], []
+    errors = _register_terrain_sources(folder, [s for s in raw.get("source_ids", []) if isinstance(s, str)], registry, rel)
+    try:
+        file = OutlinesFile.model_validate(raw, context=registry.context())
+    except ValidationError as e:
+        return errors + [f"{label}: {'.'.join(map(str, m['loc'])) or '(file)'}: {m['msg']}" for m in e.errors()], []
+    warnings: list[str] = []
+    lim = defs.outlines
+    zones = {z.id: z for z in data.zones}
+    for zid in sorted(file.outlines):
+        o = file.outlines[zid]
+        where = f"{label} outline '{zid}'"
+        z = zones.get(zid)
+        if z is None:
+            warnings.append(f"{where}: matches no zone of this build; left out")
+            continue
+        if o.method == "none":
+            continue
+        bad: list[str] = []
+        if len(o.rings) > lim.max_rings:
+            bad.append(f"{len(o.rings)} rings; keep it to {lim.max_rings}")
+        if o.note is not None and len(o.note) > lim.note_max_chars:
+            bad.append(f"note is {len(o.note)} characters; keep it to {lim.note_max_chars}")
+        for i, ring in enumerate(o.rings):
+            if len(ring) > lim.max_points:
+                bad.append(f"ring {i} has {len(ring)} points; keep it to {lim.max_points}")
+            if any(not _in_region(defs, z.state, lat, lon) for lon, lat in ring):
+                where_box = "Alaska" if z.state == "AK" else "the lower 48 states"
+                bad.append(f"ring {i} has a point outside {where_box} (state {z.state}); a ring is [lon, lat]")
+        errors += [f"{where}: {b}" for b in bad]
+        if bad:
+            continue
+        rings = [[[round(lon, 5), round(lat, 5)] for lon, lat in ring] for ring in o.rings]
+        rings = [r if r[0] == r[-1] else r + [r[0]] for r in rings]   # every ring closed
+        out = {"method": o.method, "rings": rings, "acres": round(o.acres), "source_ids": list(file.source_ids),
+               "as_of": file.as_of.isoformat(), "confidence": file.confidence}
+        if o.note:
+            out["note"] = o.note
+        data.outlines[zid] = out
+    return errors, warnings
+
+
+# ---------------------------------------------------------------- videos
+
+def load_videos(folder: Path, registry: SourceRegistry, data: SnowkiteData, defs: SnowkiteDefs, rel=str) -> tuple[list[str], list[str]]:
+    """Validate data/raw/snowkite/videos_*.yaml and resolve each video's point into data.videos: its own location
+    (`point_from: video`), else its zone's point (`zone`), else none. No video file is nothing, with no warning."""
+    import yaml
+    from .tier_a import _register_sources
+    errors: list[str] = []
+    warnings: list[str] = []
+    files = sorted(p for p in folder.glob(VIDEO_GLOB) if p.is_file()) if folder.is_dir() else []
+    raws: dict[Path, Any] = {}
+    for p in files:
+        try:
+            raws[p] = yaml.safe_load(p.read_text(encoding="utf-8"))
+        except yaml.YAMLError as e:
+            errors.append(f"{rel(p)}: YAML parse error: {e}")
+            continue
+        if raws[p] is not None:
+            _register_sources(raws[p], rel(p), registry, errors)
+    batches: list[tuple[str, VideosBatch]] = []
+    for p in files:
+        raw = raws.get(p)
+        if not isinstance(raw, dict):
+            continue
+        try:
+            batches.append((rel(p), VideosBatch.model_validate(raw, context=registry.context())))
+        except ValidationError as e:
+            for m in e.errors():
+                loc = list(m["loc"])
+                label = rel(p)
+                if len(loc) >= 2 and loc[0] == "videos" and isinstance(loc[1], int):
+                    try:
+                        label = f"{rel(p)} video '{raw['videos'][loc[1]].get('id')}'"
+                    except (KeyError, IndexError, AttributeError, TypeError):
+                        pass
+                    loc = loc[2:]
+                errors.append(f"{label}: {'.'.join(map(str, loc)) or '(record)'}: {m['msg']}")
+    data.video_files = len(batches)
+    vdef = defs.video
+    zones = {z.id: z for z in data.zones}
+    seen: dict[str, str] = {}
+    used: set[str] = set()
+    nopoint = 0
+    for path, batch in batches:
+        for v in batch.videos:
+            label = f"{path} video '{v.id}'"
+            if v.location is not None:
+                used.add(v.location.source_id)
+            if v.id in seen:
+                errors.append(f"{label}: id also used in {seen[v.id]}; video ids are unique across files")
+                continue
+            seen[v.id] = path
+            bad = False
+            if v.state not in STATE_NAMES:
+                errors.append(f"{label}: state {v.state} is not a US state code")
+                bad = True
+            if v.zone_id is not None and v.zone_id not in zones:
+                errors.append(f"{label}: zone_id '{v.zone_id}' is no zone of data/raw/snowkite/zones_*.yaml")
+                bad = True
+            for what, text, limit in (("title", v.title, vdef.title_max_chars), ("place", v.place, vdef.place_max_chars)):
+                if len(text) > limit:
+                    errors.append(f"{label}: {what} is {len(text)} characters; keep it to {limit}")
+                    bad = True
+            if v.location is not None and v.state in STATE_NAMES and not _in_region(defs, v.state, v.location.lat, v.location.lon):
+                where = "Alaska" if v.state == "AK" else "the lower 48 states"
+                errors.append(f"{label}: location {v.location.lat}, {v.location.lon} is outside {where} (state {v.state}); "
+                              "check the signs and the order (lat, then lon)")
+                bad = True
+            if bad:
+                continue
+            if not any(w in v.title.lower() for w in vdef.title_words):
+                warnings.append(f"{label}: the title names none of {', '.join(vdef.title_words)}; a video is listed only when it names snowkiting")
+            out: dict[str, Any] = {"id": v.id, "url": v.url, "title": v.title, "place": v.place, "state": v.state}
+            if v.zone_id:
+                out["zone_id"] = v.zone_id
+            if v.year:
+                out["year"] = v.year
+            if v.location is not None:
+                out["point_from"] = "video"
+                out["point"] = _dump(v.location)
+            elif v.zone_id and zones[v.zone_id].location is not None:
+                zl = zones[v.zone_id].location
+                out["point_from"] = "zone"
+                out["point"] = {"lat": zl.lat, "lon": zl.lon, "precision": zl.precision}
+            else:
+                out["point_from"] = "none"
+                nopoint += 1
+            out.update(accessed_date=v.accessed_date.isoformat(), confidence=v.confidence)
+            if v.note:
+                out["note"] = v.note
+            data.videos.append(out)
+    for path, batch in batches:
+        for s_ in batch.sources:
+            if s_.id not in used:
+                errors.append(f"{path} source '{s_.id}': no video location cites it; remove it or cite it")
+    if nopoint:
+        warnings.append(f"{nopoint} video(s) have no map point (no location and no zone point); listed without a pin")
+    return errors, warnings
 
 
 # ---------------------------------------------------------------- compile
@@ -282,12 +485,15 @@ def compile_snowkite(data: SnowkiteData, defs: SnowkiteDefs, events_compiled: Op
     zone_dicts = []
     for z in zones:
         d = zone_dict(z)
+        if z.id in data.outlines:
+            d["outline"] = data.outlines[z.id]
         if "events" in d:
             d["events"] = [x for x in d["events"] if x in event_ids]
             if not d["events"]:
                 del d["events"]
         zone_dicts.append(d)
     waiting = sum(1 for z in zones if z.report is not None and z.report.status == "draft")
+    videos = sorted(data.videos, key=lambda v: (state_name.get(v["state"], v["state"]), v["place"].lower(), v["title"].lower(), v["id"]))
     return {
         **header,
         "kinds": [{"id": k.id, "label": k.label} for k in defs.kinds],
@@ -297,9 +503,12 @@ def compile_snowkite(data: SnowkiteData, defs: SnowkiteDefs, events_compiled: Op
         "states": {c: state_name[c] for c in sorted({z.state for z in zones}) if c in state_name},
         "zones": zone_dicts,
         "events": out_events,
+        "video": {"color": defs.video.color, "label": defs.video.label},
+        "videos": videos,
         "summaries_waiting": waiting,
         "counts": {
-            "zones": len(zone_dicts), "events": len(out_events),
+            "zones": len(zone_dicts), "videos": len(videos), "video_pins": sum(1 for v in videos if v["point_from"] != "none"),
+            "outlines": sum(1 for z in zone_dicts if "outline" in z), "events": len(out_events),
             "reports": sum(1 for z in zone_dicts if "report" in z), "summaries_waiting": waiting,
             "by_surface": {s.id: sum(1 for z in zones if s.id in z.surface) for s in defs.surfaces},
             "by_state": {c: sum(1 for z in zones if z.state == c) for c in sorted({z.state for z in zones})},
@@ -329,4 +538,5 @@ def source_ids(compiled: dict) -> set[str]:
 
     walk(compiled.get("zones"))
     walk(compiled.get("events"))
+    walk(compiled.get("videos"))
     return found

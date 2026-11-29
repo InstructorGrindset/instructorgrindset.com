@@ -63,6 +63,14 @@ def test_label_patches_joins_edges_and_keeps_corners_apart():
     assert sorted(np.unique(labels).tolist()) == [0, 1, 2, 3, 4]
 
 
+def test_grow_widens_a_mask_by_a_square():
+    mask = np.zeros((7, 9), bool)
+    mask[3, 4] = True
+    assert st.grow(mask, 2).sum() == 25 and st.grow(mask, 2)[1:6, 2:7].all() and not mask[2, 4]
+    mask[0, 0] = True
+    assert st.grow(mask, 1).sum() == 9 + 4
+
+
 def test_label_patches_handles_empty_and_full():
     assert st.label_patches(np.zeros((3, 4), bool))[1] == 0
     labels, count = st.label_patches(np.ones((3, 4), bool))
@@ -131,23 +139,24 @@ def test_ground_mask_rules():
     cover[6, 6, :] = 0
     cover[6, 6, st.BUILT] = 1.0
     flat = np.full((h, w), 1500.0)
-    g = st.ground(flat, cover, 100.0, False, 0.0, CFG)
+    g = st.ground(flat, cover, 100.0, False, CFG)
     assert not g["kiteable"][0].any() and not g["kiteable"][5, 5] and not g["kiteable"][6, 6]
     assert g["kiteable"].sum() == h * w - w - 2
-    assert g["shadow"][1:4].all() and not g["shadow"][4:].any()          # north wind: 300 m south of the trees
-    assert st.ground(flat, cover, 100.0, True, 0.0, CFG)["kiteable"][5, 5]        # lake ice counts when reliable
-    lake_only = st.ground(flat, cover, 100.0, True, 0.0, CFG, snow_ok=False)["kiteable"]
+    shadow = st.tree_shadow(g["tree"], 0.0, 100.0, CFG["tree_shadow_m"])
+    assert shadow[1:4].all() and not shadow[4:].any()                    # north wind: 300 m south of the trees
+    assert st.ground(flat, cover, 100.0, True, CFG)["kiteable"][5, 5]             # lake ice counts when reliable
+    lake_only = st.ground(flat, cover, 100.0, True, CFG, snow_ok=False)["kiteable"]
     assert lake_only.sum() == 1 and lake_only[5, 5]
-    sea = st.ground(np.zeros((h, w)), cover, 100.0, True, 0.0, CFG)["kiteable"]
+    sea = st.ground(np.zeros((h, w)), cover, 100.0, True, CFG)["kiteable"]
     assert not sea[5, 5]                                                 # water at sea level is the sea
     box = st.cell_box({"lat": 47.0, "lon": -88.0, "step": 0.25})          # Lake Superior
     level = np.full((h, w), 179.0)
     level[0, 0] = 300.0
     great = st.open_water_mask(level, box[0], box[1], box[2])
     assert great.sum() == h * w - 1 and not great[0, 0]
-    assert not st.ground(level, cover, 100.0, True, 0.0, CFG, open_water=great)["kiteable"][5, 5]
+    assert not st.ground(level, cover, 100.0, True, CFG, open_water=great)["kiteable"][5, 5]
     assert not st.open_water_mask(level, *st.cell_box({"lat": 47.0, "lon": -110.0, "step": 0.25})[:3]).any()
-    too_steep = st.ground(plane(h, w, 100.0, 27, 180), cover_of(h, w), 100.0, False, 0.0, CFG)
+    too_steep = st.ground(plane(h, w, 100.0, 27, 180), cover_of(h, w), 100.0, False, CFG)
     assert not too_steep["kiteable"].any()
 
 
@@ -155,10 +164,10 @@ def test_patch_metrics_and_classes_on_a_windward_slope():
     h, w = 30, 40
     elev = plane(h, w, 100.0, 15, 270)                   # faces west, 15 degrees
     cover = cover_of(h, w)
-    g = st.ground(elev, cover, 100.0, False, 270.0, CFG)
+    g = st.ground(elev, cover, 100.0, False, CFG)
     sel = np.zeros((h, w), bool)
     sel[5:25, 5:35] = True
-    m = st.patch_metrics(sel, elev, cover, g, 100.0, 270.0, 90.0, CFG)
+    m = st.patch_metrics(sel, elev, cover, g, np.zeros((h, w), bool), 100.0, 270.0, 90.0, CFG)
     assert m["acres"] == pytest.approx(600 * 100 * 100 / st.ACRE_M2)
     assert m["slope_share"] == pytest.approx([0, 0, 1])
     assert m["relief_m"] == pytest.approx(29 * 100 * math.tan(math.radians(15)))
@@ -167,7 +176,27 @@ def test_patch_metrics_and_classes_on_a_windward_slope():
     assert m["upslope_share"] == 1.0 and m["upslope_share_second"] == 0.0
     assert m["aspect_10_25"][6] == 600 and m["north_east_share"] == 0.0
     assert m["classes"] == ["freeride"] and m["surface"] == "land"
-    assert m["flat_core_acres"] == 0.0
+    assert m["flat_core_acres"] == 0.0 and m["flat_core_rc"] is None
+    face = m["freeride_face"]
+    assert face["qualifies"] and face["aspect"] == "W" and face["upslope_share"] == 1.0
+    assert face["acres"] == pytest.approx(m["acres"]) and face["relief_m"] == pytest.approx(m["relief_m"])
+    assert sel[face["rc"]] and face["slope_deg"] == pytest.approx(15.0)
+    lee = st.patch_metrics(sel, elev, cover, g, np.zeros((h, w), bool), 100.0, 90.0, 270.0, CFG)     # wind from behind
+    assert lee["classes"] == [] and not lee["freeride_face"]["qualifies"]
+
+
+def test_patch_metrics_find_the_flat_core():
+    h, w = 30, 60
+    elev = plane(h, w, 100.0, 15, 270)
+    elev[:, 30:] = elev[:, 30][:, None]                  # a flat bench east of the slope
+    cover = cover_of(h, w)
+    g = st.ground(elev, cover, 100.0, False, CFG)
+    sel = np.zeros((h, w), bool)
+    sel[5:25, 5:55] = True
+    m = st.patch_metrics(sel, elev, cover, g, np.zeros((h, w), bool), 100.0, 270.0, 90.0, CFG)
+    assert m["flat_core_acres"] == pytest.approx(20 * 24 * 100 * 100 / st.ACRE_M2)
+    assert 5 <= m["flat_core_rc"][0] < 25 and 31 <= m["flat_core_rc"][1] < 55
+    assert m["classes"] == ["beginner", "freeride"]
 
 
 def test_classify_and_size_rating():
@@ -206,34 +235,381 @@ def test_kite_size_is_monotonic_in_wind_slope_and_elevation():
     assert st.air_density(3000) == pytest.approx(0.909, abs=0.002)
 
 
-# ------------------------------------------------------------------ ERA5 cells
-def extract_of(cells: list[dict]) -> dict:
-    return {"grid": {"step_deg": 0.25, "lat_max": 72.0, "lon_min": -170.0},
-            "speed_edges_ms": list(range(16)), "snow_edges_m_we": [0, 0.005, 0.02, 0.05, 0.1, 0.3],
-            "ice_edges_m": [0, 0.1, 0.2, 0.3, 0.5],
-            "cells": {k: [c[k] for c in cells] for k in ("row", "col", "state", "speed", "dir", "snow", "ice")}}
-
-
-def test_candidate_cells_apply_the_wind_snow_and_ice_rule():
-    windy = [0, 0, 10, 20, 20, 20, 10, 5, 5, 5, 3, 2, 0, 0, 0, 0]       # 88 percent in 3 to 11 m/s
-    calm = [50, 30, 10, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-    snowy, bare = [0, 10, 40, 30, 20, 0], [70, 20, 10, 0, 0, 0]
-    icy, thin = [0, 10, 20, 30, 40], [80, 20, 0, 0, 0]
-    dirs = [1, 2, 3, 4, 5, 6, 90, 40]
-    cells = [
-        {"row": 100, "col": 200, "state": "WY", "speed": windy, "dir": dirs, "snow": snowy, "ice": thin},
-        {"row": 100, "col": 201, "state": "WY", "speed": calm, "dir": dirs, "snow": snowy, "ice": icy},
-        {"row": 101, "col": 200, "state": "ND", "speed": windy, "dir": dirs, "snow": bare, "ice": icy},
-        {"row": 101, "col": 201, "state": "NE", "speed": windy, "dir": dirs, "snow": bare, "ice": thin},
-    ]
-    out = st.candidate_cells(extract_of(cells))
-    assert [(c["row"], c["col"]) for c in out] == [(100, 200), (101, 200)]       # best first
-    first = out[0]
-    assert first["snow_ok"] and not first["ice_ok"] and not out[1]["snow_ok"] and out[1]["ice_ok"]
-    assert (first["lat"], first["lon"]) == (47.0, -120.0)
-    assert (st.SECTORS[first["dir"]], st.SECTORS[first["dir2"]]) == ("W", "NW")
-    assert 4.0 < first["median_wind_ms"] < 6.0
+# ------------------------------------------------------------------ wind histograms
+def test_band_share_and_median_cut_bins_in_proportion():
+    sh = [0.1, 0.1, 0.2, 0.2, 0.2, 0.1, 0.1]            # bins 0-1 ... 5-6, 6 and above
+    assert st.band_share(sh, 3, 5) == pytest.approx(0.4)
+    assert st.band_share(sh, 2.5, 4.5) == pytest.approx(0.1 + 0.2 + 0.1)
+    assert st.band_share(sh, 5, math.inf) == pytest.approx(0.2) and st.band_share(sh, 5, 11) == pytest.approx(0.1)
+    assert st.band_share(None, 3, 11) is None
+    assert st.median_in_band(sh, 3, 5) == pytest.approx(4.0)
+    assert st.median_in_band(sh, 2, 5) == pytest.approx(3.5)
+    assert st.median_in_band([1, 0, 0], 1, 2) is None
+    assert st.shares([2, 6]) == [0.25, 0.75] and st.shares([0, 0]) is None and st.shares(None) is None
     assert st.median_usable_wind([0, 0, 0, 10, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], list(range(16)), 3, 11) == pytest.approx(4.0)
+
+
+def test_scale_shares_slows_the_wind_and_keeps_the_total():
+    free = [0.0] * 21
+    free[10], free[20] = 0.5, 0.5                        # half the hours at 10 to 11 m/s, half at 20 and above
+    out = st.scale_shares(free, 0.5, 13)
+    assert sum(out) == pytest.approx(1.0)
+    assert out[5] == pytest.approx(0.5) and out[10] == pytest.approx(0.5)          # 5 to 5.5 and 10 and above
+    spread = st.scale_shares([0, 0, 1.0, 0], 2.0, 8)     # 2 to 3 m/s becomes 4 to 6 m/s
+    assert spread[4] == pytest.approx(0.5) and spread[5] == pytest.approx(0.5)
+    assert st.scale_shares([0.2, 0.8, 0.0], 0.65, 13)[:2] == pytest.approx([0.2 + 0.8 * 0.35 / 0.65, 0.8 * 0.3 / 0.65])
+    assert st.scale_shares(None, 0.65, 13) is None
+    assert sum(st.scale_shares([1 / 21] * 21, 0.65, 13)) == pytest.approx(1.0)
+
+
+def level(height, speed_bin, sector=6, months=2):
+    speed = [0.0] * 21
+    speed[speed_bin] = 1.0
+    direction = [0.0] * 8
+    direction[sector] = 1.0
+    return {"height_m": height, "hpa": 0, "speed": [speed] * months, "dir": [direction] * months}
+
+
+def test_free_air_interpolates_between_levels():
+    levels = [level(1500, 6), level(3000, 12, sector=7)]
+    speed, direction = st.free_air_shares(levels, 2250, 0)
+    assert speed[6] == pytest.approx(0.5) and speed[12] == pytest.approx(0.5)
+    assert direction[6] == pytest.approx(0.5) and direction[7] == pytest.approx(0.5)
+    assert st.free_air_shares(levels, 500, 0)[0][6] == 1.0 and st.free_air_shares(levels, 4000, 0)[0][12] == 1.0
+    assert st.free_air_shares([], 2000, 0) == (None, None)
+    assert st.blend_shares([1, 0], [0, 1], 0.25) == [0.75, 0.25]
+    assert st.blend_shares(None, [0, 1], 0.5) == [0, 1] and st.blend_shares([1, 0], None, 0.5) == [1, 0]
+
+
+def test_exposure_weight():
+    assert st.exposure_weight(-50, 0.0) == 0.0
+    assert st.exposure_weight(150, 0.0) == pytest.approx(0.5)
+    assert st.exposure_weight(600, 0.0) == 1.0
+    assert st.exposure_weight(300, 0.5) == pytest.approx(0.5) and st.exposure_weight(300, 1.0) == 0.0
+
+
+def cell_of(**over):
+    calm = [0.5, 0.3, 0.2] + [0.0] * 10                  # all under 3 m/s
+    cell = {"row": 100, "col": 200, "state": "UT", "step": 0.25, "lat": 47.0, "lon": -120.0, "months": [12, 1],
+            "lake_cover": 0.0, "model_elev_m": 2000, "min_m": 1500, "mean_m": 2200, "max_m": 3100,
+            "wind10": [calm, calm], "dir10": [[0, 0, 0, 0, 1.0, 0, 0, 0]] * 2, "gust": [1.6, 1.6],
+            "snow": [0.9, 0.9], "ice": None, "thaw": [0.1, 0.1], "levels": [level(3000, 10)]}
+    cell.update(over)
+    return cell
+
+
+def test_snow_at_height_raises_cold_ground_above_the_model_surface():
+    cell = cell_of(land_snow=[0.3, 0.1], temp_c=[1.0, 1.0])
+    assert st.snow_at_height(cell, 2100.0) == [0.3, 0.1]                 # 100 m above the model surface: too little
+    assert st.snow_at_height(cell, 2400.0) == [0.3, 0.1]                 # 1.0 - 2.6 = -1.6 C: too warm
+    assert st.snow_at_height(cell, 2500.0) == [0.85, 0.1]                # -2.25 C; the second month has too little snow
+    assert st.snow_at_height(cell_of(land_snow=[0.95, 0.1], temp_c=[-9.0, None]), 3000.0) == [0.95, 0.1]
+
+
+def test_patch_wind_drag_fades_near_the_model_surface_and_takes_a_ratio():
+    cell = cell_of()                                     # model surface at 2,000 m, free air 10 to 11 m/s
+    high = st.wind_stats(st.patch_wind(cell, 1.0, 2600.0)["speed"][0])["median_ms"]       # 500 m and more above: x 0.65
+    level = st.wind_stats(st.patch_wind(cell, 1.0, 2000.0)["speed"][0])["median_ms"]      # at the model surface: no drag again
+    half = st.wind_stats(st.patch_wind(cell, 1.0, 2250.0)["speed"][0])["median_ms"]
+    assert 6.5 <= high <= 7.15 and 10.0 <= level <= 11.0 and high < half < level
+    below = st.patch_wind(cell, 1.0, 1500.0)["speed"][0]                                  # under the surface: read at it
+    assert below == st.patch_wind(cell, 1.0, 2000.0)["speed"][0]
+    calm = st.patch_wind(cell, 0.0, 2000.0)["speed"][0]
+    doubled = st.patch_wind(cell, 0.0, 2000.0, ratio=2.0)["speed"][0]
+    assert st.quantile_speed(doubled, 0.75) == pytest.approx(2 * st.quantile_speed(calm, 0.75))
+    assert st.quantile_speed([0.5, 0.5], 0.75) == pytest.approx(1.5) and st.quantile_speed(None, 0.5) is None
+
+
+def test_bias_class_and_ratio():
+    assert st.bias_class("basin", -300, 1200) == "basin|below|rugged"
+    assert st.bias_class("bench", 20, 200) == "bench|level|smooth" and st.bias_class("crest", 400, None) == "crest|above|smooth"
+    table = {"basin|below|rugged": {"n": 30, "ratio_model": 1.6}, "basin|level|rugged": {"n": 3, "ratio_model": 9.0},
+             "basin|*|rugged": {"n": 40, "ratio_model": 1.4}, "basin|level|smooth": {"n": 200, "ratio_model": 1.04},
+             "crest|above|rugged": {"n": 12, "ratio_model": 4.0}, "bench|level|smooth": {"n": 20, "ratio_model": 0.5}}
+    assert st.bias_ratio(table, "basin|below|rugged") == 1.6
+    assert st.bias_ratio(table, "basin|level|rugged") == 1.4          # too few stations: the position at any height
+    assert st.bias_ratio(table, "basin|level|smooth") == 1.0          # inside the dead band
+    assert st.bias_ratio(table, "crest|above|rugged") == 2.5 and st.bias_ratio(table, "bench|level|smooth") == 0.7
+    assert st.bias_ratio(table, "crest|level|smooth") == 1.0 and st.bias_ratio(None, "basin|below|rugged") == 1.0
+
+
+def test_station_wind_takes_fitting_stations_weighted_by_distance():
+    def station(name, lat, lon, band, elev, speed_bin, n=(900, 50)):
+        speed = [0.0] * 13
+        speed[speed_bin] = 1.0
+        return {"id": name, "name": name, "lat": lat, "lon": lon, "band": band, "elev_m": elev, "n": list(n),
+                "speed": [speed, speed], "dir": [[0, 0, 1.0, 0, 0, 0, 0, 0]] * 2}
+
+    stations = [station("near", 45.0, -110.05, "basin", 1500, 4), station("far", 45.0, -110.25, "basin", 1550, 8),
+                station("high", 45.0, -110.02, "basin", 2100, 2), station("crest", 45.0, -110.02, "crest", 1500, 2),
+                station("away", 45.0, -111.0, "basin", 1500, 2)]
+    speed, direction, info = st.station_wind(stations, 45.0, -110.0, "lake", 1480.0, 2)
+    near_km, far_km = 3.93, 19.66
+    assert speed[0][4] == pytest.approx((1 / near_km) / (1 / near_km + 1 / far_km), abs=0.01) and speed[0][8] == pytest.approx(1 - speed[0][4])
+    assert speed[1] is None and direction[0][2] == pytest.approx(1.0)        # the second month has too few observations
+    assert info["name"] == "near" and info["stations"] == 2 and info["observations"] == 950 and info["km"] == pytest.approx(3.9, abs=0.1)
+    assert st.station_wind(stations, 45.0, -110.0, "crest", 2400.0, 2) is None
+    assert st.station_wind([], 45.0, -110.0, "basin", 1500.0, 2) is None
+
+
+def test_land_note_names_the_unit_a_point_is_in_or_near():
+    parks = [{"name": "Test NP", "type": "National Park", "box": [-111.0, 44.0, -110.0, 45.0],
+              "rings": [[[-111.0, 44.0], [-110.0, 44.0], [-110.0, 45.0], [-111.0, 45.0]]]}]
+    assert st.land_note(44.5, -110.5, parks) == {"unit": "Test NP", "type": "National Park", "relation": "inside", "km": 0}
+    near = st.land_note(45.1, -110.0, parks)
+    assert near["relation"] == "near" and near["km"] == 11
+    assert st.land_note(46.0, -110.0, parks) is None and st.land_note(44.5, -110.5, []) is None
+
+
+def test_patch_wind_blends_the_free_air_in_by_exposure():
+    cell = cell_of()
+    sheltered = st.patch_wind(cell, 0.0, 3000.0)
+    assert st.wind_stats(sheltered["speed"][0])["usable"] == 0.0
+    exposed = st.patch_wind(cell, 1.0, 3000.0)           # 10 to 11 m/s x 0.65 = 6.5 to 7.15 m/s: all usable
+    stats = st.wind_stats(exposed["speed"][0])
+    assert stats["usable"] == pytest.approx(1.0) and 6.5 <= stats["median_ms"] <= 7.15
+    assert exposed["dir"][0][6] == pytest.approx(1.0)
+    half = st.patch_wind(cell, 0.5, 3000.0)
+    assert st.wind_stats(half["speed"][1])["usable"] == pytest.approx(0.5)
+    assert half["dir"][0][4] == pytest.approx(0.5) and half["dir"][0][6] == pytest.approx(0.5)
+    calm = cell["wind10"][0]
+    assert st.patch_wind(cell_of(wind10=[None, calm]), 1.0, 3000.0)["speed"][0] is None
+    assert st.patch_wind(cell_of(levels=[]), 1.0, 3000.0)["speed"][0] == calm
+    assert st.season_months([0.6, 0.5, None, 0.9], [0.7, 0.9, 0.9, 0.5]) == [0]
+    assert st.best_quadrant_share([0.3, 0.1, 0, 0, 0, 0, 0.2, 0.4]) == pytest.approx(0.7)
+    assert st.pooled([[1, 0], None, [0, 1]], [0, 1, 2]) == [0.5, 0.5] and st.pooled([None], [0]) is None
+
+
+# ------------------------------------------------------------------ monthly climate per cell
+def surface_extract(cells: list[dict]) -> dict:
+    return {"grid": {"step_deg": 0.25, "lat_max": 72.0, "lon_min": -170.0}, "months": [12, 1], "month_days": [310, 310],
+            "snow_edges_m_we": [0, 0.005, 0.02, 0.05, 0.1, 0.3], "ice_edges_m": [0, 0.1, 0.2, 0.3, 0.5],
+            "cells": {k: [c[k] for c in cells] for k in ("row", "col", "state", "lake_cover_pct", "elevation_m", "speed", "dir",
+                                                           "gust_ratio_x100_sum", "snow", "ice", "thaw_days", "temp_c_x10_sum", "land_pct")}}
+
+
+def surface_cell(row, col, state="MN", lake=0.0, windy=True, snowy=True, icy=None, elevation=400):
+    speed = [0, 0, 10, 20, 20, 20, 10, 5, 5, 5, 3, 2, 0] if windy else [50, 30, 10, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0]
+    ice = None if icy is None else ([0, 10, 20, 30, 40] if icy else [80, 20, 0, 0, 0])
+    return {"row": row, "col": col, "state": state, "lake_cover_pct": lake, "elevation_m": elevation,
+            "speed": [speed, speed], "dir": [[1, 2, 3, 4, 5, 6, 90, 40]] * 2, "gust_ratio_x100_sum": [22650, 22650],
+            "snow": [[0, 10, 40, 30, 20, 0] if snowy else [70, 20, 10, 0, 0, 0]] * 2,
+            "ice": None if ice is None else [ice, ice], "thaw_days": [31, 62], "temp_c_x10_sum": [-15500, -31000],
+            "land_pct": 100.0 - lake - (30.0 if state == "AK" else 0.0)}
+
+
+def test_build_cells_fixes_lake_snow_and_applies_the_candidate_rule():
+    surface = surface_extract([
+        surface_cell(100, 200, snowy=True),                              # land, snow, wind, no ERA5 lake
+        surface_cell(100, 201, lake=60.0, snowy=False, icy=True),        # a lake cell: no snow of its own
+        surface_cell(100, 202, snowy=False, icy=True),                   # ice passes, snow fails: neighbour snow
+        surface_cell(100, 240, snowy=False, icy=False),                  # far away, nothing passes
+        surface_cell(130, 235, state="UT", windy=False, elevation=2300), # calm high ground
+        surface_cell(130, 260, state="UT", windy=False, elevation=1500), # calm low ground
+    ])
+    elevation = {"cells": [[130, 235, "UT", 1800, 2400, 3200], [130, 260, "UT", 1300, 1500, 1700]]}
+    levels = {"months": [12, 1], "levels_hpa": [750, 700], "level_height_m": [2466, 3012],
+              "cells": {"row": [130], "col": [235], "levels": [[0, 1]],
+                        "speed": [[[[0] * 10 + [5] + [0] * 10] * 2] * 2], "dir": [[[[0, 0, 0, 0, 0, 0, 9, 0]] * 2] * 2]}}
+    cells = st.build_cells(surface, levels, elevation)
+    land, lake, icy, far, high, low = (cells[k] for k in [(100, 200), (100, 201), (100, 202), (100, 240), (130, 235), (130, 260)])
+    assert land["snow"] == pytest.approx([0.9, 0.9]) and land["snow_from"] == "own" and land["candidate"] == ["wind"]
+    assert land["ice"] is None and land["ice_from"] == "neighbours" and land["lake_ice"] == pytest.approx([0.9, 0.9])
+    assert land["gust"] == pytest.approx([1.5, 1.5]) and land["thaw"] == pytest.approx([0.1, 0.2])
+    assert land["temp_c"] == pytest.approx([-5.0, -10.0])
+    assert lake["snow"] == pytest.approx([0.1, 0.1]) and lake["land_snow"] == pytest.approx([0.5, 0.5])   # mean of both land neighbours
+    assert lake["snow_from"] == "neighbours (lake cell)" and lake["candidate"] == ["wind"] and lake["ice_ok"] and not lake["snow_ok"]
+    assert icy["land_snow"] == pytest.approx([0.9, 0.9]) and icy["snow_from"] == "neighbours (ice cell)" and icy["snow_ok"]
+    assert far["candidate"] == [] and far["land_snow"] == pytest.approx([0.1, 0.1]) and far["ice_from"] == "own"
+    assert high["candidate"] == ["terrain"] and len(high["levels"]) == 2 and high["levels"][1]["speed"][0][10] == 1.0
+    assert low["candidate"] == [] and low["levels"] == []
+    assert (land["lat"], land["lon"]) == (47.0, -120.0)
+    assert lake["sea_share"] == 0.0 and st.build_cells(surface_extract([surface_cell(40, 30, state="AK")]), None, None)[(40, 30)]["sea_share"] == 30.0
+    assert {(c["row"], c["col"]) for c in st.neighbours(cells, land, 50.0)} == {(100, 201), (100, 202)}
+
+
+# ------------------------------------------------------------------ roads, places, access
+def shapefile(parts_per_record: list[list[list[tuple[float, float]]]]) -> bytes:
+    body = b""
+    for n, parts in enumerate(parts_per_record, 1):
+        pts = [p for part in parts for p in part]
+        starts, at = [], 0
+        for part in parts:
+            starts.append(at)
+            at += len(part)
+        rec = struct.pack("<i4d2i", 3, 0, 0, 0, 0, len(parts), len(pts)) + struct.pack(f"<{len(parts)}i", *starts)
+        rec += b"".join(struct.pack("<2d", *p) for p in pts)
+        body += struct.pack(">2i", n, len(rec) // 2) + rec
+    return bytes(100) + body
+
+
+def dbf(fields: list[tuple[str, int]], rows: list[list[str]]) -> bytes:
+    record_len = 1 + sum(n for _, n in fields)
+    header_len = 32 + 32 * len(fields) + 1
+    head = bytes(4) + struct.pack("<IHH", len(rows), header_len, record_len) + bytes(20)
+    for name, n in fields:
+        head += name.encode().ljust(11, b"\0") + b"C" + bytes(4) + bytes([n]) + bytes(15)
+    head += b"\r"
+    return head + b"".join(b" " + b"".join(v.encode().ljust(n) for v, (_, n) in zip(row, fields)) for row in rows)
+
+
+def test_shapefile_and_dbf_readers():
+    shapes = st.read_shp(shapefile([[[(-110.0, 45.0), (-109.0, 45.0)]], [[(-108.0, 44.0), (-108.0, 44.5)], [(-107.0, 44.0), (-107.0, 44.1)]]]))
+    assert len(shapes) == 2 and len(shapes[1]) == 2
+    assert shapes[0][0].tolist() == [[-110.0, 45.0], [-109.0, 45.0]] and shapes[1][1][1].tolist() == [-107.0, 44.1]
+    point = bytes(100) + struct.pack(">2i", 1, 10) + struct.pack("<i2d", 1, -111.5, 40.5)
+    assert st.read_shp(point) == [(-111.5, 40.5)]
+    rows = st.read_dbf(dbf([("class", 10), ("type", 12), ("skip", 3)], [["State", "Secondary", "x"], ["Other", "Unpaved", "y"]]), ["class", "type"])
+    assert rows == [{"class": "State", "type": "Secondary"}, {"class": "Other", "type": "Unpaved"}]
+
+
+def test_resample_line_and_nearest_km():
+    line = st.resample_line([(-110.0, 45.0), (-109.0, 45.0)], 0.3)      # 78.6 km at 45 N
+    assert line[0].tolist() == [-110.0, 45.0] and line[-1].tolist() == [-109.0, 45.0]
+    gaps = np.diff(line[:, 0]) * 111.2 * math.cos(math.radians(45))
+    assert gaps.max() <= 0.3 and len(line) == 264
+    d = st.nearest_km(np.array([[-110.0, -109.5]]), np.array([[45.1, 46.0]]), line[:, 0], line[:, 1])
+    assert d.shape == (1, 2) and d[0, 0] == pytest.approx(11.12, abs=0.01) and d[0, 1] == pytest.approx(111.2, abs=0.1)
+    assert np.isinf(st.nearest_km(np.array([0.0]), np.array([0.0]), np.zeros(0), np.zeros(0))).all()
+    assert st.compass(45.0, -110.0, 46.0, -110.0) == "N" and st.compass(45.0, -110.0, 44.5, -110.7) == "SW"
+    near = st.nearest_named(45.0, -110.0, [["Far", "MT", -112.0, 45.0], ["Near", "WY", -110.0, 44.5], ["Other side", "TX", -110.0, 30.0]])
+    assert near == {"name": "Near", "extra": "WY", "km": 56, "bearing": "N"}
+    assert st.access_points(0.3) == 1.0 and st.access_points(10.0) == pytest.approx(0.5) and st.access_points(500.0) == 0.0
+    assert st.access_points(None) is None
+
+
+# ------------------------------------------------------------------ exposure from the coarse terrain
+def test_box_mean_and_standing_on_a_plateau():
+    a = np.arange(20.0).reshape(4, 5)
+    assert st.box_mean(a, 1)[1, 1] == pytest.approx(a[0:3, 0:3].mean()) and st.box_mean(a, 1)[0, 0] == pytest.approx(a[0:2, 0:2].mean())
+    assert st.box_mean(a, 10) == pytest.approx(np.full((4, 5), a.mean()))
+
+    def loader(z, x0, y0, x1, y1):                       # a 1,000 m plain with a 1,600 m mesa of 6 coarse pixels square
+        yy, xx = np.mgrid[y0:y1, x0:x1]
+        return np.where((abs(xx - 5000) <= 3) & (abs(yy - 12000) <= 3), 1600.0, 1000.0).astype(np.float32)
+
+    z = 10
+    wx0, wy0 = (5000 << 3) - 80, (12000 << 3) - 80
+    ctx = st.coarse_context(z, wx0, wy0, 160, 160, CFG, loader)
+    assert 800 < ctx["px_m"] < 900 and ctx["rows"][80] == ctx["rows"][87] and ctx["rows"][88] == ctx["rows"][80] + 1
+    top = st.standing_and_shelter(ctx, np.array([80, 84]), np.array([80, 84]), np.array([1600.0, 1600.0]), 270.0, 1100.0, CFG)
+    assert 400 < top["above_near_m"] < 600 and top["above_far_m"] > top["above_near_m"] and top["above_model_m"] == 500.0
+    assert top["shelter"] == 0.0 and st.exposure_weight(top["standing_m"], top["shelter"]) == 1.0
+    lee = st.standing_and_shelter(ctx, np.array([80]), np.array([130]), np.array([1000.0]), 270.0, 1100.0, CFG)   # 6 km east of the mesa
+    assert lee["shelter"] == 1.0 and lee["standing_m"] < 0                # 600 m higher at 6 km: 1 in 10
+    bench = st.standing_and_shelter(ctx, np.array([80]), np.array([150]), np.array([1500.0]), 270.0, 1100.0, CFG)
+    assert bench["shelter"] == 0.0                                        # 100 m higher at 4 km: under 1 in 20
+    bands = st.terrain_bands(ctx, 1100.0, CFG)
+    assert bands.shape == (160, 160) and bands[80, 80] == 2 and bands[80, 20] == 0 and bands[10, 150] == 0
+    upwind = st.standing_and_shelter(ctx, np.array([80]), np.array([20]), np.array([1000.0]), 270.0, 1100.0, CFG)
+    assert upwind["shelter"] == 0.0
+
+
+# ------------------------------------------------------------------ kite report
+def test_kite_report_stays_inside_the_quiver():
+    assert st.kite_report(13.5 * st.MPH) == [8.9, 12.1]
+    assert st.kite_report(4.0) == "light wind: largest kites" and st.kite_report(11.0, 0.0, 0.0) == "strong wind: smallest kites"
+    lo, hi = st.kite_report(5.2)
+    assert hi == 15.0 and 11.5 < lo < 12.5                # the range is cut at the largest kite
+    assert st.kite_report(None) is None and st.kite_report(0) is None
+
+
+# ------------------------------------------------------------------ zones and the score
+def zone_patch(pid, cell, acres, border, **over):
+    p = {"id": pid, "cell": cell, "state": "WY", "lat": 41.5, "lon": -106.0, "acres": acres, "_border": border,
+         "wind_speed": [[0, 0, 0, 0, 0.5, 0.5, 0, 0, 0, 0, 0, 0, 0]] * 4, "wind_dir": [[0, 0, 0, 0, 0, 0.2, 0.6, 0.2]] * 4,
+         "surface_share": [0.9, 0.9, 0.9, 0.3], "water_share": 0.0, "glacier_share": 0.0, "slope_share": [0.8, 0.2, 0.0],
+         "cover": {"grass": 1.0}, "flat_core_acres": acres * 0.5, "flat_core_shadow_share": 0.0, "flat_core_lat": 41.5,
+         "flat_core_lon": -106.0, "freeride_face": None, "classes": ["beginner"], "elev_m": 2200.0, "elev_min_m": 2100.0,
+         "elev_max_m": 2300.0, "exposure_weight": 0.0, "standing_m": 0.0, "shelter": 0.0, "tree_shadow_share": 0.0,
+         "runout_share": 0.0, "steep_above": False, "gust": [1.4] * 4, "thaw": [0.0] * 4, "road_km": 2.0, "paved_km": 1.0,
+         "snow_from": "own", "ice_from": "own", "band": "basin", "along_m": 4000.0, "across_m": 3000.0, "outline": [[-106.1, 41.4], [-105.9, 41.4], [-105.9, 41.6], [-106.1, 41.6]]}
+    p.update(over)
+    return p
+
+
+def test_build_zones_joins_inside_a_block_and_scores():
+    patches = [
+        zone_patch("a", [100, 200], 1000.0, ["v10:5:1"]),
+        zone_patch("b", [100, 201], 500.0, ["v10:5:1", "v10:9:4"], road_km=0.5),       # same 2 x 2 block as a
+        zone_patch("c", [100, 202], 300.0, ["v10:9:4"], road_km=40.0),                 # next block: joined only in the expanse
+        zone_patch("d", [150, 300], 50.0, [], surface_share=[0.9, 0.2, 0.2, 0.2]),     # one month in season, small
+    ]
+    zones = {z["id"]: z for z in st.build_zones(patches, [12, 1, 2, 3])}
+    assert set(zones) == {"z-a", "z-c", "z-d"} and zones["z-a"]["member_ids"] == ["a", "b"]
+    za = zones["z-a"]
+    assert za["acres"] == 1500.0 and za["expanse_acres"] == 1800.0 and zones["z-c"]["expanse_acres"] == 1800.0
+    assert [p["group"] for p in patches] == ["z-a", "z-a", "z-c", "z-d"] and "_border" not in patches[0]
+    assert za["season"] == [0, 1, 2] and za["usable"][0] == pytest.approx(1.0) and za["road_km"] == 0.5
+    assert za["classes"] == ["beginner"] and za["beginner_core"]["patch"] == "a" and za["prevailing"] == "W"
+    assert za["kite_flat"][0] == st.kite_report(5.0, 0.0, 2200.0) and za["kite_on_slope"] is None
+    score = za["score"]
+    # wind 21 x min(1, (1.0 + 1.0) / 1.3) + 7 (gust 1.4) + 7 x (0.8 - 0.25) / 0.35 capped = 35
+    assert score["wind"] == 35.0
+    # surface 8 x 0.75 (December to March mean) + 6 x 0.8 (grass) + 6 x 1.0 (no thaw) = 16.8
+    assert score["surface"] == pytest.approx(16.8)
+    # terrain: size log(1500 / 40) / log(25000 / 40) = 0.563; shape 1 (3 km wide, a third of its box filled over one half -> 0.67)
+    fill = 1000 * st.ACRE_M2 / (4000 * 3000)
+    area = 10 * math.sqrt(math.log(1500 / 40) / math.log(25000 / 40) * min(1, fill / 0.5))
+    assert score["terrain"] == pytest.approx(area + 6 + 4, abs=0.06)
+    assert score["access"] == 15.0 and score["season"] == 7.5
+    assert score["total"] == pytest.approx(35 + 16.8 + area + 10 + 15 + 7.5, abs=0.11) and score["gates_failed"] == []
+    assert score["freeride_total"] is None and 0 < score["expedition_potential"] < 60
+    assert zones["z-c"]["score"]["access"] == pytest.approx(15 * (1 - math.log(40) / math.log(100)), abs=0.05)
+    assert set(zones["z-d"]["score"]["gates_failed"]) == {"season", "size"} and zones["z-d"]["lists"] == {}
+    # a and c lie in different quarter degree blocks only if their points differ: here they share one, so a keeps the block
+    assert za["lists"] == {"flat_land": {"score": score["total"], "rank": 1, "tier": "outstanding"}}
+    assert zones["z-c"]["lists"] == {} and za["also_in_block"] == {"flat_land": ["z-c"]}
+    assert za["wind_basis"] == "era5" and za["name"] is None
+    record = st.zone_record(za)
+    assert record["season"] == [12, 1, 2] and record["access"]["road_km"] == 0.5 and record["lists"]["flat_land"]["rank"] == 1
+    assert len(record["outline"]) == 4 and record["wind"]["from"][0] == "W" and record["freeride_face"] is None
+
+
+def ranked_zone(zid, lat, lon, total, surface="land", classes=("beginner",), freeride=None, failed=()):
+    return {"id": zid, "lat": lat, "lon": lon, "surface": surface, "classes": list(classes),
+            "score": {"total": total, "freeride_total": freeride, "gates_failed": list(failed)}}
+
+
+def test_rank_lists_keeps_one_zone_per_block_and_list():
+    zones = [ranked_zone("ice-a", 47.1, -99.1, 90.0, surface="lake_ice"), ranked_zone("ice-b", 47.2, -99.2, 80.0, surface="lake_ice"),
+             ranked_zone("ice-c", 47.6, -99.1, 70.0, surface="lake_ice"), ranked_zone("land-a", 47.1, -99.1, 60.0, freeride=75.0),
+             ranked_zone("land-b", 44.0, -110.0, 85.0, classes=()), ranked_zone("ride", 44.0, -110.0, 50.0, classes=(), freeride=88.0),
+             ranked_zone("bad", 40.0, -105.0, 99.0, failed=("size",))]
+    lists = st.rank_lists(zones)
+    by = {z["id"]: z for z in zones}
+    assert [z["id"] for z in lists["flat_ice"]] == ["ice-a", "ice-c"] and by["ice-a"]["also_in_block"] == {"flat_ice": ["ice-b"]}
+    assert by["ice-a"]["lists"]["flat_ice"] == {"score": 90.0, "rank": 1, "tier": "outstanding"}
+    assert by["ice-c"]["lists"]["flat_ice"] == {"score": 70.0, "rank": 2, "tier": None} and by["ice-b"]["lists"] == {}
+    assert [z["id"] for z in lists["flat_land"]] == ["land-a"]                 # land-b has no flat class
+    assert [z["id"] for z in lists["freeride"]] == ["ride", "land-a"]
+    assert by["land-a"]["lists"]["freeride"]["rank"] == 2 and by["land-a"]["lists"]["flat_land"]["rank"] == 1
+    assert by["bad"]["lists"] == {} and st.list_scores(by["bad"]) == {}
+    assert st.log_term(40, 40, 25000) == 0.0 and st.log_term(25000, 40, 25000) == 1.0 and st.log_term(1e9, 40, 25000) == 1.0
+    assert st.log_term(1000, 40, 25000) == pytest.approx(0.5) and st.log_term(None, 40, 25000) == 0.0
+
+
+def test_score_zone_freeride_variant_and_expedition_potential():
+    patches = [zone_patch("a", [100, 200], 2000.0, [], classes=["freeride"], slope_share=[0.2, 0.3, 0.5], flat_core_acres=10.0,
+                          freeride_face={"qualifies": True, "relief_m": 400.0, "acres": 300.0, "upslope_share": 0.6, "runout_share": 0.0,
+                                         "slope_deg": 15.0, "aspect": "W", "north_east_share": 0.1, "lat": 41.5, "lon": -106.0,
+                                         "tree_shadow_share": 0.0})]
+    (zone,) = st.build_zones(patches, [12, 1, 2, 3])
+    score = zone["score"]
+    relief = 6 * math.log(400 / 100) / math.log(1000 / 100)
+    area = 5 * math.log(300 / (40 / 1.5)) / math.log(2500 / (40 / 1.5))
+    assert score["freeride_terrain"] == pytest.approx(relief + area + 5 * 0.6 + 4, abs=0.06)
+    assert score["freeride_total"] == pytest.approx(score["total"] - score["terrain"] + score["freeride_terrain"], abs=0.11)
+    assert set(zone["lists"]) == {"freeride"} and zone["classes"] == ["freeride"]
+    wide = st.score_zone({**zone, "expanse_acres": 2_500_000.0})
+    assert wide["expedition_potential"] == pytest.approx(score["expedition_potential"] + 40.0, abs=0.11)
+    assert st.zone_record(zone)["freeride_face"]["relief_m"] == 400
+
+
+def test_convex_hull():
+    hull = st.convex_hull([(0, 0), (2, 0), (2, 2), (0, 2), (1, 1), (1, 0), (2, 2)])
+    assert sorted(map(tuple, hull)) == [(0.0, 0.0), (0.0, 2.0), (2.0, 0.0), (2.0, 2.0)]
+    assert st.convex_hull([(1, 1)]) == [[1.0, 1.0]]
 
 
 # ------------------------------------------------------------------ grid, land cover reader, joins
@@ -285,14 +661,80 @@ def test_tiff_directory_and_tiles_round_trip():
     assert (img[0, 0], img[0, 23], img[23, 0], img[23, 23]) == (10, 30, 80, 60)
 
 
-def test_join_groups_adds_up_patches_that_touch_across_cells():
-    patches = [
-        {"id": "a", "acres": 100.0, "_border": ["v10:500:7", "v10:500:8"]},
-        {"id": "b", "acres": 50.0, "_border": ["v10:500:8", "h10:900:3"]},
-        {"id": "c", "acres": 30.0, "_border": ["h10:900:3"]},
-        {"id": "d", "acres": 10.0, "_border": ["v10:500:9"]},
-    ]
-    st.join_groups(patches)
-    assert [p["group"] for p in patches] == ["a", "a", "a", "d"]
-    assert [p["connected_acres"] for p in patches] == [180.0, 180.0, 180.0, 10.0]
-    assert all("_border" not in p for p in patches)
+def test_union_touching_joins_patches_across_cells():
+    patches = [{"_border": ["v10:500:7", "v10:500:8"]}, {"_border": ["v10:500:8", "h10:900:3"]}, {"_border": ["h10:900:3"]},
+               {"_border": ["v10:500:9"]}, {}]
+    assert st.union_touching(patches) == [0, 0, 0, 3, 4]
+    assert st.union_touching(patches, lambda a, b: a is not patches[1] and b is not patches[1]) == [0, 1, 2, 3, 4]
+
+
+# ------------------------------------------------------------------ zone outlines
+def test_trace_component_takes_the_area_at_the_point_or_the_nearest():
+    mask = np.zeros((40, 60), bool)
+    mask[5:15, 5:25] = True                              # a lake of 200 pixels
+    mask[8:11, 10:13] = False                            # with an island
+    mask[30:33, 50:53] = True                            # a pond of 9 pixels
+    lake = st.trace_component(mask, 6, 6, 5, 60)
+    assert lake["pixels"] == 191 and lake["distance_px"] == 0.0
+    assert sorted(lake["ring"]) == [(5.0, 5.0), (5.0, 15.0), (25.0, 5.0), (25.0, 15.0)]      # the island leaves no ring
+    assert lake["mask"].sum() == 191 and not lake["mask"][31, 51]
+    shore = st.trace_component(mask, 20, 10, 10, 60)     # a point on the shore, 6 pixels south of the water
+    assert shore["pixels"] == 191 and shore["distance_px"] == pytest.approx(6.0)
+    assert st.trace_component(mask, 20, 10, 5, 60) is None                                   # out of reach
+    pond = st.trace_component(mask, 29, 49, 10, 60)
+    assert pond["pixels"] == 9 and pond["distance_px"] == pytest.approx(math.sqrt(2))
+    big_only = st.trace_component(mask, 29, 49, 60, 60, min_pixels=40)                       # the pond is too small
+    assert big_only["pixels"] == 191
+    assert st.trace_component(mask, 31, 51, 3, 60, min_pixels=40) is None                    # at the pond, lake out of reach
+    assert st.trace_component(np.zeros((5, 5), bool), 2, 2, 10, 60) is None
+
+
+def test_trace_component_keeps_rings_short_and_disc_cuts_a_big_lake():
+    rr, cc = np.mgrid[0:200, 0:200]
+    wavy = (rr - 100) ** 2 + (cc - 100) ** 2 <= (70 + 8 * np.sin(np.arctan2(rr - 100, cc - 100) * 9)) ** 2
+    traced = st.trace_component(wavy, 100, 100, 5, 60)
+    assert 20 <= len(traced["ring"]) <= 60 and traced["pixels"] == wavy.sum()
+    xs, ys = [p[0] for p in traced["ring"]], [p[1] for p in traced["ring"]]
+    assert 20 <= min(xs) < 40 and 160 < max(xs) <= 180 and 20 <= min(ys) < 40 and 160 < max(ys) <= 180
+    cut = st.disc(wavy.shape, 100, 40, 30)               # a point near the west shore, reach 30 pixels
+    assert cut[100, 40] and cut[100, 70] and not cut[100, 71] and cut.sum() == pytest.approx(math.pi * 900, rel=0.02)
+    bay = st.trace_component(wavy & cut, 100, 40, 5, 60)
+    assert bay["pixels"] < wavy.sum() / 3 and max(p[0] for p in bay["ring"]) <= 71
+
+
+def test_opened_cuts_a_narrow_channel():
+    mask = np.zeros((30, 60), bool)
+    mask[5:25, 5:25] = True                              # a lake
+    mask[14:16, 25:35] = True                            # a channel two pixels wide
+    mask[2:28, 35:58] = True                             # a much larger lake
+    assert st.label_patches(mask)[1] == 1
+    wide = st.opened(mask, 2)
+    assert st.label_patches(wide)[1] == 2 and wide[10, 10] and wide[10, 45] and not wide[14, 30]
+    assert wide[5:25, 5:25].all() and wide.sum() == 400 + 26 * 23
+
+
+def test_zone_outline_gives_none_without_a_usable_point():
+    assert st.zone_outline({"id": "a", "kind": "lake"})["method"] == "none"
+    region = st.zone_outline({"id": "b", "kind": "plateau", "location": {"lat": 39.6, "lon": -111.4, "precision": "region"}})
+    assert region == {"method": "none", "rings": [], "acres": None,
+                      "note": "The map point stands for a broad region (a town or a range), so no outline is traced."}
+
+
+def test_zone_outline_traces_a_lake_from_the_land_cover(monkeypatch):
+    def cover(z, x0, y0, x1, y1, level):
+        shares = np.zeros((y1 - y0, x1 - x0, len(st.COVER_NAMES)), np.float32)
+        shares[:, :, st.COVER_NAMES.index("grass")] = 1.0
+        h, w = shares.shape[:2]
+        shares[h // 2 - 20:h // 2 + 20, w // 2 + 10:w // 2 + 70] = 0     # a lake 10 pixels east of the point
+        shares[h // 2 - 20:h // 2 + 20, w // 2 + 10:w // 2 + 70, st.WATER] = 1.0
+        return shares
+
+    monkeypatch.setattr(st, "cover_shares", cover)
+    rec = st.zone_outline({"id": "x", "kind": "other", "surface": ["frozen_lake"],
+                           "location": {"lat": 45.0, "lon": -100.0, "precision": "area"}})
+    px = st.pixel_m(45.0, 11)
+    assert rec["method"] == "lake" and len(rec["rings"]) == 1 and len(rec["rings"][0]) == 4
+    assert rec["acres"] == round(40 * 60 * px * px / st.ACRE_M2)
+    assert rec["note"].startswith("Nearest water body, 0.5 km from the map point") and "islands" in rec["note"]
+    lons = [p[0] for p in rec["rings"][0]]
+    assert min(lons) > -100.0 and max(lons) - min(lons) == pytest.approx(60 * 360 / (256 << 11), abs=1e-4)

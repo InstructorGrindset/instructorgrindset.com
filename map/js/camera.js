@@ -21,6 +21,8 @@ export function viewFrame(index, view) {
   }
   if (view.level === 'kite') {
     // A snowkite zone or event (index.kite, set by kite.js): its point with room around it, else the national view.
+    const fit = index.kite && index.kite.boundsOf ? index.kite.boundsOf(view) : null;
+    if (fit) return fit;   // a zone with an outline: the outline with room around it
     const k = index.kite ? index.kite.pointOf(view) : null;
     if (!k) return { b: config.nationalBounds, maxZoom: 5 };
     const d = k.precision === 'region' ? 0.5 : 0.25;

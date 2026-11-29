@@ -5,16 +5,21 @@
 // the side panel, the legend items, and the marks on the WebGL map (a kite glyph per zone colored by its surface, a
 // pennant per event venue; under the resort dots, above the basemap, the lower 48 and Alaska at their true place)
 // and on the 2D picture before the map starts. Zone and event ids, kinds and surfaces all come from the file.
+// Zone outlines draw under the marks (drawOutlineSet: a feature collection and a style, so another outline set can
+// reuse it); video pins are pink, one per place with a count, and link to YouTube in a new tab (no player, no request).
 import { config } from './config.js';
 import { schemas } from './data.js';
 import { hrefFor } from './router.js';
 import { addPreviewOverlay } from './preview.js';
 import { dateSpan } from './eventshere.js';
-import { h, clear, plural, fmtInt, monthShort, safeUrl } from './ui.js';
+import { h, clear, plural, fmtInt, monthShort, safeUrl, formatIsoDate } from './ui.js';
 
 const ZONES = 'kite-zones';
 const EVENTS = 'kite-events';
-export const LAYERS = ['kite-zones-soft', 'kite-zones-halo', 'kite-zones', 'kite-events-halo', 'kite-events'];
+const OUTLINES = 'kite-outlines';
+const VIDEOS = 'kite-videos';
+export const LAYERS = [`${OUTLINES}-fill`, `${OUTLINES}-line`, `${OUTLINES}-sel-fill`, `${OUTLINES}-sel-line`, 'kite-zones-soft', 'kite-zones-halo',
+  'kite-zones', 'kite-events-halo', 'kite-events', 'kite-videos-halo', 'kite-videos', 'kite-videos-count'];
 const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' };
 const NO_SURFACE = 'none';
 const NO_SURFACE_COLOR = '#b8bcc4';
@@ -117,6 +122,120 @@ export function eventFeatures(events, season) {
   };
 }
 
+
+// ── Zone outlines (pure helpers and the reusable drawing) ──
+
+/** Longitude and latitude of a ring's points: [west, south, east, north] over every ring. */
+export function ringsBounds(rings) {
+  let w = Infinity; let s = Infinity; let e = -Infinity; let n = -Infinity;
+  for (const ring of rings) for (const [lon, lat] of ring) { w = Math.min(w, lon); e = Math.max(e, lon); s = Math.min(s, lat); n = Math.max(n, lat); }
+  return [w, s, e, n];
+}
+
+/** True when [lon, lat] lies inside one of the rings (each ring is its own polygon; ray casting). */
+export function pointInRings(lon, lat, rings) {
+  for (const ring of rings) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i]; const [xj, yj] = ring[j];
+      if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+    if (inside) return true;
+  }
+  return false;
+}
+
+/** The camera frame for an outline: its bounds with 12 percent around it, as a { b, maxZoom } viewFrame answer. */
+export function outlineFrame(rings) {
+  const [w, s, e, n] = ringsBounds(rings);
+  const dx = Math.max((e - w) * 0.12, 0.01); const dy = Math.max((n - s) * 0.12, 0.01);
+  return { b: [[w - dx, s - dy], [e + dx, n + dy]], maxZoom: 12 };
+}
+
+/** One MultiPolygon feature per zone that has an outline: { id, name, color, acres }. colorOf(zone) gives the color. */
+export function outlineFeatures(zones, colorOf) {
+  return {
+    type: 'FeatureCollection',
+    features: zones.filter((z) => z.outline).map((z) => ({
+      type: 'Feature', geometry: { type: 'MultiPolygon', coordinates: z.outline.rings.map((r) => [r]) },
+      properties: { id: z.id, name: z.name, color: colorOf(z), acres: z.outline.acres },
+    })),
+  };
+}
+
+/** The look of the zone outlines; a second set (ideal zone groups, other colors) passes its own. */
+export const OUTLINE_STYLE = {
+  minzoom: 5,
+  fade: [8, 11],            // the fill fades out between these zooms; the line stays
+  fill: 0.16, selectedFill: 0.3,
+  line: [[5, 0.8], [10, 1.7]], lineOpacity: 0.85, selectedLine: [[5, 2], [10, 3]],
+  before: undefined,
+};
+
+/**
+ * Draw an outline set on a MapLibre map: a source `id` holding `fc` (features with a `color` and an `id`), a faint fill that
+ * fades out with zoom, a thin line, and a stronger fill and line for the selected feature. Returns { setData(fc),
+ * setSelected(id), setVisible(on), layers }.
+ */
+export function drawOutlineSet(map, id, fc, style = OUTLINE_STYLE) {
+  const st = { ...OUTLINE_STYLE, ...style };
+  const color = ['get', 'color'];
+  const fillFade = (v) => ['interpolate', ['linear'], ['zoom'], st.fade[0], v, st.fade[1], 0];
+  const width = (stops) => ['interpolate', ['linear'], ['zoom'], ...stops.flat()];
+  const none = ['==', ['get', 'id'], ''];
+  if (!map.getSource(id)) map.addSource(id, { type: 'geojson', data: fc, promoteId: 'id' });
+  const add = (layer) => { if (!map.getLayer(layer.id)) map.addLayer({ source: id, minzoom: st.minzoom, ...layer }, st.before); };
+  add({ id: `${id}-fill`, type: 'fill', paint: { 'fill-color': color, 'fill-opacity': fillFade(st.fill), 'fill-antialias': false } });
+  add({ id: `${id}-line`, type: 'line', layout: { 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': width(st.line), 'line-opacity': st.lineOpacity } });
+  add({ id: `${id}-sel-fill`, type: 'fill', filter: none, paint: { 'fill-color': color, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], st.fade[0] + 2, st.selectedFill, st.fade[1] + 2, st.selectedFill * 0.4], 'fill-antialias': false } });
+  add({ id: `${id}-sel-line`, type: 'line', filter: none, layout: { 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': width(st.selectedLine), 'line-opacity': 1 } });
+  const ids = [`${id}-fill`, `${id}-line`, `${id}-sel-fill`, `${id}-sel-line`];
+  return {
+    layers: ids,
+    setData(next) { const src = map.getSource(id); if (src) src.setData(next); },
+    setSelected(fid) {
+      const f = ['==', ['get', 'id'], fid || ''];
+      for (const l of [`${id}-sel-fill`, `${id}-sel-line`]) if (map.getLayer(l)) map.setFilter(l, f);
+    },
+    setVisible(on) { for (const l of ids) if (map.getLayer(l)) map.setLayoutProperty(l, 'visibility', on ? 'visible' : 'none'); },
+  };
+}
+
+// ── Video pins (pure) ──
+
+/** The key of a pin: its point to 4 decimals, lat then lon ("46.2000_-93.6000"), the ?kpin= value. */
+export const pinKey = (point) => `${point.lat.toFixed(4)}_${point.lon.toFixed(4)}`;
+
+/** Videos with a point grouped by place (one pin per point), the busiest first when they share a screen. */
+export function groupPins(videos) {
+  const pins = new Map();
+  for (const v of videos) {
+    if (!v.point) continue;
+    const id = pinKey(v.point);
+    if (!pins.has(id)) pins.set(id, { id, lat: v.point.lat, lon: v.point.lon, precision: v.point.precision, videos: [] });
+    pins.get(id).videos.push(v);
+  }
+  return [...pins.values()].sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/** "Fixture Flat Lake", or "Fixture Flat Lake and 2 more places" when a pin's videos name several places. */
+export function pinPlace(pin) {
+  const places = [...new Set(pin.videos.map((v) => v.place))];
+  return places.length > 1 ? `${places[0]} and ${places.length - 1} more ${places.length === 2 ? 'place' : 'places'}` : places[0];
+}
+
+/** Features of the pins: a count tag from two videos. */
+export function pinFeatures(pins) {
+  return {
+    type: 'FeatureCollection',
+    features: pins.map((p) => ({
+      type: 'Feature', geometry: { type: 'Point', coordinates: [p.lon, p.lat] },
+      properties: { id: p.id, name: pinPlace(p), count: p.videos.length,
+        tip: `${pinPlace(p)}: ${p.videos.length === 1 ? '1 video' : `${p.videos.length} videos`}${p.precision === 'region' ? ', approximate location' : ''}` },
+    })),
+  };
+}
+
 // ── Data ──
 
 async function loadModel() {
@@ -140,8 +259,15 @@ async function loadModel() {
   const zoneById = new Map(zones.map((z) => [z.id, z]));
   const zoneOfEvent = new Map();
   for (const z of zones) for (const id of z.events) if (eventById.has(id) && !zoneOfEvent.has(id)) zoneOfEvent.set(id, z);
+  const vSeen = new Set();
+  const videos = file.videos.filter((v) => !vSeen.has(v.id) && vSeen.add(v.id));
+  const pins = groupPins(videos);
   return {
-    file, zones, events, eventById, zoneById, zoneOfEvent,
+    file, zones, events, eventById, zoneById, zoneOfEvent, videos, pins,
+    pinById: new Map(pins.map((p) => [p.id, p])),
+    videosOfZone: videos.reduce((m, v) => (v.zone_id ? m.set(v.zone_id, [...(m.get(v.zone_id) || []), v]) : m), new Map()),
+    unpinned: videos.filter((v) => !v.point),
+    videoColor: (file.video && file.video.color) || '#ff1493', videoLabel: (file.video && file.video.label) || 'Video',
     kindLabel: new Map(file.kinds.map((k) => [k.id, k.label])),
     surface: new Map(file.surfaces.map((s) => [s.id, s])),
     season: file.season,
@@ -190,6 +316,47 @@ function pennantImage() {
   return { width: c.width, height: c.height, data: new Uint8Array(d.data.buffer) };
 }
 
+/** A pin with a play triangle, in the video color: 18 x 24 px at ratio 2, the tip at the bottom center. */
+function videoPinImage(color) {
+  const ratio = 2;
+  const w = 18; const hgt = 24;
+  const c = document.createElement('canvas');
+  c.width = w * ratio; c.height = hgt * ratio;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.scale(ratio, ratio);
+  ctx.beginPath();
+  ctx.moveTo(9, 23);
+  ctx.bezierCurveTo(9, 23, 1.4, 14.6, 1.4, 8.6);
+  ctx.arc(9, 8.6, 7.6, Math.PI, 0);
+  ctx.bezierCurveTo(16.6, 14.6, 9, 23, 9, 23);
+  ctx.closePath();
+  ctx.fillStyle = color; ctx.fill();
+  ctx.lineWidth = 1.6; ctx.strokeStyle = '#0a0a0a'; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(7, 5.2); ctx.lineTo(7, 12); ctx.lineTo(12.6, 8.6); ctx.closePath();
+  ctx.fillStyle = '#ffffff'; ctx.fill();
+  const d = ctx.getImageData(0, 0, c.width, c.height);
+  return { width: c.width, height: c.height, data: new Uint8Array(d.data.buffer) };
+}
+
+/** A count tag: white digits on a near black tag with a thin pink border. */
+function countImage(n, color) {
+  const ratio = 2;
+  const text = String(n);
+  const c = document.createElement('canvas');
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  const font = `700 ${10 * ratio}px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif`;
+  ctx.font = font;
+  c.width = Math.max(Math.ceil(ctx.measureText(text).width + 8 * ratio), 16 * ratio);
+  c.height = 15 * ratio;
+  ctx.font = font;
+  ctx.fillStyle = 'rgba(10,10,10,0.94)'; ctx.strokeStyle = color; ctx.lineWidth = ratio;
+  ctx.beginPath(); ctx.rect(ratio / 2, ratio / 2, c.width - ratio, c.height - ratio); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, c.width / 2, c.height / 2 + ratio / 2);
+  const d = ctx.getImageData(0, 0, c.width, c.height);
+  return { width: c.width, height: c.height, data: new Uint8Array(d.data.buffer) };
+}
+
 const fs = (key) => ['boolean', ['feature-state', key], false];
 const SIZE = ['interpolate', ['linear'], ['zoom'], 3, 1, 7, 1.2, 11, 1.45];
 
@@ -211,6 +378,8 @@ export function createKite(opts) {
   let mapReady = false;
   let drawn = { zones: [], events: [] };   // the ids on the map (tests read them)
   const filters = { surfaces: null, months: new Set(), query: '' };   // surfaces null: all on
+  let videosOn = true;     // the Videos checkbox: pins draw while the layer is on
+  let outlineSet = null;   // drawOutlineSet's handle for the zone outlines
   const onBadge = h('span', { class: 'kite-on', hidden: true }, 'ON');
   if (summaryEl) summaryEl.append(onBadge);
   const stateName = (code) => (model && model.file.states[code]) || (index.states.get(code) || {}).name || code;
@@ -229,11 +398,13 @@ export function createKite(opts) {
   const monthSlot = h('div', { class: 'kite-months' });
   const listSlot = h('div', { class: 'kite-list' });
   const eventSlot = h('div', { class: 'kite-events' });
+  const videoSlot = h('div', { class: 'kite-videos' });
+  const videoToggleSlot = h('div', { class: 'kite-video-toggle' });
   const searchInput = h('input', { type: 'search', id: 'kite-search', class: 'kite-search', autocomplete: 'off', spellcheck: 'false', placeholder: 'Zone name or state' });
   const searchBox = h('div', { class: 'kite-search-box' },
     h('label', { for: 'kite-search', class: 'lp-legend kite-search-label' }, 'Find a zone'), searchInput);
   const resetBtn = h('button', { type: 'button', class: 'kite-reset', hidden: true }, 'Show every zone');
-  const controls = h('div', { class: 'kite-controls', hidden: true }, searchBox, surfaceSlot, monthSlot, resetBtn, status, listSlot, eventSlot);
+  const controls = h('div', { class: 'kite-controls', hidden: true }, videoToggleSlot, searchBox, surfaceSlot, monthSlot, resetBtn, status, listSlot, eventSlot, videoSlot);
   body.append(controls);
 
   const filtered = () => Boolean(filters.surfaces || filters.months.size || filters.query.trim());
@@ -307,10 +478,43 @@ export function createKite(opts) {
         h('span', { class: 'kite-flag', 'aria-hidden': 'true' }), h('a', { href: eventHref(e), 'data-nav': '', class: 'kite-zone-link' }, e.name),
         h('span', { class: 'kite-meta' }, `${whenText(e, model.season)} ${e.venue.name}${e.venue.state ? `, ${e.venue.state}` : ''}`))))));
   }
+  const videoHref = (pin) => hrefFor({ level: 'kite', pinId: pin.id });
+  /** The Videos checkbox and the lists that reach every pin and every video from the keyboard. */
+  function renderVideos() {
+    if (!model.videos.length) { videoToggleSlot.replaceChildren(); videoSlot.replaceChildren(); return; }
+    const id = 'kite-videos-toggle';
+    const input = h('input', { type: 'checkbox', id, checked: videosOn });
+    input.addEventListener('change', () => {
+      videosOn = input.checked;
+      renderLegend();
+      refreshMap();
+      opts.onChange();
+      opts.announce(videosOn ? `Video pins on. ${plural(model.pins.length, 'pin', 'pins')}.` : 'Video pins off.');
+    });
+    videoToggleSlot.replaceChildren(h('label', { class: 'lp-opt lp-checkbox kite-opt', for: id }, input,
+      h('span', { class: 'kite-pin-swatch', style: `--c:${model.videoColor}`, 'aria-hidden': 'true' }),
+      h('span', { class: 'lp-text' }, `${model.videoLabel} pins`), h('span', { class: 'kite-n' }, String(model.videos.length))));
+    const rows = model.pins.map((p) => h('li', { class: 'kite-zone', dataset: { kpin: p.id } },
+      h('span', { class: 'kite-pin-swatch', style: `--c:${model.videoColor}`, 'aria-hidden': 'true' }),
+      h('a', { href: videoHref(p), 'data-nav': '', class: 'kite-zone-link' }, pinPlace(p)),
+      h('span', { class: 'kite-meta' }, plural(p.videos.length, 'video', 'videos'))));
+    const loose = model.unpinned.map((v) => h('li', { class: 'kite-zone' },
+      h('span', { class: 'kite-pin-swatch is-none', 'aria-hidden': 'true' }), videoLink(v),
+      h('span', { class: 'kite-meta' }, `${v.place}, ${v.state}`)));
+    videoSlot.replaceChildren(
+      rows.length ? h('details', { class: 'kite-state-box kite-videos-box' },
+        h('summary', { class: 'kite-state-name' }, h('span', null, 'Video places'), h('span', { class: 'kite-n' }, plural(model.pins.length, 'pin', 'pins'))),
+        h('ul', { class: 'kite-zones' }, rows)) : null,
+      loose.length ? h('details', { class: 'kite-state-box kite-videos-box' },
+        h('summary', { class: 'kite-state-name' }, h('span', null, 'Videos without a map point'), h('span', { class: 'kite-n' }, String(loose.length))),
+        h('ul', { class: 'kite-zones' }, loose)) : null);
+  }
+  /** A link that opens the video on YouTube in a new tab (the map loads nothing from YouTube). */
+  const videoLink = (v) => h('a', { href: v.url, ...NEW_TAB, class: 'kite-zone-link kite-video-link', 'aria-label': `${v.title} (opens YouTube in a new tab)` }, v.title);
   function highlight(view) {
     for (const a of body.querySelectorAll('[aria-current]')) a.removeAttribute('aria-current');
     if (!view || view.level !== 'kite') return;
-    const sel = view.zoneId ? `li[data-zone="${CSS.escape(view.zoneId)}"] a` : view.kiteEventId ? `li[data-kevent="${CSS.escape(view.kiteEventId)}"] a` : null;
+    const sel = view.pinId ? `li[data-kpin="${CSS.escape(view.pinId)}"] a` : view.zoneId ? `li[data-zone="${CSS.escape(view.zoneId)}"] a` : view.kiteEventId ? `li[data-kevent="${CSS.escape(view.kiteEventId)}"] a` : null;
     const a = sel ? body.querySelector(sel) : null;
     if (a) a.setAttribute('aria-current', 'page');
   }
@@ -349,6 +553,7 @@ export function createKite(opts) {
     body.querySelector('.kite-note')?.remove();
     buildControls();
     renderEvents();
+    renderVideos();
     status.textContent = summaryLine();
     renderList();
     controls.hidden = !on;
@@ -360,6 +565,47 @@ export function createKite(opts) {
   const layerHref = () => hrefFor({ level: 'national' });
   const facts = (...rows) => h('dl', { class: 'facts kite-facts' }, rows.filter(Boolean));
   const link = (url) => { const u = safeUrl(url); return u ? h('a', { href: u, ...NEW_TAB }, url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) : url; };
+
+  /** One video in a report: a link to YouTube, its year and place, a confidence badge and when it was found. */
+  function videoItem(v, kit, { place = true } = {}) {
+    return h('li', { class: 'kite-video' },
+      h('span', { class: 'kite-pin-swatch', style: `--c:${model.videoColor}`, 'aria-hidden': 'true' }),
+      h('div', { class: 'kite-video-body' },
+        videoLink(v),
+        h('p', { class: 'fact-meta' }, [v.year ? String(v.year) : null, place ? v.place : null].filter(Boolean).join(' · ') || null),
+        h('p', { class: 'fact-meta' }, kit.badge(v.confidence), ` Found in a YouTube search on ${formatIsoDate(v.accessed_date)}`)));
+  }
+  function videosSection(vs, kit, title = 'Videos') {
+    return h('section', { class: 'panel-section kite-section' }, h('h3', null, title),
+      h('ul', { class: 'kite-video-list' }, vs.map((v) => videoItem(v, kit))),
+      h('p', { class: 'fact-meta' }, 'Each link opens YouTube in a new tab.'));
+  }
+  function pinView(pin, kit) {
+    const zoneIds = [...new Set(pin.videos.map((v) => v.zone_id).filter(Boolean))];
+    const from = pin.videos[0];
+    const origin = from.point_from === 'zone'
+      ? 'The pin sits at the zone point.'
+      : from.point.source_id ? ['The pin sits at the place the title names, from ', kit.sourceLink(from.point.source_id), '.'] : 'The pin sits at the place the title names.';
+    return [
+      crumbs([{ label: 'United States', href: hrefFor({ level: 'national' }) }, { label: 'Snowkite zones', href: layerHref() }, { label: `Videos at ${pinPlace(pin)}`, href: videoHref(pin) }]),
+      h('span', { class: 'eyebrow' }, plural(pin.videos.length, 'snowkite video', 'snowkite videos')),
+      h('h2', { id: 'panel-heading', tabindex: '-1' }, `Videos at ${pinPlace(pin)}`),
+      pin.precision === 'region' ? h('p', { class: 'notice kite-approx', role: 'note' }, 'Approximate location. The pin shows a nearby town or the middle of a broad region.') : null,
+      videosSection(pin.videos, kit, 'Videos here'),
+      h('p', { class: 'fact-meta kite-origin' }, origin),
+      zoneIds.length ? h('p', { class: 'kite-eventzone' }, zoneIds.length === 1 ? 'Zone: ' : 'Zones: ',
+        zoneIds.flatMap((id, i) => { const z = model.zoneById.get(id); return z ? [i ? ', ' : '', h('a', { href: zoneHref(z), 'data-nav': '' }, z.name)] : []; }), '.') : null,
+      h('p', { class: 'kite-back' }, h('a', { href: layerHref(), 'data-nav': '' }, 'Back to the snowkite layer')),
+    ];
+  }
+  /** The Outline row of the Zone facts: the acres, how it was traced, its sources, confidence and date. */
+  function outlineFact(o, kit) {
+    const note = ['Outline traced from land cover and elevation data.', o.note].filter(Boolean).join(' ');
+    return h('div', { class: 'fact kite-outline-fact' }, h('dt', null, 'Outline'), h('dd', null, h('span', { class: 'sourced' },
+      h('span', { class: 'sourced-main' }, h('span', { class: 'fact-value' }, `About ${fmtInt(o.acres)} acres`), kit.badge(o.confidence)),
+      h('span', { class: 'fact-note' }, note),
+      h('span', { class: 'fact-meta' }, `Last verified ${formatIsoDate(o.as_of)} · `, o.source_ids.flatMap((id, i) => [i ? ', ' : '', kit.sourceLink(id)])))));
+  }
 
   function eventCard(e, kit, { zone = true } = {}) {
     const cite = whenCite(e);
@@ -406,6 +652,7 @@ export function createKite(opts) {
       kit.fact('Snow and ice', z.snow_ice, (v) => v),
       kit.fact('Terrain', z.terrain, (v) => v),
       z.elevation_ft ? kit.fact('Elevation', z.elevation_ft, (v) => `${fmtInt(v)} ft`) : null,
+      z.outline ? outlineFact(z.outline, kit) : null,
       loc ? kit.fact('Map point', { ...loc, value: `${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)}`, note: loc.precision ? precisionWord[loc.precision] : null }, (v) => v) : null,
     ];
     const hazards = z.hazards.length ? z.hazards.map((hz, i) => kit.fact('Hazard', hz, (v) => v)) : [kit.fact('Hazards', null, (v) => v)];
@@ -420,6 +667,8 @@ export function createKite(opts) {
         h('p', { class: 'kite-summary' }, z.report.summary),
         h('p', { class: 'fact-meta' }, 'Written from: ', z.report.source_ids.flatMap((id, i) => [i ? ', ' : '', kit.sourceLink(id)]), '.')));
     }
+    const vids = model.videosOfZone.get(z.id) || [];
+    if (vids.length) out.push(videosSection(vids, kit, 'Videos here'));
     const evs = z.events.map((id) => model.eventById.get(id)).filter(Boolean);
     out.push(h('section', { class: 'panel-section kite-section' }, h('h3', null, 'Events here'),
       evs.length ? evs.map((e) => eventCard(e, kit)) : h('p', { class: 'kite-none' }, 'No snowkite event is listed for this zone yet.')));
@@ -442,7 +691,7 @@ export function createKite(opts) {
       crumbs([{ label: 'United States', href: hrefFor({ level: 'national' }) }, { label: 'Snowkite zones', href: layerHref() }]),
       h('span', { class: 'eyebrow' }, 'Snowkite'),
       h('h2', { id: 'panel-heading', tabindex: '-1' }, 'Snowkite zones and events'),
-      h('p', { class: 'notice', role: 'note' }, 'That zone is not in this build. The layer is on, so every zone with a map point shows on the map.'),
+      h('p', { class: 'notice', role: 'note' }, 'That zone, event or video pin is not in this build. The layer is on, so every zone with a map point shows on the map.'),
       h('p', { class: 'intro' }, status.textContent || ''),
     ];
   }
@@ -451,9 +700,11 @@ export function createKite(opts) {
     if (!model || model.error) return null;
     if (view.zoneId && model.zoneById.has(view.zoneId)) return zoneReport(model.zoneById.get(view.zoneId), kit);
     if (view.kiteEventId && model.eventById.has(view.kiteEventId)) return eventView(model.eventById.get(view.kiteEventId), kit);
+    if (view.pinId && model.pinById.has(view.pinId)) return pinView(model.pinById.get(view.pinId), kit);
     return missingView(kit);
   }
-  const selected = (view) => (view && view.level === 'kite' ? (view.zoneId && model.zoneById.get(view.zoneId)) || (view.kiteEventId && model.eventById.get(view.kiteEventId)) || null : null);
+  const selected = (view) => (view && view.level === 'kite' ? (view.zoneId && model.zoneById.get(view.zoneId)) || (view.kiteEventId && model.eventById.get(view.kiteEventId))
+    || (view.pinId && model.pinById.has(view.pinId) && { name: `Videos at ${pinPlace(model.pinById.get(view.pinId))}` }) || null : null);
   function select(view) {
     highlight(view);
     if (mapReady) {
@@ -461,6 +712,8 @@ export function createKite(opts) {
       const e = view && view.level === 'kite' && view.kiteEventId && model.eventById.get(view.kiteEventId);
       mapCtl.map.setFilter('kite-zones-halo', ['==', ['get', 'id'], z ? z.id : '']);
       mapCtl.map.setFilter('kite-events-halo', ['==', ['get', 'id'], e ? e.id : '']);
+      mapCtl.map.setFilter('kite-videos-halo', ['==', ['get', 'id'], view && view.level === 'kite' && view.pinId ? view.pinId : '']);
+      if (outlineSet) outlineSet.setSelected(z ? z.id : '');
     }
     const s = selected(view);
     if (s) document.title = `${s.name} • Snowkite • Instructor Grindset`;
@@ -479,7 +732,8 @@ export function createKite(opts) {
     const used = model.file.surfaces.filter((s) => model.zones.some((z) => primarySurface(z) === s.id));
     legendItems.replaceChildren(h('li', { class: 'ml-kite-title' }, 'Snowkite'),
       ...used.map((s) => h('li', null, h('span', { class: 'kite-swatch', style: `--c:${s.color}`, 'aria-hidden': 'true' }), s.label)),
-      model.events.length ? h('li', null, h('span', { class: 'kite-flag', 'aria-hidden': 'true' }), 'Event') : null);
+      model.events.length ? h('li', null, h('span', { class: 'kite-flag', 'aria-hidden': 'true' }), 'Event') : null,
+      model.pins.length && videosOn ? h('li', null, h('span', { class: 'kite-pin-swatch', style: `--c:${model.videoColor}`, 'aria-hidden': 'true' }), model.videoLabel) : null);
   }
 
   // ── WebGL map ──
@@ -494,6 +748,8 @@ export function createKite(opts) {
     }
     if (!map.hasImage('kite-event')) map.addImage('kite-event', pennantImage(), { pixelRatio: 2 });
     const before = map.getLayer('resorts-glow') ? 'resorts-glow' : undefined;
+    // The zone outlines go under every mark.
+    outlineSet = drawOutlineSet(map, OUTLINES, outlineFeatures([], colorOf), { before });
     // An approximate point (a town standing in for a lake) gets a wide, soft disc under its mark.
     map.addLayer({ id: 'kite-zones-soft', type: 'circle', source: ZONES, filter: ['==', ['get', 'region'], true],
       paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 11, 7, 26, 11, 48], 'circle-color': '#ffffff', 'circle-blur': 1, 'circle-opacity': 0.22 } }, before);
@@ -507,6 +763,15 @@ export function createKite(opts) {
       paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 11, 11, 17], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': config.basemap.colors.ring, 'circle-stroke-width': 2 } }, before);
     map.addLayer({ id: 'kite-events', type: 'symbol', source: EVENTS,
       layout: { 'icon-image': 'kite-event', 'icon-size': SIZE, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-anchor': 'bottom-left', 'icon-offset': [-3, 1] } }, before);
+    // Video pins: pink, the tip on the point, a count tag from two videos.
+    map.addSource(VIDEOS, { type: 'geojson', data: empty, promoteId: 'id' });
+    if (!map.hasImage('kite-video')) map.addImage('kite-video', videoPinImage(model.videoColor), { pixelRatio: 2 });
+    map.addLayer({ id: 'kite-videos-halo', type: 'circle', source: VIDEOS, filter: ['==', ['get', 'id'], ''],
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 13, 11, 19], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': config.basemap.colors.ring, 'circle-stroke-width': 2, 'circle-translate': [0, -10] } }, before);
+    map.addLayer({ id: 'kite-videos', type: 'symbol', source: VIDEOS,
+      layout: { 'icon-image': 'kite-video', 'icon-size': SIZE, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-anchor': 'bottom' } }, before);
+    map.addLayer({ id: 'kite-videos-count', type: 'symbol', source: VIDEOS, minzoom: 4, filter: ['>=', ['get', 'count'], 2],
+      layout: { 'icon-image': ['concat', 'kvc-', ['to-string', ['get', 'count']]], 'icon-anchor': 'bottom-left', 'icon-offset': [4, -14], 'icon-allow-overlap': true, 'icon-ignore-placement': true } }, before);
   }
   function refreshMap() {
     if (!mapReady) return;
@@ -515,18 +780,40 @@ export function createKite(opts) {
     map.getSource(ZONES).setData(zoneFeatures(zs, { kind: kindLabel }));
     map.getSource(EVENTS).setData(eventFeatures(model.events, model.season));
     const show = on && !document.body.classList.contains('events-mode');
+    const pins = videosOn ? model.pins : [];
+    for (const p of pins) if (p.videos.length >= 2 && !map.hasImage(`kvc-${p.videos.length}`)) map.addImage(`kvc-${p.videos.length}`, countImage(p.videos.length, model.videoColor), { pixelRatio: 2 });
+    map.getSource(VIDEOS).setData(pinFeatures(pins));
+    outlineSet.setData(outlineFeatures(zs, colorOf));
     for (const id of LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', show ? 'visible' : 'none');
     mapCtl.setExtraPick(show ? pick : null);
-    drawn = { zones: zs.filter((z) => z.location).map((z) => z.id).sort(), events: model.events.map((e) => e.id).sort() };
+    mapCtl.setLowPick(show ? pickOutline : null);
+    drawn = { zones: zs.filter((z) => z.location).map((z) => z.id).sort(), events: model.events.map((e) => e.id).sort(),
+      outlines: zs.filter((z) => z.outline).map((z) => z.id).sort(), pins: pins.map((p) => p.id) };
   }
   /** The zone or event under the pointer (map.js pick): zones first. */
   function pick(point, boxPx) {
     const map = mapCtl.map;
+    const v = map.queryRenderedFeatures(boxPx, { layers: ['kite-videos'] });
+    if (v.length) return { kind: 'kpin', id: v[0].properties.id, name: v[0].properties.name, tip: v[0].properties.tip };
     const z = map.queryRenderedFeatures(boxPx, { layers: ['kite-zones'] });
     if (z.length) return { kind: 'zone', id: z[0].properties.id, name: z[0].properties.name, tip: z[0].properties.tip };
     const e = map.queryRenderedFeatures(boxPx, { layers: ['kite-events'] });
     if (e.length) return { kind: 'kevent', id: e[0].properties.id, name: e[0].properties.name, tip: e[0].properties.tip };
     return null;
+  }
+  /** A click or hover inside a zone outline (after the resort dots and the marks): the smallest outline wins. */
+  function pickOutline(point) {
+    const map = mapCtl.map;
+    if (map.getZoom() < OUTLINE_STYLE.minzoom) return null;
+    const ll = map.unproject(point);
+    let best = null;
+    for (const z of visibleZones()) {
+      if (!z.outline) continue;
+      const [w, s2, e, n] = ringsBounds(z.outline.rings);
+      if (ll.lng < w || ll.lng > e || ll.lat < s2 || ll.lat > n || !pointInRings(ll.lng, ll.lat, z.outline.rings)) continue;
+      if (!best || z.outline.acres < best.outline.acres) best = z;
+    }
+    return best ? { kind: 'zone', id: best.id, name: best.name, tip: `${best.name}: snowkite zone outline` } : null;
   }
   function setupMap() {
     if (mapReady || !mapUp || !model || model.error) return;
@@ -543,6 +830,19 @@ export function createKite(opts) {
     if (!on || !model || model.error || !svg) return;
     addPreviewOverlay(svg, (px, cam) => {
       const over = cam.el('g', { fill: 'none' });
+      const under = cam.el('g', { fill: 'none', 'stroke-linejoin': 'round' });
+      if (cam.zoom >= OUTLINE_STYLE.minzoom) {
+        const fade = cam.zoom <= OUTLINE_STYLE.fade[0] ? 1 : cam.zoom >= OUTLINE_STYLE.fade[1] ? 0 : (OUTLINE_STYLE.fade[1] - cam.zoom) / (OUTLINE_STYLE.fade[1] - OUTLINE_STYLE.fade[0]);
+        const cur = opts.current ? opts.current() : null;
+        for (const z of visibleZones()) {
+          if (!z.outline) continue;
+          const on2 = cur && cur.level === 'kite' && cur.zoneId === z.id;
+          const d = z.outline.rings.map((ring) => ring.map(([lon, lat], i) => { const [x, y] = px(lon, lat); return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; }).join('') + 'Z').join('');
+          const col = colorOf(z);
+          under.append(cam.el('path', { d, fill: col, 'fill-opacity': ((on2 ? OUTLINE_STYLE.selectedFill : OUTLINE_STYLE.fill) * (on2 ? 1 : fade)).toFixed(3), stroke: col,
+            'stroke-width': on2 ? 2.6 : 1.3, 'stroke-opacity': on2 ? 1 : OUTLINE_STYLE.lineOpacity, 'data-outline': z.id }));
+        }
+      }
       const k = Math.min(1.3, 0.8 + (cam.zoom - 3) * 0.06);
       const inside = (x, y) => x > -12 && y > -12 && x < cam.w + 12 && y < cam.hgt + 12;
       for (const z of visibleZones()) {
@@ -560,7 +860,19 @@ export function createKite(opts) {
         const s = 8 * k;
         over.append(cam.el('path', { d: `M${x.toFixed(1)} ${(y + 1).toFixed(1)}L${x.toFixed(1)} ${(y - s).toFixed(1)}L${(x + s * 0.95).toFixed(1)} ${(y - s * 0.62).toFixed(1)}L${x.toFixed(1)} ${(y - s * 0.25).toFixed(1)}`, fill: '#ffffff', stroke: '#0a0a0a', 'stroke-width': 1.3, 'stroke-linejoin': 'round' }));
       }
-      return { over };
+      // Video pins: a pink teardrop with its tip on the point, and the count beside it from two videos.
+      for (const p of videosOn ? model.pins : []) {
+        const [x, y] = px(p.lon, p.lat);
+        if (!inside(x, y)) continue;
+        const s = 9 * k;
+        over.append(cam.el('path', { d: `M${x.toFixed(1)} ${y.toFixed(1)}C${(x - s * 1.2).toFixed(1)} ${(y - s * 1.1).toFixed(1)} ${(x - s * 0.9).toFixed(1)} ${(y - s * 2.2).toFixed(1)} ${x.toFixed(1)} ${(y - s * 2.2).toFixed(1)}C${(x + s * 0.9).toFixed(1)} ${(y - s * 2.2).toFixed(1)} ${(x + s * 1.2).toFixed(1)} ${(y - s * 1.1).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}Z`, fill: model.videoColor, stroke: '#0a0a0a', 'stroke-width': 1.3, 'data-pin': p.id }));
+        if (p.videos.length >= 2) {
+          const t = cam.el('text', { x: (x + s * 0.9).toFixed(1), y: (y - s * 1.9).toFixed(1), fill: '#ffffff', stroke: '#0a0a0a', 'stroke-width': 2.6, 'paint-order': 'stroke', 'font-size': 10, 'font-weight': 700, 'font-family': 'system-ui, sans-serif' });
+          t.textContent = String(p.videos.length);
+          over.append(t);
+        }
+      }
+      return { over, under };
     }, 'kite');
   }
 
@@ -617,12 +929,19 @@ export function createKite(opts) {
     summary(view) {
       const s = model && !model.error ? selected(view) : null;
       if (!s) return 'Showing the snowkite layer.';
-      return view.zoneId ? `Showing the snowkite zone ${s.name}.` : `Showing the snowkite event ${s.name}.`;
+      return view.zoneId ? `Showing the snowkite zone ${s.name}.` : view.pinId ? `Showing ${s.name}.` : `Showing the snowkite event ${s.name}.`;
     },
     /** For camera.js viewFrame: the point of a zone or event view, or null (a zone with no map point). */
     indexHook: {
+      /** For camera.js viewFrame: a zone with an outline is framed by it. */
+      boundsOf(view) {
+        const z = model && !model.error && view.zoneId ? model.zoneById.get(view.zoneId) : null;
+        return z && z.outline ? outlineFrame(z.outline.rings) : null;
+      },
       pointOf(view) {
         if (!model || model.error) return null;
+        const pin = view.pinId && model.pinById.get(view.pinId);
+        if (pin) return { lat: pin.lat, lon: pin.lon, precision: pin.precision };
         const z = view.zoneId && model.zoneById.get(view.zoneId);
         if (z && z.location) return z.location;
         const e = view.kiteEventId && model.eventById.get(view.kiteEventId);

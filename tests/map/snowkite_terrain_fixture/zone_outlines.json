@@ -1,0 +1,11 @@
+{
+  "source_ids": ["fixture-terrain-landcover", "fixture-terrain-elevation"],
+  "as_of": "2026-11-28",
+  "confidence": "estimated",
+  "outlines": {
+    "fixture-flat-lake-mn": {"method": "lake", "rings": [[[-93.78, 46.12], [-93.62, 46.08], [-93.44, 46.14], [-93.38, 46.26], [-93.5, 46.34], [-93.7, 46.3], [-93.8, 46.22], [-93.78, 46.12]]], "acres": 42500, "note": "The lake at the zone point, islands dropped."},
+    "fixture-alpine-bowl-ut": {"method": "open_patch", "rings": [[[-111.28, 40.66], [-111.14, 40.64], [-111.1, 40.72], [-111.18, 40.78], [-111.3, 40.74]]], "acres": 6100, "note": "Open ground within 8 km of the zone point."},
+    "fixture-glacier-field-ak": {"method": "open_patch", "rings": [[[-149.2, 61.12], [-148.8, 61.1], [-148.72, 61.26], [-149.1, 61.32]]], "acres": 88000},
+    "fixture-prairie-flats-sd": {"method": "none"}
+  }
+}

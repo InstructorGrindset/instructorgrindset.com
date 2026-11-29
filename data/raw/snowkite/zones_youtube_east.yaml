@@ -1,0 +1,199 @@
+batch: snowkite-zones-youtube-east
+researched_date: &id001 2026-11-28
+sources:
+- id: snowkite-yte-wp-nokomis
+  url: https://en.wikipedia.org/wiki/Lake_Nokomis
+  title: Lake Nokomis (Wikipedia)
+  accessed_date: *id001
+- id: snowkite-yte-wp-muskegon-lake
+  url: https://en.wikipedia.org/wiki/Muskegon_Lake
+  title: Muskegon Lake (Wikipedia)
+  accessed_date: *id001
+- id: snowkite-yte-wp-copenhagen-ny
+  url: https://en.wikipedia.org/wiki/Copenhagen,_New_York
+  title: Copenhagen, New York (Wikipedia)
+  accessed_date: *id001
+- id: snowkite-yte-wp-presque-isle-bay
+  url: https://en.wikipedia.org/wiki/Presque_Isle_Bay
+  title: Presque Isle Bay (Wikipedia)
+  accessed_date: *id001
+- id: snowkite-yte-wp-york-pa
+  url: https://en.wikipedia.org/wiki/York,_Pennsylvania
+  title: York, Pennsylvania (Wikipedia)
+  accessed_date: *id001
+- id: snowkite-yte-mn-nokomis
+  url: https://www.youtube.com/watch?v=YfFNMQ5lZ-U
+  title: Snowkiting on Lake Nokomis in Minneapolis
+  accessed_date: *id001
+  note: From a search result for this page; page not opened.
+- id: snowkite-yte-mi-muskegon-lake
+  url: https://www.youtube.com/watch?v=ar8gI__EZ2c
+  title: Muskegon Lake Snowkiting
+  accessed_date: *id001
+  note: From a search result for this page; page not opened.
+- id: snowkite-yte-ny-tug-hill-rally
+  url: https://www.youtube.com/watch?v=RcjZuTL-tiQ
+  title: Tug Hill Snowkite Rally - Watertown Daily Times
+  accessed_date: *id001
+  note: From a search result for this page; page not opened.
+- id: snowkite-yte-pa-presque-isle-bay
+  url: https://www.youtube.com/watch?v=9surkuI9ZRE
+  title: Kite Skiing
+  accessed_date: *id001
+  note: From a search result for this page; page not opened.
+- id: snowkite-yte-pa-york
+  url: https://www.youtube.com/watch?v=LhwwMv95V2c
+  title: Snowkiting York, PA. 12-30-12
+  accessed_date: *id001
+  note: From a search result for this page; page not opened.
+zones:
+- id: lake-nokomis-mn
+  name: Lake Nokomis
+  status: established
+  kind: lake
+  state: MN
+  location:
+    lat: 44.90944
+    lon: -93.24222
+    precision: area
+    source_id: snowkite-yte-wp-nokomis
+    as_of: *id001
+    confidence: reported
+  surface:
+  - frozen_lake
+  website:
+    value: https://www.youtube.com/watch?v=YfFNMQ5lZ-U
+    source_id: snowkite-yte-mn-nokomis
+    as_of: *id001
+    confidence: estimated
+  report:
+    status: draft
+    summary: A video shows snowkiting on Lake Nokomis in Minneapolis. The title names the lake as the place of the
+      session.
+    source_ids:
+    - snowkite-yte-mn-nokomis
+- id: muskegon-lake-mi
+  name: Muskegon Lake
+  status: established
+  kind: lake
+  state: MI
+  location:
+    lat: 43.2324
+    lon: -86.2945
+    precision: area
+    source_id: snowkite-yte-wp-muskegon-lake
+    as_of: *id001
+    confidence: reported
+  surface:
+  - frozen_lake
+  website:
+    value: https://www.youtube.com/watch?v=ar8gI__EZ2c
+    source_id: snowkite-yte-mi-muskegon-lake
+    as_of: *id001
+    confidence: estimated
+  report:
+    status: draft
+    summary: A video titled Muskegon Lake Snowkiting shows riders snowkiting on the lake. The search result dates
+      the video to March 2011.
+    source_ids:
+    - snowkite-yte-mi-muskegon-lake
+- id: tug-hill-copenhagen-ny
+  name: Tug Hill at Copenhagen
+  status: established
+  kind: plateau
+  state: NY
+  location:
+    lat: 43.89306
+    lon: -75.6725
+    precision: region
+    source_id: snowkite-yte-wp-copenhagen-ny
+    as_of: *id001
+    confidence: reported
+  terrain:
+    value: The Tug Hill Snowkite Rally took place in Copenhagen, New York, and drew snowkiters from around the East
+      Coast.
+    source_id: snowkite-yte-ny-tug-hill-rally
+    as_of: *id001
+    confidence: estimated
+  website:
+    value: https://www.youtube.com/watch?v=RcjZuTL-tiQ
+    source_id: snowkite-yte-ny-tug-hill-rally
+    as_of: *id001
+    confidence: estimated
+  report:
+    status: draft
+    summary: A Watertown Daily Times video covers the Tug Hill Snowkite Rally in Copenhagen, New York. Snowkiters
+      from around the East Coast attended the rally. The pin marks the village of Copenhagen as a region.
+    source_ids:
+    - snowkite-yte-ny-tug-hill-rally
+- id: presque-isle-bay-pa
+  name: Presque Isle Bay, Erie
+  status: established
+  kind: other
+  state: PA
+  location:
+    lat: 42.1375
+    lon: -80.115
+    precision: area
+    source_id: snowkite-yte-wp-presque-isle-bay
+    as_of: *id001
+    confidence: reported
+  surface:
+  - frozen_lake
+  terrain:
+    value: A video shows kite skiing on the frozen bay of Presque Isle in Erie, filmed with a camera mounted on
+      the back of a ski.
+    source_id: snowkite-yte-pa-presque-isle-bay
+    as_of: *id001
+    confidence: estimated
+  website:
+    value: https://www.youtube.com/watch?v=9surkuI9ZRE
+    source_id: snowkite-yte-pa-presque-isle-bay
+    as_of: *id001
+    confidence: estimated
+  report:
+    status: draft
+    summary: A video titled Kite Skiing shows a rider kite skiing on the frozen bay of Presque Isle in Erie, Pennsylvania.
+      The rider filmed it with a camera mounted on the back of a ski.
+    source_ids:
+    - snowkite-yte-pa-presque-isle-bay
+- id: york-farm-fields-pa
+  name: Farm field near York
+  status: established
+  kind: other
+  state: PA
+  location:
+    lat: 39.96278
+    lon: -76.72806
+    precision: region
+    source_id: snowkite-yte-wp-york-pa
+    as_of: *id001
+    confidence: reported
+  surface:
+  - open_snowfield
+  wind:
+    value: The rider flew a 9.5 m foil kite and was nicely powered until the gusts came on.
+    source_id: snowkite-yte-pa-york
+    as_of: *id001
+    confidence: estimated
+  snow_ice:
+    value: The December 30, 2012 session came right after 3 inches of fresh snow the day before.
+    source_id: snowkite-yte-pa-york
+    as_of: *id001
+    confidence: estimated
+  terrain:
+    value: The session took place in a local farm field at York.
+    source_id: snowkite-yte-pa-york
+    as_of: *id001
+    confidence: estimated
+  website:
+    value: https://www.youtube.com/watch?v=LhwwMv95V2c
+    source_id: snowkite-yte-pa-york
+    as_of: *id001
+    confidence: estimated
+  report:
+    status: draft
+    summary: A video shows a snowkite session in a local farm field at York, Pennsylvania on December 30, 2012.
+      The session followed 3 inches of fresh snow. The pin marks the city of York as a region.
+    source_ids:
+    - snowkite-yte-pa-york

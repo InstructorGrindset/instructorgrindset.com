@@ -1,0 +1,1879 @@
+# Freestyle layer, terrain parks, lane pacific (research of 2026-11-28). Contract: docs/map/FREESTYLE.md.
+# Wikipedia pages were opened (confidence reported). Every other fact comes from a web search result and is estimated.
+# A source note with a second sentence marks a page whose search summary drew on several pages at once.
+# Records named "<resort> terrain parks" or after a park brand hold resort wide counts; the named parks follow them.
+# Crystal Mountain here is the Washington resort (crystalmountainresort.com). Park names on crystalmountain.com belong to Michigan.
+batch: freestyle-parks-pacific
+researched_date: 2026-11-28
+sources:
+- id: freestyle-pa-wiki-alyeska
+  url: https://en.wikipedia.org/wiki/Alyeska_Resort
+  title: Alyeska Resort
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-bear-mountain
+  url: https://en.wikipedia.org/wiki/Bear_Mountain_(ski_area)
+  title: Bear Mountain (ski area)
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-boreal
+  url: https://en.wikipedia.org/wiki/Boreal_Mountain_Resort
+  title: Boreal Mountain Resort
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-crystal-mountain
+  url: https://en.wikipedia.org/wiki/Crystal_Mountain_(Washington)
+  title: Crystal Mountain (Washington)
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-heavenly
+  url: https://en.wikipedia.org/wiki/Heavenly_Mountain_Resort
+  title: Heavenly Mountain Resort
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-june-mountain
+  url: https://en.wikipedia.org/wiki/June_Mountain_ski_area
+  title: June Mountain ski area
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-kirkwood
+  url: https://en.wikipedia.org/wiki/Kirkwood_Mountain_Resort
+  title: Kirkwood Mountain Resort
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-mammoth
+  url: https://en.wikipedia.org/wiki/Mammoth_Mountain_Resort
+  title: Mammoth Mountain Resort
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-mt-bachelor
+  url: https://en.wikipedia.org/wiki/Mount_Bachelor_ski_area
+  title: Mount Bachelor ski area
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-mt-baker
+  url: https://en.wikipedia.org/wiki/Mt._Baker_Ski_Area
+  title: Mt. Baker Ski Area
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-mt-hood-meadows
+  url: https://en.wikipedia.org/wiki/Mount_Hood_Meadows
+  title: Mount Hood Meadows
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-northstar
+  url: https://en.wikipedia.org/wiki/Northstar_California
+  title: Northstar California
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-alpine-meadows
+  url: https://en.wikipedia.org/wiki/Alpine_Meadows_(ski_resort)
+  title: Alpine Meadows (ski resort)
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-snow-summit
+  url: https://en.wikipedia.org/wiki/Snow_Summit
+  title: Snow Summit
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-stevens-pass
+  url: https://en.wikipedia.org/wiki/Stevens_Pass_Ski_Area
+  title: Stevens Pass Ski Area
+  accessed_date: 2026-11-28
+- id: freestyle-pa-wiki-timberline
+  url: https://en.wikipedia.org/wiki/Timberline_Lodge_ski_area
+  title: Timberline Lodge ski area
+  accessed_date: 2026-11-28
+- id: freestyle-pa-alyeska-night
+  url: https://www.alyeskaresort.com/?p=10607
+  title: Night Skiing & Riding - Alyeska Resort
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-alyeska-mountainyahoos
+  url: https://dcmpx.remotevs.com/com/mountainyahoos/www/PL/SkiResorts/Alyeska-AK.html
+  title: Alyeska Ski Resort in Alaska (US)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-alyeska-snowmagazine
+  url: https://www.snowmagazine.com/ski-resort-guide/usa/alyeska
+  title: Alyeska ski resort guide (Snow Magazine)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-alyeska-winter-guide-2526
+  url: https://www.alyeskaresort.com/wp-content/uploads/2025/10/Alyeska-WinterActivitiesGuide-2025-26-edit-1.pdf
+  title: Alyeska WinterActivitiesGuide 2025 26 edit 1
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-bigbear-terrain-parks-basics
+  url: https://www.bigbearmountainresort.com/terrain-parks/basics
+  title: Terrain parks basics (bigbearmountainresort.com)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-bigbear-terrain-parks
+  url: https://www.bigbearmountainresort.com/terrain-parks
+  title: Tradition Meets Progression
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-bigbear-first-timers-guide
+  url: https://www.bigbearmountainresort.com/our-mountains/snow-summit-summer
+  title: First Timers Guide
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-bigbear-red-bull-plaza-party
+  url: https://www.bigbearmountainresort.com/things-to-do/events/party-in-the-red-bull-plaza
+  title: party in the red bull plaza
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-firsttracks-red-bull-plaza-2011
+  url: https://www.firsttracksonline.com/2011/12/09/riders-are-set-to-hit-the-streets-on-bear-mountain%e2%80%99s-new-red-bull-plaza/
+  title: Riders are set to hit the streets on Bear Mountain's new Red Bull Plaza
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-snowstash-snow-summit
+  url: https://snowstash.com/usa/california/snow-summit
+  title: Snow Summit (SnowStash)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-crystal-trail-map-2526
+  url: https://www.crystalmountainresort.com/-/media/crystal/pdf-files/trail-maps/2025-trail-maps/crystal_2526_smartwool_map.pdf?rev=a8b85630fceb457c84e920dd24d3bffd
+  title: Crystal Mountain 2025 26 trail map
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-heavenly-terrain-parks
+  url: https://www.skiheavenly.com/the-mountain/about-the-mountain/terrain-parks.aspx
+  title: TERRAIN PARKS
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-skiresort-info-heavenly
+  url: https://skiresort.info/ski-resort/heavenly/test-result/snow-park
+  title: snow park (Heavenly)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-skiresort-info-june
+  url: https://www.skiresort.info/ski-resort/june-mountain/test-result/snow-park
+  title: snow park (June Mountain)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-june-trail-map-2020
+  url: https://piste-maps.co.uk/Piste-Maps/USA/June-Mountain-Piste-Ski-Trail-Map-2020.pdf
+  title: June Mountain Piste Ski Trail Map 2020
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-kirkwood-terrain-parks
+  url: https://www.kirkwood.com/the-mountain/about-the-mountain/terrain-parks.aspx
+  title: terrain parks & learning terrain
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-powderhounds-kirkwood
+  url: https://www.powderhounds.com/usa/california/kirkwood/ski-resort.aspx
+  title: Kirkwood Lifts & Terrain
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-peakrankings-kirkwood
+  url: https://www.peakrankings.com/content/kirkwood
+  title: 'Mountain Review: Kirkwood'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-mammoth-unbound
+  url: https://www.mammothmountain.com/unbound-terrain-parks
+  title: Unbound Terrain Parks
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-mammoth-unbound-fact-sheet-2526
+  url: https://www.mammothmountain.com/-/media/project/mammoth/library/pdfs/Fact-Sheets/25-26_Marketing_Unbound_Fact-Sheets_85x11
+  title: 25 26 Marketing Unbound Fact Sheets 85x11
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-mammoth-unbound-park-map
+  url: https://www.mammothmountain.com/unbound-terrain-parks/unbound-park-map
+  title: 25+ Years of Progression
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-freeskier-mammoth-unbound-20-years
+  url: https://www.freeskier.com/mammoth-unbound-celebrates-20-years-of-awesomeness
+  title: Mammoth Unbound celebrates 20 years of awesomeness
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-bendmagazine-bachelor-parks
+  url: https://bendmagazine.com/exploring-mt-bachelors-terrain-parks/
+  title: exploring mt bachelors terrain parks
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-usfs-bachelor-peace-park
+  url: https://www.fs.usda.gov/r06/deschutes/projects/archive/56750
+  title: Mt. Bachelor Peace Park Terrain Park
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-snowbrains-bachelor-parks
+  url: https://snowbrains.com/spotlight-on-mt-bachelor-terrain-park-playground-for-freestyle-enthusiasts
+  title: 'Spotlight on Mt. Bachelor: Terrain Park Playground for Freestyle Enthusiasts'
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-powderhounds-bachelor
+  url: https://www.powderhounds.com/usa/oregon/mt-bachelor/skiing.aspx
+  title: Mt Bachelor Lifts & Terrain
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-mtbaker-sticks-feature-zone
+  url: https://www.mtbaker.us/the-mountain/sticks-feature-zone/
+  title: The Sticks Freestyle Feature Zone (mtbaker.us)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-mtbaker-cutters-program-2026
+  url: https://online.flippingbook.com/view/658048374/27/
+  title: 2026 Cutters Program
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-saminfo-terrain-park-contest-2025
+  url: https://www.saminfo.com/archives/2020-2029/2025/november-2025/terrain-park-contest-2025
+  title: terrain park contest 2025
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-cascadiadaily-baker-banked-slalom-2025
+  url: https://www.cascadiadaily.com/2025/feb/04/mt-baker-ski-area-prepares-for-world-famous-snowboard-race/
+  title: mt baker ski area prepares for world famous snowboard race
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-snowboardingprofiles-meadows
+  url: https://snowboardingprofiles.com/?p=1461
+  title: Mt. Hood Meadows rider guide (snowboardingprofiles.com)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-evo-mt-hood-meadows
+  url: https://www.evo.com/travel-guides/ski-snowboard/oregon/mount-hood-meadows
+  title: Mount Hood Meadows Skiing & Snowboarding
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-snow-forecast-meadows
+  url: https://www.snow-forecast.com/resorts/Mt-Hood-Meadows
+  title: Mt Hood Meadows (Snow-Forecast)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-powderhounds-meadows
+  url: https://www.powderhounds.com/usa/oregon/mt-hood-meadows/ski-resort.aspx
+  title: Mt Hood Meadows Skiing
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-northstar-terrain-parks
+  url: https://www.northstarcalifornia.com/the-mountain/about-the-mountain/terrain-parks.aspx
+  title: TERRAIN PARKS
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-northstar-trail-map-2020
+  url: https://www.northstarcalifornia.com/-/media/northstar/products/brochure/the-mountain/about-the-mountain/trail-map/nor_winter_trail_map_12nov2020_web.ashx
+  title: nor winter trail map 12nov2020 web
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-northstar-terrain-guide-2026
+  url: https://www.lodgingcompany.com/blog/post/northstar/northstar-california-resort-terrain-guide
+  title: northstar california resort terrain guide
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-vail-northstar-tip-sheet-2425
+  url: https://news.vailresorts.com/Northstar-California-2024-25-Winter-Tip-Sheet
+  title: Northstar California 2024 25 Winter Tip Sheet
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-palisades-parks-update-feb-2
+  url: https://blog.palisadestahoe.com/operations/terrain-parks-update-february-2nd/
+  title: terrain parks update february 2nd
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-palisades-parks-update-jan-25
+  url: https://blog.palisadestahoe.com/operations/terrain-parks-update-january-25th/
+  title: terrain parks update january 25th
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-evo-palisades-alpine
+  url: https://www.evo.com/travel-guides/ski-snowboard/tahoe/squaw-alpine
+  title: Palisades and Alpine Meadows
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-palisades-blog-tiegel-update
+  url: https://blog.palisadestahoe.com/?p=11388
+  title: Terrain parks update (blog.palisadestahoe.com)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-powderhounds-alpine-meadows
+  url: https://www.powderhounds.com/usa/california/alpinemeadows/ski-resort.aspx
+  title: Alpine Meadows Lifts & Terrain
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-freeskier-stevens-pass
+  url: https://freeskier.com/?p=12140
+  title: STEVENS PASS, WA
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-onthesnow-stevens-pass
+  url: https://www.onthesnow.com/washington/stevens-pass-resort/trailmap
+  title: Stevens Pass Resort Trail Map
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-stevens-pass-terrain-parks
+  url: https://stevenspass.com/the-mountain/about-the-mountain/terrain-parks.aspx
+  title: Terrain Parks
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-travelnevada-sugar-bowl
+  url: https://travelnevada.com/snow-sports/sugar-bowl-ski-resort/
+  title: sugar bowl ski resort
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-gotahoenorth-sugar-bowl
+  url: https://www.gotahoenorth.com/?p=2838
+  title: Sugar Bowl Resort
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-powderhounds-sugar-bowl
+  url: https://www.powderhounds.com/usa/california/sugar-bowl/ski-resort.aspx
+  title: Sugarbowl Lifts & Terrain
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-onthesnow-sugar-bowl
+  url: https://www.onthesnow.com/california/sugar-bowl-resort/ski-resort.html
+  title: Sugar Bowl Resort Ski Resort
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-timberline-terrain-parks
+  url: https://timberlinelodge.com/things-to-do/terrain-parks/
+  title: terrain parks
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-timberline-conditions
+  url: https://www.timberlinelodge.com/conditions
+  title: Current Conditions On the Mountain
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-evo-timberline
+  url: https://www.evo.com/travel-guides/ski-snowboard/oregon/timberline-lodge
+  title: timberline lodge
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-traveloregon-timberline-spring
+  url: https://traveloregon.com/things-to-do/outdoor-recreation/snow-sports/downhill-skiing-snowboarding/know-spring-skiing-riding-timberline-ski-area
+  title: know spring skiing riding timberline ski area
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-timberline-freestyle-training-center
+  url: https://timberlinelodge.com/mountain/freestyle-training-center/
+  title: freestyle training center
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-timberline-summer-skiing
+  url: https://timberlinelodge.com/things-to-do/summer-skiing-snowboarding/
+  title: summer skiing snowboarding
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-gotahoenorth-boreal
+  url: https://gotahoenorth.com/listing/boreal
+  title: Boreal (Go Tahoe North)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-tahoe-com-boreal
+  url: https://tahoe.com/listings/attractions/boreal-mountain-resort
+  title: boreal mountain resort
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened. The search summary drew on several pages and left the page for each detail unstated.
+- id: freestyle-pa-powdr-woodward-mountain-parks-2019
+  url: https://skiutah.com/news/powdr-to-reimagine-the-ski-and-ride
+  title: powdr to reimagine the ski and ride
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: freestyle-pa-rideboreal-home
+  url: https://www.rideboreal.com/
+  title: Boreal Mountain (rideboreal.com)
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+parks:
+- id: alyeska-pump-station-3
+  resort_id: alyeska
+  name: Pump Station 3
+  theme:
+    value: Beginner park with entry level jumps and features at the top of Chair 7
+    source_id: freestyle-pa-alyeska-mountainyahoos
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Chair 7
+    lap_note: An older listing places the park at the top of Chair 7
+    source_id: freestyle-pa-alyeska-mountainyahoos
+    as_of: 2026-11-28
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-pa-alyeska-night
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Alyeska lists Pump Station 3 among its night terrain when open. A magazine guide sends riders to Prince Run on Chair 7 for rails.
+    source_ids:
+    - freestyle-pa-alyeska-night
+    - freestyle-pa-alyeska-snowmagazine
+- id: alyeska-the-refinery
+  resort_id: alyeska
+  name: The Refinery
+  theme:
+    value: Park for intermediate and advanced riders
+    source_id: freestyle-pa-alyeska-mountainyahoos
+    as_of: 2026-11-28
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-pa-alyeska-night
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Alyeska's night page lists the Refinery Park among lit terrain when open. The resort's winter guide invites freestylers to its terrain parks.
+    source_ids:
+    - freestyle-pa-alyeska-night
+    - freestyle-pa-alyeska-winter-guide-2526
+- id: alyeska-alyeska-pipeline-superpipe
+  resort_id: alyeska
+  name: Alyeska Pipeline Superpipe
+  theme:
+    value: Wikipedia lists the only superpipe in Alaska among the improvements after the 2006 sale of the resort
+    source_id: freestyle-pa-wiki-alyeska
+    as_of: 2026-11-28
+    confidence: reported
+  halfpipe:
+    value: Superpipe 400 ft long and 55 ft wide with 18 ft walls in an older listing; current status unconfirmed
+    source_id: freestyle-pa-alyeska-mountainyahoos
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Chair 7
+    lap_note: An older listing reaches the superpipe from Chair 7
+    source_id: freestyle-pa-alyeska-mountainyahoos
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - halfpipe
+    source_id: freestyle-pa-alyeska-mountainyahoos
+    as_of: 2026-11-28
+    confidence: estimated
+- id: bear-mountain-terrain-parks
+  resort_id: bear-mountain
+  name: Bear Mountain terrain parks
+  scope: resort
+  theme:
+    value: Park focused mountain that Wikipedia credits with the first freestyle terrain park in North America (Outlaw, 1992)
+    source_id: freestyle-pa-wiki-bear-mountain
+    as_of: 2026-11-28
+    confidence: reported
+  size:
+    features: 47
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Resort count on 4 February 2026, updated from park staff. Parks sit on runs such as Easy Street, The Gulch, Park Run, Central Park and Outlaw's Alley.
+    source_id: freestyle-pa-bigbear-terrain-parks-basics
+    as_of: 2026-02-04
+    confidence: estimated
+  halfpipe:
+    value: 12 ft and 18 ft halfpipes per a resort guide
+    source_id: freestyle-pa-bigbear-first-timers-guide
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - halfpipe
+    source_id: freestyle-pa-bigbear-first-timers-guide
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.bigbearmountainresort.com/terrain-parks
+    source_id: freestyle-pa-bigbear-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia credits Bear Mountain with the first freestyle terrain park in North America, Outlaw in 1992. It also cites the only halfpipes in Southern California.
+    source_ids:
+    - freestyle-pa-wiki-bear-mountain
+- id: bear-mountain-red-bull-plaza
+  resort_id: bear-mountain
+  name: Red Bull Plaza
+  theme:
+    value: Urban themed plaza park launched in 2011
+    source_id: freestyle-pa-firsttracks-red-bull-plaza-2011
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: '2011 launch list: a 30 ft marble ledge, two 20 ft concrete rails, three ledges and two banks.'
+    source_id: freestyle-pa-firsttracks-red-bull-plaza-2011
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Chair 9
+    lap_note: Revamped setup on Lower Park Run under Chair 9, per a 2025 event page
+    source_id: freestyle-pa-bigbear-red-bull-plaza-party
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - streetstyle
+    - jib
+    source_id: freestyle-pa-firsttracks-red-bull-plaza-2011
+    as_of: 2026-11-28
+    confidence: estimated
+- id: snow-summit-terrain-parks
+  resort_id: snow-summit
+  name: Snow Summit terrain parks
+  scope: resort
+  size:
+    features: 17
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Resort count on 4 February 2026. The resort lists parks on Cruiser, Sundown, Westridge Park and ZZYZX Park.
+    source_id: freestyle-pa-bigbear-terrain-parks-basics
+    as_of: 2026-02-04
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Chair 3
+    lap_note: Reaches park runs including Ego Trip
+    source_id: freestyle-pa-snowstash-snow-summit
+    as_of: 2026-11-28
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-pa-snowstash-snow-summit
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.bigbearmountainresort.com/terrain-parks
+    source_id: freestyle-pa-bigbear-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: snow-summit-westridge-park
+  resort_id: snow-summit
+  name: Westridge Park
+  theme:
+    value: Long park run with progressive features from beginner to expert
+    source_id: freestyle-pa-snowstash-snow-summit
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: SnowStash gives 2.4 km for the Westridge park run.
+    source_id: freestyle-pa-snowstash-snow-summit
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: X-Wing jump that drops into the Light Pole hip at the base of Upper Westridge
+    source_id: freestyle-pa-bigbear-terrain-parks-basics
+    as_of: 2026-02-04
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    - slopestyle
+    source_id: freestyle-pa-bigbear-terrain-parks-basics
+    as_of: 2026-02-04
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia's trail list names it Westridge Freestyle Park and gives Westridge as the longest run at 1.25 miles. The resort reported a new 32 ft rail and a pole jam in February 2026.
+    source_ids:
+    - freestyle-pa-wiki-snow-summit
+    - freestyle-pa-bigbear-terrain-parks-basics
+- id: snow-valley-terrain-parks
+  resort_id: snow-valley
+  name: Snow Valley terrain parks
+  scope: resort
+  size:
+    features: 10
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Resort count on 4 February 2026. Parks sit on Eagle Flats, The EDGE, East Bowl and The Hideout.
+    source_id: freestyle-pa-bigbear-terrain-parks-basics
+    as_of: 2026-02-04
+    confidence: estimated
+  website:
+    value: https://www.bigbearmountainresort.com/terrain-parks
+    source_id: freestyle-pa-bigbear-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: crystal-mountain-crystal-parks
+  resort_id: crystal-mountain
+  name: Crystal Parks
+  scope: resort
+  theme:
+    value: Trail map legend category named Crystal Parks
+    source_id: freestyle-pa-crystal-trail-map-2526
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Wikipedia's infobox lists 2 terrain parks. Its history says a terrain park was built in the summer of 2010.
+    source_id: freestyle-pa-wiki-crystal-mountain
+    as_of: 2026-11-28
+    confidence: reported
+- id: heavenly-groove-park
+  resort_id: heavenly
+  name: Groove Park
+  theme:
+    value: Beginner to intermediate park with many features in a small area
+    source_id: freestyle-pa-heavenly-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: 'Wikipedia''s infobox lists three Heavenly parks: Groove Park, Lakeview Park and Mombo Park.'
+    source_id: freestyle-pa-wiki-heavenly
+    as_of: 2026-11-28
+    confidence: reported
+  uphill:
+    method: chairlift
+    name: Groove and Patsy's
+    lap_note: Reached by the Groove and Patsy's chairlifts
+    source_id: freestyle-pa-heavenly-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: One guide counts two jumps of 25 ft or more
+    source_id: freestyle-pa-skiresort-info-heavenly
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.skiheavenly.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-pa-heavenly-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: heavenly-players-park
+  resort_id: heavenly
+  name: Player's Park
+  theme:
+    value: Intermediate park off Ridge Run with progressive jibs
+    source_id: freestyle-pa-heavenly-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-pa-heavenly-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: Line of triple jumps
+    source_id: freestyle-pa-heavenly-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-pa-heavenly-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: heavenly-high-roller
+  resort_id: heavenly
+  name: High Roller
+  theme:
+    value: Expert park
+    source_id: freestyle-pa-heavenly-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: A 55 ft jump and a 65 ft jump
+    source_id: freestyle-pa-skiresort-info-heavenly
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Canyon Express
+    lap_note: High Roller sits off the Canyon Express
+    source_id: freestyle-pa-heavenly-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: june-mountain-terrain-parks
+  resort_id: june-mountain
+  name: June Mountain terrain parks
+  scope: resort
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Wikipedia's infobox lists Mambo, Upper Sunrise Jib, Sunrise and Super Pipe.
+    source_id: freestyle-pa-wiki-june-mountain
+    as_of: 2026-11-28
+    confidence: reported
+  halfpipe:
+    value: Super Pipe named in the Wikipedia infobox
+    source_id: freestyle-pa-wiki-june-mountain
+    as_of: 2026-11-28
+    confidence: reported
+  uphill:
+    method: chairlift
+    name: J2
+    lap_note: A resort guide places two snow parks at the J2 double chairlift
+    source_id: freestyle-pa-skiresort-info-june
+    as_of: 2026-11-28
+    confidence: estimated
+- id: june-mountain-buckys-playground
+  resort_id: june-mountain
+  name: Bucky's Playground
+  theme:
+    value: Introduction to terrain park basics, per the 2020 trail map
+    source_id: freestyle-pa-june-trail-map-2020
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: J2
+    lap_note: Served by the J2 double chairlift
+    source_id: freestyle-pa-skiresort-info-june
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-pa-skiresort-info-june
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: A 2020 trail map calls Bucky's Playground the place to learn terrain park basics. A resort guide praises its boxes, rails and jumps for all skill levels.
+    source_ids:
+    - freestyle-pa-june-trail-map-2020
+    - freestyle-pa-skiresort-info-june
+- id: kirkwood-bandit-park
+  resort_id: kirkwood
+  name: Bandit Park
+  theme:
+    value: Beginner level jumps, boxes and rails at Timber Creek
+    source_id: freestyle-pa-kirkwood-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-pa-kirkwood-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: 'Wikipedia''s infobox lists two Kirkwood parks: Bandit Park and Outlaw Park.'
+    source_id: freestyle-pa-wiki-kirkwood
+    as_of: 2026-11-28
+    confidence: reported
+  uphill:
+    method: chairlift
+    name: Chair 7
+    lap_note: Under Chair 7 at Timber Creek
+    source_id: freestyle-pa-kirkwood-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-pa-kirkwood-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.kirkwood.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-pa-kirkwood-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Kirkwood's own page points beginners to Bandit Park under Chair 7. Reviewers describe the resort's parks as small groupings of small and medium features.
+    source_ids:
+    - freestyle-pa-kirkwood-terrain-parks
+    - freestyle-pa-powderhounds-kirkwood
+    - freestyle-pa-peakrankings-kirkwood
+- id: mammoth-mountain-unbound-terrain-parks
+  resort_id: mammoth-mountain
+  name: Unbound Terrain Parks
+  scope: resort
+  theme:
+    value: Unbound park system with 25 plus years of progression, from playgrounds to an advanced to pro main park
+    source_id: freestyle-pa-mammoth-unbound-park-map
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: 100
+    length_ft: null
+    jumps: 50
+    rails: null
+    note: '2025 26 fact sheet: 10 terrain parks, 2 halfpipes, 100+ jibs, 50+ jumps and 100+ acres.'
+    source_id: freestyle-pa-mammoth-unbound-fact-sheet-2526
+    as_of: 2026-11-28
+    confidence: estimated
+  halfpipe:
+    value: 2 halfpipes on the 2025 26 fact sheet, including the 22 ft pipe in Main Park
+    source_id: freestyle-pa-mammoth-unbound-fact-sheet-2526
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    - halfpipe
+    source_id: freestyle-pa-mammoth-unbound-fact-sheet-2526
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.mammothmountain.com/unbound-terrain-parks
+    source_id: freestyle-pa-mammoth-unbound
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia says Mammoth has hosted Grand Prix Olympic qualifiers and FIS World Cup halfpipe and slopestyle events. Freeskier marked 20 years of the Unbound parks.
+    source_ids:
+    - freestyle-pa-wiki-mammoth
+    - freestyle-pa-freeskier-mammoth-unbound-20-years
+- id: mammoth-mountain-main-park
+  resort_id: mammoth-mountain
+  name: Main Park
+  theme:
+    value: Mammoth's largest park, rated for advanced to pro riders, with large jumps and technical rails
+    source_id: freestyle-pa-mammoth-unbound
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - large
+    - pro
+    source_id: freestyle-pa-mammoth-unbound
+    as_of: 2026-11-28
+    confidence: estimated
+  halfpipe:
+    value: 22 ft superpipe
+    source_id: freestyle-pa-mammoth-unbound
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    - halfpipe
+    source_id: freestyle-pa-mammoth-unbound
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia places Unbound Main beside Main Lodge and says extreme skiers and snowboarders praise it highly. The resort calls it the place for expert skiers to put on a show.
+    source_ids:
+    - freestyle-pa-wiki-mammoth
+    - freestyle-pa-mammoth-unbound
+- id: mammoth-mountain-south-park
+  resort_id: mammoth-mountain
+  name: South Park
+  theme:
+    value: Park for intermediate to advanced riders
+    source_id: freestyle-pa-mammoth-unbound
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-pa-mammoth-unbound-fact-sheet-2526
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: Medium sized jumps, hips and transition elements among the newer features
+    source_id: freestyle-pa-mammoth-unbound-fact-sheet-2526
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Chair 4
+    lap_note: Reached by Chair 4
+    source_id: freestyle-pa-mammoth-unbound
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - transition
+    source_id: freestyle-pa-mammoth-unbound-fact-sheet-2526
+    as_of: 2026-11-28
+    confidence: estimated
+- id: mammoth-mountain-forest-trail-park
+  resort_id: mammoth-mountain
+  name: Forest Trail Park
+  theme:
+    value: Next step after the Playgrounds, at Main Lodge
+    source_id: freestyle-pa-mammoth-unbound-fact-sheet-2526
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Unbound Express (Chair 6)
+    lap_note: Reached from Main Lodge
+    source_id: freestyle-pa-mammoth-unbound-fact-sheet-2526
+    as_of: 2026-11-28
+    confidence: estimated
+- id: mammoth-mountain-wonderland-playground
+  resort_id: mammoth-mountain
+  name: Wonderland Playground
+  theme:
+    value: Playground level park at Canyon Lodge
+    source_id: freestyle-pa-mammoth-unbound-fact-sheet-2526
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Chair 7
+    lap_note: Reached from Canyon Lodge
+    source_id: freestyle-pa-mammoth-unbound-fact-sheet-2526
+    as_of: 2026-11-28
+    confidence: estimated
+- id: mammoth-mountain-transition-park
+  resort_id: mammoth-mountain
+  name: Transition Park
+  theme:
+    value: Intermediate park with a long park run and big hits
+    source_id: freestyle-pa-mammoth-unbound
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-pa-mammoth-unbound
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Roller Coaster Express (Chair 4)
+    lap_note: Reached from Roller Coaster Express
+    source_id: freestyle-pa-mammoth-unbound
+    as_of: 2026-11-28
+    confidence: estimated
+- id: mt-bachelor-woodward-mountain-parks
+  resort_id: mt-bachelor
+  name: Woodward Mountain Parks
+  scope: resort
+  theme:
+    value: More than fifteen Woodward parks, from the Start Park to a halfpipe and slopestyle venue in West Village
+    source_id: freestyle-pa-bendmagazine-bachelor-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Wikipedia's infobox counts 15 terrain parks. Its text describes a park run nearly a mile long that drops 850 vertical ft.
+    source_id: freestyle-pa-wiki-mt-bachelor
+    as_of: 2026-11-28
+    confidence: reported
+  halfpipe:
+    value: Halfpipe under the Pine Marten Express
+    source_id: freestyle-pa-snowbrains-bachelor-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Pine Marten Express
+    lap_note: The halfpipe sits under this lift
+    source_id: freestyle-pa-snowbrains-bachelor-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - halfpipe
+    source_id: freestyle-pa-bendmagazine-bachelor-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  builder:
+    name: Woodward
+    source_id: freestyle-pa-bendmagazine-bachelor-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia calls Mt. Bachelor a home training resort for professional and Olympic athletes and credits its terrain parks. One guide says the parks carry Oregon coast beach names.
+    source_ids:
+    - freestyle-pa-wiki-mt-bachelor
+    - freestyle-pa-powderhounds-bachelor
+- id: mt-bachelor-woodward-peace-park
+  resort_id: mt-bachelor
+  name: Woodward Peace Park
+  theme:
+    value: Ever evolving park built for creativity and progression, for intermediate to advanced riders
+    source_id: freestyle-pa-bendmagazine-bachelor-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: A Forest Service project page places the Peace Park east of and parallel to the Pacific City Terrain Park.
+    source_id: freestyle-pa-usfs-bachelor-peace-park
+    as_of: 2026-11-28
+    confidence: estimated
+  builder:
+    name: Woodward
+    source_id: freestyle-pa-bendmagazine-bachelor-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: mt-baker-the-sticks
+  resort_id: mt-baker
+  name: The Sticks
+  theme:
+    value: Freestyle feature zone in the heart of the ski area, back in 2021 after nearly a decade without a terrain park
+    source_id: freestyle-pa-mtbaker-cutters-program-2026
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: 'The zone page lists four lines: Progression Area, Center Line, Side Line and Far Line.'
+    source_id: freestyle-pa-mtbaker-sticks-feature-zone
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Chair 3 or Chair 4
+    lap_note: Chair 3 from Heather Meadows, or Chair 7 then Chair 4 from White Salmon
+    source_id: freestyle-pa-mtbaker-sticks-feature-zone
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-pa-saminfo-terrain-park-contest-2025
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.mtbaker.us/the-mountain/sticks-feature-zone/
+    source_id: freestyle-pa-mtbaker-sticks-feature-zone
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia dates the Freestyle Feature Zone to the 2020 to 2021 season, off Chairs 3 and 4. Baker's fame rests on the Legendary Banked Slalom, raced in a natural halfpipe since 1985.
+    source_ids:
+    - freestyle-pa-wiki-mt-baker
+    - freestyle-pa-cascadiadaily-baker-banked-slalom-2025
+- id: mt-hood-meadows-terrain-parks
+  resort_id: mt-hood-meadows
+  name: Mt. Hood Meadows terrain parks
+  scope: resort
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: One listing counts 5 parks with a minipipe and a superpipe.
+    source_id: freestyle-pa-snow-forecast-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+  halfpipe:
+    value: Superpipe off the Easy Rider lift, beside a banked slalom run, per a rider guide
+    source_id: freestyle-pa-snowboardingprofiles-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Vista, Daisy and Easy Rider
+    lap_note: Freestyle areas are served chiefly by Vista; Daisy and Easy Rider give similar access when Vista is closed
+    source_id: freestyle-pa-powderhounds-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - halfpipe
+    source_id: freestyle-pa-snowboardingprofiles-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+  builder:
+    name: Snow Park Technologies
+    source_id: freestyle-pa-evo-mt-hood-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Evo says Meadows builds several parks and a halfpipe for every level with Snow Park Technologies. Wikipedia lists 4 terrain parks and night skiing.
+    source_ids:
+    - freestyle-pa-evo-mt-hood-meadows
+    - freestyle-pa-wiki-mt-hood-meadows
+- id: mt-hood-meadows-the-zoo
+  resort_id: mt-hood-meadows
+  name: The Zoo
+  theme:
+    value: Beginner park with the smallest features on the mountain, on the east side
+    source_id: freestyle-pa-snowboardingprofiles-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-pa-snowboardingprofiles-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Easy Rider
+    lap_note: Access is via the Easy Rider lift
+    source_id: freestyle-pa-snowboardingprofiles-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+- id: mt-hood-meadows-fireweed
+  resort_id: mt-hood-meadows
+  name: Fireweed
+  theme:
+    value: Lit park with mostly small features and jumps and some medium ones
+    source_id: freestyle-pa-snowboardingprofiles-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-pa-snowboardingprofiles-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Easy Rider
+    lap_note: Reached from the Easy Rider chairlift
+    source_id: freestyle-pa-snowboardingprofiles-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-pa-snowboardingprofiles-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+- id: northstar-terrain-parks
+  resort_id: northstar
+  name: Northstar terrain parks
+  scope: resort
+  theme:
+    value: Vail's 2024 25 tip sheet claims one of the largest progression terrain parks in the country
+    source_id: freestyle-pa-vail-northstar-tip-sheet-2425
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - extra_small
+    - small
+    - medium
+    - large
+    source_id: freestyle-pa-northstar-trail-map-2020
+    as_of: 2020-11-12
+    confidence: estimated
+  size:
+    features: null
+    acres: 55
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Wikipedia's text gives seven terrain parks across 55 acres; its infobox lists 5.
+    source_id: freestyle-pa-wiki-northstar
+    as_of: 2026-11-28
+    confidence: reported
+  halfpipe:
+    value: One 18 ft halfpipe and one mini pipe per a resort listing
+    source_id: freestyle-pa-northstar-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - halfpipe
+    source_id: freestyle-pa-northstar-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.northstarcalifornia.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-pa-northstar-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia says Northstar has been rated consistently among the top 10 terrain parks in North America. It counts seven parks for all skill levels across 55 acres.
+    source_ids:
+    - freestyle-pa-wiki-northstar
+- id: northstar-sidewinder-burton-progression-park
+  resort_id: northstar
+  name: Sidewinder Burton Progression Park
+  theme:
+    value: Burton branded progression park
+    source_id: freestyle-pa-northstar-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - extra_small
+    source_id: freestyle-pa-northstar-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: northstar-moonshine
+  resort_id: northstar
+  name: Moonshine
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-pa-northstar-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: northstar-pinball
+  resort_id: northstar
+  name: Pinball
+  theme:
+    value: Long intermediate to expert park with medium sized obstacles
+    source_id: freestyle-pa-northstar-terrain-guide-2026
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-pa-northstar-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: A 2026 terrain guide calls Pinball the best known Northstar park. It ranks it among the best all around terrain parks in the country.
+    source_ids:
+    - freestyle-pa-northstar-terrain-guide-2026
+- id: northstar-pipeline
+  resort_id: northstar
+  name: Pipeline
+  theme:
+    value: Home of the largest Northstar features
+    source_id: freestyle-pa-northstar-terrain-guide-2026
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - large
+    source_id: freestyle-pa-northstar-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  halfpipe:
+    value: 18 ft halfpipes; a 2026 guide counts two in Pipeline
+    source_id: freestyle-pa-northstar-terrain-guide-2026
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - halfpipe
+    source_id: freestyle-pa-northstar-terrain-guide-2026
+    as_of: 2026-11-28
+    confidence: estimated
+- id: northstar-the-straits
+  resort_id: northstar
+  name: The Straits
+  theme:
+    value: A 2026 guide calls it the most challenging park terrain at Northstar
+    source_id: freestyle-pa-northstar-terrain-guide-2026
+    as_of: 2026-11-28
+    confidence: estimated
+- id: palisades-tahoe-gold-coast-park
+  resort_id: palisades-tahoe
+  name: Gold Coast Park
+  theme:
+    value: The resort blog calls Gold Coast its medium to large terrain park
+    source_id: freestyle-pa-palisades-parks-update-feb-2
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    - large
+    source_id: freestyle-pa-palisades-parks-update-feb-2
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: 3 pack of medium and large jumps with 2 knuckles, with a 4 pack and a 5 pack planned after storms
+    source_id: freestyle-pa-palisades-parks-update-feb-2
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: gondola
+    name: Gold Coast Funitel
+    lap_note: The funitel reaches the Gold Coast zone from the base
+    source_id: freestyle-pa-evo-palisades-alpine
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-pa-palisades-parks-update-feb-2
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Palisades Tahoe posts regular terrain park updates on its blog. One names a down tube, a down rail and a square rail at Gold Coast.
+    source_ids:
+    - freestyle-pa-palisades-parks-update-feb-2
+- id: palisades-tahoe-belmont-park
+  resort_id: palisades-tahoe
+  name: Belmont Park
+  theme:
+    value: The resort blog calls Belmont its small to medium terrain park, with a Start Park area for beginners
+    source_id: freestyle-pa-palisades-parks-update-jan-25
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-pa-palisades-parks-update-jan-25
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: 3 pack of jumps at about 20 ft, 30 ft and 35 ft, plus a 5 pack of tabletop jumps
+    source_id: freestyle-pa-palisades-parks-update-jan-25
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    source_id: freestyle-pa-palisades-parks-update-jan-25
+    as_of: 2026-11-28
+    confidence: estimated
+- id: palisades-tahoe-alpine-meadows-tiegel-terrain-park
+  resort_id: palisades-tahoe-alpine-meadows
+  name: Tiegel Terrain Park
+  theme:
+    value: A handful of small and medium hits in the middle of the ski area, per a review
+    source_id: freestyle-pa-powderhounds-alpine-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-pa-powderhounds-alpine-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Wikipedia's infobox lists 1 terrain park at Alpine Meadows.
+    source_id: freestyle-pa-wiki-alpine-meadows
+    as_of: 2026-11-28
+    confidence: reported
+  uphill:
+    method: platter
+    name: Tiegel
+    lap_note: Dedicated park lift from the base. One guide calls it a Poma and another a conveyor belt lift.
+    source_id: freestyle-pa-powderhounds-alpine-meadows
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: Medium size hip named among staff favorites
+    source_id: freestyle-pa-palisades-blog-tiegel-update
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    - transition
+    source_id: freestyle-pa-palisades-blog-tiegel-update
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Guides describe Tiegel as the Alpine park with its own lift from the base. A resort blog update lists a pole jam to bank coping rail and a medium hip as staff favorites.
+    source_ids:
+    - freestyle-pa-powderhounds-alpine-meadows
+    - freestyle-pa-palisades-blog-tiegel-update
+- id: stevens-pass-terrain-parks
+  resort_id: stevens-pass
+  name: Stevens Pass terrain parks
+  scope: resort
+  size:
+    features: 75
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: OnTheSnow lists 4 parks (Top Phlight, Tye Creek, Rail Garden, Daisy) with over 75 features.
+    source_id: freestyle-pa-onthesnow-stevens-pass
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Hogsback and Brooks
+    lap_note: Hogsback high speed quad reaches the terrain parks; Brooks high speed quad reaches the large jumps of the advanced park
+    source_id: freestyle-pa-wiki-stevens-pass
+    as_of: 2026-11-28
+    confidence: reported
+  website:
+    value: https://stevenspass.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-pa-stevens-pass-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: stevens-pass-top-phlight
+  resort_id: stevens-pass
+  name: Top Phlight
+  theme:
+    value: Jumps, hips, rails and boxes for all abilities in an older Freeskier profile
+    source_id: freestyle-pa-freeskier-stevens-pass
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: 30
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Acreage from an older Freeskier profile.
+    source_id: freestyle-pa-freeskier-stevens-pass
+    as_of: 2026-11-28
+    confidence: estimated
+  halfpipe:
+    value: Lighted 450 ft long halfpipe in an older Freeskier profile; current status unconfirmed
+    source_id: freestyle-pa-freeskier-stevens-pass
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: Jumps and hips
+    source_id: freestyle-pa-freeskier-stevens-pass
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    - halfpipe
+    source_id: freestyle-pa-freeskier-stevens-pass
+    as_of: 2026-11-28
+    confidence: estimated
+- id: sugar-bowl-switching-yard
+  resort_id: sugar-bowl
+  name: Switching Yard
+  theme:
+    value: 'Three terrain parks in one: Golden Gate, Coldstream and Caboose'
+    source_id: freestyle-pa-travelnevada-sugar-bowl
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-pa-gotahoenorth-sugar-bowl
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: Jump lines and spines
+    source_id: freestyle-pa-travelnevada-sugar-bowl
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Mt. Judah Express
+    lap_note: Coldstream sits off the Mt. Judah Express, part way down Buena Vista
+    source_id: freestyle-pa-gotahoenorth-sugar-bowl
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    - boardercross
+    source_id: freestyle-pa-travelnevada-sugar-bowl
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Travel Nevada lists jump lines, boxes, rails, spines and a mini boarder cross. Powderhounds says the parks have their own express quad for plenty of laps.
+    source_ids:
+    - freestyle-pa-travelnevada-sugar-bowl
+    - freestyle-pa-powderhounds-sugar-bowl
+- id: sugar-bowl-sugar-bowl-parks
+  resort_id: sugar-bowl
+  name: Sugar Bowl Parks
+  theme:
+    value: Park setup near Christmas Tree Express with a rotating selection of rails and jibs
+    source_id: freestyle-pa-onthesnow-sugar-bowl
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: Jump lines from 25 ft to 65 ft
+    source_id: freestyle-pa-onthesnow-sugar-bowl
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Christmas Tree Express
+    lap_note: OnTheSnow tells freestyle riders to lap the setup near this lift
+    source_id: freestyle-pa-onthesnow-sugar-bowl
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-pa-onthesnow-sugar-bowl
+    as_of: 2026-11-28
+    confidence: estimated
+- id: timberline-lodge-thunder
+  resort_id: timberline-lodge
+  name: Thunder
+  theme:
+    value: Timberline's small park, off the top of the Pucci lift under the Magic Mile building
+    source_id: freestyle-pa-timberline-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-pa-timberline-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Usually 8 to 10 jibs with some boxes and rails.
+    source_id: freestyle-pa-timberline-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Pucci
+    lap_note: Entrances from Pucci and from Stormin' Norman
+    source_id: freestyle-pa-timberline-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-pa-timberline-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://timberlinelodge.com/things-to-do/terrain-parks/
+    source_id: freestyle-pa-timberline-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+- id: timberline-lodge-schoolyard
+  resort_id: timberline-lodge
+  name: Schoolyard
+  theme:
+    value: Beginner level park area
+    source_id: freestyle-pa-timberline-conditions
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: 4
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: Feature count from a dated status snapshot on the conditions page.
+    source_id: freestyle-pa-timberline-conditions
+    as_of: 2026-11-28
+    confidence: estimated
+- id: timberline-lodge-conways
+  resort_id: timberline-lodge
+  name: Conway's
+  theme:
+    value: Core park that the resort calls the ultimate spot to explore and get creative when the snow is deep
+    source_id: freestyle-pa-timberline-terrain-parks
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: 6
+    note: Rail count from a dated status snapshot on the conditions page.
+    source_id: freestyle-pa-timberline-conditions
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Stormin' Norman
+    lap_note: Travel Oregon says Timberline's five parks are reached from this high speed quad
+    source_id: freestyle-pa-traveloregon-timberline-spring
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-pa-evo-timberline
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Evo says Timberline's parks draw skiers and snowboarders from around the world for the setups and quick laps off Stormin' Norman. Conway's packs jibs and rails.
+    source_ids:
+    - freestyle-pa-evo-timberline
+- id: timberline-lodge-spraypaint
+  resort_id: timberline-lodge
+  name: Spraypaint
+  jump_shape:
+    value: Flowy jump line
+    source_id: freestyle-pa-evo-timberline
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Stormin' Norman
+    lap_note: Travel Oregon says Timberline's five parks are reached from this high speed quad
+    source_id: freestyle-pa-traveloregon-timberline-spring
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    source_id: freestyle-pa-evo-timberline
+    as_of: 2026-11-28
+    confidence: estimated
+- id: timberline-lodge-flowpark
+  resort_id: timberline-lodge
+  name: Flowpark
+  theme:
+    value: Spring park added from April as the winter parks evolve and merge
+    source_id: freestyle-pa-traveloregon-timberline-spring
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: Transition, banks, hips and snow volcanoes
+    source_id: freestyle-pa-traveloregon-timberline-spring
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Stormin' Norman
+    lap_note: Travel Oregon says Timberline's five parks are reached from this high speed quad
+    source_id: freestyle-pa-traveloregon-timberline-spring
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - transition
+    source_id: freestyle-pa-traveloregon-timberline-spring
+    as_of: 2026-11-28
+    confidence: estimated
+- id: timberline-palmer-summer-freestyle-training-center
+  resort_id: timberline-palmer-summer
+  name: Freestyle Training Center
+  theme:
+    value: Summer park where pros and summer camps train; the resort calls it the single largest summer terrain park in Timberline history
+    source_id: freestyle-pa-timberline-freestyle-training-center
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: 'Listed 2026 dates: Mondays to Saturdays, June 15 to July 11.'
+    source_id: freestyle-pa-timberline-freestyle-training-center
+    as_of: 2026-11-28
+    confidence: estimated
+  halfpipe:
+    value: Half pipe listed among the features
+    source_id: freestyle-pa-timberline-freestyle-training-center
+    as_of: 2026-11-28
+    confidence: estimated
+  uphill:
+    method: mixed
+    name: Palmer chairlift and three handle tows
+    lap_note: Access through the Palmer chairlift and three handle tows
+    source_id: freestyle-pa-timberline-freestyle-training-center
+    as_of: 2026-11-28
+    confidence: estimated
+  jump_shape:
+    value: Progressive jump lines, plus an airbag
+    source_id: freestyle-pa-timberline-freestyle-training-center
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    - halfpipe
+    source_id: freestyle-pa-timberline-freestyle-training-center
+    as_of: 2026-11-28
+    confidence: estimated
+  park_pass:
+    value: Separate daily Freestyle Training Center ticket required
+    source_id: freestyle-pa-timberline-freestyle-training-center
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://timberlinelodge.com/mountain/freestyle-training-center/
+    source_id: freestyle-pa-timberline-freestyle-training-center
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Timberline says pros and summer camps train at the center. Wikipedia says ski and snowboard camps draw thousands to the slopes in June, July and August.
+    source_ids:
+    - freestyle-pa-timberline-freestyle-training-center
+    - freestyle-pa-wiki-timberline
+- id: timberline-palmer-summer-public-park
+  resort_id: timberline-palmer-summer
+  name: Public Park
+  theme:
+    value: Summer park just below the Freestyle Training Center with smaller, more approachable jumps and jibs
+    source_id: freestyle-pa-timberline-summer-skiing
+    as_of: 2026-11-28
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - jib
+    source_id: freestyle-pa-timberline-summer-skiing
+    as_of: 2026-11-28
+    confidence: estimated
+  park_pass:
+    value: Open to anyone with a lift ticket or summer pass
+    source_id: freestyle-pa-timberline-summer-skiing
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://timberlinelodge.com/things-to-do/summer-skiing-snowboarding/
+    source_id: freestyle-pa-timberline-summer-skiing
+    as_of: 2026-11-28
+    confidence: estimated
+- id: woodward-tahoe-woodward-mountain-parks
+  resort_id: woodward-tahoe
+  name: Woodward Mountain Parks at Boreal
+  scope: resort
+  theme:
+    value: Wikipedia calls the terrain park the main feature of Boreal for park skiers and snowboarders
+    source_id: freestyle-pa-wiki-boreal
+    as_of: 2026-11-28
+    confidence: reported
+  size:
+    features: null
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: 'Listings count five parks and a pipe, or six parks. Zones named: Woodward Start Park, Progression Park, Peace Park, Jibassic Park, Pacific High Line, Neff Land.'
+    source_id: freestyle-pa-gotahoenorth-boreal
+    as_of: 2026-11-28
+    confidence: estimated
+  halfpipe:
+    value: Half pipe listed among the park features
+    source_id: freestyle-pa-wiki-boreal
+    as_of: 2026-11-28
+    confidence: reported
+  jump_shape:
+    value: A jump line, plus snow sculpted transition and flow lines
+    source_id: freestyle-pa-wiki-boreal
+    as_of: 2026-11-28
+    confidence: reported
+  feature_style:
+    value:
+    - jib
+    - slopestyle
+    - halfpipe
+    - transition
+    source_id: freestyle-pa-wiki-boreal
+    as_of: 2026-11-28
+    confidence: reported
+  park_pass:
+    value: A 2019 POWDR announcement says Woodward Mountain Parks need only a regular lift ticket or season pass
+    source_id: freestyle-pa-powdr-woodward-mountain-parks-2019
+    as_of: 2026-11-28
+    confidence: estimated
+  builder:
+    name: Woodward
+    source_id: freestyle-pa-powdr-woodward-mountain-parks-2019
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.rideboreal.com/
+    source_id: freestyle-pa-rideboreal-home
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia lists handrails, boxes, a half pipe, a jump line and the Woodward Peace Park at Boreal. The mountain also houses Woodward Tahoe, a year round action sports hub.
+    source_ids:
+    - freestyle-pa-wiki-boreal
+- id: woodward-tahoe-woodward-peace-park
+  resort_id: woodward-tahoe
+  name: Woodward Peace Park
+  theme:
+    value: Experiential zone that debuted in the 2018 to 2019 season and returned to Boreal, per a 2019 POWDR announcement
+    source_id: freestyle-pa-powdr-woodward-mountain-parks-2019
+    as_of: 2026-11-28
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Listings describe the Peace Park as progressive and cutting edge. One calls it a favorite place for groups of friends to link tricks together.
+    source_ids:
+    - freestyle-pa-gotahoenorth-boreal
+- id: woodward-tahoe-woodward-start-park
+  resort_id: woodward-tahoe
+  name: Woodward Start Park
+  theme:
+    value: Learning zone on a gradual slope at the base area, per a 2019 POWDR announcement
+    source_id: freestyle-pa-powdr-woodward-mountain-parks-2019
+    as_of: 2026-11-28
+    confidence: estimated
+- id: woodward-tahoe-woodward-progression-park
+  resort_id: woodward-tahoe
+  name: Woodward Progression Park
+  theme:
+    value: Learning zone on a gradual slope at the base area, per a 2019 POWDR announcement
+    source_id: freestyle-pa-powdr-woodward-mountain-parks-2019
+    as_of: 2026-11-28
+    confidence: estimated
+- id: woodward-tahoe-neff-land
+  resort_id: woodward-tahoe
+  name: Neff Land
+  theme:
+    value: Neff sponsored park with playful elements such as tunnels and side walls
+    source_id: freestyle-pa-tahoe-com-boreal
+    as_of: 2026-11-28
+    confidence: estimated
+  size:
+    features: 30
+    acres: null
+    length_ft: null
+    jumps: null
+    rails: null
+    note: A listing says more than 30 rideable features. The listing carries no date.
+    source_id: freestyle-pa-tahoe-com-boreal
+    as_of: 2026-11-28
+    confidence: estimated
+- id: woodward-tahoe-jibassic-park
+  resort_id: woodward-tahoe
+  name: Jibassic Park
+  theme:
+    value: A listing calls Jibassic Park the original Boreal terrain park
+    source_id: freestyle-pa-gotahoenorth-boreal
+    as_of: 2026-11-28
+    confidence: estimated

@@ -262,6 +262,32 @@
    "title": "Synthetic fixture: lake reference page",
    "accessed_date": "2026-11-28",
    "note": "From a search result for this page; page not opened."
+  },
+  {
+   "id": "fixture-terrain-elevation",
+   "url": "https://example.com/fixture/elevation",
+   "title": "Synthetic fixture: elevation tiles",
+   "accessed_date": "2026-11-28",
+   "note": "License: synthetic."
+  },
+  {
+   "id": "fixture-terrain-landcover",
+   "url": "https://example.com/fixture/landcover",
+   "title": "Synthetic fixture: land cover",
+   "accessed_date": "2026-11-28",
+   "note": "Synthetic test source, tests only. License: synthetic."
+  },
+  {
+   "id": "fixture-vid-wiki-bowl",
+   "url": "https://example.com/fixture/wiki/bowl",
+   "title": "Synthetic fixture: bowl reference",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-vid-wiki-pass",
+   "url": "https://example.com/fixture/wiki/windy-pass",
+   "title": "Synthetic fixture: windy pass reference",
+   "accessed_date": "2026-11-28"
   }
  ]
 }

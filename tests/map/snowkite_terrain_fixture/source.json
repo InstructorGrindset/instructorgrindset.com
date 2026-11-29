@@ -1,0 +1,7 @@
+{
+  "sources": [
+    {"id": "fixture-terrain-landcover", "url": "https://example.com/fixture/landcover", "title": "Synthetic fixture: land cover", "accessed_date": "2026-11-28", "license": "synthetic", "note": "Synthetic test source, tests only."},
+    {"id": "fixture-terrain-elevation", "url": "https://example.com/fixture/elevation", "title": "Synthetic fixture: elevation tiles", "accessed_date": "2026-11-28", "license": "synthetic"},
+    {"id": "fixture-terrain-unused", "url": "https://example.com/fixture/unused", "title": "Synthetic fixture: not cited", "accessed_date": "2026-11-28"}
+  ]
+}

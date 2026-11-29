@@ -1,0 +1,113 @@
+batch: snowkite-zones-youtube-alaska
+researched_date: 2026-11-28
+sources:
+- id: snowkite-yta-yt-sleeping-lady
+  url: https://www.youtube.com/watch?v=SQmTEx7WIkc
+  title: Snow Kiting Sleeping Lady
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: snowkite-yta-yt-bagley-icefield-2008
+  url: https://www.youtube.com/watch?v=8vjfb_i4_N8
+  title: Bagley Icefield Snow Kiting 2008
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: snowkite-yta-yt-snowkite-jam-girdwood
+  url: https://www.youtube.com/watch?v=9bX49y0VkZs
+  title: World's Best Ski Adventure - Snowkiting Alaska Backcountry
+  accessed_date: 2026-11-28
+  note: From a search result for this page; page not opened.
+- id: snowkite-yta-wp-mount-susitna
+  url: https://en.wikipedia.org/wiki/Mount_Susitna
+  title: Mount Susitna (Wikipedia)
+  accessed_date: 2026-11-28
+- id: snowkite-yta-wp-bagley-icefield
+  url: https://en.wikipedia.org/wiki/Bagley_Icefield
+  title: Bagley Icefield (Wikipedia)
+  accessed_date: 2026-11-28
+- id: snowkite-yta-wp-girdwood
+  url: https://en.wikipedia.org/wiki/Girdwood,_Anchorage,_Alaska
+  title: Girdwood, Anchorage, Alaska (Wikipedia)
+  accessed_date: 2026-11-28
+zones:
+- id: mount-susitna-ak
+  name: Mount Susitna (Sleeping Lady)
+  status: established
+  kind: other
+  state: AK
+  location:
+    lat: 61.4742
+    lon: -150.7353
+    precision: area
+    source_id: snowkite-yta-wp-mount-susitna
+    as_of: 2026-11-28
+    confidence: reported
+  surface:
+  - open_snowfield
+  access:
+    road: Fly in trip, per the video; the guide came from Alaska Kite Adventures
+    source_id: snowkite-yta-yt-sleeping-lady
+    as_of: 2026-11-28
+    confidence: estimated
+  website:
+    value: https://www.youtube.com/watch?v=SQmTEx7WIkc
+    source_id: snowkite-yta-yt-sleeping-lady
+    as_of: 2026-11-28
+    confidence: estimated
+  report:
+    status: draft
+    summary: A video shows snow kiting on Mount Susitna, the mountain near Anchorage also called Sleeping Lady. The riders reached it on a fly in trip with a guide from Alaska Kite Adventures.
+    source_ids:
+    - snowkite-yta-yt-sleeping-lady
+- id: bagley-icefield-ak
+  name: Bagley Icefield
+  status: established
+  kind: glacier
+  state: AK
+  location:
+    lat: 60.4836
+    lon: -141.5836
+    precision: region
+    source_id: snowkite-yta-wp-bagley-icefield
+    as_of: 2026-11-28
+    confidence: reported
+  surface:
+  - glacier
+  website:
+    value: https://www.youtube.com/watch?v=8vjfb_i4_N8
+    source_id: snowkite-yta-yt-bagley-icefield-2008
+    as_of: 2026-11-28
+    confidence: estimated
+  report:
+    status: draft
+    summary: A 2008 video shows snippets of a snow kiting trip to the Bagley Icefield. The search result gives no access or conditions details.
+    source_ids:
+    - snowkite-yta-yt-bagley-icefield-2008
+- id: girdwood-area-ak
+  name: Girdwood area
+  status: established
+  kind: other
+  state: AK
+  location:
+    lat: 60.9425
+    lon: -149.1664
+    precision: region
+    source_id: snowkite-yta-wp-girdwood
+    as_of: 2026-11-28
+    confidence: reported
+  months:
+    value:
+    - 3
+    source_id: snowkite-yta-yt-snowkite-jam-girdwood
+    as_of: 2026-11-28
+    confidence: estimated
+    note: The 2nd Annual Snowkite Jam Alaska was set for March 20, 2014
+  website:
+    value: https://www.youtube.com/watch?v=9bX49y0VkZs
+    source_id: snowkite-yta-yt-snowkite-jam-girdwood
+    as_of: 2026-11-28
+    confidence: estimated
+  report:
+    status: draft
+    summary: A video invites kiters to the 2nd Annual Snowkite Jam Alaska on March 20, 2014, to freeride in the Girdwood area. It suggests a stay at Alyeska Resort.
+    source_ids:
+    - snowkite-yta-yt-snowkite-jam-girdwood

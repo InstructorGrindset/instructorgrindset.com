@@ -76,3 +76,60 @@ Written when those phases start, after `docs/map/snowkite-criteria.md` fixes wha
 Every threshold and weight lives in `config/definitions.yaml` `snowkite`; wind comes from ERA5 10 m winds computed
 for each zone (a computed value, `confidence: estimated`); snow from SNOTEL and NOAA normals already in
 `data/raw`; terrain from the Terrain Tiles extract; access from sourced research.
+
+## Zone outlines (owner request 2026-11-28: "Outline the zones")
+
+A zone draws as its outline on the map, with its mark at the center, once an outline exists.
+
+* Raw file: `data/raw/snowkite/terrain/zone_outlines.json`, written by `python -m pipeline.snowkite_terrain outlines`
+  from the land cover and elevation data that module already reads:
+  `{"source_ids": [...], "as_of": "...", "confidence": "estimated", "outlines": {"<zone id>": {"method": "lake" |
+  "open_patch" | "none", "rings": [[[lon, lat], ...]], "acres": 12345, "note": "..."}}}`.
+  * `lake`: the water body at or nearest the zone point (for lake, reservoir and river zones), at most 60 points a
+    ring, largest ring first; islands are dropped.
+  * `open_patch`: the connected open, low angle ground (the kiteable mask) containing or nearest the zone point,
+    cut at a sensible reach around the point so a prairie zone does not become a whole basin; the note says the reach.
+  * `none`: no point, a `region` precision point, or nothing found within the search reach; the zone keeps its mark.
+* An outline is computed from data, so it carries `confidence: estimated` and the panel says "Outline traced from
+  land cover and elevation data".
+* Build: `pipeline/snowkite.py` reads the file when present and adds `outline: {method, rings, acres, source_ids,
+  as_of, confidence}` to the zone in `data/build/snowkite.json`. A zone id in the file that matches no zone warns.
+* Map: outlines draw as a thin line in the zone's surface color with a faint fill, under the zone marks, from the
+  zoom where they are a few pixels wide; the fill fades out at close zoom like the jet stream band. Clicking inside
+  an outline opens the zone. The same drawing is reused for ideal zone groups in phase 25.
+
+## Video pins (owner request 2026-11-28: a pin for every snowkite YouTube video at its location)
+
+* Raw files: `data/raw/snowkite/videos_<lane>.yaml`, one record per video found by the YouTube scan:
+
+```yaml
+batch: snowkite-videos-<lane>
+researched_date: 2026-11-28
+videos:
+- id: yt-<video id>                    # the YouTube video id after "yt-"; unique across all video files
+  url: https://www.youtube.com/watch?v=<video id>
+  title: Title as shown                # as the search result shows it
+  place: Strawberry Reservoir          # the place the title or description names
+  state: UT
+  zone_id: strawberry-reservoir-ut     # when the place is a zone in zones_*.yaml, else null
+  location: {lat: 40.17, lon: -111.13, precision: area, source_id: wikipedia-strawberry-reservoir, as_of: ..., confidence: reported}   # Wikipedia coordinates of the named place; null when none; never guessed
+  year: 2019                           # only when the result shows it
+  accessed_date: 2026-11-28
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+sources:                               # only the Wikipedia pages used for coordinates
+- {id: wikipedia-strawberry-reservoir, url: ..., title: ..., accessed_date: ...}
+```
+
+* A video is listed only when its title or description names snowkiting (kite skiing, snow kiting) at a place.
+  Channel names and people's names are never recorded as fields; a title is kept as shown.
+* A video with a `zone_id` and no location of its own takes the zone's point. A video with neither is listed under
+  "Videos without a map point" and draws no pin.
+* Build: `pipeline/snowkite.py` reads every `videos_*.yaml`, validates it (unique ids, a YouTube watch URL whose id
+  matches, state codes, coordinates inside the US, zone ids that exist) and writes `videos` in `snowkite.json`, each
+  with its resolved point and `point_from: video | zone | none`.
+* Map: with the Snowkite layer on, each video with a point draws a pink pin (a new color in `snowkite.video` config,
+  apart from the zone and event marks). Several videos at one place share a pin with a count. Clicking a pin lists
+  its videos: title, year when known, the place, and a link that opens YouTube in a new tab. The map embeds no
+  player and loads nothing from YouTube. A zone report lists its videos too. A "Videos" checkbox in the Snowkite
+  box turns the pins on and off (on by default when the layer is on).

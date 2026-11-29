@@ -767,6 +767,29 @@ class SnowkiteLimits(StrictModel):
     summary_max_chars: int = Field(default=600, ge=80)
 
 
+class SnowkiteOutlines(StrictModel):
+    max_points: int = Field(default=60, ge=4)      # points in one ring
+    max_rings: int = Field(default=12, ge=1)       # rings in one outline
+    note_max_chars: int = Field(default=240, ge=40)
+
+
+class SnowkiteVideo(StrictModel):
+    """The video pins (data/raw/snowkite/videos_*.yaml): their color and limits. The pink stands apart from every
+    other map color (tests/pipeline/test_snowkite.py checks it against each color in config and the map styles)."""
+
+    color: str = Field(pattern=HEX_COLOR)
+    label: str = Field(min_length=1)
+    title_max_chars: int = Field(default=200, ge=40)
+    place_max_chars: int = Field(default=100, ge=20)
+    # A title with none of these words earns a warning: a video is listed only when it names snowkiting.
+    title_words: list[str] = Field(min_length=1)
+
+    @field_validator("title_words")
+    @classmethod
+    def _words(cls, v: list[str]) -> list[str]:
+        return [w.strip().lower() for w in v if w.strip()]
+
+
 class SnowkiteBox(StrictModel):
     south: float = Field(ge=-90, le=90)
     north: float = Field(ge=-90, le=90)
@@ -796,6 +819,8 @@ class SnowkiteDefs(StrictModel):
     month_order: list[int] = Field(min_length=12, max_length=12)
     limits: SnowkiteLimits = Field(default_factory=SnowkiteLimits)
     regions: SnowkiteRegions
+    outlines: SnowkiteOutlines = Field(default_factory=SnowkiteOutlines)
+    video: SnowkiteVideo
     source_words: list[str] = Field(min_length=1)
     event_discipline: str = "snowkiting"
     event_zone_km: float = Field(default=60, gt=0)
@@ -825,6 +850,13 @@ class SnowkiteDefs(StrictModel):
             if c < EVENTS_MIN_CONTRAST:
                 raise ValueError(f"snowkite surface {s.id}: color {s.color} has {c:.2f}:1 contrast on {EVENTS_SURFACE}; "
                                  f"needs {EVENTS_MIN_CONTRAST}:1")
+        c = contrast(self.video.color, EVENTS_SURFACE)
+        if c < EVENTS_MIN_CONTRAST:
+            raise ValueError(f"snowkite.video: color {self.video.color} has {c:.2f}:1 contrast on {EVENTS_SURFACE}; needs {EVENTS_MIN_CONTRAST}:1")
+        for s in self.surfaces:
+            d = delta_e(self.video.color, s.color)
+            if d < EVENTS_MIN_DELTA_E:
+                raise ValueError(f"snowkite.video: color is {d:.1f} from surface {s.id} (OKLab x 100); keep it {EVENTS_MIN_DELTA_E} or more apart")
         for i, a in enumerate(self.surfaces):
             for b in self.surfaces[i + 1:]:
                 d = delta_e(a.color, b.color)

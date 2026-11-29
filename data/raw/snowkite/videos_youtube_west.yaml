@@ -1,0 +1,452 @@
+batch: snowkite-videos-youtube-west
+researched_date: '2026-11-28'
+videos:
+- id: yt-EVbBxqsE1jI
+  url: https://www.youtube.com/watch?v=EVbBxqsE1jI
+  title: 'Rabbit Ears Pass: Snowkiting Colorado'
+  place: Rabbit Ears Pass
+  state: CO
+  zone_id: buffalo-park-rabbit-ears-pass-co
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-tzqBc6BCUKs
+  url: https://www.youtube.com/watch?v=tzqBc6BCUKs
+  title: 'Snowkiting / Snowboarding on Lake Dillon , Colorado. Kiteboarding with # CORE Kites #KORUA SHAPES'
+  place: Dillon Reservoir
+  state: CO
+  zone_id: dillon-reservoir-co
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-xNFdV4N3k6k
+  url: https://www.youtube.com/watch?v=xNFdV4N3k6k
+  title: Colorado Kite Force, Lake Dillon
+  place: Dillon Reservoir
+  state: CO
+  zone_id: dillon-reservoir-co
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-B1MUiyLh_Gg
+  url: https://www.youtube.com/watch?v=B1MUiyLh_Gg
+  title: Snowkite Skiing Lesson with Colorado Kite Force
+  place: Summit County
+  state: CO
+  zone_id: null
+  location:
+    lat: 39.62102
+    lon: -106.13756
+    precision: region
+    source_id: snowkite-ytw-wp-summit-county-co
+    as_of: '2026-11-28'
+    confidence: reported
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The search result text places the lessons in Summit County.
+- id: yt-jZebBax0zSE
+  url: https://www.youtube.com/watch?v=jZebBax0zSE
+  title: Skiing and Snowkiting Breckenridge Colorado
+  place: Breckenridge
+  state: CO
+  zone_id: null
+  location:
+    lat: 39.50972
+    lon: -106.04
+    precision: region
+    source_id: snowkite-ytw-wp-breckenridge-co
+    as_of: '2026-11-28'
+    confidence: reported
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-zuhHLtbl3To
+  url: https://www.youtube.com/watch?v=zuhHLtbl3To
+  title: 'Snowkiting Colorado: Antero Reservoir'
+  place: Antero Reservoir
+  state: CO
+  zone_id: antero-reservoir-co
+  location:
+    lat: 38.9875
+    lon: -105.89889
+    precision: area
+    source_id: snowkite-ytw-wp-antero-reservoir
+    as_of: '2026-11-28'
+    confidence: reported
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-5IZCPidEWRs
+  url: https://www.youtube.com/watch?v=5IZCPidEWRs
+  title: Victims of the Breeze - Snowkiting Grand Mesa, CO
+  place: Grand Mesa
+  state: CO
+  zone_id: grand-mesa-co
+  location:
+    lat: 39.02667
+    lon: -108.08139
+    precision: region
+    source_id: snowkite-ytw-wp-grand-mesa
+    as_of: '2026-11-28'
+    confidence: reported
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-I0klx_TTEzc
+  url: https://www.youtube.com/watch?v=I0klx_TTEzc
+  title: Lake Granby Kite Skiing with 6m Kite
+  place: Lake Granby
+  state: CO
+  zone_id: lake-granby-co
+  location:
+    lat: 40.14806
+    lon: -105.86583
+    precision: area
+    source_id: snowkite-ytw-wp-lake-granby
+    as_of: '2026-11-28'
+    confidence: reported
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-Gs23i5J6KCs
+  url: https://www.youtube.com/watch?v=Gs23i5J6KCs
+  title: Snow kiting a few spots in Colorado
+  place: Colorado
+  state: CO
+  zone_id: null
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The title names the state only.
+- id: yt-Qh5Vgsr_wPo
+  url: https://www.youtube.com/watch?v=Qh5Vgsr_wPo
+  title: colorado snowkite hangtime
+  place: Colorado
+  state: CO
+  zone_id: null
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The title names the state only.
+- id: yt-FDZKPyB-J_A
+  url: https://www.youtube.com/watch?v=FDZKPyB-J_A
+  title: A Nice Downloop Landing Snowkiting Near Bondurant Wyoming
+  place: Bondurant
+  state: WY
+  zone_id: bondurant-wy
+  location: null
+  year: 2008
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-pKRpLVmQNhk
+  url: https://www.youtube.com/watch?v=pKRpLVmQNhk
+  title: Snowkiting jackson hole!
+  place: Jackson Hole
+  state: WY
+  zone_id: null
+  location:
+    lat: 43.51667
+    lon: -110.83333
+    precision: region
+    source_id: snowkite-ytw-wp-jackson-hole
+    as_of: '2026-11-28'
+    confidence: reported
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-i_Ptv--b2xQ
+  url: https://www.youtube.com/watch?v=i_Ptv--b2xQ
+  title: jackson hole kiters
+  place: Jackson Hole
+  state: WY
+  zone_id: null
+  location:
+    lat: 43.51667
+    lon: -110.83333
+    precision: region
+    source_id: snowkite-ytw-wp-jackson-hole
+    as_of: '2026-11-28'
+    confidence: reported
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. Returned by a search for snowkiting Wyoming.
+- id: yt-nFqt_UgdUkc
+  url: https://www.youtube.com/watch?v=nFqt_UgdUkc
+  title: Kite Skiing Bozeman MT Jackson Creek
+  place: Jackson Creek, Bozeman
+  state: MT
+  zone_id: jackson-creek-bozeman-mt
+  location:
+    lat: 45.6794
+    lon: -111.0372
+    precision: region
+    source_id: snowkite-ytw-wp-bozeman-mt
+    as_of: '2026-11-28'
+    confidence: reported
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The point is the Bozeman town center.
+- id: yt-s0FE2cNL_0Y
+  url: https://www.youtube.com/watch?v=s0FE2cNL_0Y
+  title: Snowkiting Georgetown Lake
+  place: Georgetown Lake
+  state: MT
+  zone_id: georgetown-lake-mt
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-qYHEVGgWovg
+  url: https://www.youtube.com/watch?v=qYHEVGgWovg
+  title: 2007 Montana Snowkite Rodeo Kitercross
+  place: Georgetown Lake
+  state: MT
+  zone_id: georgetown-lake-mt
+  location: null
+  year: 2007
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The search result text places the kitercross event on Georgetown Lake.
+- id: yt-D0iDGc5lXYA
+  url: https://www.youtube.com/watch?v=D0iDGc5lXYA
+  title: '''We''d love to keep this place secret'': Why southern Idaho''s Camas Prairie provides perfect condition'
+  place: Camas Prairie
+  state: ID
+  zone_id: camas-prairie-fairfield-id
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The search result cuts the title short; the result text describes snowkiting on the Camas Prairie.
+- id: yt-6UlfnfG1kvA
+  url: https://www.youtube.com/watch?v=6UlfnfG1kvA
+  title: 'April 2010 Snowkiting: Camas Prairie Idaho'
+  place: Camas Prairie
+  state: ID
+  zone_id: camas-prairie-fairfield-id
+  location: null
+  year: 2010
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-mvvdjoWyjb0
+  url: https://www.youtube.com/watch?v=mvvdjoWyjb0
+  title: 'Kite Soldier: Idaho Snowkiting at it''s best'
+  place: Idaho
+  state: ID
+  zone_id: null
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The title names the state only.
+- id: yt-sdM90PX-qhc
+  url: https://www.youtube.com/watch?v=sdM90PX-qhc
+  title: Snowkiting Jump Lesson
+  place: Skyline Ridge, Sanpete County
+  state: UT
+  zone_id: skyline-drive-ut
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The search result text places the lesson at Skyline Ridge, Utah (Sanpete county).
+- id: yt-RUGRILXO-sY
+  url: https://www.youtube.com/watch?v=RUGRILXO-sY
+  title: Snowkite "The Pit" with Billy Bordy at Skyline1-11-2014
+  place: Skyline
+  state: UT
+  zone_id: skyline-drive-ut
+  location: null
+  year: 2014
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-iQ3SiUEm_0k
+  url: https://www.youtube.com/watch?v=iQ3SiUEm_0k
+  title: Snowkite freeriding with Adi Kiteboarding at Strawberry Reservoir, Utah
+  place: Strawberry Reservoir
+  state: UT
+  zone_id: strawberry-reservoir-ut
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-kY9hEb8wbfs
+  url: https://www.youtube.com/watch?v=kY9hEb8wbfs
+  title: Snowkiting Utah's Strawbs with Billy Bordy
+  place: Strawberry Reservoir
+  state: UT
+  zone_id: strawberry-reservoir-ut
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The title says Strawbs; returned by a search for snowkiting Strawberry Reservoir Utah.
+- id: yt-GT0wh2JWGLg
+  url: https://www.youtube.com/watch?v=GT0wh2JWGLg
+  title: Snowkiting Cross-Training
+  place: Powder Mountain
+  state: UT
+  zone_id: powder-mountain-ut
+  location:
+    lat: 41.38
+    lon: -111.78028
+    precision: area
+    source_id: snowkite-ytw-wp-powder-mountain
+    as_of: '2026-11-28'
+    confidence: reported
+  year: 2012
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The search result text names Powder Mountain.
+- id: yt-LED0MBWGP3k
+  url: https://www.youtube.com/watch?v=LED0MBWGP3k
+  title: Snowkiting in Park City, Utah
+  place: Park City
+  state: UT
+  zone_id: park-city-area-ut
+  location:
+    lat: 40.65028
+    lon: -111.50139
+    precision: region
+    source_id: snowkite-ytw-wp-park-city-ut
+    as_of: '2026-11-28'
+    confidence: reported
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-sfLGswLNA_E
+  url: https://www.youtube.com/watch?v=sfLGswLNA_E
+  title: Snow Kiting Park City
+  place: Park City
+  state: UT
+  zone_id: park-city-area-ut
+  location:
+    lat: 40.65028
+    lon: -111.50139
+    precision: region
+    source_id: snowkite-ytw-wp-park-city-ut
+    as_of: '2026-11-28'
+    confidence: reported
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-8mcIRTDtvQE
+  url: https://www.youtube.com/watch?v=8mcIRTDtvQE
+  title: What Is SNOW KITING Like In UTAH?
+  place: Utah
+  state: UT
+  zone_id: null
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The title names the state only.
+- id: yt-NaqP25I1QBU
+  url: https://www.youtube.com/watch?v=NaqP25I1QBU
+  title: Epic Snowkiting Session in Utah
+  place: Utah
+  state: UT
+  zone_id: null
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The title names the state only.
+- id: yt-SftqyNs9kgU
+  url: https://www.youtube.com/watch?v=SftqyNs9kgU
+  title: Utah Snowkiting - Kicking off 2016
+  place: Utah
+  state: UT
+  zone_id: null
+  location: null
+  year: 2016
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The title names the state only.
+- id: yt-DirmD4ZdT3o
+  url: https://www.youtube.com/watch?v=DirmD4ZdT3o
+  title: Bend snowkiting
+  place: Bend
+  state: OR
+  zone_id: bend-area-or
+  location:
+    lat: 44.05806
+    lon: -121.31528
+    precision: region
+    source_id: snowkite-ytw-wp-bend-or
+    as_of: '2026-11-28'
+    confidence: reported
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-lxV3LPbicnQ
+  url: https://www.youtube.com/watch?v=lxV3LPbicnQ
+  title: First Snowkite Tahoe Hope Valley - Flysurfer peak 2 9m and Ozone Access 8m
+  place: Hope Valley
+  state: CA
+  zone_id: hope-valley-ca
+  location: null
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened.
+- id: yt-rnVX8ZEhYiU
+  url: https://www.youtube.com/watch?v=rnVX8ZEhYiU
+  title: AP Snowmobile Tow Up Snowkiting
+  place: Mammoth
+  state: CA
+  zone_id: mammoth-lakes-area-ca
+  location:
+    lat: 37.62726
+    lon: -118.98994
+    precision: region
+    source_id: snowkite-ytw-wp-mammoth-lakes-ca
+    as_of: '2026-11-28'
+    confidence: reported
+  accessed_date: '2026-11-28'
+  confidence: estimated
+  note: From a search result for this page; page not opened. The search result summary gives the full title as AP Snowmobile Tow Up Snowkiting Mammoth California.
+sources:
+- id: snowkite-ytw-wp-summit-county-co
+  url: https://en.wikipedia.org/wiki/Summit_County,_Colorado
+  title: Summit County, Colorado
+  accessed_date: '2026-11-28'
+- id: snowkite-ytw-wp-breckenridge-co
+  url: https://en.wikipedia.org/wiki/Breckenridge,_Colorado
+  title: Breckenridge, Colorado
+  accessed_date: '2026-11-28'
+- id: snowkite-ytw-wp-antero-reservoir
+  url: https://en.wikipedia.org/wiki/Antero_Reservoir
+  title: Antero Reservoir
+  accessed_date: '2026-11-28'
+- id: snowkite-ytw-wp-grand-mesa
+  url: https://en.wikipedia.org/wiki/Grand_Mesa
+  title: Grand Mesa
+  accessed_date: '2026-11-28'
+- id: snowkite-ytw-wp-lake-granby
+  url: https://en.wikipedia.org/wiki/Lake_Granby
+  title: Lake Granby
+  accessed_date: '2026-11-28'
+- id: snowkite-ytw-wp-jackson-hole
+  url: https://en.wikipedia.org/wiki/Jackson_Hole
+  title: Jackson Hole
+  accessed_date: '2026-11-28'
+- id: snowkite-ytw-wp-bozeman-mt
+  url: https://en.wikipedia.org/wiki/Bozeman,_Montana
+  title: Bozeman, Montana
+  accessed_date: '2026-11-28'
+- id: snowkite-ytw-wp-powder-mountain
+  url: https://en.wikipedia.org/wiki/Powder_Mountain
+  title: Powder Mountain
+  accessed_date: '2026-11-28'
+- id: snowkite-ytw-wp-park-city-ut
+  url: https://en.wikipedia.org/wiki/Park_City,_Utah
+  title: Park City, Utah
+  accessed_date: '2026-11-28'
+- id: snowkite-ytw-wp-bend-or
+  url: https://en.wikipedia.org/wiki/Bend,_Oregon
+  title: Bend, Oregon
+  accessed_date: '2026-11-28'
+- id: snowkite-ytw-wp-mammoth-lakes-ca
+  url: https://en.wikipedia.org/wiki/Mammoth_Lakes,_California
+  title: Mammoth Lakes, California
+  accessed_date: '2026-11-28'

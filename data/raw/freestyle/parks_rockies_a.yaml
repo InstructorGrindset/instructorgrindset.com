@@ -1,0 +1,1356 @@
+# Freestyle layer, terrain parks, lane rockies_a (research of 2026-11-28). Contract: docs/map/FREESTYLE.md.
+# Wikipedia pages were opened (confidence reported). Every other fact comes from a web search result and is estimated.
+# A source note ending in "Page inferred among the results listed." marks a fact the result summary tied to no single page.
+# Alta, Deer Valley, Aspen Highlands and Aspen Mountain have no record: sources state they have no terrain park.
+batch: freestyle-parks-rockies-a
+researched_date: '2026-11-28'
+sources:
+- id: freestyle-ra-wp-copper-mountain
+  url: https://en.wikipedia.org/wiki/Copper_Mountain_(Colorado)
+  title: Copper Mountain (Colorado)
+  accessed_date: '2026-11-28'
+- id: freestyle-ra-wp-breckenridge
+  url: https://en.wikipedia.org/wiki/Breckenridge_Ski_Resort
+  title: Breckenridge Ski Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-ra-wp-buttermilk
+  url: https://en.wikipedia.org/wiki/Buttermilk_(ski_area)
+  title: Buttermilk (ski area)
+  accessed_date: '2026-11-28'
+- id: freestyle-ra-wp-big-sky
+  url: https://en.wikipedia.org/wiki/Big_Sky_Resort
+  title: Big Sky Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-ra-wp-beaver-creek
+  url: https://en.wikipedia.org/wiki/Beaver_Creek_Resort
+  title: Beaver Creek Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-ra-wp-bogus-basin
+  url: https://en.wikipedia.org/wiki/Bogus_Basin
+  title: Bogus Basin
+  accessed_date: '2026-11-28'
+- id: freestyle-ra-wp-grand-targhee
+  url: https://en.wikipedia.org/wiki/Grand_Targhee_Resort
+  title: Grand Targhee Resort
+  accessed_date: '2026-11-28'
+- id: freestyle-ra-wp-howelsen-hill
+  url: https://en.wikipedia.org/wiki/Howelsen_Hill_Ski_Area
+  title: Howelsen Hill Ski Area
+  accessed_date: '2026-11-28'
+- id: freestyle-ra-copper-kspn-reimagines
+  url: https://alwaysmountaintime.com/kspn/local-news/woodward-copper-reimagines-its-terrain-parks
+  title: Woodward Copper reimagines its terrain parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ra-copper-coloradosun-woodward
+  url: https://coloradosun.com/2019/10/03/woodward-terrain-parks-eldora-copper-colorado/
+  title: Woodward terrain parks at Eldora and Copper (Colorado Sun, 2019)
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ra-copper-onthesnow-best-parks
+  url: https://www.onthesnow.com/news/onthesnow-users-rate-copper-mountain-best-resort-for-terrain-parks-for-2025-26-season/
+  title: OnTheSnow Users Rate Copper Mountain Best Resort for Terrain Parks for 2025-26 Season
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-copper-kift-superpipe
+  url: https://alwaysmountaintime.com/kift/local-news/woodward-copper-opens-dew-tour-modified-superpipe-to-the-public
+  title: Woodward Copper opens Dew Tour modified superpipe to the public
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-woodward-copper-snowbrains-summer
+  url: https://snowbrains.com/the-best-summer-on-snow-park-in-the-u-s-is-at-woodward-copper
+  title: The Best Summer On-Snow Park In The U.S. Is At Woodward Copper
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-woodward-copper-freeskier-2016
+  url: https://freeskier.com/woodward-copper-variety-new-surprises-summer-shred-2k16
+  title: 'Woodward Copper: variety, new surprises, summer shred 2k16'
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-woodward-copper-summitdaily-summer
+  url: https://www.summitdaily.com/news/woodward-copper-announces-slate-of-summer-offerings-including-public-hike-to-terrain-park
+  title: Woodward Copper announces slate of summer offerings including public hike to terrain park
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-breck-freeskier-new-season
+  url: https://freeskier.com/stories/new-breck-season
+  title: New Breck season
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-breck-skiresort-info
+  url: https://www.skiresort.info/ski-resort/breckenridge/test-result/snow-park
+  title: Snow park Breckenridge
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ra-breck-beaverrun-parks
+  url: https://beaverrun.com/?p=7791
+  title: Beaver Run Resort page on Breckenridge terrain parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-buttermilk-aspensnowmass-parks
+  url: https://www.aspensnowmass.com/our-mountains/buttermilk/parks-and-pipes
+  title: Buttermilk Parks and Pipes
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-buttermilk-aspensojo-explainer
+  url: https://www.aspensojo.com/travel-and-outdoors/2024/12/buttermilk-how-to-ski-terrain-parks
+  title: 'The Explainer: Buttermilk terrain parks (Aspen Sojourner, 2024)'
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-buttermilk-snowpak
+  url: https://www.snowpak.com/colorado/aspen/buttermilk/ski-and-terrain
+  title: Buttermilk Terrain Status
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-brighton-terrain-parks
+  url: https://brightonresort.com/terrain-parks
+  title: Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-brighton-visitutah-resort
+  url: https://www.visitutah.com/things-to-do/skiing-snowsports/utah-ski-resorts/brighton-ski-resort
+  title: Brighton Ski Resort
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ra-brighton-visitutah-right-place
+  url: https://www.visitutah.com/articles/everything-in-its-right-place
+  title: Everything in its Right Place
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-brighton-skiutah-park-tour
+  url: https://www.skiutah.com/blog/brighton-terrain-park-tour
+  title: Brighton terrain park tour
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ra-brighton-skiutah-lights-on
+  url: https://www.skiutah.com/blog/resorts-that-keep-the-lights-on
+  title: Resorts that keep the lights on
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-brighton-onthesnow
+  url: https://www.onthesnow.com/utah/brighton-resort/ski-resort
+  title: Brighton Resort Ski Resort
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-big-sky-mountain-info
+  url: https://www.bigskyresort.com/mountain-info
+  title: Mountain info
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-big-sky-terrain-parks
+  url: https://bigskyresort.com/terrain-parks
+  title: Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-big-sky-skiresort-info
+  url: https://www.skiresort.info/ski-resort/big-sky-resort/test-result/snow-park
+  title: Snow park Big Sky Resort
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-jackson-hole-terrain-parks
+  url: https://www.jacksonhole.com/terrain-parks
+  title: Stash & Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ra-jackson-hole-skiresort-info
+  url: https://www.skiresort.info/ski-resort/jackson-hole/test-result/snow-park
+  title: Snow park Jackson Hole
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ra-beaver-creek-terrain-parks
+  url: https://www.beavercreek.com/The%20Mountain/About%20the%20Mountain/Terrain%20Parks
+  title: Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ra-beaver-creek-skiresort-info
+  url: https://www.skiresort.info/ski-resort/beaver-creek/test-result/snow-park
+  title: Snow park Beaver Creek
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ra-abasin-blog-terrain-parks
+  url: https://www.arapahoebasin.com/blog/terrain-parks
+  title: Terrain parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-bogus-night-ops-release
+  url: https://bogusbasin.org/about-bogus/culture/limited-night-operations-begin-at-bogus-basin-press-release
+  title: Limited Night Operations Begin at Bogus Basin | Press Release
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-bogus-terrain-park-page
+  url: https://bogusbasin.org/your-mountain/things-to-do/winter-activities/alpine-skiing-snowboarding/terrain-park
+  title: 'Alpine Skiing & Snowboarding: Terrain Park'
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-bogus-peakrankings
+  url: https://www.peakrankings.com/content/bogus-basin
+  title: 'Mountain Review: Bogus Basin'
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ra-bogus-clarion-terrain-parks
+  url: https://www.peninsulaclarion.com/life/the-only-sexy-thing-on-the-hill-ski-resorts-add-terrain-parks
+  title: 'The only sexy thing on the hill: ski resorts add terrain parks'
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ra-bridger-safety
+  url: https://bridgerbowl.com/safety
+  title: Mountain Safety
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-bridger-trail-map-2020
+  url: https://bridgerbowl.com/pdfs/mountain/trail-map2020.pdf
+  title: Bridger Bowl trail map 2020
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-crested-butte-terrain-parks
+  url: https://www.skicb.com/the-mountain/about-the-mountain/terrain-parks.aspx
+  title: Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-crested-butte-snow-online
+  url: https://snow-online.com/ski-resort/crested-butte.html
+  title: Crested Butte ski resort
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-dollar-sunvalley-terrain-parks
+  url: https://sunvalley.com/The-Mountain/Terrain-Parks
+  title: Terrain Parks
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-dollar-freeskier-sun-valley
+  url: https://www.freeskier.com/destination-sun-valley-idaho-the-revival-of-a-true-original
+  title: 'Destination Sun Valley, Idaho: the revival of a true original'
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-dollar-visitidaho
+  url: https://visitidaho.org/things-to-do/alpine-skiing-snowboarding/sun-valley-dollar-mountain/
+  title: Sun Valley Dollar Mountain
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-targhee-skiresort-info
+  url: https://www.skiresort.info/ski-resort/grand-targhee/test-result/snow-park
+  title: Snow park Grand Targhee
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened. Page inferred among the results listed.
+- id: freestyle-ra-targhee-history
+  url: https://www.grandtarghee.com/plan-your-trip/discover/about-targhee/history-of-targhee
+  title: History of Targhee
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-howelsen-sswsc-facilities
+  url: https://www.sswsc.org/parent-athlete-resources/need-to-know/facilities/
+  title: Howelsen Hill
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+- id: freestyle-ra-howelsen-steamboatmag-2018
+  url: https://www.steamboatmagazine.com/2018/01/10/164509/hang-at-howelsen-hill
+  title: Hang at Howelsen Hill
+  accessed_date: '2026-11-28'
+  note: From a search result for this page; page not opened.
+parks:
+- id: copper-mountain-woodward-central-park
+  resort_id: copper-mountain
+  name: Central Park
+  theme:
+    value: Largest zone of Copper's Woodward Mountain Park, built for intermediate and advanced riders
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Woodward Express
+    lap_note: Quad chairlift formerly named Union Creek
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  builder:
+    name: Woodward
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Copper's parks carry the Woodward brand, and Central Park is the largest zone. Wikipedia notes the Union Creek lift was renamed Woodward Express in 2019 for the terrain park it serves. OnTheSnow
+      users rated Copper the best resort for terrain parks for the 2025 to 2026 season.
+    source_ids:
+    - freestyle-ra-copper-kspn-reimagines
+    - freestyle-ra-copper-onthesnow-best-parks
+    - freestyle-ra-wp-copper-mountain
+- id: copper-mountain-woodward-superpipe
+  resort_id: copper-mountain
+  name: Superpipe
+  theme:
+    value: Superpipe of Copper's Woodward Mountain Park near the Center Village base
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: 22 ft superpipe
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - halfpipe
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  builder:
+    name: Woodward
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: The 22 ft superpipe sits near the Center Village base. Local radio reported that Woodward Copper opened a Dew Tour modified superpipe to the public, with slopestyle style features above the
+      traditional pipe.
+    source_ids:
+    - freestyle-ra-copper-kspn-reimagines
+    - freestyle-ra-copper-kift-superpipe
+- id: copper-mountain-woodward-pipe-dream
+  resort_id: copper-mountain
+  name: Pipe Dream
+  uphill:
+    method: chairlift
+    name: Woodward Express
+    lap_note: Reached from the same quad as Central Park
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  builder:
+    name: Woodward
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: copper-mountain-woodward-peace-park
+  resort_id: copper-mountain
+  name: Peace Park
+  theme:
+    value: Ever evolving park designed to maximize creativity, organic flow and progression
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  builder:
+    name: Woodward
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: copper-mountain-woodward-kokos
+  resort_id: copper-mountain
+  name: Koko's
+  theme:
+    value: Progression park in West Village
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Kokomo Express
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  builder:
+    name: Woodward
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: copper-mountain-woodward-dino-ridge
+  resort_id: copper-mountain
+  name: Dino Ridge
+  theme:
+    value: Progression park in West Village
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Kokomo Express
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  builder:
+    name: Woodward
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: copper-mountain-woodward-start-park
+  resort_id: copper-mountain
+  name: Start Park
+  theme:
+    value: Start Park for first timers at the Green Acres learning area in Center Village
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+  builder:
+    name: Woodward
+    source_id: freestyle-ra-copper-kspn-reimagines
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: copper-mountain-woodward-family-cross
+  resort_id: copper-mountain
+  name: Family Cross
+  theme:
+    value: Zone named in Woodward's 2019 plan for Copper to build specialized terrain park skills
+    source_id: freestyle-ra-copper-coloradosun-woodward
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - boardercross
+    source_id: freestyle-ra-copper-coloradosun-woodward
+    as_of: '2026-11-28'
+    confidence: estimated
+  builder:
+    name: Woodward
+    source_id: freestyle-ra-copper-coloradosun-woodward
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: copper-mountain-woodward-reds-backyard
+  resort_id: copper-mountain
+  name: Red's Backyard
+  theme:
+    value: Zone named in Woodward's 2019 plan for Copper to build specialized terrain park skills
+    source_id: freestyle-ra-copper-coloradosun-woodward
+    as_of: '2026-11-28'
+    confidence: estimated
+  builder:
+    name: Woodward
+    source_id: freestyle-ra-copper-coloradosun-woodward
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: woodward-copper-summer-snow-park
+  resort_id: woodward-copper
+  name: Woodward Copper summer park
+  theme:
+    value: Summer on snow park. One source names Pipeline Park as the largest summer park and Big Island Park, built from leftover superpipe snow.
+    source_id: freestyle-ra-woodward-copper-snowbrains-summer
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: magic_carpet
+    lap_note: 'Reported in 2016: a surface lift 1,000 ft long with 215 ft of vertical rise'
+    source_id: freestyle-ra-woodward-copper-freeskier-2016
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Snowbrains calls the Woodward Copper summer park the best summer on snow park in the United States. Summit Daily reported a public hike to terrain park among Woodward Copper's summer offerings.
+    source_ids:
+    - freestyle-ra-woodward-copper-snowbrains-summer
+    - freestyle-ra-woodward-copper-summitdaily-summer
+- id: breckenridge-freeway
+  resort_id: breckenridge
+  name: Freeway
+  theme:
+    value: Black diamond rated terrain park on Peak 8
+    source_id: freestyle-ra-wp-breckenridge
+    as_of: '2026-11-28'
+    confidence: reported
+  difficulty:
+    value:
+    - large
+    source_id: freestyle-ra-breck-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: Superpipe listed with the park
+    source_id: freestyle-ra-breck-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: 5 Chair
+    source_id: freestyle-ra-wp-breckenridge
+    as_of: '2026-11-28'
+    confidence: reported
+  feature_style:
+    value:
+    - halfpipe
+    source_id: freestyle-ra-breck-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia calls the Peak 8 parks some of the premier terrain parks in the country. Pro teams use them to prepare for events such as the Dew Tour and X Games. Breckenridge hosted the first Winter
+      Dew Tour in December 2008.
+    source_ids:
+    - freestyle-ra-wp-breckenridge
+- id: breckenridge-park-lane
+  resort_id: breckenridge
+  name: Park Lane
+  theme:
+    value: Longer, milder pitch than Freeway, suited to intermediate hits and rails
+    source_id: freestyle-ra-breck-freeskier-new-season
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-ra-breck-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: 5 Chair
+    source_id: freestyle-ra-wp-breckenridge
+    as_of: '2026-11-28'
+    confidence: reported
+  overview:
+    status: draft
+    summary: Park Lane is the blue rated park beside Freeway on Peak 8. Freeskier describes it as the intermediate step between the beginner park and Freeway.
+    source_ids:
+    - freestyle-ra-wp-breckenridge
+    - freestyle-ra-breck-freeskier-new-season
+- id: breckenridge-trygves
+  resort_id: breckenridge
+  name: Trygve's
+  theme:
+    value: Small features ideal for kids and learners
+    source_id: freestyle-ra-breck-beaverrun-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-ra-breck-beaverrun-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Rip's Ride
+    source_id: freestyle-ra-breck-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: breckenridge-bonanza
+  resort_id: breckenridge
+  name: Bonanza
+  theme:
+    value: Beginner park on Peak 9
+    source_id: freestyle-ra-breck-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Beaver Run Super Chair
+    source_id: freestyle-ra-breck-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: buttermilk-reds-rover
+  resort_id: buttermilk
+  name: Red's Rover
+  theme:
+    value: Park inspired by a concrete skatepark
+    source_id: freestyle-ra-buttermilk-aspensnowmass-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-ra-buttermilk-aspensnowmass-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: 25
+    note: Roughly 25 small and medium features
+    source_id: freestyle-ra-buttermilk-aspensnowmass-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: West Buttermilk Express
+    source_id: freestyle-ra-buttermilk-aspensnowmass-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  jump_shape:
+    value: Cruisy rollers, hips, banked turns, elevation changes and small tabletops
+    source_id: freestyle-ra-buttermilk-aspensojo-explainer
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - transition
+    source_id: freestyle-ra-buttermilk-aspensojo-explainer
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.aspensnowmass.com/our-mountains/buttermilk/parks-and-pipes
+    source_id: freestyle-ra-buttermilk-aspensnowmass-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: buttermilk-teaser
+  resort_id: buttermilk
+  name: Teaser
+  theme:
+    value: Step up from Red's Rover with similar but larger features
+    source_id: freestyle-ra-buttermilk-aspensojo-explainer
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: buttermilk-x-park
+  resort_id: buttermilk
+  name: X Park
+  theme:
+    value: Home of the superpipe and slopestyle course made famous at Winter X Games
+    source_id: freestyle-ra-buttermilk-aspensnowmass-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - large
+    source_id: freestyle-ra-buttermilk-aspensnowmass-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  size:
+    features: 25
+    note: Approximately 25 large features
+    source_id: freestyle-ra-buttermilk-aspensnowmass-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: 22 ft Zaugg cut superpipe
+    source_id: freestyle-ra-buttermilk-aspensnowmass-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - slopestyle
+    - halfpipe
+    source_id: freestyle-ra-buttermilk-aspensnowmass-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.aspensnowmass.com/our-mountains/buttermilk/parks-and-pipes
+    source_id: freestyle-ra-buttermilk-aspensnowmass-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Buttermilk has hosted the Winter X Games multiple times, and X Park holds the superpipe and slopestyle course from that event. Snowpak describes the main park as five terrain parks running
+      from the top of Little Teaser to the base.
+    source_ids:
+    - freestyle-ra-wp-buttermilk
+    - freestyle-ra-buttermilk-aspensnowmass-parks
+    - freestyle-ra-buttermilk-snowpak
+- id: brighton-my-o-my
+  resort_id: brighton
+  name: My-O-My
+  theme:
+    value: Advanced park off the Crest Express
+    source_id: freestyle-ra-brighton-onthesnow
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Crest Express
+    source_id: freestyle-ra-brighton-onthesnow
+    as_of: '2026-11-28'
+    confidence: estimated
+  jump_shape:
+    value: Often set up as a series of large kickers from 20 to 35 ft
+    source_id: freestyle-ra-brighton-visitutah-resort
+    as_of: '2026-11-28'
+    confidence: estimated
+  park_pass:
+    value: Resort park page names PEEPs, its park safety education program
+    source_id: freestyle-ra-brighton-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-ra-brighton-skiutah-lights-on
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://brightonresort.com/terrain-parks
+    source_id: freestyle-ra-brighton-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Brighton's park page claims the best terrain parks in the Wasatch and the only park in the Cottonwood Canyons. Visit Utah reports that the park crew moves features every week from a fleet of
+      more than 110 rails and features. Ski Utah lists My-O-My among the parks lit for night riding.
+    source_ids:
+    - freestyle-ra-brighton-terrain-parks
+    - freestyle-ra-brighton-visitutah-right-place
+    - freestyle-ra-brighton-skiutah-lights-on
+- id: brighton-majestic
+  resort_id: brighton
+  name: Majestic
+  theme:
+    value: Mixed park with jumps, rails, boxes, tubes, pump tracks and barrel bonks
+    source_id: freestyle-ra-brighton-visitutah-resort
+    as_of: '2026-11-28'
+    confidence: estimated
+  jump_shape:
+    value: Jumps with transitions, hips and vertical walls
+    source_id: freestyle-ra-brighton-visitutah-resort
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - transition
+    - jib
+    source_id: freestyle-ra-brighton-visitutah-resort
+    as_of: '2026-11-28'
+    confidence: estimated
+  park_pass:
+    value: Resort park page names PEEPs, its park safety education program
+    source_id: freestyle-ra-brighton-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-ra-brighton-visitutah-resort
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://brightonresort.com/terrain-parks
+    source_id: freestyle-ra-brighton-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: brighton-candyland
+  resort_id: brighton
+  name: Candyland
+  theme:
+    value: Jib run in Brighton's park lineup
+    source_id: freestyle-ra-brighton-skiutah-park-tour
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - jib
+    source_id: freestyle-ra-brighton-skiutah-park-tour
+    as_of: '2026-11-28'
+    confidence: estimated
+  park_pass:
+    value: Resort park page names PEEPs, its park safety education program
+    source_id: freestyle-ra-brighton-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-ra-brighton-visitutah-resort
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://brightonresort.com/terrain-parks
+    source_id: freestyle-ra-brighton-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: brighton-pee-wee
+  resort_id: brighton
+  name: Pee-Wee
+  theme:
+    value: Beginner park with a series of small jumps and wide, low boxes
+    source_id: freestyle-ra-brighton-visitutah-resort
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-ra-brighton-visitutah-resort
+    as_of: '2026-11-28'
+    confidence: estimated
+  park_pass:
+    value: Resort park page names PEEPs, its park safety education program
+    source_id: freestyle-ra-brighton-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://brightonresort.com/terrain-parks
+    source_id: freestyle-ra-brighton-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: big-sky-swifty
+  resort_id: big-sky
+  name: Swifty
+  theme:
+    value: Big Sky's largest park, meant for big jumps and complex features
+    source_id: freestyle-ra-big-sky-mountain-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - large
+    source_id: freestyle-ra-big-sky-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Swift Current Express
+    lap_note: Six seat chairlift
+    source_id: freestyle-ra-big-sky-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://bigskyresort.com/terrain-parks
+    source_id: freestyle-ra-big-sky-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Big Sky's site lists six terrain parks and names Swifty as the largest. It suggests a progression from Wolf Pup, Cowpoke and Explorer to The Cache and Plain Jane, then Swifty. Wikipedia counts
+      seven parks.
+    source_ids:
+    - freestyle-ra-big-sky-mountain-info
+    - freestyle-ra-wp-big-sky
+- id: big-sky-the-cache
+  resort_id: big-sky
+  name: The Cache
+  theme:
+    value: Step up park for more challenge after the beginner parks
+    source_id: freestyle-ra-big-sky-mountain-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    source_id: freestyle-ra-big-sky-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://bigskyresort.com/terrain-parks
+    source_id: freestyle-ra-big-sky-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: big-sky-plain-jane
+  resort_id: big-sky
+  name: Plain Jane
+  theme:
+    value: Step up park for more challenge after the beginner parks
+    source_id: freestyle-ra-big-sky-mountain-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://bigskyresort.com/terrain-parks
+    source_id: freestyle-ra-big-sky-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: big-sky-explorer
+  resort_id: big-sky
+  name: Explorer
+  theme:
+    value: Park to warm up or build skills
+    source_id: freestyle-ra-big-sky-mountain-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-ra-big-sky-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: gondola
+    name: Explorer Gondola
+    lap_note: Ten seat gondola
+    source_id: freestyle-ra-big-sky-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://bigskyresort.com/terrain-parks
+    source_id: freestyle-ra-big-sky-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: big-sky-cowpoke
+  resort_id: big-sky
+  name: Cowpoke
+  theme:
+    value: Small park for beginners and families at the Madison Base Area
+    source_id: freestyle-ra-big-sky-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-ra-big-sky-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://bigskyresort.com/terrain-parks
+    source_id: freestyle-ra-big-sky-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: big-sky-wolf-pup
+  resort_id: big-sky
+  name: Wolf Pup
+  theme:
+    value: Park to warm up or build skills
+    source_id: freestyle-ra-big-sky-mountain-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - extra_small
+    source_id: freestyle-ra-big-sky-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://bigskyresort.com/terrain-parks
+    source_id: freestyle-ra-big-sky-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: jackson-hole-burton-stash-parks
+  resort_id: jackson-hole
+  name: Burton Stash Parks
+  theme:
+    value: Stash parks around the mountain that mix natural terrain features, local wood and creative elements
+    source_id: freestyle-ra-jackson-hole-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - natural
+    source_id: freestyle-ra-jackson-hole-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.jacksonhole.com/terrain-parks
+    source_id: freestyle-ra-jackson-hole-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Jackson Hole pairs its terrain parks with Burton Stash Parks built from natural features and local wood. Named Stash parks include Little Stash, Deer Flat Stash, Campground Stash and Stashley
+      Ridge. Little Stash sits next to the Antelope Flats run and suits beginners and families.
+    source_ids:
+    - freestyle-ra-jackson-hole-terrain-parks
+- id: jackson-hole-antelope-flats
+  resort_id: jackson-hole
+  name: Antelope Flats
+  theme:
+    value: Terrain based learning features that include small jumps and rails
+    source_id: freestyle-ra-jackson-hole-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    source_id: freestyle-ra-jackson-hole-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.jacksonhole.com/terrain-parks
+    source_id: freestyle-ra-jackson-hole-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: jackson-hole-bronco-park
+  resort_id: jackson-hole
+  name: Bronco Park
+  theme:
+    value: Terrain for varying ability levels
+    source_id: freestyle-ra-jackson-hole-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.jacksonhole.com/terrain-parks
+    source_id: freestyle-ra-jackson-hole-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: jackson-hole-eagles-rest-park
+  resort_id: jackson-hole
+  name: Eagle's Rest Park
+  theme:
+    value: Challenging features for intermediate and advanced riders
+    source_id: freestyle-ra-jackson-hole-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Teewinot Express and Eagle's Rest
+    source_id: freestyle-ra-jackson-hole-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: beaver-creek-park-101
+  resort_id: beaver-creek
+  name: Park 101
+  theme:
+    value: Beginner park designed with Ski School input
+    source_id: freestyle-ra-beaver-creek-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Cinch Express
+    lap_note: Park sits at the top station of the lift
+    source_id: freestyle-ra-beaver-creek-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.beavercreek.com/The%20Mountain/About%20the%20Mountain/Terrain%20Parks
+    source_id: freestyle-ra-beaver-creek-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: beaver-creek-zoom-room
+  resort_id: beaver-creek
+  name: Zoom Room
+  theme:
+    value: Intermediate park next to Park 101
+    source_id: freestyle-ra-beaver-creek-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Cinch Express
+    source_id: freestyle-ra-beaver-creek-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  jump_shape:
+    value: Jumps of 20 to 30 ft with boxes, rails, log slides and stall features
+    source_id: freestyle-ra-beaver-creek-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.beavercreek.com/The%20Mountain/About%20the%20Mountain/Terrain%20Parks
+    source_id: freestyle-ra-beaver-creek-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: beaver-creek-rodeo
+  resort_id: beaver-creek
+  name: The Rodeo
+  theme:
+    value: Largest and most advanced park. Sources also name it Lumber Yard or Moonshine.
+    source_id: freestyle-ra-beaver-creek-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: Halfpipe located at the park
+    source_id: freestyle-ra-beaver-creek-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Centennial Express
+    source_id: freestyle-ra-beaver-creek-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - halfpipe
+    source_id: freestyle-ra-beaver-creek-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.beavercreek.com/The%20Mountain/About%20the%20Mountain/Terrain%20Parks
+    source_id: freestyle-ra-beaver-creek-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Beaver Creek runs three terrain parks, from Park 101 for beginners to The Rodeo for advanced riders. Wikipedia reports that a chondola with six seat chairs and gondola cabins replaced the Centennial
+      Express in 2014.
+    source_ids:
+    - freestyle-ra-wp-beaver-creek
+    - freestyle-ra-beaver-creek-skiresort-info
+- id: arapahoe-basin-treeline
+  resort_id: arapahoe-basin
+  name: Treeline
+  theme:
+    value: Flagship park with a mix of jumps, rails and boxes for intermediate and advanced riders
+    source_id: freestyle-ra-abasin-blog-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Lenawee
+    source_id: freestyle-ra-abasin-blog-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.arapahoebasin.com/blog/terrain-parks
+    source_id: freestyle-ra-abasin-blog-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Arapahoe Basin's guide names Treeline as its flagship park for intermediate and advanced riders. High Divide is the beginner friendly park below mid mountain.
+    source_ids:
+    - freestyle-ra-abasin-blog-terrain-parks
+- id: arapahoe-basin-high-divide
+  resort_id: arapahoe-basin
+  name: High Divide
+  theme:
+    value: Beginner friendly park just below mid mountain
+    source_id: freestyle-ra-abasin-blog-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Black Mountain Express
+    source_id: freestyle-ra-abasin-blog-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.arapahoebasin.com/blog/terrain-parks
+    source_id: freestyle-ra-abasin-blog-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: bogus-basin-deer-point-parks
+  resort_id: bogus-basin
+  name: Deer Point parks
+  theme:
+    value: 'Two parks on Deer Point: one for advanced riders and one for beginner to intermediate levels'
+    source_id: freestyle-ra-wp-bogus-basin
+    as_of: '2026-11-28'
+    confidence: reported
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-ra-bogus-clarion-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Deer Point Express
+    source_id: freestyle-ra-bogus-peakrankings
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://bogusbasin.org/your-mountain/things-to-do/winter-activities/alpine-skiing-snowboarding/terrain-park
+    source_id: freestyle-ra-bogus-terrain-park-page
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia lists three terrain parks at Bogus Basin, two of them on Deer Point. The resort's park page says a park typically opens in early to middle November and runs until the mountain opens.
+    source_ids:
+    - freestyle-ra-wp-bogus-basin
+    - freestyle-ra-bogus-terrain-park-page
+- id: bogus-basin-explorer-terrain-park
+  resort_id: bogus-basin
+  name: Explorer Terrain Park
+  theme:
+    value: Park at the base served by its own conveyor
+    source_id: freestyle-ra-bogus-night-ops-release
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: magic_carpet
+    name: Explorer Conveyor
+    lap_note: Conveyor runs until 9 pm during night operations
+    source_id: freestyle-ra-bogus-night-ops-release
+    as_of: '2026-11-28'
+    confidence: estimated
+  night:
+    value: true
+    source_id: freestyle-ra-bogus-night-ops-release
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://bogusbasin.org/your-mountain/things-to-do/winter-activities/alpine-skiing-snowboarding/terrain-park
+    source_id: freestyle-ra-bogus-terrain-park-page
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: bridger-bowl-upper-sunnyside-park
+  resort_id: bridger-bowl
+  name: Upper Sunnyside park
+  theme:
+    value: Advanced park on upper Sunnyside with more challenging features and larger jumps
+    source_id: freestyle-ra-bridger-safety
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Sunnyside
+    source_id: freestyle-ra-bridger-safety
+    as_of: '2026-11-28'
+    confidence: estimated
+  park_pass:
+    value: '2020 trail map carries the Park Smart rules: start small, work your way up, make a plan for every feature'
+    source_id: freestyle-ra-bridger-trail-map-2020
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://bridgerbowl.com/safety
+    source_id: freestyle-ra-bridger-safety
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Bridger Bowl's safety page describes two parks off the Sunnyside lift. The advanced park sits on upper Sunnyside and the smaller park on lower Sunnyside. Features change with conditions.
+    source_ids:
+    - freestyle-ra-bridger-safety
+- id: bridger-bowl-lower-sunnyside-park
+  resort_id: bridger-bowl
+  name: Lower Sunnyside park
+  theme:
+    value: Smaller park on lower Sunnyside with a series of rails, boxes and jumps
+    source_id: freestyle-ra-bridger-safety
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Sunnyside
+    source_id: freestyle-ra-bridger-safety
+    as_of: '2026-11-28'
+    confidence: estimated
+  park_pass:
+    value: '2020 trail map carries the Park Smart rules: start small, work your way up, make a plan for every feature'
+    source_id: freestyle-ra-bridger-trail-map-2020
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://bridgerbowl.com/safety
+    source_id: freestyle-ra-bridger-safety
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: crested-butte-ten-peaks-progression-park
+  resort_id: crested-butte
+  name: Ten Peaks Progression Park
+  theme:
+    value: Progression park meant for learning, usually the warmest place on the mountain
+    source_id: freestyle-ra-crested-butte-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - small
+    - medium
+    source_id: freestyle-ra-crested-butte-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Painter Boy, Gold Link and Prospect
+    source_id: freestyle-ra-crested-butte-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://www.skicb.com/the-mountain/about-the-mountain/terrain-parks.aspx
+    source_id: freestyle-ra-crested-butte-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: crested-butte-cascade-park
+  resort_id: crested-butte
+  name: Cascade Park
+  theme:
+    value: Park on the Cascade trail next to the Gold Link lift with medium and large jump features
+    source_id: freestyle-ra-crested-butte-snow-online
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - medium
+    - large
+    source_id: freestyle-ra-crested-butte-snow-online
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Gold Link
+    source_id: freestyle-ra-crested-butte-snow-online
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: dollar-mountain-terrain-parks
+  resort_id: dollar-mountain
+  name: Dollar Mountain terrain parks
+  theme:
+    value: Progression lineup from an extra small park with mini jumps and ride on boxes to a large advanced park
+    source_id: freestyle-ra-dollar-sunvalley-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  difficulty:
+    value:
+    - extra_small
+    - small
+    - medium
+    - large
+    source_id: freestyle-ra-dollar-sunvalley-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: 22 ft superpipe
+    source_id: freestyle-ra-dollar-freeskier-sun-valley
+    as_of: '2026-11-28'
+    confidence: estimated
+  jump_shape:
+    value: Tabletops and rails in the entry level park, a jump line in the medium park, jumps of 50 ft and more in the large park
+    source_id: freestyle-ra-dollar-sunvalley-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  feature_style:
+    value:
+    - halfpipe
+    source_id: freestyle-ra-dollar-freeskier-sun-valley
+    as_of: '2026-11-28'
+    confidence: estimated
+  website:
+    value: https://sunvalley.com/The-Mountain/Terrain-Parks
+    source_id: freestyle-ra-dollar-sunvalley-terrain-parks
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Sun Valley's terrain park page lists a progression from an extra small park to a large advanced park. Freeskier describes a 22 ft superpipe and two progression parks. Visit Idaho counts eight
+      terrain parks on Dollar for kids and beginners of all ages.
+    source_ids:
+    - freestyle-ra-dollar-sunvalley-terrain-parks
+    - freestyle-ra-dollar-freeskier-sun-valley
+    - freestyle-ra-dollar-visitidaho
+- id: grand-targhee-north-pole
+  resort_id: grand-targhee
+  name: North Pole
+  theme:
+    value: One of two parks in the lower area of the resort
+    source_id: freestyle-ra-targhee-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Shoshone
+    lap_note: Four seat chairlift
+    source_id: freestyle-ra-targhee-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  jump_shape:
+    value: Kickers, with rails, boxes, wallrides and waverides
+    source_id: freestyle-ra-targhee-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Wikipedia counts two terrain parks at Grand Targhee as of January 2016. The resort history lists the North Pole Terrain Park opening in 2004.
+    source_ids:
+    - freestyle-ra-wp-grand-targhee
+    - freestyle-ra-targhee-history
+- id: grand-targhee-sweetwater
+  resort_id: grand-targhee
+  name: Sweetwater
+  theme:
+    value: One of two parks in the lower area of the resort
+    source_id: freestyle-ra-targhee-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  uphill:
+    method: chairlift
+    name: Shoshone
+    lap_note: Four seat chairlift
+    source_id: freestyle-ra-targhee-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+  jump_shape:
+    value: Kickers, with rails, boxes, wallrides and waverides
+    source_id: freestyle-ra-targhee-skiresort-info
+    as_of: '2026-11-28'
+    confidence: estimated
+- id: howelsen-hill-terrain-park
+  resort_id: howelsen-hill
+  name: Howelsen Hill terrain park
+  theme:
+    value: Terrain park inside a lighted training venue with ski jumps, alpine race terrain and a freestyle mogul course
+    source_id: freestyle-ra-howelsen-sswsc-facilities
+    as_of: '2026-11-28'
+    confidence: estimated
+  halfpipe:
+    value: Halfpipe reported with a newly built terrain park in 2018
+    source_id: freestyle-ra-howelsen-steamboatmag-2018
+    as_of: '2026-11-28'
+    confidence: estimated
+  overview:
+    status: draft
+    summary: Howelsen Hill is a small ski area in Steamboat Springs with a series of ski jumps. The Steamboat Springs Winter Sports Club practices there. The club lists a terrain park among the venue's
+      facilities.
+    source_ids:
+    - freestyle-ra-wp-howelsen-hill
+    - freestyle-ra-howelsen-sswsc-facilities
