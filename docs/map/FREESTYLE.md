@@ -92,7 +92,7 @@ clubs:
   state: UT                            # optional
   town: Park City                      # optional
   location: {lat: ..., lon: ..., precision: venue | town, source_id: ..., as_of: ..., confidence: ...}   # for a club with no home hill in resorts.json
-  note: {value: "One sourced fact worth showing, at most 240 characters", source_id: ..., as_of: ..., confidence: ...}   # optional, on clubs and venues
+  note: {value: "One sourced fact worth showing, at most 240 characters", source_id: ..., as_of: ..., confidence: ...}   # optional, on clubs and venues; one block, or a list of blocks when the facts come from separate sources
 ```
 
 ## Build and map (planned)
