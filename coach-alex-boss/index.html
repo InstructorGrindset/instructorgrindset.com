@@ -36,7 +36,10 @@
     "jobTitle": "Professional Ski Instructor and Ski Coach",
     "description": "Coach Alex Boss is a Franco American professional ski instructor, equally at home on double blacks and on the bunny hill. On the mountain, his unassuming presence makes him approachable, but good luck keeping up with him on the backside. He follows winter between hemispheres, holds PSIA certifications in alpine, freestyle, and children's teaching, and was the founding head coach at MetroSlopes, an indoor ski training center in the Bay Area. He also founded Instructor Grindset, where he builds tools from real industry data to help instructors make careers that last.",
     "url": "https://instructorgrindset.com/coach-alex-boss/",
-    "image": "https://instructorgrindset.com/images/coach-alex-boss.jpg",
+    "image": [
+      "https://instructorgrindset.com/images/coach-alex-boss.jpg",
+      "https://instructorgrindset.com/images/coach-alex-boss-aurora.jpg"
+    ],
     "email": "mailto:coachalexboss@gmail.com",
     "sameAs": [
       "https://www.youtube.com/@InstructorGrindset",
@@ -105,7 +108,7 @@
 .cab-photo{position:relative;margin:0;aspect-ratio:4/5;border-radius:1rem;overflow:hidden;
   background:linear-gradient(160deg,#dfe8f3 0%,#9fb3c8 38%,#3b4a5e 72%,#1a2130 100%);
   box-shadow:0 0 18px rgba(var(--glow),.24),0 0 48px rgba(var(--glow),.12)}
-.cab-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cab-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 65%;display:block}
 .cab-mono{display:none}
 .cab-photo.no-photo .cab-mono{position:absolute;inset:0;display:grid;place-items:center;
   font-weight:800;font-size:clamp(4rem,12vw,6.5rem);letter-spacing:.06em;color:rgba(255,255,255,.85);
@@ -136,6 +139,9 @@
 /* Sections */
 .cab-section{margin-top:3.25rem}
 .cab-section h2{font-size:clamp(1.4rem,2.6vw,1.8rem);margin:0 0 1rem}
+.cab-about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:2.25rem;align-items:center}
+.cab-aurora{margin:0;border-radius:1rem;overflow:hidden;aspect-ratio:3/4;box-shadow:0 0 18px rgba(var(--glow),.24),0 0 48px rgba(var(--glow),.12)}
+.cab-aurora img{width:100%;height:100%;object-fit:cover;display:block}
 .cab-bio{font-size:clamp(1.02rem,1.2vw,1.12rem);line-height:1.8;color:var(--ink);max-width:68ch;margin:0}
 .cab-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;align-items:start}
 .cab-quote{margin:0;padding:2.6rem 1.5rem 1.3rem;background:var(--panel-bg);border:1px solid var(--line);
@@ -159,6 +165,8 @@
   .cab-hero h1{text-align:center}
   .cab-chips{justify-content:center}
   .cab-quotes{grid-template-columns:minmax(0,1fr)}
+  .cab-about-grid{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .cab-aurora{max-width:360px;width:100%;margin:0 auto}
 }
 @media(max-width:560px){
   .cab-links{grid-template-columns:minmax(0,1fr)}
@@ -180,7 +188,7 @@
 
         <section class="cab-hero" aria-labelledby="cab-name">
           <figure class="cab-photo">
-            <img src="/images/coach-alex-boss.jpg" alt="Coach Alex Boss skiing" width="960" height="1200" fetchpriority="high"
+            <img src="/images/coach-alex-boss.jpg" alt="Coach Alex Boss smiling in a snowy couloir" width="900" height="1200" fetchpriority="high"
               onerror="this.parentNode.classList.add('no-photo');this.remove()">
             <span class="cab-mono" aria-hidden="true">AB</span>
           </figure>
@@ -202,8 +210,13 @@
         </section>
 
         <section class="cab-section" aria-labelledby="cab-about">
+          <div class="cab-about-grid">
+          <div>
           <h2 id="cab-about">About</h2>
           <p class="cab-bio">Coach Alex Boss is a Franco American professional ski instructor, equally at home on double blacks and on the bunny hill. On the mountain, his unassuming presence makes him approachable, but good luck keeping up with him on the backside. He follows winter between hemispheres, holds PSIA certifications in alpine, freestyle, and children's teaching, and was the founding head coach at MetroSlopes, an indoor ski training center in the Bay Area. He also founded Instructor Grindset, where he builds tools from real industry data to help instructors make careers that last.</p>
+          </div>
+            <figure class="cab-aurora"><img src="/images/coach-alex-boss-aurora.jpg" alt="A skier under the northern lights" width="900" height="1200" loading="lazy"></figure>
+          </div>
         </section>
 
         <section class="cab-section" aria-labelledby="cab-say">
