@@ -1,0 +1,197 @@
+level,region_id,region_name,state,county_fips,county_name,city,metro,lat,lon,latest_month,latest_value,trailing_mean,trailing_months,source_file,fetched_date
+zip,59429,04276,ME,,Oxford County,Rumford,,44.55992,-70.62526,2026-10-31,1300,,2,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,59980,05701,VT,,Rutland County,Rutland,"Rutland, VT",43.62458,-72.91019,2026-10-31,1566.67,,7,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60519,07003,NJ,,Essex County,Bloomfield,"New York-Newark-Jersey City, NY-NJ-PA",40.80914,-74.18714,2026-10-31,2467.15,2442.15,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60526,07010,NJ,,Bergen County,Cliffside Park,"New York-Newark-Jersey City, NY-NJ-PA",40.82205,-73.98794,2026-10-31,2763.33,2786.59,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60527,07011,NJ,,Passaic County,Clifton,"New York-Newark-Jersey City, NY-NJ-PA",40.88043,-74.14325,2026-10-31,2325.22,2219.29,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60528,07012,NJ,,Passaic County,Clifton,"New York-Newark-Jersey City, NY-NJ-PA",40.8469,-74.16054,2026-10-31,2968.67,,8,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60536,07020,NJ,,Bergen County,Edgewater,"New York-Newark-Jersey City, NY-NJ-PA",40.82465,-73.97379,2026-10-31,3598.5,3509.39,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60538,07022,NJ,,Bergen County,Fairview,"New York-Newark-Jersey City, NY-NJ-PA",40.82111,-74.00303,2026-10-31,2613.89,,11,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60540,07024,NJ,,Bergen County,Fort Lee,"New York-Newark-Jersey City, NY-NJ-PA",40.85064,-73.97101,2026-10-31,3694.74,3537.43,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60541,07026,NJ,,Bergen County,Garfield,"New York-Newark-Jersey City, NY-NJ-PA",40.8798,-74.10825,2026-10-31,2422.93,2431.16,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60545,07030,NJ,,Hudson County,Hoboken,"New York-Newark-Jersey City, NY-NJ-PA",40.74525,-74.02793,2026-10-31,3992.24,3939.46,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60546,07031,NJ,,Bergen County,North Arlington,"New York-Newark-Jersey City, NY-NJ-PA",40.78626,-74.12622,2026-10-31,2378.57,2301.65,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60547,07032,NJ,,Hudson County,Kearny,"New York-Newark-Jersey City, NY-NJ-PA",40.75233,-74.12309,2026-10-31,2082.04,2074.5,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60560,07047,NJ,,Hudson County,North Bergen Township,"New York-Newark-Jersey City, NY-NJ-PA",40.79364,-74.02503,2026-10-31,2895.67,2851.49,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60565,07055,NJ,,Passaic County,Passaic,"New York-Newark-Jersey City, NY-NJ-PA",40.85755,-74.12909,2026-10-31,2089.67,2103.08,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60579,07070,NJ,,Bergen County,Rutherford,"New York-Newark-Jersey City, NY-NJ-PA",40.82031,-74.10604,2026-10-31,2417.67,,11,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60580,07071,NJ,,Bergen County,Lyndhurst,"New York-Newark-Jersey City, NY-NJ-PA",40.79711,-74.11298,2026-10-31,2542.62,2465.92,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60582,07073,NJ,,Bergen County,East Rutherford,"New York-Newark-Jersey City, NY-NJ-PA",40.8171,-74.08502,2026-10-31,2813.98,2582.42,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60584,07075,NJ,,Bergen County,Wood Ridge,"New York-Newark-Jersey City, NY-NJ-PA",40.85018,-74.08707,2026-10-31,2835.2,,8,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60593,07086,NJ,,Hudson County,Weehawken,"New York-Newark-Jersey City, NY-NJ-PA",40.76801,-74.01701,2026-10-31,3901.12,3840.5,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60594,07087,NJ,,Hudson County,Union City,"New York-Newark-Jersey City, NY-NJ-PA",40.76722,-74.03243,2026-10-31,2323.87,2274.06,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60599,07093,NJ,,Hudson County,West New York,"New York-Newark-Jersey City, NY-NJ-PA",40.7867,-74.00891,2026-10-31,2464.56,2419.32,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60600,07094,NJ,,Hudson County,Secaucus,"New York-Newark-Jersey City, NY-NJ-PA",40.78196,-74.06765,2026-10-31,3006.48,2937.01,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60608,07104,NJ,,Essex County,Newark,"New York-Newark-Jersey City, NY-NJ-PA",40.76771,-74.16835,2026-10-31,1881.54,1894.89,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60613,07109,NJ,,Essex County,Belleville,"New York-Newark-Jersey City, NY-NJ-PA",40.79348,-74.16116,2026-10-31,2223.21,2179.39,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60614,07110,NJ,,Essex County,Nutley,"New York-Newark-Jersey City, NY-NJ-PA",40.82062,-74.15625,2026-10-31,2519.12,,10,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60643,07306,NJ,,Hudson County,Jersey City,"New York-Newark-Jersey City, NY-NJ-PA",40.73629,-74.07113,2026-10-31,2599.98,2556.95,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60644,07307,NJ,,Hudson County,Jersey City,"New York-Newark-Jersey City, NY-NJ-PA",40.75184,-74.05398,2026-10-31,2547.96,2508.31,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60647,07310,NJ,,Hudson County,Jersey City,"New York-Newark-Jersey City, NY-NJ-PA",40.72789,-74.03321,2026-10-31,4376.32,4334.47,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60714,07601,NJ,,Bergen County,Hackensack,"New York-Newark-Jersey City, NY-NJ-PA",40.8894,-74.0457,2026-10-31,2693.97,2653.25,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60716,07603,NJ,,Bergen County,Bogota,"New York-Newark-Jersey City, NY-NJ-PA",40.87429,-74.02974,2026-10-31,3025.89,,7,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60734,07643,NJ,,Bergen County,Little Ferry,"New York-Newark-Jersey City, NY-NJ-PA",40.84343,-74.03424,2026-10-31,2578.33,,9,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60735,07644,NJ,,Bergen County,Lodi,"New York-Newark-Jersey City, NY-NJ-PA",40.87792,-74.0825,2026-10-31,2409.07,2394.81,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60741,07650,NJ,,Bergen County,Palisades Park,"New York-Newark-Jersey City, NY-NJ-PA",40.84702,-73.99706,2026-10-31,3119.44,,10,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60745,07657,NJ,,Bergen County,Ridgefield,"New York-Newark-Jersey City, NY-NJ-PA",40.83268,-74.01409,2026-10-31,2734.33,,8,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,60746,07660,NJ,,Bergen County,Ridgefield Park,"New York-Newark-Jersey City, NY-NJ-PA",40.85471,-74.01993,2026-10-31,2280.56,,3,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,61615,10001,NY,,New York County,New York,"New York-Newark-Jersey City, NY-NJ-PA",40.75065,-73.9973,2026-10-31,5548.1,5394.25,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,61625,10011,NY,,New York County,New York,"New York-Newark-Jersey City, NY-NJ-PA",40.74184,-74.00053,2026-10-31,5729.68,5468.08,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,61632,10018,NY,,New York County,New York,"New York-Newark-Jersey City, NY-NJ-PA",40.75533,-73.9927,2026-10-31,5067.31,4932.77,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,61633,10019,NY,,New York County,New York,"New York-Newark-Jersey City, NY-NJ-PA",40.76573,-73.98507,2026-10-31,4756.34,4571.84,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,61637,10023,NY,,New York County,New York,"New York-Newark-Jersey City, NY-NJ-PA",40.77457,-73.97902,2026-10-31,5022.66,4862.06,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,61638,10024,NY,,New York County,New York,"New York-Newark-Jersey City, NY-NJ-PA",40.78566,-73.97127,2026-10-31,4713.5,4506.15,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,61639,10025,NY,,New York County,New York,"New York-Newark-Jersey City, NY-NJ-PA",40.79825,-73.96834,2026-10-31,4548.49,4397.67,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,61640,10026,NY,,New York County,New York,"New York-Newark-Jersey City, NY-NJ-PA",40.80298,-73.95353,2026-10-31,3307.85,3247.28,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,61641,10027,NY,,New York County,New York,"New York-Newark-Jersey City, NY-NJ-PA",40.81266,-73.95498,2026-10-31,3632.31,3596.54,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,61650,10036,NY,,New York County,New York,"New York-Newark-Jersey City, NY-NJ-PA",40.75979,-73.99068,2026-10-31,4799.59,4649.94,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,61664,10069,NY,,New York County,New York,"New York-Newark-Jersey City, NY-NJ-PA",40.77738,-73.98883,2026-10-31,5777.71,5562.42,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,64886,17055,PA,,Cumberland County,Mechanicsburg,"Harrisburg-Carlisle, PA",40.17767,-76.9977,2026-10-31,1863.85,1843.13,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,65377,18210,PA,,Carbon County,Albrightsville,"Allentown-Bethlehem-Easton, PA-NJ",41.00186,-75.59105,2026-10-31,2000,,1,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,76947,44024,OH,,Geauga County,Chardon,"Cleveland-Elyria, OH",41.57821,-81.19126,2026-10-31,1777.5,,1,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,76969,44056,OH,,Summit County,Macedonia,"Akron, OH",41.31492,-81.50163,2026-10-31,2374.25,,1,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,76990,44087,OH,,Summit County,Twinsburg,"Akron, OH",41.31711,-81.44352,2026-10-31,1701.58,,3,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,77041,44141,OH,,Cuyahoga County,Brecksville,"Cleveland-Elyria, OH",41.29967,-81.61651,2026-10-31,2275,,1,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,77083,44236,OH,,Summit County,Hudson,"Akron, OH",41.24609,-81.44909,2026-10-31,2628.88,,1,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,78988,48116,MI,,Livingston County,Brighton,"Detroit-Warren-Dearborn, MI",42.50586,-83.78125,2026-10-31,1893.06,,8,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82063,55044,MN,,Dakota County,Lakeville,"Minneapolis-St. Paul-Bloomington, MN-WI",44.64215,-93.27645,2026-10-31,2138.75,2135.65,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82125,55124,MN,,Dakota County,Apple Valley,"Minneapolis-St. Paul-Bloomington, MN-WI",44.7453,-93.19941,2026-10-31,2019.61,2027.14,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82130,55129,MN,,Washington County,Woodbury,"Minneapolis-St. Paul-Bloomington, MN-WI",44.88347,-92.89277,2026-10-31,2407.75,2380.34,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82159,55306,MN,,Dakota County,Burnsville,"Minneapolis-St. Paul-Bloomington, MN-WI",44.73094,-93.29138,2026-10-31,1448.07,1409.84,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82189,55337,MN,,Dakota County,Burnsville,"Minneapolis-St. Paul-Bloomington, MN-WI",44.77847,-93.27227,2026-10-31,1490.16,1464.88,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82195,55343,MN,,Hennepin County,Hopkins,"Minneapolis-St. Paul-Bloomington, MN-WI",44.91437,-93.41625,2026-10-31,1639.35,1601.27,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82196,55344,MN,,Hennepin County,Eden Prairie,"Minneapolis-St. Paul-Bloomington, MN-WI",44.86384,-93.43001,2026-10-31,1744.78,1739.89,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82199,55347,MN,,Hennepin County,Eden Prairie,"Minneapolis-St. Paul-Bloomington, MN-WI",44.82799,-93.46238,2026-10-31,2278.17,2281.65,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82229,55378,MN,,Scott County,Savage,"Minneapolis-St. Paul-Bloomington, MN-WI",44.75906,-93.36421,2026-10-31,1915.61,1893.27,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82260,55410,MN,,Hennepin County,Minneapolis,"Minneapolis-St. Paul-Bloomington, MN-WI",44.91334,-93.31694,2026-10-31,2353.64,2290.65,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82269,55419,MN,,Hennepin County,Minneapolis,"Minneapolis-St. Paul-Bloomington, MN-WI",44.9058,-93.28765,2026-10-31,1705.12,,11,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82270,55420,MN,,Hennepin County,Bloomington,"Minneapolis-St. Paul-Bloomington, MN-WI",44.83597,-93.27718,2026-10-31,1345.72,,9,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82273,55423,MN,,Hennepin County,Richfield,"Minneapolis-St. Paul-Bloomington, MN-WI",44.87719,-93.28136,2026-10-31,1317.57,1299.26,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82274,55424,MN,,Hennepin County,Edina,"Minneapolis-St. Paul-Bloomington, MN-WI",44.90502,-93.34486,2026-10-31,3386.86,3343.87,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82281,55431,MN,,Hennepin County,Bloomington,"Minneapolis-St. Paul-Bloomington, MN-WI",44.82453,-93.3126,2026-10-31,1785.56,1774.33,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82285,55435,MN,,Hennepin County,Edina,"Minneapolis-St. Paul-Bloomington, MN-WI",44.87398,-93.33526,2026-10-31,1945.3,1917.12,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82286,55436,MN,,Hennepin County,Edina,"Minneapolis-St. Paul-Bloomington, MN-WI",44.90717,-93.37496,2026-10-31,1826.5,1783.03,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82287,55437,MN,,Hennepin County,Bloomington,"Minneapolis-St. Paul-Bloomington, MN-WI",44.82412,-93.34222,2026-10-31,1667.47,1635.66,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,82288,55438,MN,,Hennepin County,Bloomington,"Minneapolis-St. Paul-Bloomington, MN-WI",44.82312,-93.38613,2026-10-31,1756.4,1732.8,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,84194,59808,MT,,Missoula County,Missoula,"Missoula, MT",46.96173,-114.09196,2026-10-31,1820.43,1824.12,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,93377,80424,CO,,Summit County,Breckenridge,"Breckenridge, CO",39.47328,-106.00426,2026-10-31,3585.65,,10,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,93387,80435,CO,,Summit County,Dillon,"Breckenridge, CO",39.5739,-105.93472,2026-10-31,2861.31,,9,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,93394,80443,CO,,Summit County,Frisco,"Breckenridge, CO",39.50338,-106.17407,2026-10-31,3416.67,,9,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,93818,81615,CO,,Pitkin County,Snowmass Village,"Glenwood Springs, CO",39.21337,-106.94273,2026-10-31,35000,,1,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,93819,81620,CO,,Eagle County,Avon,"Edwards, CO",39.61303,-106.50306,2026-10-31,3586.31,,10,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,93849,81657,CO,,Eagle County,Vail,"Edwards, CO",39.64932,-106.32584,2026-10-31,6802.78,,9,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,94425,84060,UT,,Summit County,Park City,"Heber, UT",40.64439,-111.50664,2026-10-31,3530.28,,10,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,94455,84092,UT,,Salt Lake County,Sandy,"Salt Lake City, UT",40.55199,-111.7148,2026-10-31,2700.67,2634.82,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,94460,84098,UT,,Summit County,Park City,"Heber, UT",40.74685,-111.53288,2026-10-31,3505.23,,11,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,94481,84121,UT,,Salt Lake County,Cottonwood Heights,"Salt Lake City, UT",40.61698,-111.68681,2026-10-31,1843.25,1800.89,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,94527,84310,UT,,Weber County,Eden,"Ogden-Clearfield, UT",41.33539,-111.84682,2026-10-31,3000,,1,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,94561,84403,UT,,Weber County,Ogden,"Ogden-Clearfield, UT",41.21498,-111.88961,2026-10-31,1492.57,1461.52,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,95924,89449,NV,,Douglas County,Stateline,"Gardnerville Ranchos, NV",38.95516,-119.91147,2026-10-31,2729.86,,7,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,96798,92314,CA,,San Bernardino County,Big Bear City,"Riverside-San Bernardino-Ontario, CA",34.25412,-116.79638,2026-10-31,1878.33,1811.36,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,96799,92315,CA,,San Bernardino County,Big Bear Lake,"Riverside-San Bernardino-Ontario, CA",34.21713,-116.94161,2026-10-31,2000,1918.61,12,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+zip,96852,92386,CA,,San Bernardino County,Sugarloaf,"Riverside-San Bernardino-Ontario, CA",34.23704,-116.82529,2026-10-31,1615,,8,Zip_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1033,Geauga County,OH,39055,Geauga County,,"Cleveland-Elyria, OH",,,2026-10-31,2050.75,2008,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1060,Greene County,NY,36039,Greene County,,,,,2026-10-31,1665.28,,10,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1261,Nevada County,CA,06057,Nevada County,,"Truckee-Grass Valley, CA",,,2026-10-31,2773,2704.61,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1305,Oxford County,ME,23017,Oxford County,,,,,2026-10-31,1466.67,,11,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1322,Pierce County,WA,53053,Pierce County,,"Seattle-Tacoma-Bellevue, WA",,,2026-10-31,1943.68,1921.87,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1324,Pitkin County,CO,08097,Pitkin County,,"Glenwood Springs, CO",,,2026-10-31,9869.17,9558,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1325,Placer County,CA,06061,Placer County,,"Sacramento-Roseville-Folsom, CA",,,2026-10-31,2642.77,2611.38,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1326,Platte County,MO,29165,Platte County,,"Kansas City, MO-KS",,,2026-10-31,1557.61,1534.5,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1403,Summit County,CO,08117,Summit County,,"Breckenridge, CO",,,2026-10-31,3258.38,3205.97,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1404,Summit County,OH,39153,Summit County,,"Akron, OH",,,2026-10-31,1266.21,1238.41,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1405,Summit County,UT,49043,Summit County,,"Heber, UT",,,2026-10-31,3331.35,,11,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1508,Addison County,VT,50001,Addison County,,,,,2026-10-31,1872.5,,1,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1539,Belknap County,NH,33001,Belknap County,,"Laconia, NH",,,2026-10-31,1940.79,1879.63,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1598,Carroll County,NH,33003,Carroll County,,,,,2026-10-31,2122.22,,8,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1729,Grafton County,NH,33009,Grafton County,,"Lebanon, NH-VT",,,2026-10-31,2229.89,2258.77,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1837,Kenosha County,WI,55059,Kenosha County,,"Chicago-Naperville-Elgin, IL-IN-WI",,,2026-10-31,1646.58,1592.9,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,1955,Orleans County,VT,50019,Orleans County,,,,,2026-10-31,1310,,1,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2009,Rutland County,VT,50021,Rutland County,,"Rutland, VT",,,2026-10-31,1619.44,,8,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2086,Whatcom County,WA,53073,Whatcom County,,"Bellingham, WA",,,2026-10-31,1979.12,1975.17,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2098,Windham County,VT,50025,Windham County,,,,,2026-10-31,1897.44,,10,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2099,Windsor County,VT,50027,Windsor County,,"Lebanon, NH-VT",,,2026-10-31,1695.62,1650.64,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2265,Flathead County,MT,30029,Flathead County,,"Kalispell, MT",,,2026-10-31,1962.19,1923.02,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2281,Franklin County,MA,25011,Franklin County,,"Springfield, MA",,,2026-10-31,2115.03,1969.77,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2289,Franklin County,PA,42055,Franklin County,,"Chambersburg-Waynesboro, PA",,,2026-10-31,1348.99,1335.61,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2299,Gallatin County,MT,30031,Gallatin County,,"Bozeman, MT",,,2026-10-31,2232.9,2185.63,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2313,Gunnison County,CO,08051,Gunnison County,,,,,2026-10-31,2516.67,,4,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2339,Hennepin County,MN,27053,Hennepin County,,"Minneapolis-St. Paul-Bloomington, MN-WI",,,2026-10-31,1777.78,1753,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2375,Lamoille County,VT,50015,Lamoille County,,,,,2026-10-31,1572.22,1486.24,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2434,Missoula County,MT,30063,Missoula County,,"Missoula, MT",,,2026-10-31,1663.95,1626.53,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,253,Mono County,CA,06051,Mono County,,,,,2026-10-31,3483.33,,9,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2616,Anchorage Borough,AK,02020,Anchorage Borough,,"Anchorage, AK",,,2026-10-31,1870.69,1819.45,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2645,Caledonia County,VT,50005,Caledonia County,,,,,2026-10-31,1381.67,,3,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2661,Clackamas County,OR,41005,Clackamas County,,"Portland-Vancouver-Hillsboro, OR-WA",,,2026-10-31,1917.87,1883.24,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2679,Deschutes County,OR,41017,Deschutes County,,"Bend, OR",,,2026-10-31,2163.34,2142.46,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2691,El Dorado County,CA,06017,El Dorado County,,"Sacramento-Roseville-Folsom, CA",,,2026-10-31,2564.62,2516.63,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2799,Merrimack County,NH,33013,Merrimack County,,"Concord, NH",,,2026-10-31,2030.97,2014.25,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2840,Salt Lake County,UT,49035,Salt Lake County,,"Salt Lake City, UT",,,2026-10-31,1635.09,1611.86,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2936,Hood River County,OR,41027,Hood River County,,"Hood River, OR",,,2026-10-31,2497.22,,8,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,2959,Livingston County,MI,26093,Livingston County,,"Detroit-Warren-Dearborn, MI",,,2026-10-31,1994.59,1945.29,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,3061,Washington County,MN,27163,Washington County,,"Minneapolis-St. Paul-Bloomington, MN-WI",,,2026-10-31,1969.3,1942.43,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,3076,Washington County,VT,50023,Washington County,,"Barre, VT",,,2026-10-31,1614.94,1617.46,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,3130,Saint Louis County,MO,29189,Saint Louis County,,"St. Louis, MO-IL",,,2026-10-31,1476.23,1450.19,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,316,Taos County,NM,35055,Taos County,,"Taos, NM",,,2026-10-31,2116.67,,10,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,3166,Hillsborough County,NH,33011,Hillsborough County,,"Manchester-Nashua, NH",,,2026-10-31,2106.72,2081.09,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,3200,Westmoreland County,PA,42129,Westmoreland County,,"Pittsburgh, PA",,,2026-10-31,1054.32,1026.37,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,3250,San Bernardino County,CA,06071,San Bernardino County,,"Riverside-San Bernardino-Ontario, CA",,,2026-10-31,2474.95,2434.66,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,343,York County,PA,42133,York County,,"York-Hanover, PA",,,2026-10-31,1357.6,1335.37,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,362,Adams County,PA,42001,Adams County,,"Gettysburg, PA",,,2026-10-31,1423.79,1358.93,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,491,Eagle County,CO,08037,Eagle County,,"Edwards, CO",,,2026-10-31,3538.16,3498.67,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,501,Emmet County,MI,26047,Emmet County,,,,,2026-10-31,1616,,4,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,505,Essex County,NY,36031,Essex County,,,,,2026-10-31,1000,,1,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,528,Grand County,CO,08049,Grand County,,,,,2026-10-31,2175.76,2169.83,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,699,Routt County,CO,08107,Routt County,,"Steamboat Springs, CO",,,2026-10-31,2979.68,3067.28,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,745,Teton County,WY,56039,Teton County,,"Jackson, WY-ID",,,2026-10-31,4382.64,,9,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,802,Weber County,UT,49057,Weber County,,"Ogden-Clearfield, UT",,,2026-10-31,1542.97,1524,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,874,Bergen County,NJ,34003,Bergen County,,"New York-Newark-Jersey City, NY-NJ-PA",,,2026-10-31,2843.2,2806.77,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,878,Blaine County,ID,16013,Blaine County,,"Hailey, ID",,,2026-10-31,2748.67,,7,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,885,Bonner County,ID,16017,Bonner County,,"Sandpoint, ID",,,2026-10-31,1900.69,1890.16,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,915,Carbon County,PA,42025,Carbon County,,"Allentown-Bethlehem-Easton, PA-NJ",,,2026-10-31,1396.75,1363.03,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,932,Chelan County,WA,53007,Chelan County,,"Wenatchee, WA",,,2026-10-31,1686.54,1684.74,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+county,971,Dakota County,MN,27037,Dakota County,,"Minneapolis-St. Paul-Bloomington, MN-WI",,,2026-10-31,1714.57,1695.57,12,County_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394304,"Akron, OH",OH,39153,,,,,,2026-10-31,1293.74,1267.63,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394318,"Allentown, PA",PA,42025,,,,,,2026-10-31,1809.35,1779.63,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394327,"Anchorage, AK",AK,02020,,,,,,2026-10-31,1868.52,1819.1,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394362,"Barre, VT",VT,50023,,,,,,2026-10-31,1614.94,1617.46,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394378,"Bellingham, WA",WA,53073,,,,,,2026-10-31,1979.12,1975.17,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394380,"Bend, OR",OR,41017,,,,,,2026-10-31,2163.34,2142.46,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394407,"Bozeman, MT",MT,30031,,,,,,2026-10-31,2232.9,2185.63,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394453,"Chambersburg, PA",PA,42055,,,,,,2026-10-31,1348.99,1335.61,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394463,"Chicago, IL",IL,55059,,,,,,2026-10-31,2123.42,2088.43,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394475,"Cleveland, OH",OH,39055,,,,,,2026-10-31,1416.77,1392.17,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394493,"Concord, NH",NH,33013,,,,,,2026-10-31,2030.97,2014.25,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394532,"Detroit, MI",MI,26093,,,,,,2026-10-31,1497.14,1463.76,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394556,"Edwards, CO",CO,08037,,,,,,2026-10-31,3538.16,3498.67,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394630,"Gettysburg, PA",PA,42001,,,,,,2026-10-31,1423.79,1358.93,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394674,"Heber, UT",UT,49043,,,,,,2026-10-31,2978.51,,11,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394687,"Hood River, OR",OR,41027,,,,,,2026-10-31,2497.22,,8,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394713,"Jackson, WY",WY,56039,,,,,,2026-10-31,3212.27,3163.12,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394733,"Kalispell, MT",MT,30029,,,,,,2026-10-31,1962.19,1923.02,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394735,"Kansas City, MO",MO,29165,,,,,,2026-10-31,1514.12,1485.62,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394759,"Laconia, NH",NH,33001,,,,,,2026-10-31,1940.79,1879.63,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394820,"Manchester, NH",NH,33011,,,,,,2026-10-31,2106.72,2081.09,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394865,"Minneapolis, MN",MN,27037 27053 27163,,,,,,2026-10-31,1733.47,1711.2,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394867,"Missoula, MT",MT,30063,,,,,,2026-10-31,1663.95,1626.53,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394913,"New York, NY",NY,34003,,,,,,2026-10-31,3450.35,3376.88,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394931,"Ogden, UT",UT,49057,,,,,,2026-10-31,1645.58,1631.54,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394982,"Pittsburgh, PA",PA,42129,,,,,,2026-10-31,1477.69,1454.76,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,394998,"Portland, OR",OR,41005,,,,,,2026-10-31,1799.19,1775.14,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,395025,"Riverside, CA",CA,06071,,,,,,2026-10-31,2521.99,2484.8,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,395044,"Rutland, VT",VT,50021,,,,,,2026-10-31,1619.44,,8,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,395045,"Sacramento, CA",CA,06017 06061,,,,,,2026-10-31,2281.95,2252.12,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,395053,"Salt Lake City, UT",UT,49035,,,,,,2026-10-31,1637.34,1613.82,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,395078,"Seattle, WA",WA,53053,,,,,,2026-10-31,2224.88,2200.3,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,395115,"Springfield, MA",MA,25011,,,,,,2026-10-31,1987.69,1957.35,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,395121,"St. Louis, MO",MO,29189,,,,,,2026-10-31,1416.4,1392.2,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,395149,"Taos, NM",NM,35055,,,,,,2026-10-31,2116.67,,10,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,395166,"Truckee, CA",CA,06057,,,,,,2026-10-31,2773,2704.61,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,395218,"Wenatchee, WA",WA,53007,,,,,,2026-10-31,1733.54,1731.29,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,395244,"York, PA",PA,42133,,,,,,2026-10-31,1357.6,1335.37,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,753871,"Breckenridge, CO",CO,08117,,,,,,2026-10-31,3258.38,3205.97,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,753881,"Glenwood Springs, CO",CO,08097,,,,,,2026-10-31,3212.75,3181.98,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,753884,"Hailey, ID",ID,16013,,,,,,2026-10-31,2748.67,,7,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,753916,"Sandpoint, ID",ID,16017,,,,,,2026-10-31,1900.69,1890.16,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,753921,"Steamboat Springs, CO",CO,08107,,,,,,2026-10-31,2979.68,3067.28,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
+metro,845164,"Lebanon, NH",NH,33009 50027,,,,,,2026-10-31,1915.34,1905.37,12,Metro_zori_uc_sfrcondomfr_sm_month.csv,2026-12-03
