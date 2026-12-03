@@ -135,3 +135,36 @@ sources:                               # only the Wikipedia pages used for coord
   its videos: title, year when known, the place, and a link that opens YouTube in a new tab. The map embeds no
   player and loads nothing from YouTube. A zone report lists its videos too. A "Videos" checkbox in the Snowkite
   box turns the pins on and off (on by default when the layer is on).
+
+## Ideal zones (phase 25)
+
+Computed zones, ranked from wind, snow, terrain and access data. `pipeline/snowkite_terrain.py` writes
+`data/raw/snowkite/terrain/groups_<region>.json`; `pipeline/snowkite_ideal.py` reads them. Every value is a model
+estimate (`confidence: estimated`), dated, with the sources of the terrain files.
+
+* **Build files.** `data/build/snowkite_ideal.json` holds the first tier (outstanding). When the payload is larger
+  than `snowkite.ideal.split_over_kb`, the next tier goes to `data/build/snowkite_ideal_good.json`. Each file
+  carries the lists, tiers, labels, weights, months, the rider weight for kite sizes and the zones. `snowkite.json`
+  carries a small `ideal` block (lists with colors, shapes and counts, tiers, files, mark size) so the box can show
+  the group before any ideal file loads.
+* **Link rule.** An ideal zone whose point lies inside an established zone's outline, or within
+  `snowkite.ideal.match_km` of its point, gains `established_zone_id`; that established zone gains `ideal_zone_ids`.
+* **Lists and tiers.** Three lists: Flat ice, Flat land, Freeride. A zone is kept when a list ranks it in a tier of
+  `snowkite.ideal.tiers`. The Freeride list scores the freeride face in place of terrain.
+* **Map group.** Inside the Snowkite box, a group "Ideal zones (computed)": one checkbox per list (all off by
+  default) and a tier choice, Outstanding (default) or Outstanding and good. `map/js/kiteidealui.js` builds the
+  group; `map/js/kiteideal.js` and the first tier's file load when a list is first turned on, and the good file only
+  when the wider tier is chosen. Each list has a hollow mark (ring, square, triangle) in its own color from
+  `snowkite.ideal.lists`, apart from the kite marks of the established zones and the pink video pins (contrast and
+  color distance checked in `tests/pipeline/test_snowkite_ideal.py`). The second tier draws smaller and gives way
+  where marks crowd; the first tier always draws. Outlines draw dashed through `drawOutlineSet` from zoom 5, under
+  the established zones.
+* **Panel.** Name, state, each list with rank and tier, the score with its five inputs as bars (wind of 35, surface
+  of 20, terrain of 20, access of 15, season of 10), rider classes, season months, usable wind and prevailing
+  direction by month, kite size by month for an 80 kg rider, acres and size rating, elevation, the freeride face
+  (aspect, vertical, slope, upslope wind share), nearest road and airport, the wind basis in plain words, the land
+  note ("Inside <unit name>. Check the unit's rules."), and a link to the established zone. A standing caution
+  opens every panel: "A computed estimate from wind, snow, terrain and access data. Check ice thickness, avalanche
+  conditions and land rules on site." The map states no legal conclusion about kiting anywhere.
+* **Deep links.** `?kite=1&ideal=<list>[,<list>]` turns lists on; `&itier=good` widens the tier; `?izone=<id>` opens
+  one zone and turns on the list and tier that show it.

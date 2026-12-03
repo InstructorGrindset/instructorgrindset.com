@@ -468,7 +468,7 @@ export function createPanel(root, index, {
     if (!r.freestyle) return null;
     const n = r.freestyle.parks;
     return h('p', { class: 'parks-here' }, h('span', { class: 'sub' }, 'Terrain parks'), ' ',
-      navLink({ level: 'park', parkResortId: r.id }, null, n ? `Park report: ${plural(n, 'terrain park', 'terrain parks')}` : 'Park report: a summary of the parks'));
+      navLink({ level: 'park', parkResortId: r.id }, null, n ? `Park report: ${plural(n, 'terrain park', 'terrain parks')}` : 'Park report: park count unknown'));
   }
 
   /** "Events here" (ROADMAP item 22; eventshere.js, loaded the first time a resort with events renders). */

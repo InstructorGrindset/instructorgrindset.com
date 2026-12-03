@@ -2847,8 +2847,11 @@ async function searchChecks(browser, base, stubBase) {
   // The events index joins on first use (eventSearchChecks); Bravo Bowl's skimo sprint is listed after the resort.
   await list.getByRole('option', { name: /Bravo Bowl Skimo Sprint/ }).waitFor({ timeout: 5000 });
   const first = (await opts.first().innerText()).replace(/\s+/g, ' ');
-  check(await input.getAttribute('aria-expanded') === 'true' && await opts.count() === 2 && first === 'Bravo Bowl Tier A resort in Colorado',
-    `typing lists matches with tier and state, the resort before its event ("${first}")`);
+  // The freestyle index may join too: its park entry for Bravo Bowl is the only other match allowed.
+  const rest = (await opts.allInnerTexts()).slice(1).map((t) => t.replace(/\s+/g, ' '));
+  const restOk = rest.some((t) => /Bravo Bowl Skimo Sprint/.test(t)) && rest.every((t) => /Bravo Bowl Skimo Sprint|Bravo Bowl/.test(t)) && rest.length <= 2;
+  check(await input.getAttribute('aria-expanded') === 'true' && restOk && first === 'Bravo Bowl Tier A resort in Colorado',
+    `typing lists matches with tier and state, the resort before its event ("${first}"; then ${rest.join(' | ')})`);
   await page.keyboard.press('ArrowDown');
   const active = await input.getAttribute('aria-activedescendant');
   const ring = active && await page.locator(`#${active}`).evaluate((el) => `${el.getAttribute('aria-selected')} ${getComputedStyle(el).outlineStyle} ${getComputedStyle(el).outlineWidth}`);
@@ -4572,6 +4575,442 @@ async function realKiteChecks(browser, base) {
   await page.close();
 }
 
+// Freestyle layer (docs/map/FREESTYLE.md; ROADMAP item 27): lazy loading, park signs sized by the largest feature
+// size, off snow venue and club marks, filters, the park report with sourced facts, deep links, search, the resort
+// panel link, phones.
+async function freestyleChecks(browser, base) {
+  log('\nFreestyle layer');
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  const w = watch(page, 'freestyle');
+  const quiet = trackInflight(page);
+  const parkReq = (re = /\/(freestyle\.(js|css)|freestyle\.json)(\?|$)/) => w.requests.filter((u) => re.test(u));
+  const drawn = (p = page) => p.evaluate(() => window.__careerMap.park.drawn);
+  const status = (text) => page.waitForFunction((x) => document.querySelector('#park-body .park-status').textContent.startsWith(x), text, { timeout: 5000 }).then(() => true, () => false);
+
+  // 1. Nothing of the layer loads with the page or the map; a closed box with the layer off.
+  await page.goto(`${base}/map/${Q}`);
+  await ready(page);
+  await mapIdle(page);
+  await quiet();
+  const box = page.locator('#park-box');
+  check(parkReq().length === 0, `lazy: no freestyle module, stylesheet or file before the layer is turned on (${parkReq().length})`);
+  check(await box.isVisible() && (await box.locator('summary').textContent()).trim().startsWith('Freestyle') && !(await box.evaluate((d) => d.open))
+    && !(await page.locator('#park-toggle').isChecked()), 'the Layers panel holds a closed Freestyle box with the layer off');
+
+  // 2. Turning it on loads the file once and draws park signs, off snow venues and clubs.
+  await box.locator('summary').click();
+  await page.locator('label[for="park-toggle"]').click();
+  await page.waitForFunction(() => window.__careerMap.park && window.__careerMap.park.on && window.__careerMap.mapCtl.map.getLayer('park-resorts'), null, { timeout: 15000 });
+  await mapIdle(page);
+  check(parkReq(/freestyle\.json(\?|$)/).length === 1 && parkReq(/freestyle\.js(\?|$)/).length === 1, `turning it on loads the file and module once (${parkReq().length})`);
+  check(new URL(page.url()).searchParams.get('park') === '1', 'the address bar carries ?park=1');
+  const d0 = await drawn();
+  check(d0.resorts.join() === 'alpha-peak,bravo-bowl,foxtrot-basin,hotel-lake,kilo-notch' && d0.venues.length === 3 && d0.clubs.length === 3,
+    `5 resorts with parks, 3 off snow venues and 3 club marks (${JSON.stringify(d0)})`);
+  const signs = await page.evaluate(() => Object.fromEntries(window.__careerMap.mapCtl.map.querySourceFeatures('park-resorts').map((f) => [f.properties.id, f.properties.size])));
+  check(signs['alpha-peak'] === 'extra_large' && signs['foxtrot-basin'] === 'pro' && signs['bravo-bowl'] === 'small' && signs['hotel-lake'] === 'none' && signs['kilo-notch'] === 'none',
+    `each sign carries the largest feature size its parks list (${JSON.stringify(signs)})`);
+  const st = await page.evaluate(() => ({ status: document.querySelector('#park-body .park-status').textContent,
+    legend: [...document.querySelectorAll('.map-legend .ml-park li')].map((li) => li.textContent), badge: document.querySelector('#park-box .park-on').hidden }));
+  check(st.status === '5 resorts with 7 named terrain parks in 4 states. 3 off snow venues and 3 clubs.' && !st.badge, `the box counts what it holds (${st.status})`);
+  check(st.legend[0] === 'Freestyle' && st.legend.some((x) => /Off snow venue/.test(x)) && st.legend.some((x) => /Club or team/.test(x)), `the legend names the three marks (${st.legend.join(', ')})`);
+  const hotel = await page.evaluate(() => document.querySelector('#park-body li[data-park="hotel-lake"] .park-meta').textContent);
+  check(hotel === 'Park count unknown', `a resort with only a park summary reads Park count unknown (${hotel})`);
+  await shot(page, 'freestyle-desktop-on.png');
+  await w.assertClean();
+
+  // 3. Filters: feature size, style, uphill, halfpipe and night narrow the map, the list and the count.
+  const chip = (group, id) => page.locator(`#park-body .park-chip[data-group="${group}"][data-id="${id}"]`);
+  await chip('difficulties', 'pro').click();
+  check(await status('Showing 1 of 5 resorts') && (await drawn()).resorts.join() === 'foxtrot-basin', 'the PRO size chip keeps the resort with a pro park');
+  await chip('difficulties', 'pro').click();
+  await chip('only', 'halfpipe').click();
+  check((await drawn()).resorts.join() === 'alpha-peak,foxtrot-basin', 'Halfpipe keeps the resorts with a halfpipe');
+  await chip('only', 'night').click();
+  check((await drawn()).resorts.join() === 'alpha-peak', 'Night park narrows to the night park');
+  await page.locator('#park-body .park-reset').click();
+  check((await drawn()).resorts.length === 5 && await page.locator('#park-body .park-reset').isHidden(), 'Show every park clears the filters');
+  await page.locator('#park-body .park-uphill .park-chip[data-id="rope_tow"]').click();
+  check((await drawn()).resorts.join() === 'alpha-peak,kilo-notch' && await chip('uphill', 'rope_tow').first().getAttribute('aria-pressed') === 'true', 'an uphill chip keeps the rope tow parks');
+  await page.locator('#park-body .park-reset').click();
+  await chip('styles', 'jib').click();
+  check((await drawn()).resorts.join() === 'alpha-peak,bravo-bowl', 'a feature style chip keeps the jib parks');
+  await page.locator('#park-body .park-reset').click();
+  await page.locator('#park-search').fill('main line');
+  check((await drawn()).resorts.join() === 'alpha-peak', 'the box search finds a resort by a park name');
+  await page.locator('#park-search').fill('');
+  await page.locator('label[for="park-venues-toggle"]').click();
+  check((await drawn()).venues.length === 0, 'the Off snow venues checkbox removes the venue marks');
+  await page.locator('label[for="park-venues-toggle"]').click();
+  check((await drawn()).venues.length === 3, 'and brings them back');
+
+  // 4. A click on a park sign opens the park report; every fact carries its badge, date and source.
+  await page.evaluate(() => window.__careerMap.mapCtl.map.jumpTo({ center: [-106.37, 39.64], zoom: 7 }));
+  await mapIdle(page);
+  const sign = await page.evaluate(() => {
+    const m = window.__careerMap.mapCtl.map; const p = m.project([-106.37, 39.64]); const r = m.getContainer().getBoundingClientRect();
+    for (let dy = 8; dy < 50; dy += 2) if (m.queryRenderedFeatures([p.x, p.y - dy], { layers: ['park-resorts'] }).length) return { x: r.left + p.x, y: r.top + p.y - dy - 2 };
+    return null;
+  });
+  check(Boolean(sign), 'the park sign stands above the resort dot');
+  if (sign) await page.mouse.click(sign.x, sign.y);
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('parkat') === 'alpha-peak', null, { timeout: 8000 }).catch(() => {});
+  check(new URL(page.url()).searchParams.get('parkat') === 'alpha-peak', 'clicking the sign opens the park report (?parkat=)');
+  check(await heading(page) === 'Terrain parks at Alpha Peak', 'the report is headed by the resort');
+  const rep = await page.evaluate(() => {
+    const root = document.getElementById('panel-content');
+    const facts = [...root.querySelectorAll('.park-section .park-facts > .fact')].filter((f) => !f.classList.contains('park-missing'));
+    const sourced = facts.filter((f) => f.querySelector('.badge') && /Last verified \w+ \d+, \d{4}/.test((f.querySelector('.fact-meta') || {}).textContent || '') && f.querySelector('.fact-meta a'));
+    return { n: facts.length, sourced: sourced.length, text: root.textContent,
+      h3: [...root.querySelectorAll('h3')].map((x) => x.textContent), tags: [...root.querySelectorAll('.park-tags .tier')].map((t) => t.textContent),
+      events: [...root.querySelectorAll('.park-event h4')].map((x) => x.textContent), clubs: [...root.querySelectorAll('.park-club h4')].map((x) => x.textContent),
+      venues: [...root.querySelectorAll('.park-venue')].map((x) => x.textContent), overview: (root.querySelector('.park-summary') || {}).textContent || null };
+  });
+  check(rep.n >= 20 && rep.sourced === rep.n, `every park fact shows a confidence badge, its date and a source link (${rep.sourced} of ${rep.n})`);
+  check(rep.tags.join() === '3 parks,Up to extra large features,Colorado', `count, largest size and state tags (${rep.tags})`);
+  check(rep.h3.join('|') === 'All parks together|Fixture Main Line|Fixture Tow Park|Fixture Start Park|Rail jams and comps|Clubs and teams|Off snow progression nearby', `sections (${rep.h3.join('|')})`);
+  check(!/FIXTURE DRAFT|MUST NEVER|FIXTURE HELD/.test(rep.text) && rep.overview === 'Fixture Main Line anchors a fictional park scene. Fixture crews rebuild the jump line every week.',
+    'a reviewed overview renders; a draft overview and a held venue never do');
+  check(/Insurance\s*The fixture operator says its insurer set the 60 ft jump cap/.test(rep.text) && /Limits\s*Inverted tricks/.test(rep.text), 'a stated limit and a sourced insurance note show as the source words them');
+  check(rep.events.join() === 'Alpha Peak Night Rail Jam' && rep.clubs.join() === 'Fixture Freeski Club', `the resort's rail jam and club (${rep.events}; ${rep.clubs})`);
+  check(rep.venues.length === 1 && /Fixture Bounce Barn/.test(rep.venues[0]) && /About 6 miles from the base area/.test(rep.venues[0]), 'the off snow venue within reach, with its distance');
+  check(/Not yet verifiedSize and jump shape/.test(rep.text) && !/Not yet verified[^.]*insurance/i.test(rep.text), 'missing core facts are named; limits and insurance are never asked for');
+  check((await page.evaluate(() => document.querySelector('.mh-name').textContent)) === 'Terrain parks at Alpha Peak', 'the sub bar names the report');
+  check(await page.evaluate(() => window.__careerMap.mapCtl.map.getFilter('park-halo')[2]) === 'alpha-peak', 'the open resort is ringed on the map');
+  await shot(page, 'freestyle-desktop-report.png');
+  await axeCheck(page, 'freestyle park report');
+  await w.assertClean();
+
+  // 5. Deep links: a resort with only a summary, a venue, a club, an unknown id.
+  const open = async (q) => {
+    await page.goto(`${base}/map/${Q}&${q}`);
+    await ready(page, { start: false });
+    await page.waitForFunction(() => window.__careerMap.park && window.__careerMap.park.loaded && document.querySelector('#panel-content .crumbs') && !document.querySelector('#panel-content .loading'), null, { timeout: 20000 });
+    return page.evaluate(() => ({ h: document.getElementById('panel-heading').textContent, text: document.getElementById('panel-content').textContent,
+      checked: document.getElementById('park-toggle').checked, url: location.search }));
+  };
+  let v = await open('parkat=hotel-lake');
+  check(v.h === 'Terrain parks at Hotel Lake' && v.checked && /park=1/.test(v.url), 'a ?parkat= link turns the layer on and opens the report');
+  check(/Park count unknown/.test(v.text) && /The parks here are unnamed in the sources/.test(v.text) && /The parks together/.test(v.text) && !/Not yet verified/.test(v.text),
+    'a resort with only a summary says its parks are unnamed and its count unknown');
+  v = await open('offsnow=fixture-water-ramp-ut');
+  check(v.h === 'Fixture Water Ramp' && /Foxtrot Basin\s*About 3 miles from the base area in a straight line\. A source ties it to this resort\./.test(v.text), 'a ?offsnow= link opens the venue with the resorts it serves');
+  v = await open('club=fixture-ridge-academy');
+  check(v.h === 'Fixture Ridge Academy' && /Map point\s*44\.480, -72\.700/.test(v.text) && /The center of the town/.test(v.text), 'a ?club= link opens the club with its sourced point');
+  v = await open('offsnow=fixture-bounce-barn-co');
+  check(/A fixture story counts three trampolines/.test(v.text) && /Last verified Feb 5, 2020/.test(v.text), 'an old fact shows its own date');
+  v = await open('parkat=no-such-resort');
+  check(/missing from this build/.test(v.text) && v.checked, 'an unknown id keeps the layer on with a note');
+  await w.assertClean();
+
+  // 6. The resort panel links to the park report before the layer loads; the header search finds a park by name.
+  w.requests.length = 0;
+  await page.goto(`${base}/map/${Q}`);
+  await ready(page, { start: false });
+  await page.evaluate(() => window.__careerMap.router.go({ level: 'resort', stateCode: 'CO', clusterId: 'fixture-front-range', resortId: 'alpha-peak' }));
+  const plink = page.locator('#panel-content .parks-here a');
+  await plink.waitFor({ timeout: 10000 });
+  check((await plink.textContent()) === 'Park report: 3 terrain parks' && parkReq().length === 0, 'the resort panel links to its park report and loads nothing of the layer');
+  await plink.click();
+  await page.waitForFunction(() => document.getElementById('panel-heading') && document.getElementById('panel-heading').textContent === 'Terrain parks at Alpha Peak', null, { timeout: 15000 });
+  check(new URL(page.url()).searchParams.get('parkat') === 'alpha-peak', 'the link opens the park report');
+  await page.goto(`${base}/map/${Q}`);
+  await ready(page, { start: false });
+  const input = page.getByRole('combobox', { name: 'Search resorts, clusters, states and events' });
+  await input.focus();
+  await page.keyboard.type('pro park');
+  const opt = page.locator('#map-search-list').getByRole('option', { name: /Fixture Pro Park/ });
+  await opt.waitFor({ timeout: 5000 });
+  check(/Terrain park at Foxtrot Basin, Utah/.test(await opt.innerText()), 'search lists a park by its name with its resort');
+  await opt.click();
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('parkat') === 'foxtrot-basin' && document.getElementById('panel-heading').textContent === 'Terrain parks at Foxtrot Basin', null, { timeout: 15000 }).catch(() => {});
+  check(new URL(page.url()).searchParams.get('parkat') === 'foxtrot-basin', 'choosing it opens the park report');
+  await page.waitForTimeout(1500);
+  await w.assertClean();
+
+  // 7. EVENTS mode hides the layer; turning it off clears the address and leaves the park view.
+  await page.goto(`${base}/map/events/${Q}&park=1`);
+  await ready(page);
+  await page.waitForFunction(() => window.__careerMap.park && window.__careerMap.park.loaded && window.__careerMap.mapCtl.map.getLayer('park-resorts'), null, { timeout: 20000 });
+  await mapIdle(page);
+  check(await page.evaluate(() => window.__careerMap.mapCtl.map.getLayoutProperty('park-resorts', 'visibility')) === 'none', 'EVENTS mode hides the park marks');
+  await page.evaluate(() => window.__careerMap.router.go({ level: 'park', parkResortId: 'kilo-notch' }));
+  await page.waitForFunction(() => document.getElementById('panel-heading').textContent === 'Terrain parks at Kilo Notch', null, { timeout: 8000 });
+  check(await page.evaluate(() => window.__careerMap.mapCtl.map.getLayoutProperty('park-resorts', 'visibility')) === 'visible', 'a park report shows them again');
+  await page.locator('#park-box summary').click().catch(() => {});
+  if (!(await page.locator('label[for="park-toggle"]').isVisible())) await page.locator('#park-box summary').click();
+  await page.locator('label[for="park-toggle"]').click();
+  await page.waitForFunction(() => !new URL(location.href).searchParams.has('park') && !new URL(location.href).searchParams.has('parkat'), null, { timeout: 5000 });
+  check(await page.evaluate(() => window.__careerMap.mapCtl.map.getLayoutProperty('park-resorts', 'visibility')) === 'none' && await heading(page) === 'United States',
+    'turning the layer off hides the marks, clears the address and leaves the report');
+
+  // 8. Transforms.
+  const tr = await page.evaluate(async () => {
+    const m = await import('/map/js/freestyle.js');
+    const rank = new Map([['small', 0], ['medium', 1], ['large', 2]]);
+    const t = m.resortTraits({ parks: [{ difficulty: { value: ['small', 'large'] }, feature_style: { value: ['halfpipe'] }, uphill: { method: 'j_bar' } }], summary: [{ night: { value: true } }] }, rank);
+    const r = { name: 'A', state: 'CO', parks: [{ name: 'Rail Yard' }], events: [], traits: t };
+    const f = (o) => ({ difficulties: new Set(), styles: new Set(), uphill: new Set(), halfpipe: false, night: false, events: false, query: '', ...o });
+    return [t.top, t.halfpipe, t.night, [...t.uphill].join(), m.matchesResort(r, f({ uphill: new Set(['j_bar']) })), m.matchesResort(r, f({ events: true })),
+      m.matchesResort(r, f({ query: 'rail colo' }), () => 'Colorado'), m.sizeText({ features: 40, jumps: 6, rails: null, acres: 12.5, length_ft: 2600 }),
+      m.sizeText({ features: null, jumps: null, rails: null, acres: null, length_ft: null }), m.miles(9), m.miles(0.4), m.listWords(['Small', 'Medium', 'Large'])];
+  });
+  check(JSON.stringify(tr) === JSON.stringify(['large', true, true, 'j_bar', true, false, true, '40 features, 6 jumps, 12.5 acres, 2,600 ft long', null, 6, 1, 'Small, medium and large']),
+    `transforms (${JSON.stringify(tr)})`);
+  await w.assertClean();
+  await ctx.close();
+
+  // 9. Phones: the box sits in the layers sheet; a park report opens from the list.
+  const pctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+  const ph = await pctx.newPage();
+  const pw = watch(ph, 'freestyle phone');
+  await ph.goto(`${base}/map/${Q}`);
+  await ready(ph, { start: false });
+  await ph.locator('#layers-toggle').click();
+  await ph.locator('#park-box summary').click();
+  await ph.locator('label[for="park-toggle"]').click();
+  await ph.waitForFunction(() => window.__careerMap.park && window.__careerMap.park.on, null, { timeout: 15000 });
+  await ph.waitForTimeout(600);
+  check(await ph.locator('#park-search').isVisible() && await ph.locator('.park-chip').first().isVisible(), 'phones: the sheet shows the filters');
+  await shot(ph, 'freestyle-phone-box.png');
+  await ph.locator('#park-body li[data-park="alpha-peak"] a').click();
+  await ph.waitForFunction(() => new URL(location.href).searchParams.get('parkat') === 'alpha-peak', null, { timeout: 8000 });
+  await ph.waitForTimeout(800);
+  check(await ph.evaluate(() => document.getElementById('panel-heading').textContent === 'Terrain parks at Alpha Peak' && !document.getElementById('layers-panel').classList.contains('is-open')),
+    'phones: choosing a park closes the sheet and shows the report');
+  await shot(ph, 'freestyle-phone-report.png');
+  check(await ph.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'phones: no horizontal page scroll');
+  await axeCheck(ph, 'freestyle phone');
+  await pw.assertClean();
+  await pctx.close();
+}
+
+// The real build's freestyle.json: every resort with parks, every venue and every club with a point is drawn; a park
+// report opens with sourced facts and no draft text.
+async function realFreestyleChecks(browser, base) {
+  let file = null;
+  try { file = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'build', 'freestyle.json'), 'utf8')); } catch { file = null; }
+  if (!file || !file.resorts || !file.resorts.length) { log('\nReal freestyle: none in data/build yet, skipped'); return; }
+  log('\nReal freestyle (data/build)');
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const w = watch(page, 'real freestyle');
+  await page.goto(`${base}/map/?park=1`);
+  await ready(page);
+  await page.waitForFunction(() => window.__careerMap.park && window.__careerMap.park.loaded && window.__careerMap.mapCtl.map.getLayer('park-resorts'), null, { timeout: 30000 });
+  await mapIdle(page);
+  const real = await page.evaluate(() => ({ n: window.__careerMap.park.model.resorts.length, ...window.__careerMap.park.drawn }));
+  const groups = new Set(file.clubs.filter((k) => k.point).map((k) => `${k.point.lat.toFixed(4)}_${k.point.lon.toFixed(4)}`)).size;
+  check(real.n === file.resorts.length && real.resorts.length === file.resorts.length, `real: every resort with parks loads and is drawn (${real.resorts.length} of ${file.resorts.length})`);
+  check(real.venues.length === file.venues.length && real.clubs.length === groups, `real: every off snow venue (${real.venues.length}) and club place (${real.clubs.length}) is drawn`);
+  const busiest = [...file.resorts].sort((a, b) => (b.park_count || 0) - (a.park_count || 0))[0];
+  await page.evaluate((id) => window.__careerMap.router.go({ level: 'park', parkResortId: id }), busiest.id);
+  await page.waitForFunction((n) => document.getElementById('panel-heading').textContent === `Terrain parks at ${n}`, busiest.name, { timeout: 10000 });
+  const rep = await page.evaluate(() => {
+    const facts = [...document.querySelectorAll('#panel-content .park-facts > .fact')].filter((f) => !f.classList.contains('park-missing'));
+    return { n: facts.length, sourced: facts.filter((f) => f.querySelector('.badge') && f.querySelector('.fact-meta a')).length, text: document.getElementById('panel-content').textContent };
+  });
+  check(rep.n > 0 && rep.sourced === rep.n, `real: every fact in the largest park report is sourced (${rep.sourced} of ${rep.n}, ${busiest.name})`);
+  check(!/\bdraft\b/i.test(rep.text), 'real: no draft overview on the page');
+  await shot(page, 'freestyle-real-report.png');
+  await axeCheck(page, 'real freestyle report');
+  await w.assertClean();
+  await page.close();
+}
+
+// Ideal snowkite zones (docs/map/SNOWKITE.md "Ideal zones (phase 25)"; ROADMAP item 25): the group in the Snowkite
+// box, lazy files by tier, marks apart from the kite marks and video pins, the zone panel, deep links, phones.
+async function idealChecks(browser, base) {
+  log('\nIdeal snowkite zones');
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  const w = watch(page, 'ideal zones');
+  const req = (re) => w.requests.filter((u) => re.test(u));
+  const IDEAL = /\/(kiteideal\.js|snowkite_ideal(_good)?\.json)(\?|$)/;
+  const shown = () => page.evaluate(() => { const a = window.__careerMap.kite.ideal.api; return a ? a.shown.map((s) => s.zone.id).sort() : []; });
+  const q = () => new URL(page.url()).searchParams;
+
+  // 1. The group sits in the Snowkite box, every list off; nothing of it loads until a list is turned on.
+  await page.goto(`${base}/map/${Q}&kite=1`);
+  await ready(page);
+  await page.waitForFunction(() => window.__careerMap.kite && window.__careerMap.kite.loaded && window.__careerMap.mapCtl.map.getLayer('kite-zones'), null, { timeout: 20000 });
+  await mapIdle(page);
+  const grp = await page.evaluate(() => {
+    const g = document.querySelector('#kite-body .kite-ideal-group');
+    return g && { legend: g.querySelector('legend').textContent, boxes: [...g.querySelectorAll('input[type=checkbox]')].map((i) => [i.dataset.idealList, i.checked]),
+      radios: [...g.querySelectorAll('input[type=radio]')].map((i) => [i.closest('label').textContent, i.checked]) };
+  });
+  check(grp && grp.legend === 'Ideal zones (computed)' && grp.boxes.map((b) => b[0]).join() === 'flat_ice,flat_land,freeride' && grp.boxes.every((b) => !b[1]),
+    `the Snowkite box holds the Ideal zones group with Flat ice, Flat land and Freeride off (${JSON.stringify(grp)})`);
+  check(grp && grp.radios.map((r) => r[0]).join('|') === 'Outstanding|Outstanding and good' && grp.radios[0][1], 'the tier choice defaults to Outstanding');
+  check(req(IDEAL).length === 0, `lazy: no ideal zone module or file before a list is on (${req(IDEAL).length})`);
+
+  // 2. A list on loads the first tier's file only and draws its marks under the kite marks.
+  await page.locator('label[for="kite-ideal-flat_ice"]').click();
+  await page.waitForFunction(() => window.__careerMap.kite.ideal.api && window.__careerMap.kite.ideal.api.shown.length > 0, null, { timeout: 15000 });
+  await mapIdle(page);
+  check(req(/snowkite_ideal\.json/).length === 1 && req(/snowkite_ideal_good\.json/).length === 0 && req(/kiteideal\.js/).length === 1, 'Flat ice loads the outstanding file and the module once, not the good file');
+  check((await shown()).join() === 'fx-ice-1' && q().get('ideal') === 'flat_ice' && q().get('kite') === '1' && !q().has('itier'), `one outstanding flat ice zone; the address carries ideal=flat_ice (${await shown()})`);
+  const layers = await page.evaluate(() => {
+    const m = window.__careerMap.mapCtl.map; const order = m.getStyle().layers.map((l) => l.id);
+    return { order, vis: m.getLayoutProperty('kite-ideal', 'visibility'), dash: m.getPaintProperty('kite-ideal-outlines-line', 'line-dasharray'),
+      icons: m.querySourceFeatures('kite-ideal').map((f) => f.properties.icon) };
+  });
+  check(layers.vis === 'visible' && layers.order.indexOf('kite-ideal') < layers.order.indexOf('kite-zones') && layers.order.indexOf('kite-ideal-outlines-line') < layers.order.indexOf('kite-outlines-fill'),
+    'ideal marks and outlines draw under the established zones');
+  check(Array.isArray(layers.dash) && layers.icons.every((i) => /^ki-flat_ice-0$/.test(i)), `computed outlines are dashed and the marks use their own images (${layers.icons})`);
+  const colors = await page.evaluate(() => { const f = window.__careerMap.kite.model.file; return { ideal: f.ideal.lists.map((l) => l.color), kite: [...f.surfaces.map((s) => s.color), f.video ? f.video.color : '#ff1493'] }; });
+  check(colors.ideal.every((c) => !colors.kite.includes(c)) && new Set(colors.ideal).size === 3, `list colors stand apart from the surface colors and the video pink (${colors.ideal})`);
+  const legend = await page.evaluate(() => [...document.querySelectorAll('.map-legend .ml-kite li')].map((li) => li.textContent));
+  check(legend.includes('Flat ice, computed'), `the legend names the list on the map (${legend.join(', ')})`);
+
+  // 3. More lists and the wider tier: the good file loads only then.
+  await page.locator('label[for="kite-ideal-flat_land"]').click();
+  await page.locator('label[for="kite-ideal-freeride"]').click();
+  await page.waitForFunction(() => window.__careerMap.kite.ideal.api.shown.length === 3, null, { timeout: 8000 }).catch(() => {});
+  check((await shown()).join() === 'fx-free-1,fx-ice-1,fx-land-1' && q().get('ideal') === 'flat_ice,flat_land,freeride', `three lists show three outstanding zones (${await shown()})`);
+  await page.locator('label[for="kite-ideal-tier-good"]').click();
+  await page.waitForFunction(() => window.__careerMap.kite.ideal.api.shown.length === 6, null, { timeout: 10000 }).catch(() => {});
+  check((await shown()).length === 6 && req(/snowkite_ideal_good\.json/).length === 1 && q().get('itier') === 'good', `Outstanding and good loads the good file once and shows 6 zones (${(await shown()).length})`);
+  const counts = await page.evaluate(() => [...document.querySelectorAll('.kite-ideal-group > label .kite-n')].map((n) => n.textContent));
+  check(counts.join() === '3,2,2', `each list counts its zones in the chosen tiers (${counts})`);
+  await shot(page, 'ideal-desktop-on.png');
+  await w.assertClean();
+
+  // 4. A click on a mark opens the zone panel: caution, ranks, the five inputs as bars, months, terrain, access.
+  await page.evaluate(() => window.__careerMap.mapCtl.map.jumpTo({ center: [-93.62, 46.2], zoom: 10.5 }));
+  await mapIdle(page);
+  await clickMapAt(page, [-93.62, 46.2]);
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('izone') === 'fx-ice-1', null, { timeout: 8000 }).catch(() => {});
+  check(q().get('izone') === 'fx-ice-1' && q().get('ideal') === 'flat_ice,flat_land,freeride', 'clicking a mark opens the zone (?izone=) and keeps the lists on');
+  const p = await page.evaluate(() => {
+    const root = document.getElementById('panel-content');
+    const facts = Object.fromEntries([...root.querySelectorAll('.kite-ideal-facts .fact')].map((f) => [f.querySelector('dt').textContent, f.querySelector('dd').textContent]));
+    return { h: document.getElementById('panel-heading').textContent, caution: (root.querySelector('.kite-ideal-caution') || {}).textContent,
+      bars: [...root.querySelectorAll('.kite-ideal-bar')].map((b) => `${b.querySelector('.kite-ideal-bar-label').textContent}:${b.querySelector('.kite-ideal-bar-value').textContent}`),
+      ranks: [...root.querySelectorAll('.kite-ideal-ranks li')].map((l) => l.textContent), facts, text: root.textContent,
+      months: [...root.querySelectorAll('.kite-ideal-months tbody tr')].length, caption: (root.querySelector('.kite-ideal-months caption') || {}).textContent,
+      est: (root.querySelector('.kite-ideal-established a') || {}).textContent, estimates: root.querySelectorAll('.kite-ideal-est .badge').length };
+  });
+  check(p.h === '3 km N of Fixture Flat Lake', `the panel is headed by the zone (${p.h})`);
+  check(p.caution === 'A computed estimate from wind, snow, terrain and access data. Check ice thickness, avalanche conditions and land rules on site.', 'the standing caution line');
+  check(p.bars.map((b) => b.split(':')[0]).join() === 'Wind,Surface,Terrain,Access,Season' && p.bars.map((b) => b.split(' of ')[1]).join() === '35,20,20,15,10', `the five inputs as bars with their maximums (${p.bars})`);
+  check(p.ranks.length === 1 && /Flat ice: rank 1 of \d+|Flat ice: rank 1\./.test(p.ranks[0]) && /Outstanding/.test(p.ranks[0]), `its list, rank and tier (${p.ranks})`);
+  check(p.months >= 3 && /rider of 80 kg/.test(p.caption) && /Prevailing wind/.test(p.text), `usable wind and kite size by month for an 80 kg rider (${p.months} months)`);
+  check(/Measured at 2 weather stations\. The nearest is FIXTURE FIELD AIRPORT/.test(p.facts['Wind basis'] || ''), `the wind basis in plain words (${p.facts['Wind basis']})`);
+  check(['Rider class', 'Ground', 'Area', 'Elevation', 'Nearest road', 'Nearest airport', 'Season'].every((k) => p.facts[k]) && /Size rating/.test(p.facts.Area), `rider class, area and size rating, elevation, access (${Object.keys(p.facts)})`);
+  check(p.est === 'Fixture Flat Lake' && p.estimates === 4, 'a link to the established zone; every block is marked as an estimate');
+  check(!/illegal|prohibited|not allowed|permitted|banned/i.test(p.text), 'the panel states no legal conclusion');
+  check(await page.evaluate(() => window.__careerMap.mapCtl.map.getFilter('kite-ideal-halo')[2]) === 'fx-ice-1', 'the open zone is ringed on the map');
+  await shot(page, 'ideal-desktop-panel.png');
+  await axeCheck(page, 'ideal zone panel');
+  await page.locator('.kite-ideal-established a').click();
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('zone') === 'fixture-flat-lake-mn', null, { timeout: 8000 }).catch(() => {});
+  check(await heading(page) === 'Fixture Flat Lake', 'the link opens the established zone');
+  await w.assertClean();
+
+  // 5. Deep links: a zone turns its own list (and tier) on; a land note; the Freeride face; an unknown id.
+  const open = async (qs) => {
+    await page.goto(`${base}/map/${Q}&${qs}`);
+    await ready(page, { start: false });
+    await page.waitForFunction(() => document.querySelector('#panel-content .kite-ideal-caution, #panel-content .notice'), null, { timeout: 20000 });
+    return page.evaluate(() => ({ h: document.getElementById('panel-heading').textContent, text: document.getElementById('panel-content').textContent, url: location.search }));
+  };
+  let v = await open('izone=fx-land-1');
+  check(v.h === '4 km E of Fixture High Plateau' && /ideal=flat_land/.test(v.url) && /kite=1/.test(v.url), `?izone= turns the Snowkite layer and the zone's list on (${v.url})`);
+  check(/Inside Fixture Peaks National Park\. Check the unit's rules\./.test(v.text) && /Model wind corrected by station bias\./.test(v.text), 'the land note and wind basis read as written');
+  check(/Freeride score: 74\.5 of 100/.test(v.text) && /Freeride face\s*Faces/.test(v.text), 'a flat zone that also ranks in Freeride shows the Freeride score and its face');
+  v = await open('izone=fx-free-1');
+  check(/Freeride score: 88\.8 of 100/.test(v.text) && /Terrain, freeride face/.test(v.text) && /Model wind blended with free air wind\./.test(v.text), 'a Freeride zone scores its face in place of terrain');
+  w.requests.length = 0;
+  v = await open('izone=fx-ice-3');
+  check(v.h === '30 km NW of Fixture Bay' && /itier=good/.test(v.url) && req(/snowkite_ideal_good\.json/).length === 1, `a good tier zone loads the good file and sets the tier (${v.url})`);
+  await page.goto(`${base}/map/${Q}&kite=1&ideal=freeride&itier=good`);
+  await ready(page, { start: false });
+  await page.waitForFunction(() => window.__careerMap.kite && window.__careerMap.kite.ideal && window.__careerMap.kite.ideal.api && window.__careerMap.kite.ideal.api.shown.length === 2, null, { timeout: 15000 }).catch(() => {});
+  check((await page.evaluate(() => window.__careerMap.kite.ideal.lists.join())) === 'freeride' && (await page.evaluate(() => document.getElementById('kite-ideal-tier-good').checked)), 'a ?ideal=&itier= link sets the lists and tier');
+  v = await open('izone=no-such-zone');
+  check(/missing from this build/.test(v.text), 'an unknown zone says so');
+  await w.assertClean();
+
+  // 6. Turning every list off clears the marks and the address.
+  await page.goto(`${base}/map/${Q}&kite=1&ideal=flat_ice`);
+  await ready(page);
+  await page.waitForFunction(() => window.__careerMap.kite && window.__careerMap.kite.ideal && window.__careerMap.kite.ideal.api && window.__careerMap.kite.ideal.api.shown.length === 1, null, { timeout: 20000 });
+  await page.locator('label[for="kite-ideal-flat_ice"]').click();
+  await page.waitForFunction(() => !new URL(location.href).searchParams.has('ideal'), null, { timeout: 5000 }).catch(() => {});
+  await mapIdle(page);
+  check(!q().has('ideal') && await page.evaluate(() => window.__careerMap.mapCtl.map.getLayoutProperty('kite-ideal', 'visibility')) === 'none', 'every list off hides the marks and clears the address');
+
+  // 7. Transforms.
+  const tr = await page.evaluate(async () => {
+    const m = await import('/map/js/kiteideal.js');
+    const z = { lists: { flat_land: { score: 80, rank: 3, tier: 'good' }, freeride: { score: 90, rank: 1, tier: 'outstanding' } }, score: { wind: 30, surface: 10, terrain: 5, access: 10, season: 8, face: 18 },
+      season: [1, 2], wind: { usable: [0.5, 0.7, null], from: ['W', null, 'N'] }, prevailing: 'NW', kite: [[9, 12], 'light', null], kite_face: null };
+    const wts = { wind: 35, surface: 20, terrain: 20, access: 15, season: 10 };
+    const sb = m.scoreBlock(z, wts);
+    return [m.idealHit(z, new Set(['flat_land']), ['outstanding']), m.idealHit(z, new Set(['flat_land', 'freeride']), ['outstanding', 'good']).list, sb.list, sb.total, sb.bars[2].key,
+      m.kiteText([9.8, 13.3]), m.kiteText([7, 7]), m.kiteText('light'), m.monthRows(z, [12, 1, 2]).map((r) => `${r.month}:${r.inSeason}:${r.from}`).join(),
+      m.landNoteText({ unit: 'A Park', relation: 'near', km: 14 }), m.windBasisText({ wind_basis: 'station', station: { name: 'X', km: 4, stations: 1 } }, {}), m.feet(1000)];
+  });
+  check(JSON.stringify(tr) === JSON.stringify([null, 'freeride', 'freeride', 90, 'face', '9.8 to 13.3 m²', '7 m²', 'Largest kites, light wind', '12:false:W,1:true:NW', 'A Park is about 14 km away.', 'Measured at the weather station X, 4 km (2.5 mi) away.', 3280]),
+    `transforms (${JSON.stringify(tr)})`);
+  await w.assertClean();
+  await ctx.close();
+
+  // 8. Phones: the group sits in the layers sheet; a zone opens from its list.
+  const pctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+  const ph = await pctx.newPage();
+  const pw = watch(ph, 'ideal phone');
+  await ph.goto(`${base}/map/${Q}&kite=1&ideal=flat_ice,flat_land`);
+  await ready(ph, { start: false });
+  await ph.waitForFunction(() => window.__careerMap.kite && window.__careerMap.kite.ideal && window.__careerMap.kite.ideal.api && window.__careerMap.kite.ideal.api.shown.length === 2, null, { timeout: 20000 });
+  await ph.locator('#layers-toggle').click();
+  if (!(await ph.evaluate(() => document.getElementById('kite-box').open))) await ph.locator('#kite-box summary').click();
+  await ph.locator('.kite-ideal-group').scrollIntoViewIfNeeded();
+  check(await ph.locator('label[for="kite-ideal-flat_ice"]').isVisible(), 'phones: the sheet shows the ideal zone group');
+  await shot(ph, 'ideal-phone-box.png');
+  await ph.locator('.kite-ideal-box > summary').click();
+  await ph.locator('.kite-ideal-box .kite-state-box > summary').first().click();
+  await ph.locator('.kite-ideal-box li[data-izone] a').first().click();
+  await ph.waitForFunction(() => new URL(location.href).searchParams.has('izone'), null, { timeout: 8000 });
+  await ph.waitForTimeout(800);
+  check(await ph.evaluate(() => Boolean(document.querySelector('#panel-content .kite-ideal-caution')) && !document.getElementById('layers-panel').classList.contains('is-open')), 'phones: a zone opens from the list and the sheet closes');
+  await shot(ph, 'ideal-phone-panel.png');
+  check(await ph.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'phones: no horizontal page scroll');
+  await axeCheck(ph, 'ideal phone');
+  await pw.assertClean();
+  await pctx.close();
+}
+
+// The real build's ideal zones: every outstanding zone of the three lists loads and draws; the good file loads on ask.
+async function realIdealChecks(browser, base) {
+  let file = null;
+  try { file = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'build', 'snowkite_ideal.json'), 'utf8')); } catch { file = null; }
+  if (!file || !file.zones || !file.zones.length) { log('\nReal ideal zones: none in data/build yet, skipped'); return; }
+  log('\nReal ideal zones (data/build)');
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const w = watch(page, 'real ideal zones');
+  await page.goto(`${base}/map/?kite=1&ideal=flat_ice,flat_land,freeride`);
+  await ready(page);
+  await page.waitForFunction(() => window.__careerMap.kite && window.__careerMap.kite.ideal && window.__careerMap.kite.ideal.api && window.__careerMap.kite.ideal.api.shown.length > 0, null, { timeout: 30000 });
+  await mapIdle(page);
+  const want = file.zones.filter((z) => Object.values(z.lists).some((e) => e.tier === 'outstanding')).length;
+  const n = await page.evaluate(() => window.__careerMap.kite.ideal.api.shown.length);
+  check(n === want, `real: every outstanding zone of the three lists is drawn (${n} of ${want})`);
+  await page.evaluate((id) => window.__careerMap.router.go({ level: 'kite', idealId: id }), file.zones[0].id);
+  await page.waitForFunction(() => document.querySelector('#panel-content .kite-ideal-caution'), null, { timeout: 10000 });
+  check(await page.locator('#panel-content .kite-ideal-bar').count() === 5, 'real: the top zone shows its five inputs');
+  await shot(page, 'ideal-real-panel.png');
+  await axeCheck(page, 'real ideal zone');
+  await page.locator('label[for="kite-ideal-tier-good"]').click();
+  await page.waitForFunction(() => window.__careerMap.kite.ideal.api.loadedFiles.length === 2, null, { timeout: 20000 }).catch(() => {});
+  await mapIdle(page);
+  check(await page.evaluate(() => window.__careerMap.kite.ideal.api.shown.length) > n, 'real: the good tier adds zones');
+  await w.assertClean();
+  await page.close();
+}
+
 // MAP_TEST_ONLY=eventsChecks,passChecks runs only the named suites (all of them by default).
 const ONLY = (process.env.MAP_TEST_ONLY || '').split(',').map((s) => s.trim()).filter(Boolean);
 const runs = (name) => !ONLY.length || ONLY.includes(name);
@@ -4617,10 +5056,14 @@ try {
   if (runs('eventsChecks')) await eventsChecks(browser, REPO_BASE, STUB_BASE);
   if (runs('jetStreamChecks')) await jetStreamChecks(browser, REPO_BASE, STUB_BASE);
   if (runs('kiteChecks')) await kiteChecks(browser, REPO_BASE, STUB_BASE);
+  if (runs('idealChecks')) await idealChecks(browser, REPO_BASE);
+  if (runs('freestyleChecks')) await freestyleChecks(browser, REPO_BASE);
   if (runs('realData')) await realData(browser, REPO_BASE);
   if (runs('realEventsChecks')) await realEventsChecks(browser, REPO_BASE);
   if (runs('realJetStreamChecks')) await realJetStreamChecks(browser, REPO_BASE);
   if (runs('realKiteChecks')) await realKiteChecks(browser, REPO_BASE);
+  if (runs('realFreestyleChecks')) await realFreestyleChecks(browser, REPO_BASE);
+  if (runs('realIdealChecks')) await realIdealChecks(browser, REPO_BASE);
   await browser.close();
 } catch (err) {
   failures.push(`crashed: ${err.stack || err}`);

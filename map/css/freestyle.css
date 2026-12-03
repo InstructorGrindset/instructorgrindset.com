@@ -87,7 +87,7 @@
 .park-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0 .6rem; }
 .park-tag { border-color: var(--c); color: var(--c); background: transparent; }
 .park-resort { margin: 0 0 .5rem; font-size: .9rem; }
-.park-resort a, .park-more a, .park-near a, .park-card-title a { color: var(--accent); }
+.park-resort a, .park-more a, .park-near a, .park-card-title a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .park-group-note { margin: .5rem 0; }
 .park-facts { margin-top: .3rem; }
 .park-missing .not-verified { font-style: normal; }
