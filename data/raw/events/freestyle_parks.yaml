@@ -113,6 +113,51 @@ sources:
   title: Mt. Hood Meadows early closure April 2026
   accessed_date: 2026-11-29
   note: From a search result for this page; page not opened.
+- id: events-fpark-holidayvalley-intense-milk-2025-01-24-search
+  url: https://holidayvalley.com/event/intense-milk-rail-jam-1-24-25
+  title: Intense Milk Rail Jam (January 24, 2025)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened. The second jam of the series, January 24, 2025, 6 to 8 p.m.
+- id: events-fpark-holidayvalley-intense-milk-2026-02-07-search
+  url: https://www.holidayvalley.com/event/intense-milk-rail-jam-2-7-26
+  title: Intense Milk Rail Jam (February 7, 2026)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened. February 7, 2026, 6 to 7:30 p.m.
+- id: events-fpark-holidayvalley-intense-milk-2026-03-21-search
+  url: https://www.holidayvalley.com/event/intense-milk-rail-jam-3-21-26
+  title: Intense Milk Rail Jam (March 21, 2026)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened. The last jam of the 2025/26 series, March 21, 2026.
+- id: events-fpark-snowtrails-party-in-the-park-2026-02-28-search
+  url: https://www.snowtrails.com/calendar/2026/02/28/party-in-the-park
+  title: Party In The Park (February 28, 2026)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-snowtrails-party-in-the-park-2026-01-11-search
+  url: https://www.snowtrails.com/calendar/2026/01/11/party-in-the-park
+  title: Party In The Park (January 11, 2026)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-snowtrails-party-in-the-park-2026-02-15-search
+  url: https://www.snowtrails.com/calendar/2026/02/15/party-in-the-park-2
+  title: Party In The Park (February 15, 2026)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-snowtrails-party-in-the-park-2011-search
+  url: https://www.snowtrails.com/calendar/2011/02/20/party-in-the-park-3
+  title: Party in the Park #3 (February 20, 2011)
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened. Shows the event series ran as early as 2011.
+- id: events-fpark-adminskiracing-jack-jump-2026-search
+  url: https://adminskiracing.com/event/2046
+  title: Jack Jump World Championships
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened.
+- id: events-fpark-vail-vermont-tip-sheet-2025-26-search
+  url: https://news.vailresorts.com/vermont-winter-tip-sheet-2025-26
+  title: Vermont winter tip sheet 2025/26
+  accessed_date: 2026-11-29
+  note: From a search result for this page; page not opened. Lists the Jack Jump World Championship at Mount Snow on March 15 as a resort tradition of nearly half a century.
 
 venues:
 - id: boston-ma-city-hall-plaza
@@ -419,3 +464,135 @@ events:
     as_of: 2026-11-29
     confidence: estimated
     note: The resort page the Full Sail Brewing listing names for the race.
+- id: holiday-valley-intense-milk-rail-jam-series
+  name: Intense Milk Rail Jam Series
+  discipline: rail_jam
+  levels: [open_amateur]
+  venue: {resort_id: holiday-valley}
+  organizer:
+    name: Holiday Valley
+    source_id: events-fpark-holidayvalley-intense-milk-2026-02-07-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Listed on the resort's own event pages; Intense Milk sponsors the series.
+  format:
+    value: Series of free rail jams through the season in the Rail Park at the base of Mardi Gras, in an open and loose jam format
+    source_id: events-fpark-holidayvalley-intense-milk-2025-01-24-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: One spring jam was held at the base of Yodeler.
+  edition_2026_27: null
+  last_edition:
+    season: 2025/26
+    start: 2026-03-21
+    end: 2026-03-21
+    source_id: events-fpark-holidayvalley-intense-milk-2026-03-21-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: The last jam of the 2025/26 series. An earlier jam ran on February 7, 2026, 6 to 7:30 p.m.
+  signup:
+    method: at_venue
+    fee_usd:
+      value: 0
+      note: Free to enter (2025 listing).
+      source_id: events-fpark-holidayvalley-intense-milk-2025-01-24-search
+      as_of: 2026-11-29
+      confidence: estimated
+    requirements:
+      value: A signed Acknowledgement of Risk; riders under 18 need a parent's signature
+      source_id: events-fpark-holidayvalley-intense-milk-2026-02-07-search
+      as_of: 2026-11-29
+      confidence: estimated
+      note: The search result named no advance registration, so the sign up method is entry at the venue.
+  website:
+    value: https://www.holidayvalley.com/event/intense-milk-rail-jam-3-21-26
+    source_id: events-fpark-holidayvalley-intense-milk-2026-03-21-search
+    as_of: 2026-11-29
+    confidence: estimated
+- id: snow-trails-party-in-the-park
+  name: Party In The Park
+  discipline: rail_jam
+  levels: [open_amateur]
+  venue: {resort_id: snow-trails}
+  organizer:
+    name: Snow Trails
+    source_id: events-fpark-snowtrails-party-in-the-park-2026-02-28-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Listed on the resort's own calendar.
+  format:
+    value: Terrain park jam sessions with a DJ; the February 2026 edition was a rail contest on a plaza build with skier and snowboarder divisions
+    source_id: events-fpark-snowtrails-party-in-the-park-2026-02-28-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: The 2025/26 season had three editions, on January 11 and February 15 (jam sessions) and February 28 (contest). No age limit was stated; open_amateur.
+  edition_2026_27: null
+  last_edition:
+    season: 2025/26
+    start: 2026-02-28
+    end: 2026-02-28
+    source_id: events-fpark-snowtrails-party-in-the-park-2026-02-28-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Saturday, February 28, 2026, 1 to 3 p.m. at The Woods Terrain Park. The series ran as early as 2011.
+  signup:
+    method: null
+    requirements:
+      value: Riders must register and wear a bib to place on the podium
+      source_id: events-fpark-snowtrails-party-in-the-park-2026-02-28-search
+      as_of: 2026-11-29
+      confidence: estimated
+  website:
+    value: https://www.snowtrails.com/calendar/2026/02/28/party-in-the-park
+    source_id: events-fpark-snowtrails-party-in-the-park-2026-02-28-search
+    as_of: 2026-11-29
+    confidence: estimated
+- id: mount-snow-jack-jump-world-championships
+  name: Jack Jump World Championships
+  discipline: fun_race
+  levels: [open_amateur]
+  venue: {resort_id: mount-snow}
+  organizer:
+    name: Mount Snow
+    source_id: events-fpark-vail-vermont-tip-sheet-2025-26-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: The Vail Resorts tip sheet lists it as a Mount Snow tradition of nearly half a century.
+  format:
+    value: Jack jump race on a dual slalom course on the Charlie's Chase trail
+    source_id: events-fpark-adminskiracing-jack-jump-2026-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Fun race is the closest discipline id for a jack jump race. No age limit was stated; open_amateur.
+  edition_2026_27: null
+  last_edition:
+    season: 2025/26
+    start: 2026-03-15
+    end: 2026-03-15
+    source_id: events-fpark-adminskiracing-jack-jump-2026-search
+    as_of: 2026-11-29
+    confidence: estimated
+    note: Sunday, March 15, 2026. Check in at the Main Base Lodge; racing from 11 a.m. to 1 p.m.
+  signup:
+    method: online_registration
+    url:
+      value: https://adminskiracing.com/event/2046
+      source_id: events-fpark-adminskiracing-jack-jump-2026-search
+      as_of: 2026-11-29
+      confidence: estimated
+    platform:
+      value: Admin Ski Racing
+      source_id: events-fpark-adminskiracing-jack-jump-2026-search
+      as_of: 2026-11-29
+      confidence: estimated
+    fee_usd:
+      value: 65
+      note: Entry fee for 2026, with a lift ticket and a gift included.
+      source_id: events-fpark-adminskiracing-jack-jump-2026-search
+      as_of: 2026-11-29
+      confidence: estimated
+  website:
+    value: https://adminskiracing.com/event/2046
+    source_id: events-fpark-adminskiracing-jack-jump-2026-search
+    as_of: 2026-11-29
+    confidence: estimated
