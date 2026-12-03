@@ -30,6 +30,15 @@ Schema: `pipeline/schemas/rent.py` (`MedianRentBatch`). `period` is the data per
 * Within that level: figures for all unit sizes when there are any, else one bedroom. The unit used is shown. Two and three bedroom figures stay in the file but are not used.
 * The median across the figures (one per source page): the middle value, or the mean of the two middle values for an even count. Outliers stay as published, and every source is linked. One figure shows as "single source".
 
+## Fetched by GitHub Actions
+
+The hosts below are blocked from some build environments, so two monthly workflows fetch them on GitHub's runners and commit the results:
+
+* `.github/workflows/rent-zillow.yml` downloads the ZORI CSVs and the Census Gazetteer ZCTA file and commits `zillow/zori_extract.csv`. No key.
+* `.github/workflows/rent-baseline.yml` runs `python -m pipeline.rent fetch` and commits `hud_fmr/` and `acs/`. HUD needs the repository secret `HUD_API_TOKEN`; without it the HUD step is skipped with a log line and ACS is still fetched.
+
+Each also runs from the Actions tab and on a push that changes it or its fetcher.
+
 ## 2. Zillow ZORI (`zillow/`)
 
 Series: **ZORI (Smoothed): All Homes Plus Multifamily Time Series ($)** from [Zillow Research](https://www.zillow.com/research/data/), section **Rentals**. The build reads only the committed compact extract `zillow/zori_extract.csv`. The full files are large and stay out of git (`.gitignore`).
@@ -82,7 +91,7 @@ Without `HUD_API_TOKEN` only ACS is fetched. ACS works without a key at low volu
 
 | Path | Content |
 |---|---|
-| `hud_fmr/<county fips>.json` | `{fetched_date, url, response}` from `GET https://www.huduser.gov/hudapi/public/fmr/data/<fips>99999`; `response.data.basicdata` gives `Efficiency`, `One-Bedroom`, `Two-Bedroom` (a list with one row per ZIP in Small Area FMR areas, plus an `MSA level` row) |
+| `hud_fmr/<county fips>.json` | `{fetched_date, url, response}` from `GET https://www.huduser.gov/hudapi/public/fmr/data/<fips>99999`, compacted to the county and area names, the year and the county or `MSA level` row (Small Area ZIP rows are dropped); `response.data.basicdata` gives `Efficiency`, `One-Bedroom`, `Two-Bedroom` (a list with one row per ZIP in Small Area FMR areas, plus an `MSA level` row) |
 | `hud_fmr_<year>.csv` | optional HUD county FMR download with columns `fips`, `countyname`, `fmr_0`, `fmr_1`, `fmr_2`; used when no API cache exists for a county |
 | `hud_fmr_<year>.csv.json` | optional `{"fetched_date": "YYYY-MM-DD"}` for the CSV; without it the values are dated October 1 of the year before the fiscal year (when FY FMRs take effect) |
 | `acs/<year>_county_<fips>.json` | `{fetched_date, url, response}` from `GET https://api.census.gov/data/<year>/acs/acs5?get=NAME,B25064_001E&for=county:<ccc>&in=state:<ss>` |

@@ -1,0 +1,68 @@
+# Monthly county rent baselines for the Housing section (pipeline/rent.py, data/raw/rent/README.md section 3):
+# HUD Fair Market Rents (www.huduser.gov, needs a token) and Census ACS median gross rent B25064 (api.census.gov,
+# no key at this volume) for the county of each Tier A base area. Neither host is reachable from every network, so
+# this workflow runs the fetch on GitHub's runners and commits data/raw/rent/hud_fmr/ and data/raw/rent/acs/ (one
+# small JSON per county) when they changed.
+#
+# HUD needs the repository secret HUD_API_TOKEN (free token: https://www.huduser.gov/hudapi/public/register).
+# Without it the HUD step is skipped with a log line and ACS is still fetched; the workflow never fails for it.
+# It runs monthly on a schedule once it is on the default branch, from the Actions tab (workflow_dispatch), and on
+# a push to the working branch that changes this file or the fetcher.
+name: Rent baseline
+
+on:
+  schedule:
+    - cron: "37 13 6 * *"   # monthly, the 6th at 13:37 UTC
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/quirky-gates-0bsdyo
+    paths:
+      - .github/workflows/rent-baseline.yml
+      - pipeline/rent.py
+
+permissions:
+  contents: write   # commit the rent cache
+
+concurrency:
+  group: rent-baseline-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the pipeline requirements
+        run: pip install -r requirements.txt
+      - name: Fetch HUD FMR (when the secret is set) and ACS median gross rent
+        env:
+          HUD_API_TOKEN: ${{ secrets.HUD_API_TOKEN }}
+        run: |
+          if [ -z "${HUD_API_TOKEN:-}" ]; then
+            echo "::notice::The repository secret HUD_API_TOKEN is not set, so HUD Fair Market Rents are skipped. ACS is still fetched."
+          fi
+          python -m pipeline.rent fetch
+      - name: Commit the rent cache when it changed
+        run: |
+          set -euo pipefail
+          paths="data/raw/rent/hud_fmr data/raw/rent/acs"
+          mkdir -p data/raw/rent/hud_fmr data/raw/rent/acs
+          git add -N $paths
+          if git diff --quiet -- $paths; then
+            echo "The rent cache is unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $paths
+          git commit -m "Rent: update HUD FMR and ACS county baselines"
+          for i in 1 2 3; do
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 10
+          done
+          exit 1

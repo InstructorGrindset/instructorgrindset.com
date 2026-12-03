@@ -1,10 +1,11 @@
+import datetime as dt
 import json
 
 import pytest
 
 from pipeline.config import RoutingDefs
 from pipeline.routing import (
-    RoutingClient, decode_polyline, parse_ors_isochrone, parse_ors_route, parse_osrm_route, parse_valhalla_isochrone,
+    USER_AGENT, RoutingClient, compact_isochrone, compact_route, decode_polyline, run_jobs, parse_ors_isochrone, parse_ors_route, parse_osrm_route, parse_valhalla_isochrone,
     parse_valhalla_route,
 )
 
@@ -45,6 +46,7 @@ def test_parse_isochrones():
 
 def defs(provider="valhalla", **kw):
     base = {"valhalla": "https://valhalla.example.org", "osrm": "https://osrm.example.org", "ors": "https://ors.example.org"}
+    kw.setdefault("min_interval_s", 0)
     return RoutingDefs(provider=provider, base_url=base[provider], isochrone_minutes=[15, 30, 45], **kw)
 
 
@@ -92,3 +94,133 @@ def test_client_osrm_and_ors(tmp_path, monkeypatch):
     assert seen[-1][2] == {"coordinates": [[-106.2, 39.7], [-106.3, 39.6]]} and seen[-1][3] == {"Authorization": "k"}
     assert [i["minutes"] for i in ors.isochrones((39.6, -106.3))] == [15]
     assert seen[-1][2]["range"] == [900, 1800, 2700]
+
+
+# A ring with a vertex 1 m off a straight edge and an over long coordinate: both go when the answer is compacted.
+WIGGLY = {"type": "Polygon", "coordinates": [[[-106.4, 39.5], [-106.3, 39.500009], [-106.2, 39.5], [-106.2, 39.7],
+                                               [-106.4000001234, 39.5]]]}
+SIMPLE = {"type": "Polygon", "coordinates": [[[-106.4, 39.5], [-106.2, 39.5], [-106.2, 39.7], [-106.4, 39.5]]]}
+
+
+def iso_answer(geometry=POLY, **props):
+    return {"type": "FeatureCollection", "features": [{"properties": {"contour": 15, **props}, "geometry": geometry}]}
+
+
+def test_compact_route_keeps_only_what_the_build_reads(polyline_encoder):
+    resp = valhalla_route(polyline_encoder)
+    resp["trip"]["locations"] = [{"lat": 1, "lon": 2}]
+    resp["trip"]["legs"][0]["maneuvers"] = [{"instruction": "Turn left"}] * 50
+    c = compact_route("valhalla", resp)
+    assert c == {"trip": {"summary": {"time": 1260, "length": 12.345}, "units": None,
+                          "legs": [{"shape": leg["shape"]} for leg in resp["trip"]["legs"]]}}
+    assert parse_valhalla_route(c) == parse_valhalla_route(resp)
+    osrm = {"code": "Ok", "waypoints": [1, 2], "routes": [{"duration": 600, "distance": 16093.44, "legs": [{}],
+                                                            "geometry": {"type": "LineString", "coordinates": LINE}}]}
+    assert parse_osrm_route(compact_route("osrm", osrm)) == parse_osrm_route(osrm)
+    with pytest.raises(ValueError):
+        compact_route("osrm", {"code": "NoRoute", "routes": []})
+    with pytest.raises(KeyError):
+        compact_route("valhalla", {"error": "No path could be found"})
+
+
+def test_compact_isochrone_simplifies_and_rounds():
+    resp = iso_answer(WIGGLY, color="ff0000", metric="time")
+    resp["features"].append({"properties": {"contour": 45}, "geometry": {"type": "LineString", "coordinates": LINE}})
+    c = compact_isochrone("valhalla", resp, 50)
+    assert c == {"type": "FeatureCollection",
+                 "features": [{"type": "Feature", "properties": {"contour": 15}, "geometry": SIMPLE}]}
+    assert [i["minutes"] for i in parse_valhalla_isochrone(c)] == [15]
+    with pytest.raises(ValueError):
+        compact_isochrone("valhalla", iso_answer({"type": "Point", "coordinates": [0, 0]}))
+
+
+def test_online_answers_are_compact_dated_and_estimated(tmp_path, polyline_encoder):
+    def http(method, url, body, headers, timeout):
+        if url.endswith("/route"):
+            return {**valhalla_route(polyline_encoder), "extra": "x" * 100}
+        return iso_answer(WIGGLY, fill="#fff")
+    online = RoutingClient(defs(isochrone_simplify_m=50), cache_dir=tmp_path, offline=False, http=http)
+    r = online.route((39.7, -106.2), (39.6, -106.3))
+    iso = online.isochrones((39.6, -106.3))
+    today = dt.date.today().isoformat()
+    assert r["as_of"] == today and r["confidence"] == "estimated"
+    assert iso == [{"minutes": 15, "geometry": SIMPLE, "as_of": today, "confidence": "estimated"}]
+    assert all("extra" not in f.read_text() and "fill" not in f.read_text() for f in (tmp_path / "valhalla").glob("*.json"))
+    offline = RoutingClient(defs(isochrone_simplify_m=50), cache_dir=tmp_path, offline=True)
+    assert offline.route((39.7, -106.2), (39.6, -106.3)) == r and offline.isochrones((39.6, -106.3)) == iso
+
+
+def test_a_bad_answer_never_enters_the_cache(tmp_path):
+    def http(method, url, body, headers, timeout):
+        return {"error_code": 442, "error": "No path could be found for input"}
+    online = RoutingClient(defs(), cache_dir=tmp_path, offline=False, http=http)
+    with pytest.raises(KeyError):
+        online.route((39.7, -106.2), (39.6, -106.3))
+    assert not list(tmp_path.rglob("*.json"))
+
+
+def test_requests_are_spaced_by_min_interval(tmp_path):
+    now, slept = [100.0], []
+
+    def sleep(s):
+        slept.append(round(s, 3))
+        now[0] += s
+
+    def http(method, url, body, headers, timeout):
+        now[0] += 0.25   # the server takes a quarter second to answer
+        return iso_answer()
+    c = RoutingClient(defs(min_interval_s=1.0), cache_dir=tmp_path, offline=False, http=http, sleep=sleep,
+                      clock=lambda: now[0])
+    for lon in (-106.1, -106.2, -106.3):
+        c.isochrones((39.6, lon))
+    c.isochrones((39.6, -106.1))   # cached: no request, no wait
+    assert slept == [0.75, 0.75] and c.requests == 3
+
+
+def test_refresh_after_days(tmp_path):
+    calls = []
+
+    def http(method, url, body, headers, timeout):
+        calls.append(url)
+        return iso_answer()
+    RoutingClient(defs(), cache_dir=tmp_path, offline=False, http=http).isochrones((39.6, -106.3))
+    (f,) = (tmp_path / "valhalla").glob("*.json")
+    old = json.loads(f.read_text())
+    old["fetched_date"] = (dt.date.today() - dt.timedelta(days=400)).isoformat()
+    f.write_text(json.dumps(old))
+    # The build (offline) keeps the old answer and its date; so does a run without the setting.
+    offline = RoutingClient(defs(refresh_after_days=365), cache_dir=tmp_path, offline=True)
+    assert offline.isochrones((39.6, -106.3))[0]["as_of"] == old["fetched_date"]
+    RoutingClient(defs(), cache_dir=tmp_path, offline=False, http=http).isochrones((39.6, -106.3))
+    assert len(calls) == 1
+    # Online with refresh_after_days: asked again and stored with today's date.
+    iso = RoutingClient(defs(refresh_after_days=365), cache_dir=tmp_path, offline=False, http=http).isochrones((39.6, -106.3))
+    assert len(calls) == 2 and iso[0]["as_of"] == dt.date.today().isoformat()
+
+    def refused(method, url, body, headers, timeout):
+        raise OSError("refused")
+    f.write_text(json.dumps(old))
+    with pytest.raises(OSError):
+        RoutingClient(defs(refresh_after_days=365), cache_dir=tmp_path, offline=False, http=refused).isochrones((39.6, -106.3))
+    assert json.loads(f.read_text())["fetched_date"] == old["fetched_date"]   # a failed refresh keeps the old answer
+
+
+def test_run_jobs_stops_after_failures_in_a_row(tmp_path, polyline_encoder):
+    resorts = {"a": {"lat": 39.6, "lon": -106.3}, "b": {"lat": 39.5, "lon": -106.1}}
+    sites = [{"id": "s1", "resort_id": "a", "lat": 39.7, "lon": -106.2}, {"id": "s2", "resort_id": "zz", "lat": 1, "lon": 1}]
+    log = []
+
+    def ok(method, url, body, headers, timeout):
+        return valhalla_route(polyline_encoder) if url.endswith("/route") else iso_answer()
+    c = RoutingClient(defs(), cache_dir=tmp_path / "ok", offline=False, http=ok)
+    assert run_jobs(c, resorts, sites, log=log.append) == (3, 0, 0) and c.requests == 3   # zz is not in the build
+
+    def refused(method, url, body, headers, timeout):
+        raise OSError("refused")
+    c = RoutingClient(defs(), cache_dir=tmp_path / "no", offline=False, http=refused)
+    assert run_jobs(c, resorts, sites, max_failures_in_a_row=2, log=log.append) == (3, 2, 1)
+    assert log[-1] == "2 requests failed in a row; stopping with 1 not tried"
+
+
+def test_user_agent_names_the_application():
+    assert USER_AGENT == "SnowsportsCareerMapResearch/1.0"

@@ -14,7 +14,7 @@ data/raw/openskimap/*.full.geojson
 # The terrain extract is committed; its tile download is not.
 data/raw/terrain/download/
 data/raw/transit/*/gtfs.zip
-data/raw/routing/
+# data/raw/routing/ (the compact drive routing cache) is committed by .github/workflows/routing-cache.yml.
 data/raw/reports/queue/
 data/raw/reports/moderated/
 # Zillow ZORI: the compact extract data/raw/rent/zillow/zori_extract.csv is committed; the full CSVs

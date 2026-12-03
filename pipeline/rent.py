@@ -40,6 +40,8 @@ COUNTIES_PATH = REPO_ROOT / "data" / "raw" / "geo" / "us-counties.geojson"
 HUD_URL = "https://www.huduser.gov/hudapi/public/fmr/data/{entity}"
 ACS_URL = "https://api.census.gov/data/{year}/{dataset}"
 HUD_TOKEN_ENV = "HUD_API_TOKEN"
+# Names the application; never an email address or any personal detail.
+USER_AGENT = "SnowsportsCareerMapResearch/1.0"
 ACS_NULL_SENTINELS = {-666666666, -999999999, -888888888, -222222222, -333333333, -555555555}
 
 
@@ -147,6 +149,24 @@ def parse_acs(response: list) -> dict[str, Optional[float]]:
     return out
 
 
+HUD_FIELDS = ("zip_code", "year", "Efficiency", "One-Bedroom", "Two-Bedroom")
+
+
+def compact_hud(response: dict) -> dict:
+    """The part of a HUD FMR API response the build reads: the county and area names, the year and the county
+    (or "MSA level") row of ``basicdata`` with the studio, one and two bedroom FMRs. Small Area FMR rows for single
+    ZIPs are dropped (the build does not show them), which keeps the committed cache small."""
+    data = response.get("data") or {}
+    basic = data.get("basicdata")
+    if isinstance(basic, list):
+        area = [r for r in basic if str(r.get("zip_code", "")).lower() in ("msa level", "")] or basic[:1]
+        basic = [{k: r[k] for k in HUD_FIELDS if k in r} for r in area]
+    elif isinstance(basic, dict):
+        basic = {k: basic[k] for k in HUD_FIELDS if k in basic}
+    keep = {k: data[k] for k in ("county_name", "area_name", "year") if data.get(k) is not None}
+    return {"data": {**keep, "basicdata": basic}}
+
+
 # ------------------------------------------------------------------- sources
 def hud_source(year: int, fetched: dt.date) -> Source:
     return Source(id=f"hud-fmr-fy{year}", url="https://www.huduser.gov/portal/datasets/fmr.html",
@@ -240,7 +260,7 @@ def baseline_value(baseline: Optional[dict], preference: Iterable[str]) -> Optio
 
 # --------------------------------------------------------------------- fetch
 def _get(url: str, headers: dict, timeout: float = 30) -> Any:
-    req = urllib.request.Request(url, headers={"User-Agent": "instructorgrindset-career-map/1", **headers})
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **headers})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
@@ -255,7 +275,9 @@ def fetch_counties(fips_list: Iterable[str], rent_dir: Path, acs_year: int, hud_
         if token:
             url = HUD_URL.format(entity=f"{fips}99999") + (f"?year={hud_year}" if hud_year else "")
             try:
-                resp = getter(url, {"Authorization": f"Bearer {token}"})
+                resp = compact_hud(getter(url, {"Authorization": f"Bearer {token}"}))
+                if parse_hud_fmr(resp)["year"] is None:
+                    raise ValueError("the response holds no FMR year")
                 _write(rent_dir / "hud_fmr" / f"{fips}.json", {"fetched_date": today, "url": url, "response": resp})
             except Exception as e:  # noqa: BLE001 - report and continue
                 msgs.append(f"HUD FMR {fips}: {type(e).__name__}: {e}")
@@ -267,7 +289,8 @@ def fetch_counties(fips_list: Iterable[str], rent_dir: Path, acs_year: int, hud_
         except Exception as e:  # noqa: BLE001
             msgs.append(f"ACS {fips}: {type(e).__name__}: {e}")
     if not token:
-        msgs.insert(0, f"HUD FMR skipped: set {HUD_TOKEN_ENV} (free token from https://www.huduser.gov/hudapi/public/register)")
+        msgs.insert(0, f"HUD FMR skipped: {HUD_TOKEN_ENV} is not set (free token from "
+                       "https://www.huduser.gov/hudapi/public/register); fetching ACS only")
     return msgs
 
 

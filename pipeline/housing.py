@@ -227,7 +227,8 @@ def assemble_detail(resort: dict, sites: Sequence[HousingSite], lifts_fc: dict, 
 
     isochrones = []
     if router is not None:
-        isochrones = [{"minutes": i["minutes"], "mode": "drive", "geometry": i["geometry"], "source_id": router.source_id}
+        isochrones = [{"minutes": i["minutes"], "mode": "drive", "geometry": i["geometry"], "source_id": router.source_id,
+                       "as_of": i.get("as_of"), "confidence": i.get("confidence")}
                       for i in router.isochrones(base)]
     return {**header, "resort_id": resort["id"],
             "base_area": {"lat": resort["lat"], "lon": resort["lon"], "source_id": resort["location_source_id"]},

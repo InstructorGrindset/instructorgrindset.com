@@ -1,3 +1,4 @@
+import datetime as dt
 import json
 import re
 import shutil
@@ -489,7 +490,8 @@ def _phase5_inputs(raw_dir, lifts_full, counties_geojson, gtfs_writer, gtfs_tabl
                 [p["lon"] - 0.1, p["lat"] - 0.1]]
         return {"features": [{"properties": {"contour": c["time"]}, "geometry": {"type": "Polygon", "coordinates": [ring]}}
                              for c in body["contours"]]}
-    client = RoutingClient(cfg.definitions.routing, cache_dir=raw_dir / "routing", offline=False, http=http)
+    client = RoutingClient(cfg.definitions.routing, cache_dir=raw_dir / "routing", offline=False, http=http,
+                           sleep=lambda s: None)
     client.isochrones((39.6, -106.3))
     client.route((39.61, -106.31), (39.6, -106.3))  # only the staff lodge has a cached route
 
@@ -519,7 +521,8 @@ def test_phase5_end_to_end(repo_root, raw_dir, out, tmp_path, cfg, lifts_full, c
     assert lodge["id"] == "peak-staff-lodge" and lodge["rent_monthly"]["confidence"] == "published"
     assert lodge["commutes"] == [{"mode": "drive", "minutes": 15.0, "distance_mi": 6.2, "transit_route_ids": [],
                                   "geometry": {"type": "LineString", "coordinates": [[-106.31, 39.61], [-106.3, 39.6]]},
-                                  "source_id": "routing-valhalla"}]
+                                  "source_id": "routing-valhalla", "as_of": dt.date.today().isoformat(),
+                                  "confidence": "estimated"}]
     assert flats["rent_monthly"]["confidence"] == "estimated" and flats["rent_monthly"]["source_id"] == "hud-fmr-fy2026"
     assert flats["commutes"] == []  # no cached route; bus model settings are null in config
     assert d["transit"]["source_ids"] == ["gtfs-fixture"]
@@ -529,6 +532,8 @@ def test_phase5_end_to_end(repo_root, raw_dir, out, tmp_path, cfg, lifts_full, c
                                       "covers_winter": True, "ended": False}]
     assert {r["agency_name"] for r in d["transit"]["routes"]} == {"Fixture Transit"}
     assert [i["minutes"] for i in d["isochrones"]] == [15, 30, 45]
+    assert {(i["source_id"], i["as_of"], i["confidence"]) for i in d["isochrones"]} == {
+        ("routing-valhalla", dt.date.today().isoformat(), "estimated")}
 
     sources = {s["id"] for s in _load(out, "sources.json")["sources"]}
     assert {"openskimap-lifts", "hud-fmr-fy2026", "gtfs-fixture", "routing-valhalla", "fixture-housing-page"} <= sources

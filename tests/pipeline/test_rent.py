@@ -116,14 +116,41 @@ def test_fetch_counties_mocked(tmp_path, monkeypatch):
         return ACS_COUNTY
     monkeypatch.delenv("HUD_API_TOKEN", raising=False)
     msgs = rent.fetch_counties(["08998"], tmp_path, 2024, getter=getter)
-    assert "set HUD_API_TOKEN" in msgs[0] and all("huduser" not in c[0] for c in calls)
+    assert "HUD_API_TOKEN is not set" in msgs[0] and "t0ken" not in " ".join(msgs) and all("huduser" not in c[0] for c in calls)
     assert (tmp_path / "acs" / "2024_county_08998.json").exists()
     monkeypatch.setenv("HUD_API_TOKEN", "t0ken")
     msgs = rent.fetch_counties(["08998", "08999"], tmp_path, 2024, hud_year=2026, getter=getter)
     hud = [c for c in calls if "huduser" in c[0]]
     assert hud[0][0].endswith("/fmr/data/0899899999?year=2026") and hud[0][1] == {"Authorization": "Bearer t0ken"}
     assert any("ACS 08999: OSError" in m for m in msgs)
-    assert json.loads((tmp_path / "hud_fmr" / "08998.json").read_text())["response"] == HUD_COUNTY
+    cached = json.loads((tmp_path / "hud_fmr" / "08998.json").read_text())["response"]
+    assert cached == rent.compact_hud(HUD_COUNTY) and rent.parse_hud_fmr(cached) == rent.parse_hud_fmr(HUD_COUNTY)
+    assert "t0ken" not in (tmp_path / "hud_fmr" / "08998.json").read_text()
+
+
+def test_compact_hud_keeps_what_the_build_reads():
+    c = rent.compact_hud(HUD_COUNTY)
+    assert c == {"data": {"county_name": "Fixture County", "basicdata": {
+        "zip_code": "MSA level", "year": "2026", "Efficiency": 1478, "One-Bedroom": 1640, "Two-Bedroom": 2094}}}
+    s = rent.compact_hud(HUD_SAFMR)
+    assert s["data"]["basicdata"] == [{"zip_code": "MSA level", "year": "2026", "Efficiency": 1200,
+                                       "One-Bedroom": 1300, "Two-Bedroom": 1600}]
+    full, small = rent.parse_hud_fmr(HUD_SAFMR), rent.parse_hud_fmr(s)
+    assert {k: v for k, v in small.items() if k != "zips"} == {k: v for k, v in full.items() if k != "zips"}
+    # No area row: the first row stands in, as parse_hud_fmr would pick it.
+    z = {"data": {"county_name": "Z", "basicdata": [{"zip_code": "80001", "Efficiency": 1, "year": "2026"},
+                                                   {"zip_code": "80002", "Efficiency": 2, "year": "2026"}]}}
+    assert rent.compact_hud(z)["data"]["basicdata"] == [{"zip_code": "80001", "year": "2026", "Efficiency": 1}]
+
+
+def test_fetch_counties_rejects_a_hud_answer_without_a_year(tmp_path, monkeypatch):
+    monkeypatch.setenv("HUD_API_TOKEN", "t0ken")
+
+    def getter(url, headers):
+        return {"error": "no data"} if "huduser" in url else ACS_COUNTY
+    msgs = rent.fetch_counties(["08998"], tmp_path, 2024, getter=getter)
+    assert any(m.startswith("HUD FMR 08998: ValueError") for m in msgs)
+    assert not (tmp_path / "hud_fmr").exists() and (tmp_path / "acs" / "2024_county_08998.json").exists()
 
 
 def test_hud_csv_date(tmp_path):

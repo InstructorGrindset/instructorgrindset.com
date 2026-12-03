@@ -1,0 +1,70 @@
+# Monthly Zillow Observed Rent Index (ZORI) extract for the Housing section (pipeline/rent_zillow.py,
+# data/raw/rent/README.md section 2). files.zillowstatic.com and www2.census.gov are not reachable from every
+# network, so this workflow downloads the three public ZORI CSVs (county, ZIP, metro; no key) and the Census
+# Gazetteer ZCTA file (ZIP centroids), keeps only the rows the build uses in data/raw/rent/zillow/zori_extract.csv,
+# and commits that extract when it changed. The full files stay out of git (.gitignore). It runs monthly on a
+# schedule once it is on the default branch, from the Actions tab (workflow_dispatch), and on a push to the working
+# branch that changes this file or the fetcher. It uses the default GITHUB_TOKEN; no secret is needed.
+name: Rent ZORI
+
+on:
+  schedule:
+    - cron: "23 14 20 * *"   # monthly, the 20th at 14:23 UTC (Zillow publishes mid month)
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/quirky-gates-0bsdyo
+    paths:
+      - .github/workflows/rent-zillow.yml
+      - pipeline/rent_zillow.py
+
+permissions:
+  contents: write   # commit the extract
+
+concurrency:
+  group: rent-zillow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the pipeline requirements
+        run: pip install -r requirements.txt
+      - name: Download the Census Gazetteer ZCTA file (ZIP centroids for ZIP matching)
+        # Optional: without it the build matches each resort by county, then metro.
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          dir=data/raw/rent/zillow/download
+          mkdir -p "$dir"
+          curl -fsSL --retry 3 -A "SnowsportsCareerMapResearch/1.0" -o "$dir/gaz_zcta.zip" \
+            "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_zcta_national.zip"
+          unzip -o -q "$dir/gaz_zcta.zip" -d "$dir"
+          rm "$dir/gaz_zcta.zip"
+          ls -l "$dir"
+      - name: Download the ZORI CSVs and rebuild the extract
+        run: python -m pipeline.rent_zillow fetch
+      - name: Commit the extract when it changed
+        run: |
+          set -euo pipefail
+          f=data/raw/rent/zillow/zori_extract.csv
+          git add -N "$f"
+          if git diff --quiet -- "$f"; then
+            echo "The ZORI extract is unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$f"
+          git commit -m "Rent: update the Zillow ZORI extract"
+          for i in 1 2 3; do
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 10
+          done
+          exit 1

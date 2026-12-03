@@ -237,6 +237,8 @@ class CommuteOut(StrictModel):
     transit_route_ids: list[str] = Field(default_factory=list)
     geometry: Optional[LineGeometry] = None
     source_id: Slug
+    as_of: Optional[dt.date] = None      # drive: the day the routing server answered
+    confidence: Optional[Confidence] = None   # drive: estimated (computed by the routing engine)
 
     @field_validator("source_id")
     @classmethod
@@ -283,6 +285,8 @@ class Isochrone(StrictModel):
     mode: Literal["drive"] = "drive"
     geometry: AreaGeometry
     source_id: Slug
+    as_of: Optional[dt.date] = None      # the day the routing server answered
+    confidence: Optional[Confidence] = None   # estimated (computed by the routing engine)
 
     @field_validator("source_id")
     @classmethod

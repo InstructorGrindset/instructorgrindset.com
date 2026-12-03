@@ -1,0 +1,69 @@
+# Monthly drive routing cache for the resort detail maps (pipeline/routing.py, docs/map/ARCHITECTURE.md "Phase 5
+# housing and commute"): a drive route from each housing site to its base area and 15, 30 and 45 minute drive
+# isochrones around each Tier A base area, from the FOSSGIS Valhalla server (valhalla1.openstreetmap.de, OpenStreetMap
+# data, no key). Its terms allow at most one request per second and ask for a User-Agent that names the application;
+# `python -m pipeline.routing run` waits routing.min_interval_s (1 s) between requests, sends
+# "SnowsportsCareerMapResearch/1.0", asks only for answers the cache lacks or that are older than
+# routing.refresh_after_days, and stops after five failures in a row. A full first run is about 180 requests.
+# Each answer is stored as a compact extract in data/raw/routing/valhalla/ and committed when the cache changed;
+# a partial run still commits what it got and the next run picks up the rest.
+#
+# It runs monthly on a schedule once it is on the default branch, from the Actions tab (workflow_dispatch), and on
+# a push to the working branch that changes this file, the fetcher or the housing sites. It uses the default
+# GITHUB_TOKEN; no secret is needed.
+name: Routing cache
+
+on:
+  schedule:
+    - cron: "51 11 9 * *"   # monthly, the 9th at 11:51 UTC
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/quirky-gates-0bsdyo
+    paths:
+      - .github/workflows/routing-cache.yml
+      - pipeline/routing.py
+      - data/raw/housing/**
+
+permissions:
+  contents: write   # commit the routing cache
+
+concurrency:
+  group: routing-cache-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the pipeline requirements
+        run: pip install -r requirements.txt
+      - name: Fetch missing drive routes and isochrones (one request per second)
+        run: |
+          if ! python -m pipeline.routing run; then
+            echo "::warning::Some routing requests failed; the answers that arrived are still committed."
+          fi
+      - name: Commit the routing cache when it changed
+        run: |
+          set -euo pipefail
+          dir=data/raw/routing
+          mkdir -p "$dir"
+          git add -N "$dir"
+          if git diff --quiet -- "$dir"; then
+            echo "The routing cache is unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dir"
+          git commit -m "Routing: update drive routes and isochrones from Valhalla"
+          for i in 1 2 3; do
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 10
+          done
+          exit 1

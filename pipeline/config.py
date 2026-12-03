@@ -254,6 +254,9 @@ class RoutingDefs(StrictModel):
     api_key_env: Optional[str] = None
     isochrone_minutes: list[int] = Field(default_factory=list)
     timeout_s: float = Field(default=30, gt=0)
+    min_interval_s: float = Field(default=1.0, ge=0)                 # seconds between requests to the server
+    isochrone_simplify_m: Optional[float] = Field(default=None, ge=0)  # Douglas Peucker tolerance of cached polygons
+    refresh_after_days: Optional[int] = Field(default=None, gt=0)    # `run` fetches an older cached answer again
 
 
 class CareerVocab(StrictModel):

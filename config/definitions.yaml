@@ -212,6 +212,13 @@ routing:
   api_key_env: null
   isochrone_minutes: [15, 30, 45]
   timeout_s: 30
+  # The FOSSGIS server terms allow at most one request per second and ask for a User-Agent that names the
+  # application. `python -m pipeline.routing run` waits min_interval_s between requests.
+  min_interval_s: 1.0
+  # Cached isochrone polygons are simplified (Douglas Peucker) to this tolerance in meters and rounded to 5 decimals.
+  isochrone_simplify_m: 50
+  # `run` fetches a cached answer again once it is older than this many days; the build never fetches.
+  refresh_after_days: 365
 
 career:
   # Tag vocabularies for data/raw/career and data/raw/tier_a. Unknown tags fail the build.
