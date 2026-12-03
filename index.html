@@ -54,6 +54,39 @@ h1,h2{letter-spacing:.2px}
 }
 .vid iframe{width:100%;height:100%;border:0;display:block}
 
+/* Social profiles beside the video */
+.vid-row{display:grid;grid-template-columns:236px 1fr;gap:1.1rem;align-items:center;margin-top:2.5rem}
+.vid-row .vid{margin-top:0}
+.socials{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem}
+.social{
+  display:flex;align-items:center;gap:.75rem;padding:.7rem .8rem;
+  background:var(--surface-1);border:1px solid var(--line);border-radius:.75rem;
+  color:var(--ink);text-decoration:none;
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.social:hover{border-color:rgba(var(--glow),.4);box-shadow:0 0 14px rgba(var(--glow),.1);transform:translateY(-2px);text-decoration:none}
+.social-pic{position:relative;flex:0 0 52px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.social-pic img{width:52px;height:52px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+.social-pic > svg{width:26px;height:26px}
+.social-pic.no-pic{box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+.social-pic.no-pic .social-badge{display:none}
+.social-badge{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 2px var(--bg)}
+.social-badge svg{width:12px;height:12px}
+.yt-bg{background:#ff0033}
+.ig-bg{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.li-bg{background:#0a66c2}
+.social-text{display:flex;flex-direction:column;min-width:0}
+.social-name{font-weight:800;font-size:.95rem;line-height:1.2}
+.social-handle{color:var(--muted);font-size:.8rem;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:720px){
+  .vid-row{grid-template-columns:minmax(0,1fr)}
+  .socials{flex-direction:row;gap:.5rem}
+  .socials li{flex:1;min-width:0}
+  .social{flex-direction:column;text-align:center;gap:.45rem;padding:.7rem .4rem}
+  .social-text{align-items:center;width:100%}
+}
+@media(prefers-reduced-motion:reduce){.social{transition:none}.social:hover{transform:none}}
+
 /* Career coaching */
 .discovery-section{
   margin-top:4rem;padding:2rem 2.25rem;
@@ -166,15 +199,37 @@ h1,h2{letter-spacing:.2px}
           <a class="cta" href="/map/">Explore the Career Map</a>
         </div>
 
-        <div class="vid" id="intro-video">
-          <iframe
-            src="https://www.youtube.com/embed/4IX2CwKIGo4?rel=0&modestbranding=1&playsinline=1"
-            title="Instructor Grindset intro video"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
+        <div class="vid-row">
+          <ul class="socials" aria-label="Find me online">
+            <li>
+              <a class="social" href="https://www.youtube.com/@InstructorGrindset" target="_blank" rel="noopener" aria-label="Instructor Grindset on YouTube (opens in a new tab)">
+                <span class="social-pic yt-bg"><img src="https://yt3.ggpht.com/IseJFkG9MgtMB1BBOiVKw_iNyg0aoG-shrS4uVR57ak0c7Gkj5EvPEdR_sgYA_N8Dd4SyL5B=s160-c-k-c0x00ffffff-no-rj" alt="" width="52" height="52" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('no-pic');this.replaceWith(this.parentNode.querySelector('template').content.cloneNode(true))"><template><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></template><span class="social-badge yt-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></span></span>
+                <span class="social-text"><span class="social-name">YouTube</span><span class="social-handle">@InstructorGrindset</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="social" href="https://www.instagram.com/ohgoody/" target="_blank" rel="noopener" aria-label="@ohgoody on Instagram (opens in a new tab)">
+                <span class="social-pic ig-bg no-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg><span class="social-badge ig-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></span></span>
+                <span class="social-text"><span class="social-name">Instagram</span><span class="social-handle">@ohgoody</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="social" href="https://www.linkedin.com/in/%E2%9D%86alexandre-boss-161348264/" target="_blank" rel="noopener" aria-label="Alexandre Boss on LinkedIn (opens in a new tab)">
+                <span class="social-pic li-bg no-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg><span class="social-badge li-bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></span></span>
+                <span class="social-text"><span class="social-name">LinkedIn</span><span class="social-handle">Alexandre Boss</span></span>
+              </a>
+            </li>
+          </ul>
+          <div class="vid" id="intro-video">
+            <iframe
+              src="https://www.youtube.com/embed/4IX2CwKIGo4?rel=0&modestbranding=1&playsinline=1"
+              title="Instructor Grindset intro video"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
         </div>
 
         <!-- Latest Blog Posts -->
