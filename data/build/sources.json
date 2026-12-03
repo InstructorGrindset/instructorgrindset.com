@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-03T05:40:01Z",
+  "generated_at": "2026-12-03T05:46:07Z",
   "sources": [
     {
       "id": "access-coolworks-snowshoe",
@@ -477,6 +477,13 @@
       "title": "Telluride Ski Resort, Ski School (private lesson prices)",
       "accessed_date": "2026-10-13",
       "note": "From a search result for this page; page not opened."
+    },
+    {
+      "id": "census-acs5-2024-b25064",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat",
+      "title": "US Census Bureau ACS 5 year estimates 2024, B25064 median gross rent",
+      "accessed_date": "2026-12-03",
+      "note": null
     },
     {
       "id": "coolworks-sun-valley",

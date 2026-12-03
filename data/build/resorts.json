@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-03T05:40:01Z",
+  "generated_at": "2026-12-03T05:46:07Z",
   "resorts": [
     {
       "id": "49-north-mountain-resort",
@@ -34115,7 +34115,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 753.0,
+            "basis": "acs_median",
+            "label": "Census ACS median gross rent",
+            "source_ids": [
+              "census-acs5-2024-b25064"
+            ],
+            "as_of": "2026-12-03",
+            "confidence": "published",
+            "note": "ACS 2024 5 year median gross rent, Somerset County",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "42111",
+              "name": "Somerset"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -34141,6 +34161,7 @@
         "parks": null
       },
       "sources": [
+        "census-acs5-2024-b25064",
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-hidden-valley-pennsylvania",
         "ed-east-wikipedia-hidden-valley-resort-pennsylvania",
@@ -58757,7 +58778,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 855.0,
+            "basis": "acs_median",
+            "label": "Census ACS median gross rent",
+            "source_ids": [
+              "census-acs5-2024-b25064"
+            ],
+            "as_of": "2026-12-03",
+            "confidence": "published",
+            "note": "ACS 2024 5 year median gross rent, Orange County",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "18117",
+              "name": "Orange"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -58782,6 +58823,7 @@
         "parks": 1
       },
       "sources": [
+        "census-acs5-2024-b25064",
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-paoli-peaks",
         "facts-gapfill-ots-paoli",
@@ -66502,7 +66544,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 753.0,
+            "basis": "acs_median",
+            "label": "Census ACS median gross rent",
+            "source_ids": [
+              "census-acs5-2024-b25064"
+            ],
+            "as_of": "2026-12-03",
+            "confidence": "published",
+            "note": "ACS 2024 5 year median gross rent, Somerset County",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "42111",
+              "name": "Somerset"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -66567,6 +66629,7 @@
         "parks": 7
       },
       "sources": [
+        "census-acs5-2024-b25064",
         "ed-east-vail-10k-fy2026",
         "ed-east-wikipedia-seven-springs-mountain-resort",
         "ed-east-wikipedia-seven-springs-pennsylvania",
@@ -73934,7 +73997,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 715.0,
+            "basis": "acs_median",
+            "label": "Census ACS median gross rent",
+            "source_ids": [
+              "census-acs5-2024-b25064"
+            ],
+            "as_of": "2026-12-03",
+            "confidence": "published",
+            "note": "ACS 2024 5 year median gross rent, Pocahontas County",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "54075",
+              "name": "Pocahontas"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -74019,6 +74102,7 @@
       },
       "sources": [
         "access-coolworks-snowshoe",
+        "census-acs5-2024-b25064",
         "ed-east-wikipedia-pocahontas-county-west-virginia",
         "ed-east-wikipedia-snowshoe-mountain",
         "ed-east-wikipedia-snowshoe-west-virginia",
@@ -78906,7 +78990,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 802.0,
+            "basis": "acs_median",
+            "label": "Census ACS median gross rent",
+            "source_ids": [
+              "census-acs5-2024-b25064"
+            ],
+            "as_of": "2026-12-03",
+            "confidence": "published",
+            "note": "ACS 2024 5 year median gross rent, Franklin County",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "23007",
+              "name": "Franklin"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -78986,6 +79090,7 @@
       },
       "sources": [
         "access-sugarloaf-shuttles",
+        "census-acs5-2024-b25064",
         "ed-east-wikipedia-carrabassett-valley-academy",
         "ed-east-wikipedia-carrabassett-valley-maine",
         "ed-east-wikipedia-kingfield-maine",
