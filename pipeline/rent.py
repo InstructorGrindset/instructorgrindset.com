@@ -22,6 +22,7 @@ import datetime as dt
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -259,39 +260,76 @@ def baseline_value(baseline: Optional[dict], preference: Iterable[str]) -> Optio
 
 
 # --------------------------------------------------------------------- fetch
+class FetchError(RuntimeError):
+    """A host answered with an HTTP error or a body that is not JSON. The message names the status and the first
+    200 characters of the body; it never holds a request header (the HUD token travels only in a header)."""
+
+
 def _get(url: str, headers: dict, timeout: float = 30) -> Any:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **headers})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            status, body = resp.status, resp.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        raise FetchError(f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]!r}") from None
+    try:
+        return json.loads(body)
+    except ValueError:
+        raise FetchError(f"HTTP {status}, the body is not JSON: {body[:200]!r}") from None
+
+
+@dataclass
+class FetchResult:
+    messages: list[str]
+    hud: int = 0   # counties with a HUD FMR answer written
+    acs: int = 0   # counties with an ACS answer written
 
 
 def fetch_counties(fips_list: Iterable[str], rent_dir: Path, acs_year: int, hud_year: Optional[int] = None,
-                   acs_dataset: str = "acs/acs5", getter=_get) -> list[str]:
-    """Fetch HUD FMR and ACS for each county into the cache. Returns messages; never raises on network errors."""
-    msgs: list[str] = []
+                   acs_dataset: str = "acs/acs5", getter=_get) -> FetchResult:
+    """Fetch HUD FMR (one request per county) and ACS (one request per state, ``for=county:*``) into the cache.
+    Each county keeps its own cache file. Never raises on network errors; the result counts what was written."""
+    res = FetchResult([])
     token = os.environ.get(HUD_TOKEN_ENV)
     today = dt.date.today().isoformat()
-    for fips in sorted(set(fips_list)):
-        if token:
+    wanted = sorted(set(fips_list))
+    if token:
+        for fips in wanted:
             url = HUD_URL.format(entity=f"{fips}99999") + (f"?year={hud_year}" if hud_year else "")
             try:
                 resp = compact_hud(getter(url, {"Authorization": f"Bearer {token}"}))
                 if parse_hud_fmr(resp)["year"] is None:
                     raise ValueError("the response holds no FMR year")
                 _write(rent_dir / "hud_fmr" / f"{fips}.json", {"fetched_date": today, "url": url, "response": resp})
+                res.hud += 1
             except Exception as e:  # noqa: BLE001 - report and continue
-                msgs.append(f"HUD FMR {fips}: {type(e).__name__}: {e}")
-        q = urllib.parse.urlencode({"get": "NAME,B25064_001E", "for": f"county:{fips[2:]}", "in": f"state:{fips[:2]}"})
+                res.messages.append(f"HUD FMR {fips}: {type(e).__name__}: {e}")
+    else:
+        res.messages.append(f"HUD FMR skipped: {HUD_TOKEN_ENV} is not set (free token from "
+                            "https://www.huduser.gov/hudapi/public/register); fetching ACS only")
+    by_state: dict[str, list[str]] = {}
+    for fips in wanted:
+        by_state.setdefault(fips[:2], []).append(fips)
+    for state, counties in sorted(by_state.items()):
+        q = urllib.parse.urlencode({"get": "NAME,B25064_001E", "for": "county:*", "in": f"state:{state}"}, safe=":*,")
         url = ACS_URL.format(year=acs_year, dataset=acs_dataset) + "?" + q
         try:
-            resp = getter(url, {})
-            _write(rent_dir / "acs" / f"{acs_year}_county_{fips}.json", {"fetched_date": today, "url": url, "response": resp})
+            table = getter(url, {})
+            if not isinstance(table, list) or not table or "B25064_001E" not in table[0]:
+                raise FetchError(f"unexpected answer: {json.dumps(table)[:200]!r}")
+            header = [h.lower() for h in table[0]]
+            rows = {f"{r[header.index('state')]}{r[header.index('county')]}": r for r in table[1:]}
         except Exception as e:  # noqa: BLE001
-            msgs.append(f"ACS {fips}: {type(e).__name__}: {e}")
-    if not token:
-        msgs.insert(0, f"HUD FMR skipped: {HUD_TOKEN_ENV} is not set (free token from "
-                       "https://www.huduser.gov/hudapi/public/register); fetching ACS only")
-    return msgs
+            res.messages.append(f"ACS state {state} ({len(counties)} counties): {type(e).__name__}: {e}")
+            continue
+        for fips in counties:
+            if fips not in rows:
+                res.messages.append(f"ACS {fips}: not in the answer for state {state}")
+                continue
+            _write(rent_dir / "acs" / f"{acs_year}_county_{fips}.json",
+                   {"fetched_date": today, "url": url, "response": [table[0], rows[fips]]})
+            res.acs += 1
+    return res
 
 
 def _write(path: Path, data: Any) -> None:
@@ -315,10 +353,14 @@ def main(argv: Optional[list[str]] = None) -> int:
             c = county_for(r["lat"], r["lon"], counties)
             if c:
                 fips.append(c.fips)
-    msgs = fetch_counties(fips, REPO_ROOT / "data" / "raw" / "rent", defs.acs_year, defs.hud_fmr_year, defs.acs_dataset)
-    for m in msgs:
+    res = fetch_counties(fips, REPO_ROOT / "data" / "raw" / "rent", defs.acs_year, defs.hud_fmr_year, defs.acs_dataset)
+    for m in res.messages:
         print(m)
-    print(f"{len(set(fips))} counties processed")
+    n = len(set(fips))
+    print(f"{n} counties: {res.acs} ACS answers and {res.hud} HUD FMR answers written")
+    if n and not (res.acs or res.hud):
+        print("ERROR: no county got a rent answer", file=sys.stderr)
+        return 1
     return 0
 
 

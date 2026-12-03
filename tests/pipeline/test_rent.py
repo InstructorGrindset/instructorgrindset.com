@@ -104,6 +104,10 @@ def test_baseline_value_preference():
     assert rent.baseline_value(b, ["fmr_studio", "fmr_two_br"]) is None
 
 
+ACS_STATE_08 = [["NAME", "B25064_001E", "state", "county"], ["Fixture County, Colorado", "1950", "08", "998"],
+                ["Other County, Colorado", "1200", "08", "001"]]
+
+
 def test_fetch_counties_mocked(tmp_path, monkeypatch):
     calls = []
 
@@ -111,21 +115,74 @@ def test_fetch_counties_mocked(tmp_path, monkeypatch):
         calls.append((url, headers))
         if "huduser" in url:
             return HUD_COUNTY
-        if "county%3A999" in url:
+        if "state:09" in url:
             raise OSError("blocked")
-        return ACS_COUNTY
+        return ACS_STATE_08
     monkeypatch.delenv("HUD_API_TOKEN", raising=False)
-    msgs = rent.fetch_counties(["08998"], tmp_path, 2024, getter=getter)
-    assert "HUD_API_TOKEN is not set" in msgs[0] and "t0ken" not in " ".join(msgs) and all("huduser" not in c[0] for c in calls)
-    assert (tmp_path / "acs" / "2024_county_08998.json").exists()
+    res = rent.fetch_counties(["08998"], tmp_path, 2024, getter=getter)
+    assert "HUD_API_TOKEN is not set" in res.messages[0] and all("huduser" not in c[0] for c in calls)
+    assert (res.acs, res.hud) == (1, 0)
+    # One request per state, in the documented form (commas, colons and the star left as they are).
+    assert calls == [("https://api.census.gov/data/2024/acs/acs5?get=NAME,B25064_001E&for=county:*&in=state:08", {})]
+    cached = json.loads((tmp_path / "acs" / "2024_county_08998.json").read_text())["response"]
+    assert cached == [ACS_STATE_08[0], ACS_STATE_08[1]] and rent.parse_acs(cached) == {"08998": 1950}
     monkeypatch.setenv("HUD_API_TOKEN", "t0ken")
-    msgs = rent.fetch_counties(["08998", "08999"], tmp_path, 2024, hud_year=2026, getter=getter)
+    calls.clear()
+    res = rent.fetch_counties(["08998", "08997", "09001"], tmp_path, 2024, hud_year=2026, getter=getter)
     hud = [c for c in calls if "huduser" in c[0]]
-    assert hud[0][0].endswith("/fmr/data/0899899999?year=2026") and hud[0][1] == {"Authorization": "Bearer t0ken"}
-    assert any("ACS 08999: OSError" in m for m in msgs)
+    assert hud[0][0].endswith("/fmr/data/0899799999?year=2026") and hud[0][1] == {"Authorization": "Bearer t0ken"}
+    assert len([c for c in calls if "census" in c[0]]) == 2 and (res.hud, res.acs) == (3, 1)
+    assert "ACS 08997: not in the answer for state 08" in res.messages
+    assert "ACS state 09 (1 counties): OSError: blocked" in res.messages
+    assert "t0ken" not in " ".join(res.messages)
     cached = json.loads((tmp_path / "hud_fmr" / "08998.json").read_text())["response"]
     assert cached == rent.compact_hud(HUD_COUNTY) and rent.parse_hud_fmr(cached) == rent.parse_hud_fmr(HUD_COUNTY)
     assert "t0ken" not in (tmp_path / "hud_fmr" / "08998.json").read_text()
+
+
+def test_get_reports_status_and_body_of_a_non_json_answer(monkeypatch):
+    import io
+    import urllib.error
+
+    class Resp(io.BytesIO):
+        status = 204
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+    seen = {}
+
+    def opener(req, timeout):
+        seen["headers"] = dict(req.header_items())
+        return Resp(b"")
+    monkeypatch.setattr(rent.urllib.request, "urlopen", opener)
+    with pytest.raises(rent.FetchError, match=r"^HTTP 204, the body is not JSON: ''$"):
+        rent._get("https://api.census.gov/x", {})
+    assert seen["headers"]["User-agent"] == "SnowsportsCareerMapResearch/1.0"
+    monkeypatch.setattr(rent.urllib.request, "urlopen", lambda req, timeout: Resp(b"<html>" + b"x" * 500))
+    with pytest.raises(rent.FetchError) as e:
+        rent._get("https://api.census.gov/x", {})
+    assert str(e.value).startswith("HTTP 204, the body is not JSON: '<html>xxx") and len(str(e.value)) < 250
+
+    def refused(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 400, "Bad", {}, io.BytesIO(b"error: unknown variable 'B1'"))
+    monkeypatch.setattr(rent.urllib.request, "urlopen", refused)
+    with pytest.raises(rent.FetchError, match="HTTP 400: \"error: unknown variable 'B1'\""):
+        rent._get("https://www.huduser.gov/x", {"Authorization": "Bearer t0ken"})
+
+
+def test_main_fails_when_no_county_gets_an_answer(monkeypatch, capsys):
+    monkeypatch.delenv("HUD_API_TOKEN", raising=False)
+
+    def fake(fips, rent_dir, *a, **k):
+        return rent.FetchResult(["ACS state 08 (1 counties): FetchError: HTTP 204"], 0, 0)
+    monkeypatch.setattr(rent, "fetch_counties", fake)
+    assert rent.main(["fetch"]) == 1
+    assert "no county got a rent answer" in capsys.readouterr().err
+    monkeypatch.setattr(rent, "fetch_counties", lambda *a, **k: rent.FetchResult([], 0, 5))
+    assert rent.main(["fetch"]) == 0
 
 
 def test_compact_hud_keeps_what_the_build_reads():
@@ -148,8 +205,8 @@ def test_fetch_counties_rejects_a_hud_answer_without_a_year(tmp_path, monkeypatc
 
     def getter(url, headers):
         return {"error": "no data"} if "huduser" in url else ACS_COUNTY
-    msgs = rent.fetch_counties(["08998"], tmp_path, 2024, getter=getter)
-    assert any(m.startswith("HUD FMR 08998: ValueError") for m in msgs)
+    res = rent.fetch_counties(["08998"], tmp_path, 2024, getter=getter)
+    assert any(m.startswith("HUD FMR 08998: ValueError") for m in res.messages) and (res.hud, res.acs) == (0, 1)
     assert not (tmp_path / "hud_fmr").exists() and (tmp_path / "acs" / "2024_county_08998.json").exists()
 
 
