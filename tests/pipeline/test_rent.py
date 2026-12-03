@@ -108,38 +108,76 @@ ACS_STATE_08 = [["NAME", "B25064_001E", "state", "county"], ["Fixture County, Co
                 ["Other County, Colorado", "1200", "08", "001"]]
 
 
+# Table based Summary File rows: a state, a county, a county with a Census null sentinel, a tract.
+SF_TEXT = ("GEO_ID|B25064_E001|B25064_M001\n0400000US08|1700|10\n0500000US08998|1950|55\n"
+           "0500000US08997|-666666666|-222222222\n1400000US08998000100|1500|90\n")
+SF_URL = "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat"
+
+
+def test_parse_acs_summary_file():
+    rows = rent.parse_acs_summary_file(SF_TEXT)
+    assert rows == {"08998": ["0500000US08998", "1950", "08", "998"],
+                    "08997": ["0500000US08997", "-666666666", "08", "997"]}
+    assert rent.parse_acs([rent.ACS_SF_HEADER, rows["08998"]]) == {"08998": 1950}
+    assert rent.parse_acs([rent.ACS_SF_HEADER, rows["08997"]]) == {"08997": None}
+    with pytest.raises(rent.FetchError, match="lacks GEO_ID"):
+        rent.parse_acs_summary_file("<html><title>Not Found</title>")
+    assert rent.acs_summary_file_url(2024) == SF_URL
+    assert rent.acs_summary_file_url(2023, "acs/acs1").endswith("/2023/table-based-SF/data/1YRData/acsdt1y2023-b25064.dat")
+
+
 def test_fetch_counties_mocked(tmp_path, monkeypatch):
     calls = []
 
     def getter(url, headers):
         calls.append((url, headers))
-        if "huduser" in url:
-            return HUD_COUNTY
-        if "state:09" in url:
-            raise OSError("blocked")
-        return ACS_STATE_08
+        return HUD_COUNTY
+
+    def text_getter(url):
+        calls.append((url, None))
+        return SF_TEXT
     monkeypatch.delenv("HUD_API_TOKEN", raising=False)
     monkeypatch.delenv("CENSUS_API_KEY", raising=False)
-    res = rent.fetch_counties(["08998"], tmp_path, 2024, getter=getter)
-    assert any(m.startswith("ACS without a key: CENSUS_API_KEY is not set") for m in res.messages)
-    assert "HUD_API_TOKEN is not set" in res.messages[0] and all("huduser" not in c[0] for c in calls)
-    assert (res.acs, res.hud) == (1, 0)
-    # One request per state, in the documented form (commas, colons and the star left as they are).
-    assert calls == [("https://api.census.gov/data/2024/acs/acs5?get=NAME,B25064_001E&for=county:*&in=state:08", {})]
-    cached = json.loads((tmp_path / "acs" / "2024_county_08998.json").read_text())["response"]
-    assert cached == [ACS_STATE_08[0], ACS_STATE_08[1]] and rent.parse_acs(cached) == {"08998": 1950}
+    res = rent.fetch_counties(["08998", "09001"], tmp_path, 2024, getter=getter, text_getter=text_getter)
+    assert "HUD_API_TOKEN is not set" in res.messages[0] and "ACS 09001: not in the Summary File" in res.messages
+    # Without a Census key: one keyless Summary File download for every county, no HUD request.
+    assert calls == [(SF_URL, None)] and (res.acs, res.hud) == (1, 0)
+    cached = json.loads((tmp_path / "acs" / "2024_county_08998.json").read_text())
+    assert cached["url"] == SF_URL and rent.parse_acs(cached["response"]) == {"08998": 1950}
     monkeypatch.setenv("HUD_API_TOKEN", "t0ken")
     calls.clear()
-    res = rent.fetch_counties(["08998", "08997", "09001"], tmp_path, 2024, hud_year=2026, getter=getter)
+    res = rent.fetch_counties(["08998", "08997"], tmp_path, 2024, hud_year=2026, getter=getter, text_getter=text_getter)
     hud = [c for c in calls if "huduser" in c[0]]
     assert hud[0][0].endswith("/fmr/data/0899799999?year=2026") and hud[0][1] == {"Authorization": "Bearer t0ken"}
-    assert len([c for c in calls if "census" in c[0]]) == 2 and (res.hud, res.acs) == (3, 1)
-    assert "ACS 08997: not in the answer for state 08" in res.messages
-    assert "ACS state 09 (1 counties): OSError: blocked" in res.messages
-    assert "t0ken" not in " ".join(res.messages)
+    assert (res.hud, res.acs) == (2, 2) and "t0ken" not in " ".join(res.messages)
     cached = json.loads((tmp_path / "hud_fmr" / "08998.json").read_text())["response"]
     assert cached == rent.compact_hud(HUD_COUNTY) and rent.parse_hud_fmr(cached) == rent.parse_hud_fmr(HUD_COUNTY)
     assert "t0ken" not in (tmp_path / "hud_fmr" / "08998.json").read_text()
+    # A Summary File that cannot be read is reported with its URL, and nothing is written.
+
+    def broken(url):
+        raise rent.FetchError("HTTP 404: 'Not Found'")
+    res = rent.fetch_counties(["08996"], tmp_path / "x", 2024, getter=getter, text_getter=broken)
+    assert res.acs == 0 and f"ACS Summary File {SF_URL}: FetchError: HTTP 404: 'Not Found'" in res.messages
+
+
+def test_fetch_counties_with_a_census_key_asks_the_api_once_per_state(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.delenv("HUD_API_TOKEN", raising=False)
+    monkeypatch.setenv("CENSUS_API_KEY", "k")
+
+    def getter(url, headers):
+        calls.append(url)
+        if "state:09" in url:
+            raise OSError("blocked")
+        return ACS_STATE_08
+    res = rent.fetch_counties(["08998", "08997", "09001"], tmp_path, 2024, getter=getter, text_getter=lambda u: 1 / 0)
+    assert calls[0] == "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25064_001E&for=county:*&in=state:08&key=k"
+    assert len(calls) == 2 and res.acs == 1
+    assert "ACS 08997: not in the answer for state 08" in res.messages
+    assert "ACS state 09 (1 counties): OSError: blocked" in res.messages
+    cached = json.loads((tmp_path / "acs" / "2024_county_08998.json").read_text())["response"]
+    assert cached == [ACS_STATE_08[0], ACS_STATE_08[1]] and rent.parse_acs(cached) == {"08998": 1950}
 
 
 def test_census_key_is_sent_but_never_stored_or_logged(tmp_path, monkeypatch):
@@ -231,8 +269,9 @@ def test_fetch_counties_rejects_a_hud_answer_without_a_year(tmp_path, monkeypatc
     monkeypatch.setenv("HUD_API_TOKEN", "t0ken")
 
     def getter(url, headers):
-        return {"error": "no data"} if "huduser" in url else ACS_COUNTY
-    res = rent.fetch_counties(["08998"], tmp_path, 2024, getter=getter)
+        return {"error": "no data"}
+    monkeypatch.delenv("CENSUS_API_KEY", raising=False)
+    res = rent.fetch_counties(["08998"], tmp_path, 2024, getter=getter, text_getter=lambda url: SF_TEXT)
     assert any(m.startswith("HUD FMR 08998: ValueError") for m in res.messages) and (res.hud, res.acs) == (0, 1)
     assert not (tmp_path / "hud_fmr").exists() and (tmp_path / "acs" / "2024_county_08998.json").exists()
 

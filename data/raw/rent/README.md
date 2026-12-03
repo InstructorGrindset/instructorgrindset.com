@@ -35,7 +35,7 @@ Schema: `pipeline/schemas/rent.py` (`MedianRentBatch`). `period` is the data per
 The hosts below are blocked from some build environments, so two monthly workflows fetch them on GitHub's runners and commit the results:
 
 * `.github/workflows/rent-zillow.yml` downloads the ZORI CSVs and the Census Gazetteer ZCTA file and commits `zillow/zori_extract.csv`. No key.
-* `.github/workflows/rent-baseline.yml` runs `python -m pipeline.rent fetch` and commits `hud_fmr/` and `acs/`. HUD needs the repository secret `HUD_API_TOKEN` and ACS the secret `CENSUS_API_KEY` (the Census API answers "Missing Key" to GitHub's runners). A missing secret is skipped with a notice; with a secret set, the run fails when no county gets an answer.
+* `.github/workflows/rent-baseline.yml` runs `python -m pipeline.rent fetch` and commits `hud_fmr/` and `acs/`. HUD needs the repository secret `HUD_API_TOKEN`; without it HUD is skipped with a notice. ACS needs no secret: without `CENSUS_API_KEY` it comes from the keyless table based ACS Summary File (`https://www2.census.gov/programs-surveys/acs/summary_file/<year>/table-based-SF/data/5YRData/acsdt5y<year>-b25064.dat`), because the Census API answers "Missing Key" to GitHub's runners. The run fails when no county gets an answer.
 
 Each also runs from the Actions tab and on a push that changes it or its fetcher.
 
@@ -94,7 +94,7 @@ Without `HUD_API_TOKEN` only ACS is fetched. ACS works without a key at low volu
 | `hud_fmr/<county fips>.json` | `{fetched_date, url, response}` from `GET https://www.huduser.gov/hudapi/public/fmr/data/<fips>99999`, compacted to the county and area names, the year and the county or `MSA level` row (Small Area ZIP rows are dropped); `response.data.basicdata` gives `Efficiency`, `One-Bedroom`, `Two-Bedroom` (a list with one row per ZIP in Small Area FMR areas, plus an `MSA level` row) |
 | `hud_fmr_<year>.csv` | optional HUD county FMR download with columns `fips`, `countyname`, `fmr_0`, `fmr_1`, `fmr_2`; used when no API cache exists for a county |
 | `hud_fmr_<year>.csv.json` | optional `{"fetched_date": "YYYY-MM-DD"}` for the CSV; without it the values are dated October 1 of the year before the fiscal year (when FY FMRs take effect) |
-| `acs/<year>_county_<fips>.json` | `{fetched_date, url, response}` from `GET https://api.census.gov/data/<year>/acs/acs5?get=NAME,B25064_001E&for=county:<ccc>&in=state:<ss>` |
+| `acs/<year>_county_<fips>.json` | `{fetched_date, url, response}`: `response` is a Census API style table (header and the county's row) from `GET https://api.census.gov/data/<year>/acs/acs5?get=NAME,B25064_001E&for=county:*&in=state:<ss>` (with `CENSUS_API_KEY`, never stored) or from the Summary File row `0500000US<fips>` (header `GEO_ID, B25064_001E, state, county`) |
 | `acs/<year>_zcta_<zip>.json` | same for `for=zip%20code%20tabulation%20area:<zip>` (parsed; a ZIP lookup needs ZCTA outlines, not yet wired) |
 
 Census null sentinels such as `-666666666` become `null`. Sources are emitted as `hud-fmr-fy<year>` and `census-acs5-<year>-b25064`. A housing site with no published rent shows the baseline as an `estimated` range, in the order of `rent.baseline_preference` (default HUD FMR studio, then ACS median).

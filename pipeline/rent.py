@@ -5,13 +5,13 @@ data/raw/geo/us-counties.geojson, built by scripts/build-counties.mjs from
 us-atlas). Responses are cached under data/raw/rent/ and the build reads only
 the cache, so it never needs the network.
 
-    python -m pipeline.rent fetch        # HUD needs HUD_API_TOKEN; ACS takes CENSUS_API_KEY (needed from some networks)
+    python -m pipeline.rent fetch        # HUD needs HUD_API_TOKEN; ACS from the API with CENSUS_API_KEY, else the Summary File
 
 Cache layout (data/raw/rent/):
     hud_fmr/<county fips>.json      {fetched_date, url, response}   HUD FMR API, data/{fips}99999
     hud_fmr_<year>.csv              optional HUD county FMR file (columns fips, countyname, fmr_0, fmr_1, fmr_2)
     hud_fmr_<year>.csv.json         optional sidecar {fetched_date}; without it as_of is Oct 1 of <year> - 1
-    acs/<year>_county_<fips>.json   {fetched_date, url, response}   Census API B25064_001E
+    acs/<year>_county_<fips>.json   {fetched_date, url, response}   B25064_001E, Census API or Summary File row
     acs/<year>_zcta_<zip>.json      same, ZIP code tabulation area (parsed; ZIP lookup needs ZCTA outlines)
 """
 from __future__ import annotations
@@ -40,6 +40,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 COUNTIES_PATH = REPO_ROOT / "data" / "raw" / "geo" / "us-counties.geojson"
 HUD_URL = "https://www.huduser.gov/hudapi/public/fmr/data/{entity}"
 ACS_URL = "https://api.census.gov/data/{year}/{dataset}"
+ACS_SF_URL = ("https://www2.census.gov/programs-surveys/acs/summary_file/{year}/table-based-SF/data/{span}YRData/"
+              "acsdt{span}y{year}-{table}.dat")
 HUD_TOKEN_ENV = "HUD_API_TOKEN"
 # The Census API answers "Missing Key" to some networks (GitHub's runners among them) without a key.
 CENSUS_KEY_ENV = "CENSUS_API_KEY"
@@ -280,6 +282,15 @@ def _get(url: str, headers: dict, timeout: float = 30) -> Any:
         raise FetchError(f"HTTP {status}, the body is not JSON: {body[:200]!r}") from None
 
 
+def _get_text(url: str, timeout: float = 180) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.read().decode("utf-8-sig", "replace")
+    except urllib.error.HTTPError as e:
+        raise FetchError(f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]!r}") from None
+
+
 @dataclass
 class FetchResult:
     messages: list[str]
@@ -288,9 +299,11 @@ class FetchResult:
 
 
 def fetch_counties(fips_list: Iterable[str], rent_dir: Path, acs_year: int, hud_year: Optional[int] = None,
-                   acs_dataset: str = "acs/acs5", getter=_get) -> FetchResult:
-    """Fetch HUD FMR (one request per county) and ACS (one request per state, ``for=county:*``) into the cache.
-    Each county keeps its own cache file. Never raises on network errors; the result counts what was written."""
+                   acs_dataset: str = "acs/acs5", getter=_get, text_getter=None) -> FetchResult:
+    """Fetch HUD FMR (one request per county) and ACS into the cache, one file per county. ACS comes from the Census
+    API (one request per state, ``for=county:*``) when ``CENSUS_API_KEY`` is set, else from the keyless table based
+    Summary File (one download). Never raises on network errors; the result counts what was written."""
+    text_getter = text_getter or _get_text
     res = FetchResult([])
     token = os.environ.get(HUD_TOKEN_ENV)
     today = dt.date.today().isoformat()
@@ -310,9 +323,19 @@ def fetch_counties(fips_list: Iterable[str], rent_dir: Path, acs_year: int, hud_
         res.messages.append(f"HUD FMR skipped: {HUD_TOKEN_ENV} is not set (free token from "
                             "https://www.huduser.gov/hudapi/public/register); fetching ACS only")
     census_key = os.environ.get(CENSUS_KEY_ENV)
-    if not census_key:
-        res.messages.append(f"ACS without a key: {CENSUS_KEY_ENV} is not set (free key from "
-                            "https://api.census.gov/data/key_signup.html); the Census API may answer Missing Key")
+    if census_key:
+        _fetch_acs_api(wanted, rent_dir, acs_year, acs_dataset, census_key, getter, today, res)
+    else:
+        res.messages.append(f"ACS from the table based Summary File on www2.census.gov ({CENSUS_KEY_ENV} is not set; "
+                            "the Census API answers Missing Key to some networks without a key)")
+        _fetch_acs_summary_file(wanted, rent_dir, acs_year, acs_dataset, text_getter, today, res)
+    return res
+
+
+def _fetch_acs_api(wanted: Sequence[str], rent_dir: Path, acs_year: int, acs_dataset: str, census_key: str, getter,
+                   today: str, res: FetchResult) -> None:
+    """One Census API request per state (``for=county:*``); one cache file per county. The key is sent, never
+    stored in the cached URL or logged."""
     by_state: dict[str, list[str]] = {}
     for fips in wanted:
         by_state.setdefault(fips[:2], []).append(fips)
@@ -320,7 +343,7 @@ def fetch_counties(fips_list: Iterable[str], rent_dir: Path, acs_year: int, hud_
         q = urllib.parse.urlencode({"get": "NAME,B25064_001E", "for": "county:*", "in": f"state:{state}"}, safe=":*,")
         url = ACS_URL.format(year=acs_year, dataset=acs_dataset) + "?" + q   # stored and logged: never the key
         try:
-            table = getter(url + (f"&key={urllib.parse.quote(census_key, safe='')}" if census_key else ""), {})
+            table = getter(url + f"&key={urllib.parse.quote(census_key, safe='')}", {})
             if not isinstance(table, list) or not table or "B25064_001E" not in table[0]:
                 raise FetchError(f"unexpected answer: {json.dumps(table)[:200]!r}")
             header = [h.lower() for h in table[0]]
@@ -335,7 +358,54 @@ def fetch_counties(fips_list: Iterable[str], rent_dir: Path, acs_year: int, hud_
             _write(rent_dir / "acs" / f"{acs_year}_county_{fips}.json",
                    {"fetched_date": today, "url": url, "response": [table[0], rows[fips]]})
             res.acs += 1
-    return res
+
+
+def acs_summary_file_url(year: int, dataset: str = "acs/acs5", table: str = "b25064") -> str:
+    """The table based ACS Summary File for one detailed table: all geographies, estimates and margins of error,
+    pipe separated, from www2.census.gov (no key)."""
+    span = "1" if dataset.endswith("acs1") else "5"
+    return ACS_SF_URL.format(year=year, span=span, table=table)
+
+
+def parse_acs_summary_file(text: str) -> dict[str, list]:
+    """Table based Summary File (``GEO_ID|B25064_E001|B25064_M001`` ...) -> {county fips: a Census API style row
+    [GEO_ID, estimate, state, county]} for county rows (``GEO_ID`` 0500000US<fips>). Header ``ACS_SF_HEADER``."""
+    lines = text.splitlines()
+    if not lines:
+        raise FetchError("the Summary File is empty")
+    header = [h.strip().upper() for h in lines[0].split("|")]
+    if "GEO_ID" not in header or "B25064_E001" not in header:
+        raise FetchError(f"the Summary File header lacks GEO_ID or B25064_E001: {lines[0][:200]!r}")
+    gi, ei = header.index("GEO_ID"), header.index("B25064_E001")
+    out: dict[str, list] = {}
+    for line in lines[1:]:
+        cells = line.split("|")
+        if len(cells) <= max(gi, ei) or not cells[gi].startswith("0500000US"):
+            continue
+        fips = cells[gi][len("0500000US"):]
+        if len(fips) == 5 and fips.isdigit():
+            out[fips] = [cells[gi], cells[ei].strip(), fips[:2], fips[2:]]
+    return out
+
+
+ACS_SF_HEADER = ["GEO_ID", "B25064_001E", "state", "county"]
+
+
+def _fetch_acs_summary_file(wanted: Sequence[str], rent_dir: Path, acs_year: int, acs_dataset: str, text_getter,
+                            today: str, res: FetchResult) -> None:
+    url = acs_summary_file_url(acs_year, acs_dataset)
+    try:
+        rows = parse_acs_summary_file(text_getter(url))
+    except Exception as e:  # noqa: BLE001
+        res.messages.append(f"ACS Summary File {url}: {type(e).__name__}: {e}")
+        return
+    for fips in wanted:
+        if fips not in rows:
+            res.messages.append(f"ACS {fips}: not in the Summary File")
+            continue
+        _write(rent_dir / "acs" / f"{acs_year}_county_{fips}.json",
+               {"fetched_date": today, "url": url, "response": [ACS_SF_HEADER, rows[fips]]})
+        res.acs += 1
 
 
 def _write(path: Path, data: Any) -> None:
