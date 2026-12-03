@@ -178,9 +178,12 @@ def hud_source(year: int, fetched: dt.date) -> Source:
                   title=f"HUD Fair Market Rents, FY{year}", accessed_date=fetched)
 
 
-def acs_source(year: int, fetched: dt.date, dataset: str = "acs/acs5") -> Source:
+def acs_source(year: int, fetched: dt.date, dataset: str = "acs/acs5", fetched_from: Optional[str] = None) -> Source:
+    """The ACS source. Its URL is the Summary File the values came from when ``fetched_from`` is one, else the
+    Census API dataset (a cached API URL is never used: it may have carried a key)."""
+    sf = fetched_from if fetched_from and fetched_from.startswith(ACS_SF_URL.split("{")[0]) else None
     return Source(id=f"census-{dataset.replace('/', '-').replace('acs-acs', 'acs')}-{year}-b25064",
-                  url=ACS_URL.format(year=year, dataset=dataset),
+                  url=sf or ACS_URL.format(year=year, dataset=dataset),
                   title=f"US Census Bureau ACS 5 year estimates {year}, B25064 median gross rent",
                   accessed_date=fetched)
 
@@ -238,7 +241,7 @@ def baseline_for(county: County, rent_dir: Path, acs_year: int, acs_dataset: str
     if cached and cached.get("response"):
         value = parse_acs(cached["response"]).get(county.fips)
         if value is not None:
-            src = acs_source(acs_year, dt.date.fromisoformat(cached["fetched_date"]), acs_dataset)
+            src = acs_source(acs_year, dt.date.fromisoformat(cached["fetched_date"]), acs_dataset, cached.get("url"))
             sources.append(src)
             acs = {"value": value, "source_id": src.id, "as_of": cached["fetched_date"], "confidence": "published",
                    "note": f"ACS {acs_year} 5 year median gross rent, {county.name} County"}

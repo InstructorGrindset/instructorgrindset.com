@@ -161,6 +161,14 @@ def test_fetch_counties_mocked(tmp_path, monkeypatch):
     assert res.acs == 0 and f"ACS Summary File {SF_URL}: FetchError: HTTP 404: 'Not Found'" in res.messages
 
 
+def test_acs_source_names_the_file_the_values_came_from():
+    d = dt.date(2026, 12, 3)
+    assert rent.acs_source(2024, d, "acs/acs5", SF_URL).url == SF_URL
+    api = "https://api.census.gov/data/2024/acs/acs5"
+    assert rent.acs_source(2024, d, "acs/acs5", api + "?get=NAME,B25064_001E&for=county:*&in=state:08").url == api
+    assert rent.acs_source(2024, d).url == api and rent.acs_source(2024, d, "acs/acs5", SF_URL).id == "census-acs5-2024-b25064"
+
+
 def test_fetch_counties_with_a_census_key_asks_the_api_once_per_state(tmp_path, monkeypatch):
     calls = []
     monkeypatch.delenv("HUD_API_TOKEN", raising=False)
