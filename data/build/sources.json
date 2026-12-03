@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-03T05:46:07Z",
+  "generated_at": "2026-12-03T05:48:10Z",
   "sources": [
     {
       "id": "access-coolworks-snowshoe",
@@ -3501,6 +3501,13 @@
       "title": "ERA5 free air wind extract (data/raw/climate/era5_levels/us_high_cells_monthly.json)",
       "accessed_date": "2026-11-28",
       "note": "Wind at 850 to 600 hPa over cells with ground at 1,200 m or more; blended into exposed patches. License: Copernicus licence (CC BY 4.0 compatible); attribution required."
+    },
+    {
+      "id": "era5-arco-snowfall",
+      "url": "https://cloud.google.com/storage/docs/public-datasets/era5",
+      "title": "ERA5 hourly data on single levels: snowfall (ECMWF, Copernicus Climate Change Service), ARCO ERA5 raw files on Google Cloud",
+      "accessed_date": "2026-12-03",
+      "note": "Snowfall (sf, metres of water equivalent per hour), every third hour of every day from November to April, read with HTTP range requests from https://storage.googleapis.com/gcp-public-data-arco-era5/raw/date-variable-single_level/YYYY/MM/DD/snowfall/surface.nc and summed per month at the grid point nearest each ski area. Hersbach et al. (2020), ERA5, doi:10.24381/cds.adbb2d47. A model on a grid of about 31 km; values describe a grid cell and are shown only as a percent of the cell's own normal. Contains modified Copernicus Climate Change Service information."
     },
     {
       "id": "era5-arco-surface",
@@ -23878,6 +23885,13 @@
       "title": "NOAA Climate Prediction Center, Relative Oceanic Niño Index (RONI), historical El Niño and La Niña episodes",
       "accessed_date": "2026-11-28",
       "note": "RONI.ascii.txt (official ENSO index since February 2026, NWS Public Information Statement 26-05) and the legacy oni.ascii.txt. The most recent values are preliminary. Public domain (US government work)."
+    },
+    {
+      "id": "noaa-ghcn-daily-aws",
+      "url": "https://registry.opendata.aws/noaa-ghcn/",
+      "title": "NOAA Global Historical Climatology Network Daily (GHCN Daily), station files on the NOAA Open Data Dissemination bucket on AWS",
+      "accessed_date": "2026-12-03",
+      "note": "Daily SNOW (snowfall, mm) and WESD (snow water equivalent, tenths of a mm) read from https://noaa-ghcn-pds.s3.amazonaws.com/csv.gz/by_station/<station>.csv.gz and summed per winter, November to April. Values with a quality flag count as missing. Menne et al. (2012), doi:10.7289/V5D21VHZ. Public domain (US government work)."
     },
     {
       "id": "noaa-isd-lite",
