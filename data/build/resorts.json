@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-11-29T20:25:34Z",
+  "generated_at": "2026-12-03T05:40:01Z",
   "resorts": [
     {
       "id": "49-north-mountain-resort",
@@ -643,7 +643,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 2407.75,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; ZIP 55129 (Woodbury, MN), centroid 8.73 km from the base; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "zip",
+              "id": "82130",
+              "name": "ZIP 55129 (Woodbury, MN)"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -685,7 +705,8 @@
         "tmo-afton-alps",
         "vail-10k-fy2026",
         "webcams-afton-alps-search",
-        "wikipedia-afton-alps"
+        "wikipedia-afton-alps",
+        "zillow-zori"
       ]
     },
     {
@@ -1108,7 +1129,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1777.5,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; ZIP 44024 (Chardon, OH), centroid 8.2 km from the base; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "zip",
+              "id": "76947",
+              "name": "ZIP 44024 (Chardon, OH)"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -1145,7 +1186,8 @@
         "pay-vail-alpine-valley-noncert-2026",
         "tmo-alpine-valley-oh",
         "vail-10k-fy2026",
-        "wikipedia-alpine-valley-ski-area-ohio"
+        "wikipedia-alpine-valley-ski-area-ohio",
+        "zillow-zori"
       ]
     },
     {
@@ -10090,7 +10132,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 2813.98,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; ZIP 07073 (East Rutherford, NJ), centroid 1.43 km from the base; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "zip",
+              "id": "60582",
+              "name": "ZIP 07073 (East Rutherford, NJ)"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -10139,7 +10201,8 @@
         "jobs-skiracing-job-board",
         "openskimap-ski-areas",
         "pay-east-big-snow-private-lessons",
-        "wikipedia-big-snow-american-dream"
+        "wikipedia-big-snow-american-dream",
+        "zillow-zori"
       ]
     },
     {
@@ -24210,7 +24273,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 2106.72,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Hillsborough County, NH; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "33011",
+              "name": "Hillsborough County, NH"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -24253,7 +24336,8 @@
         "tmo-crotched-mountain",
         "vail-10k-fy2026",
         "webcams-crotched-search",
-        "wikipedia-crotched-mountain-ski-and-ride"
+        "wikipedia-crotched-mountain-ski-and-ride",
+        "zillow-zori"
       ]
     },
     {
@@ -24574,7 +24658,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1943.68,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Pierce County, WA; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "53053",
+              "name": "Pierce County, WA"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -24718,7 +24822,8 @@
         "tmi-crystal-mountain",
         "tmo-crystal-mountain",
         "webcams-crystal-search",
-        "wikipedia-crystal-mountain-washington"
+        "wikipedia-crystal-mountain-washington",
+        "zillow-zori"
       ]
     },
     {
@@ -33684,7 +33789,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1476.23,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Saint Louis County, MO; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "29189",
+              "name": "Saint Louis County, MO"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -33724,7 +33849,8 @@
         "tmo-hidden-valley-mo",
         "vail-10k-fy2026",
         "webcams-hidden-valley-mo-search",
-        "wikipedia-hidden-valley-ski-area-missouri"
+        "wikipedia-hidden-valley-ski-area-missouri",
+        "zillow-zori"
       ]
     },
     {
@@ -34717,8 +34843,20 @@
       "housing_summary": null,
       "housing_search": null,
       "events": {
-        "count": 1,
+        "count": 2,
         "items": [
+          {
+            "id": "holiday-valley-intense-milk-rail-jam-series",
+            "name": "Intense Milk Rail Jam Series",
+            "discipline_label": "Rail jam",
+            "start": "2026-03-21",
+            "end": "2026-03-21",
+            "season": "2025/26",
+            "published": false,
+            "source_id": "events-fpark-holidayvalley-intense-milk-2026-03-21-search",
+            "as_of": "2026-11-29",
+            "confidence": "estimated"
+          },
           {
             "id": "holiday-valley-pond-skimming",
             "name": "Holiday Valley Pond Skimming",
@@ -34735,6 +34873,7 @@
       },
       "freestyle": null,
       "sources": [
+        "events-fpark-holidayvalley-intense-milk-2026-03-21-search",
         "events-swbma-holidayvalley-pond-skimming",
         "facts-gapfill-snowstash-holiday-valley",
         "facts-northeast2-holiday-valley-wikipedia",
@@ -35945,7 +36084,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1665.28,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Greene County, NY; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "36039",
+              "name": "Greene County, NY"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -36007,7 +36166,8 @@
         "tmo-hunter-mountain",
         "vail-10k-fy2026",
         "webcams-hunter-search",
-        "wikipedia-hunter-mountain-ski-area"
+        "wikipedia-hunter-mountain-ski-area",
+        "zillow-zori"
       ]
     },
     {
@@ -37550,7 +37710,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1310.0,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Orleans County, VT; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "50019",
+              "name": "Orleans County, VT"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -37642,7 +37822,8 @@
         "pay-east-jay-peak-new-instructor",
         "tmo-jay-peak",
         "webcams-jay-peak-search",
-        "wikipedia-jay-peak-resort"
+        "wikipedia-jay-peak-resort",
+        "zillow-zori"
       ]
     },
     {
@@ -41204,7 +41385,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1054.32,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Westmoreland County, PA; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "42129",
+              "name": "Westmoreland County, PA"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -41240,7 +41441,8 @@
         "tmo-laurel-mountain",
         "vail-10k-fy2026",
         "webcams-laurel-search",
-        "wikipedia-laurel-mountain-ski-resort"
+        "wikipedia-laurel-mountain-ski-resort",
+        "zillow-zori"
       ]
     },
     {
@@ -41882,7 +42084,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1423.79,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Adams County, PA; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "42001",
+              "name": "Adams County, PA"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -41925,7 +42147,8 @@
         "tmo-liberty-mountain",
         "vail-10k-fy2026",
         "webcams-liberty-search",
-        "wikipedia-liberty-mountain-resort"
+        "wikipedia-liberty-mountain-resort",
+        "zillow-zori"
       ]
     },
     {
@@ -46718,7 +46941,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1872.5,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Addison County, VT; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "50001",
+              "name": "Addison County, VT"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -46801,7 +47044,8 @@
         "pay-east-middlebury-snow-school-s01439",
         "tmo-middlebury-snow-bowl",
         "webcams-middlebury-search",
-        "wikipedia-middlebury-college-snow-bowl"
+        "wikipedia-middlebury-college-snow-bowl",
+        "zillow-zori"
       ]
     },
     {
@@ -50577,7 +50821,7 @@
         "tools": []
       },
       "events": {
-        "count": 2,
+        "count": 3,
         "items": [
           {
             "id": "mount-snow-carinthia-classic",
@@ -50589,6 +50833,18 @@
             "published": false,
             "source_id": "events-ceast-vail-vermont-tip-sheet-2025-26",
             "as_of": "2026-10-17",
+            "confidence": "estimated"
+          },
+          {
+            "id": "mount-snow-jack-jump-world-championships",
+            "name": "Jack Jump World Championships",
+            "discipline_label": "Fun race",
+            "start": "2026-03-15",
+            "end": "2026-03-15",
+            "season": "2025/26",
+            "published": false,
+            "source_id": "events-fpark-adminskiracing-jack-jump-2026-search",
+            "as_of": "2026-11-29",
             "confidence": "estimated"
           },
           {
@@ -50615,6 +50871,7 @@
         "ed-east-wikipedia-mount-snow",
         "ed-east-wikipedia-west-dover-vermont",
         "events-ceast-vail-vermont-tip-sheet-2025-26",
+        "events-fpark-adminskiracing-jack-jump-2026-search",
         "events-swnb-happyvermont-mount-snow-pond-2025",
         "facts-northeast1-ots-vt-close",
         "facts-northeast1-ots-vt-open",
@@ -51085,7 +51342,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 2030.97,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Merrimack County, NH; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "33013",
+              "name": "Merrimack County, NH"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -51179,7 +51456,8 @@
         "tmo-mount-sunapee",
         "vail-10k-fy2026",
         "webcams-mount-sunapee-search",
-        "wikipedia-mount-sunapee-resort"
+        "wikipedia-mount-sunapee-resort",
+        "zillow-zori"
       ]
     },
     {
@@ -52657,7 +52935,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1979.12,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Whatcom County, WA; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "53073",
+              "name": "Whatcom County, WA"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -52735,7 +53033,8 @@
         "pay-west-mtbaker-new-instructor-2627",
         "tmo-mt-baker",
         "wikipedia-mt-baker-legendary-banked-slalom",
-        "wikipedia-mt-baker-ski-area"
+        "wikipedia-mt-baker-ski-area",
+        "zillow-zori"
       ]
     },
     {
@@ -56811,7 +57110,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1695.62,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Windsor County, VT; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "50027",
+              "name": "Windsor County, VT"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -56881,7 +57200,8 @@
         "tmo-okemo",
         "vail-10k-fy2026",
         "webcams-okemo-search",
-        "wikipedia-okemo-mountain"
+        "wikipedia-okemo-mountain",
+        "zillow-zori"
       ]
     },
     {
@@ -71344,9 +71664,26 @@
       "trailmap_available": false,
       "housing_summary": null,
       "housing_search": null,
-      "events": null,
+      "events": {
+        "count": 1,
+        "items": [
+          {
+            "id": "snow-trails-party-in-the-park",
+            "name": "Party In The Park",
+            "discipline_label": "Rail jam",
+            "start": "2026-02-28",
+            "end": "2026-02-28",
+            "season": "2025/26",
+            "published": false,
+            "source_id": "events-fpark-snowtrails-party-in-the-park-2026-02-28-search",
+            "as_of": "2026-11-29",
+            "confidence": "estimated"
+          }
+        ]
+      },
       "freestyle": null,
       "sources": [
+        "events-fpark-snowtrails-party-in-the-park-2026-02-28-search",
         "facts-gapfill-ots-snowtrails",
         "facts-gapfill-snowtrails-cams",
         "facts-midwest-wiki-comparison",
@@ -71658,7 +71995,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 2000.0,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; ZIP 92315 (Big Bear Lake, CA), centroid 8.84 km from the base; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "zip",
+              "id": "96799",
+              "name": "ZIP 92315 (Big Bear Lake, CA)"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -71731,7 +72088,8 @@
         "pay-alterra-snowvalley-apprentice-2627",
         "tmo-bear-mountain",
         "webcams-big-bear-search",
-        "wikipedia-snow-valley-mountain-resort"
+        "wikipedia-snow-valley-mountain-resort",
+        "zillow-zori"
       ]
     },
     {
@@ -75950,7 +76308,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1686.54,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Chelan County, WA; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "53007",
+              "name": "Chelan County, WA"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -76028,7 +76406,8 @@
         "tmo-stevens-pass",
         "vail-10k-fy2026",
         "webcams-stevens-pass-search",
-        "wikipedia-stevens-pass-ski-area"
+        "wikipedia-stevens-pass-ski-area",
+        "zillow-zori"
       ]
     },
     {
@@ -80204,7 +80583,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1466.67,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Oxford County, ME; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "23017",
+              "name": "Oxford County, ME"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -80296,7 +80695,8 @@
         "tmo-sunday-river",
         "webcams-sunday-river-search",
         "wikipedia-gould-academy",
-        "wikipedia-sunday-river-ski-resort"
+        "wikipedia-sunday-river-ski-resort",
+        "zillow-zori"
       ]
     },
     {
@@ -89097,7 +89497,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1000.0,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Essex County, NY; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "36031",
+              "name": "Essex County, NY"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -89193,7 +89613,8 @@
         "pay-east-whiteface-private-lessons",
         "tmo-whiteface",
         "webcams-whiteface-search",
-        "wikipedia-whiteface-mountain"
+        "wikipedia-whiteface-mountain",
+        "zillow-zori"
       ]
     },
     {
@@ -89849,7 +90270,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1348.99,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Franklin County, PA; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "42055",
+              "name": "Franklin County, PA"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -89908,7 +90349,8 @@
         "tmo-whitetail",
         "vail-10k-fy2026",
         "webcams-whitetail-search",
-        "wikipedia-whitetail-ski-resort"
+        "wikipedia-whitetail-ski-resort",
+        "zillow-zori"
       ]
     },
     {
@@ -90993,7 +91435,27 @@
               "label": "Before tax and other living costs"
             }
           ],
-          "rent": null
+          "rent": {
+            "value": 1646.58,
+            "basis": "zillow_zori",
+            "label": "Zillow typical rent (ZORI)",
+            "source_ids": [
+              "zillow-zori"
+            ],
+            "as_of": "2026-10-31",
+            "confidence": "published",
+            "note": "ZORI is a typical market rent for all homes and multifamily, smoothed; Kenosha County, WI; Oct 2026",
+            "unit": null,
+            "count": null,
+            "publishers": [],
+            "period": null,
+            "geography": {
+              "level": "county",
+              "id": "55059",
+              "name": "Kenosha County, WI"
+            },
+            "stale": false
+          }
         },
         "stale_fields": []
       },
@@ -91034,7 +91496,8 @@
         "tmo-wilmot-mountain",
         "vail-10k-fy2026",
         "webcams-wilmot-search",
-        "wikipedia-wilmot-mountain"
+        "wikipedia-wilmot-mountain",
+        "zillow-zori"
       ]
     },
     {
