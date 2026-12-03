@@ -119,11 +119,13 @@ export function createIdealGroup(host) {
 
   // ── A link to one zone (?izone=) ──
   let finding = null;
+  const missing = new Set();  // ids looked up in every file and absent: asked once, so a redraw never asks again
   function open(view) {
-    if (finding === view.idealId) return;
+    if (finding === view.idealId || missing.has(view.idealId)) return;
     finding = view.idealId;
     ensure().then((api) => (api ? api.find(view.idealId) : null)).then((z) => {
       finding = null;
+      if (!z && ideal && ideal.loadedFiles.length >= tierIds.length) missing.add(view.idealId);
       if (z && ideal) {
         // Turn on the list and tier that show it, so its mark stands on the map.
         const best = mod.bestEntry(z, tierIds);
@@ -165,7 +167,7 @@ export function createIdealGroup(host) {
     renderPanel(view, kit) {
       const z = ideal ? ideal.get(view.idealId) : null;
       if (z && ideal.meta) return ideal.panel(z, kit);
-      const lost = !finding && !loading && ideal && ideal.loadedFiles.length >= tierIds.length;
+      const lost = missing.has(view.idealId) || (!finding && !loading && ideal && ideal.loadedFiles.length >= tierIds.length);
       return [
         host.crumbs([{ label: 'United States', href: host.layerHref() }, { label: 'Snowkite zones', href: host.layerHref() }]),
         h('span', { class: 'eyebrow' }, 'Ideal snowkite zone, computed'),
