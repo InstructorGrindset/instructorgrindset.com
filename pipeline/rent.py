@@ -5,7 +5,7 @@ data/raw/geo/us-counties.geojson, built by scripts/build-counties.mjs from
 us-atlas). Responses are cached under data/raw/rent/ and the build reads only
 the cache, so it never needs the network.
 
-    python -m pipeline.rent fetch        # needs HUD_API_TOKEN for HUD; ACS needs no key
+    python -m pipeline.rent fetch        # HUD needs HUD_API_TOKEN; ACS takes CENSUS_API_KEY (needed from some networks)
 
 Cache layout (data/raw/rent/):
     hud_fmr/<county fips>.json      {fetched_date, url, response}   HUD FMR API, data/{fips}99999
@@ -41,6 +41,8 @@ COUNTIES_PATH = REPO_ROOT / "data" / "raw" / "geo" / "us-counties.geojson"
 HUD_URL = "https://www.huduser.gov/hudapi/public/fmr/data/{entity}"
 ACS_URL = "https://api.census.gov/data/{year}/{dataset}"
 HUD_TOKEN_ENV = "HUD_API_TOKEN"
+# The Census API answers "Missing Key" to some networks (GitHub's runners among them) without a key.
+CENSUS_KEY_ENV = "CENSUS_API_KEY"
 # Names the application; never an email address or any personal detail.
 USER_AGENT = "SnowsportsCareerMapResearch/1.0"
 ACS_NULL_SENTINELS = {-666666666, -999999999, -888888888, -222222222, -333333333, -555555555}
@@ -307,14 +309,18 @@ def fetch_counties(fips_list: Iterable[str], rent_dir: Path, acs_year: int, hud_
     else:
         res.messages.append(f"HUD FMR skipped: {HUD_TOKEN_ENV} is not set (free token from "
                             "https://www.huduser.gov/hudapi/public/register); fetching ACS only")
+    census_key = os.environ.get(CENSUS_KEY_ENV)
+    if not census_key:
+        res.messages.append(f"ACS without a key: {CENSUS_KEY_ENV} is not set (free key from "
+                            "https://api.census.gov/data/key_signup.html); the Census API may answer Missing Key")
     by_state: dict[str, list[str]] = {}
     for fips in wanted:
         by_state.setdefault(fips[:2], []).append(fips)
     for state, counties in sorted(by_state.items()):
         q = urllib.parse.urlencode({"get": "NAME,B25064_001E", "for": "county:*", "in": f"state:{state}"}, safe=":*,")
-        url = ACS_URL.format(year=acs_year, dataset=acs_dataset) + "?" + q
+        url = ACS_URL.format(year=acs_year, dataset=acs_dataset) + "?" + q   # stored and logged: never the key
         try:
-            table = getter(url, {})
+            table = getter(url + (f"&key={urllib.parse.quote(census_key, safe='')}" if census_key else ""), {})
             if not isinstance(table, list) or not table or "B25064_001E" not in table[0]:
                 raise FetchError(f"unexpected answer: {json.dumps(table)[:200]!r}")
             header = [h.lower() for h in table[0]]
@@ -359,7 +365,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     n = len(set(fips))
     print(f"{n} counties: {res.acs} ACS answers and {res.hud} HUD FMR answers written")
     if n and not (res.acs or res.hud):
-        print("ERROR: no county got a rent answer", file=sys.stderr)
+        hint = (f"; the Census API asked for a key: set {CENSUS_KEY_ENV}" if any("Missing Key" in m for m in res.messages)
+                else "")
+        print(f"ERROR: no county got a rent answer{hint}", file=sys.stderr)
         return 1
     return 0
 

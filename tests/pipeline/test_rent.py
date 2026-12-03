@@ -119,7 +119,9 @@ def test_fetch_counties_mocked(tmp_path, monkeypatch):
             raise OSError("blocked")
         return ACS_STATE_08
     monkeypatch.delenv("HUD_API_TOKEN", raising=False)
+    monkeypatch.delenv("CENSUS_API_KEY", raising=False)
     res = rent.fetch_counties(["08998"], tmp_path, 2024, getter=getter)
+    assert any(m.startswith("ACS without a key: CENSUS_API_KEY is not set") for m in res.messages)
     assert "HUD_API_TOKEN is not set" in res.messages[0] and all("huduser" not in c[0] for c in calls)
     assert (res.acs, res.hud) == (1, 0)
     # One request per state, in the documented form (commas, colons and the star left as they are).
@@ -138,6 +140,31 @@ def test_fetch_counties_mocked(tmp_path, monkeypatch):
     cached = json.loads((tmp_path / "hud_fmr" / "08998.json").read_text())["response"]
     assert cached == rent.compact_hud(HUD_COUNTY) and rent.parse_hud_fmr(cached) == rent.parse_hud_fmr(HUD_COUNTY)
     assert "t0ken" not in (tmp_path / "hud_fmr" / "08998.json").read_text()
+
+
+def test_census_key_is_sent_but_never_stored_or_logged(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.delenv("HUD_API_TOKEN", raising=False)
+    monkeypatch.setenv("CENSUS_API_KEY", "s3cret/key")
+
+    def getter(url, headers):
+        calls.append(url)
+        if "state:09" in url:
+            raise rent.FetchError("HTTP 200, the body is not JSON: '<title>Missing Key</title>'")
+        return ACS_STATE_08
+    res = rent.fetch_counties(["08998", "09001"], tmp_path, 2024, getter=getter)
+    assert calls[0] == "https://api.census.gov/data/2024/acs/acs5?get=NAME,B25064_001E&for=county:*&in=state:08&key=s3cret%2Fkey"
+    stored = (tmp_path / "acs" / "2024_county_08998.json").read_text()
+    assert "s3cret" not in stored and json.loads(stored)["url"].endswith("in=state:08")
+    assert res.acs == 1 and "s3cret" not in " ".join(res.messages)
+    assert not any(m.startswith("ACS without a key") for m in res.messages)
+
+
+def test_main_names_the_missing_census_key(monkeypatch, capsys):
+    monkeypatch.setattr(rent, "fetch_counties", lambda *a, **k: rent.FetchResult(
+        ["ACS state 08 (8 counties): FetchError: HTTP 200, the body is not JSON: '<title>Missing Key</title>'"]))
+    assert rent.main(["fetch"]) == 1
+    assert "the Census API asked for a key: set CENSUS_API_KEY" in capsys.readouterr().err
 
 
 def test_get_reports_status_and_body_of_a_non_json_answer(monkeypatch):

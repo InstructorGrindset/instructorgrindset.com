@@ -35,7 +35,7 @@ Schema: `pipeline/schemas/rent.py` (`MedianRentBatch`). `period` is the data per
 The hosts below are blocked from some build environments, so two monthly workflows fetch them on GitHub's runners and commit the results:
 
 * `.github/workflows/rent-zillow.yml` downloads the ZORI CSVs and the Census Gazetteer ZCTA file and commits `zillow/zori_extract.csv`. No key.
-* `.github/workflows/rent-baseline.yml` runs `python -m pipeline.rent fetch` and commits `hud_fmr/` and `acs/`. HUD needs the repository secret `HUD_API_TOKEN`; without it the HUD step is skipped with a log line and ACS is still fetched.
+* `.github/workflows/rent-baseline.yml` runs `python -m pipeline.rent fetch` and commits `hud_fmr/` and `acs/`. HUD needs the repository secret `HUD_API_TOKEN` and ACS the secret `CENSUS_API_KEY` (the Census API answers "Missing Key" to GitHub's runners). A missing secret is skipped with a notice; with a secret set, the run fails when no county gets an answer.
 
 Each also runs from the Actions tab and on a push that changes it or its fetcher.
 
