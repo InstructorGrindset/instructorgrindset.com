@@ -29,6 +29,7 @@
 /* ── The panel ── */
 .kite-ideal-caution { margin: .5rem 0; }
 .kite-ideal-established { margin: .4rem 0 .6rem; }
+.kite-ideal-established a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .kite-ideal-ranks { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; gap: .3rem; }
 .kite-ideal-ranks li { display: flex; align-items: baseline; gap: .5rem; font-size: .88rem; }
 .kite-ideal-ranks .kite-ideal-swatch { align-self: center; }

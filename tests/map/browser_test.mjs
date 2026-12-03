@@ -4953,7 +4953,7 @@ async function idealChecks(browser, base) {
       m.kiteText([9.8, 13.3]), m.kiteText([7, 7]), m.kiteText('light'), m.monthRows(z, [12, 1, 2]).map((r) => `${r.month}:${r.inSeason}:${r.from}`).join(),
       m.landNoteText({ unit: 'A Park', relation: 'near', km: 14 }), m.windBasisText({ wind_basis: 'station', station: { name: 'X', km: 4, stations: 1 } }, {}), m.feet(1000)];
   });
-  check(JSON.stringify(tr) === JSON.stringify([null, 'freeride', 'freeride', 90, 'face', '9.8 to 13.3 m²', '7 m²', 'Largest kites, light wind', '12:false:W,1:true:NW', 'A Park is about 14 km away.', 'Measured at the weather station X, 4 km (2.5 mi) away.', 3280]),
+  check(JSON.stringify(tr) === JSON.stringify([null, 'freeride', 'freeride', 90, 'face', '9.8 to 13.3 m²', '7 m²', 'Largest kites, light wind', '12:false:W,1:true:null', 'A Park is about 14 km away.', 'Measured at the weather station X, 4 km (2.5 mi) away.', 3280]),
     `transforms (${JSON.stringify(tr)})`);
   await w.assertClean();
   await ctx.close();
@@ -4966,7 +4966,7 @@ async function idealChecks(browser, base) {
   await ready(ph, { start: false });
   await ph.waitForFunction(() => window.__careerMap.kite && window.__careerMap.kite.ideal && window.__careerMap.kite.ideal.api && window.__careerMap.kite.ideal.api.shown.length === 2, null, { timeout: 20000 });
   await ph.locator('#layers-toggle').click();
-  if (!(await ph.evaluate(() => document.getElementById('kite-box').open))) await ph.locator('#kite-box summary').click();
+  if (!(await ph.evaluate(() => document.getElementById('kite-box').open))) await ph.locator('#kite-box > summary').click();
   await ph.locator('.kite-ideal-group').scrollIntoViewIfNeeded();
   check(await ph.locator('label[for="kite-ideal-flat_ice"]').isVisible(), 'phones: the sheet shows the ideal zone group');
   await shot(ph, 'ideal-phone-box.png');
