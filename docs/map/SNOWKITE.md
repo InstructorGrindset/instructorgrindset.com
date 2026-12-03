@@ -50,6 +50,8 @@ zones:
     status: draft                      # draft | reviewed; only reviewed renders in production
     summary: "Two or three plain sentences from the cited sources."
     source_ids: [...]
+    reviewed_date: 2026-12-03          # optional; set by python -m pipeline.review apply (docs/map/REVIEW.md)
+    review_note: "..."                # optional; the owner's note from a review
 ```
 
 * Facts (wind, snow_ice, terrain, hazards, access) render as soon as they pass validation. Only the `report.summary`

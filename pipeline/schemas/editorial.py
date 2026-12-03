@@ -47,6 +47,7 @@ class EditorialEntry(StrictModel):
     source_ids: list[Slug] = Field(min_length=1)
     reviewed_by: Optional[str] = Field(default=None, min_length=1)
     reviewed_date: Optional[dt.date] = None
+    review_note: Optional[str] = None   # the owner's note from a review (pipeline/review.py)
 
     @field_validator("source_ids")
     @classmethod

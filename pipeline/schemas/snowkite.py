@@ -92,6 +92,8 @@ class Report(StrictModel):
     status: ReportStatus
     summary: str = Field(min_length=1)
     source_ids: list[Slug] = Field(min_length=1)
+    reviewed_date: Optional[dt.date] = None   # set by python -m pipeline.review apply
+    review_note: Optional[str] = None         # the owner's note from a review (pipeline/review.py)
 
     @field_validator("summary")
     @classmethod

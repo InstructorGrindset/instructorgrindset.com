@@ -51,6 +51,8 @@ parks:
     status: draft                      # the cultural overview: draft | reviewed
     summary: "Two or three plain sentences from the cited sources on the park's scene and standing."
     source_ids: [...]
+    reviewed_date: 2026-12-03          # optional; set by python -m pipeline.review apply (docs/map/REVIEW.md)
+    review_note: "..."                # optional; the owner's note from a review
 ```
 
 * A resort may have several parks; a resort with a source saying it has no terrain park gets no record.

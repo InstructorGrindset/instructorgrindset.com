@@ -1,0 +1,63 @@
+# SYNTHETIC TEST FIXTURE for pipeline/review.py (tests only; never copied to data/). Fictional zones, every source
+# points at example.com. The odd formatting (comments, anchors, wrapped and block scalars) is on purpose: apply must
+# keep every byte outside the lines it changes.
+batch: snowkite-zones-review-fixture
+researched_date: '2026-11-28'
+sources:
+- id: fixture-rv-club
+  url: https://example.com/fixture/review/club
+  title: 'Synthetic fixture: kite club page'
+  accessed_date: '2026-11-28'
+- {id: fixture-rv-guide, url: https://example.com/fixture/review/guide, title: "Synthetic fixture: kite guide", accessed_date: 2026-11-28}
+zones:
+- status: established
+  id: fixture-review-lake-mn
+  name: Fixture Review Lake
+  kind: lake
+  state: MN
+  location:
+    lat: 46.2
+    lon: -93.6
+    precision: area
+    source_id: fixture-rv-club
+    as_of: &asof '2026-11-28'
+    confidence: reported
+  surface:
+  - frozen_lake
+  terrain:
+    value: Flat ice with no trees for 5 miles
+    source_id: fixture-rv-guide
+    as_of: *asof
+    confidence: published
+  report:
+    status: draft   # waiting for the owner
+    summary: Fixture Review Lake is a wide frozen lake where the club meets on winter weekends. The text wraps
+      onto a second line as a plain scalar.
+    source_ids:
+    - fixture-rv-club
+    - fixture-rv-guide
+- status: established
+  id: fixture-review-plateau-co
+  name: Fixture Review Plateau
+  kind: plateau
+  state: CO
+  location: {lat: 39.9, lon: -106.2, precision: spot, source_id: fixture-rv-guide, as_of: 2026-11-28, confidence: published}
+  surface: [open_snowfield]
+  report:
+    status: draft
+    summary: >-
+      Fixture Review Plateau sits above the tree line.
+      A folded block scalar holds this draft.
+
+    source_ids: [fixture-rv-guide]
+  # a comment between two records
+- status: established
+  id: fixture-review-reviewed-wy
+  name: Fixture Review Reviewed
+  kind: other
+  state: WY
+  location: {lat: 42.3, lon: -108.5, precision: area, source_id: fixture-rv-guide, as_of: 2026-11-28, confidence: published}
+  report:
+    status: reviewed
+    summary: "Fixture Review Reviewed is already reviewed."
+    source_ids: [fixture-rv-guide]

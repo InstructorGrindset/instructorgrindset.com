@@ -1133,7 +1133,8 @@ whatever the value's confidence).
 EditorialEntry { target: "cluster" | "resort", id,            // an existing cluster id or resort id
                  overview_md, culture_md (resort only, else null), alexandre_take_md (written by Alexandre only),
                  status: "draft" | "reviewed", source_ids: string[] (1 or more, all defined),
-                 reviewed_by?: string, reviewed_date?: ISO date }   // set by the approve command
+                 reviewed_by?: string, reviewed_date?: ISO date,    // set by the approve command
+                 review_note?: string }                             // set by python -m pipeline.review (docs/map/REVIEW.md)
 ```
 * One entry per (target, id) across all files. A `reviewed_by` or `reviewed_date` on a draft is an error.
 * Style lint on every text field (Alexandre's rules): an em dash or en dash fails the build; a hyphen inside a word
@@ -1777,6 +1778,7 @@ pipeline/
   transit.py          # Phase 5 GTFS extraction and bus commute model
   routing.py          # Phase 5 Valhalla / OSRM / ORS client with cache
   editorial.py        # Phase 6 editorial loader, approve command, review document
+  review.py           # review queue for every draft text: export to JSON, apply decisions (docs/map/REVIEW.md)
   reports.py          # Phase 7 report import, moderation, aggregation
   staleness.py        # Phase 7 stale value report
   facts.py            # Resort facts overlay loader and merge

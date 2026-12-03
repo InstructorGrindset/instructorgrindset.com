@@ -1,0 +1,20 @@
+# SYNTHETIC TEST FIXTURE for pipeline/review.py (tests only; never copied to data/).
+batch: editorial-review-fixture
+researched_date: 2026-10-12
+sources:
+  - {id: ed-rv-a, url: https://example.org/review/ed-a, title: Fixture editorial source A, accessed_date: 2026-10-12}
+entries:
+  - target: cluster
+    id: i70-corridor
+    overview_md: "Fixture towns house the workforce."
+    alexandre_take_md: null
+    status: draft
+    source_ids: [ed-rv-a]
+  - target: resort
+    id: fixture-peak
+    overview_md: |
+      Fixture Peak sits above a fixture town.
+    culture_md: "Locals ski early and often."
+    alexandre_take_md: null
+    status: draft
+    source_ids: [ed-rv-a]

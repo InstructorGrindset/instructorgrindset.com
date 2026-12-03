@@ -1,0 +1,26 @@
+# SYNTHETIC TEST FIXTURE for pipeline/review.py (tests only; never copied to data/). Fictional parks at the fictional
+# fixture resort Alpha Peak; every source points at example.com.
+batch: freestyle-review-fixture
+researched_date: 2026-11-28
+sources:
+  - {id: fixture-rv-alpha-parks, url: https://example.com/fixture/review/alpha/parks, title: "Synthetic fixture: Alpha Peak parks page", accessed_date: 2026-11-28}
+parks:
+  - id: alpha-peak-review-park
+    resort_id: alpha-peak
+    name: Fixture Review Park
+    theme: {value: Fixture rail park with fast laps, source_id: fixture-rv-alpha-parks, as_of: 2026-11-28, confidence: published}
+    uphill: {method: rope_tow, name: Fixture Tow, lap_note: null, source_id: fixture-rv-alpha-parks, as_of: 2026-11-28, confidence: published}
+    overview:
+      status: draft
+      review_note: "An earlier note"
+      summary: Fixture Review Park is a small rail park. Laps on the tow are fast.
+      source_ids: [fixture-rv-alpha-parks]
+  - id: alpha-peak-review-parks
+    resort_id: alpha-peak
+    name: Alpha Peak terrain parks
+    scope: resort
+    size: {features: 40, source_id: fixture-rv-alpha-parks, as_of: 2026-11-28, confidence: published}
+    overview:
+      status: draft
+      summary: Alpha Peak runs three fixture parks.
+      source_ids: [fixture-rv-alpha-parks]
