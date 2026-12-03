@@ -615,6 +615,9 @@
       "confidence": "published"
      }
     ]
+   },
+   "freestyle": {
+    "parks": 3
    }
   },
   {
@@ -954,6 +957,9 @@
       "confidence": "estimated"
      }
     ]
+   },
+   "freestyle": {
+    "parks": 1
    }
   },
   {
@@ -1204,7 +1210,8 @@
     "fixture-pass-site",
     "fixture-resort-site"
    ],
-   "events": null
+   "events": null,
+   "freestyle": null
   },
   {
    "id": "delta-ridge",
@@ -1264,7 +1271,8 @@
    "sources": [
     "fixture-location"
    ],
-   "events": null
+   "events": null,
+   "freestyle": null
   },
   {
    "id": "echo-mesa",
@@ -1396,7 +1404,8 @@
     "fixture-model",
     "fixture-resort-site"
    ],
-   "events": null
+   "events": null,
+   "freestyle": null
   },
   {
    "id": "foxtrot-basin",
@@ -1712,6 +1721,9 @@
       "confidence": "published"
      }
     ]
+   },
+   "freestyle": {
+    "parks": 2
    }
   },
   {
@@ -1861,7 +1873,8 @@
       "confidence": "estimated"
      }
     ]
-   }
+   },
+   "freestyle": null
   },
   {
    "id": "hotel-lake",
@@ -2111,6 +2124,9 @@
       "confidence": "published"
      }
     ]
+   },
+   "freestyle": {
+    "parks": null
    }
   },
   {
@@ -2243,7 +2259,8 @@
     "fixture-model",
     "fixture-resort-site"
    ],
-   "events": null
+   "events": null,
+   "freestyle": null
   },
   {
    "id": "juliet-summit",
@@ -2375,7 +2392,8 @@
     "fixture-model",
     "fixture-resort-site"
    ],
-   "events": null
+   "events": null,
+   "freestyle": null
   },
   {
    "id": "kilo-notch",
@@ -2602,6 +2620,9 @@
       "confidence": "published"
      }
     ]
+   },
+   "freestyle": {
+    "parks": 1
    }
   },
   {
@@ -2733,7 +2754,8 @@
     "fixture-model",
     "fixture-resort-site"
    ],
-   "events": null
+   "events": null,
+   "freestyle": null
   },
   {
    "id": "mike-dome",
@@ -2890,7 +2912,8 @@
     "fixture-pass-site",
     "fixture-resort-site"
    ],
-   "events": null
+   "events": null,
+   "freestyle": null
   },
   {
    "id": "november-ramps",
@@ -3014,7 +3037,8 @@
     "fixture-ownership",
     "fixture-resort-site"
    ],
-   "events": null
+   "events": null,
+   "freestyle": null
   }
  ]
 }

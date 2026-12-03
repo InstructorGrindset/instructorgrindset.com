@@ -288,6 +288,97 @@
    "url": "https://example.com/fixture/wiki/windy-pass",
    "title": "Synthetic fixture: windy pass reference",
    "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-academy",
+   "url": "https://example.com/fixture/freestyle/ridge-academy",
+   "title": "Synthetic fixture: ridge academy page",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-alpha-news",
+   "url": "https://example.com/fixture/freestyle/alpha/news",
+   "title": "Synthetic fixture: Alpha Peak park news",
+   "accessed_date": "2026-11-28",
+   "note": "From a search result for this page; page not opened. Page inferred among the results listed."
+  },
+  {
+   "id": "fixture-fs-alpha-parks",
+   "url": "https://example.com/fixture/freestyle/alpha/parks",
+   "title": "Synthetic fixture: Alpha Peak terrain parks page",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-alpha-rules",
+   "url": "https://example.com/fixture/freestyle/alpha/rules",
+   "title": "Synthetic fixture: Alpha Peak park rules",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-barn",
+   "url": "https://example.com/fixture/freestyle/bounce-barn",
+   "title": "Synthetic fixture: Bounce Barn page",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-barn-story",
+   "url": "https://example.com/fixture/freestyle/bounce-barn/story",
+   "title": "Synthetic fixture: Bounce Barn story",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-bravo-parks",
+   "url": "https://example.com/fixture/freestyle/bravo/parks",
+   "title": "Synthetic fixture: Bravo Bowl parks page",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-club",
+   "url": "https://example.com/fixture/freestyle/freeski-club",
+   "title": "Synthetic fixture: freeski club page",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-foxtrot-parks",
+   "url": "https://example.com/fixture/freestyle/foxtrot/parks",
+   "title": "Synthetic fixture: Foxtrot Basin parks page",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-hotel-parks",
+   "url": "https://example.com/fixture/freestyle/hotel/parks",
+   "title": "Synthetic fixture: Hotel Lake parks page",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-kilo-parks",
+   "url": "https://example.com/fixture/freestyle/kilo/parks",
+   "title": "Synthetic fixture: Kilo Notch parks page",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-old-gym",
+   "url": "https://example.com/fixture/freestyle/old-gym",
+   "title": "Synthetic fixture: an old gym story",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-ramp",
+   "url": "https://example.com/fixture/freestyle/water-ramp",
+   "title": "Synthetic fixture: water ramp page",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-shop",
+   "url": "https://example.com/fixture/freestyle/shop-team",
+   "title": "Synthetic fixture: shop team page",
+   "accessed_date": "2026-11-28"
+  },
+  {
+   "id": "fixture-fs-slope",
+   "url": "https://example.com/fixture/freestyle/dry-slope",
+   "title": "Synthetic fixture: dry slope page",
+   "accessed_date": "2026-11-28"
   }
  ]
 }
