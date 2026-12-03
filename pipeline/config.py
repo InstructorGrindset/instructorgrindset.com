@@ -751,6 +751,59 @@ class JetstreamDefs(StrictModel):
         return v
 
 
+class EnsoSnowGroup(StrictModel):
+    id: Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]*$")]
+    label: str = Field(min_length=1)
+    phase: Literal["el_nino", "la_nina", "neutral"]
+    strengths: Optional[list[Literal["weak", "moderate", "strong"]]] = None
+    jet: Optional[str] = None
+
+
+class EnsoSnowStation(StrictModel):
+    max_distance_km: float = Field(gt=0)
+    below_base_ft: float = Field(ge=0)
+    above_summit_ft: float = Field(ge=0)
+    min_day_share: float = Field(gt=0, le=1)
+    min_winters: int = Field(ge=1)
+    elements: list[Literal["SNOW", "WESD"]] = Field(min_length=1)
+    wesd_min_gain_mm: float = Field(ge=0)
+
+
+class EnsoSnowModel(StrictModel):
+    min_mean_mm: float = Field(ge=0)
+
+
+class EnsoSnowSignal(StrictModel):
+    min_winters: int = Field(ge=1)
+    median_pct: float = Field(ge=0)
+    side_share: float = Field(gt=0.5, le=1)
+    labels: dict[Literal["snowier", "leaner", "none"], str]
+
+
+class EnsoSnowDefs(StrictModel):
+    """El Niño and La Niña snow block (docs/map/ENSO_SNOW.md, pipeline/ensosnow.py)."""
+
+    first_season: str = Field(pattern=r"^\d{4}/\d{2}$")
+    groups: list[EnsoSnowGroup] = Field(min_length=1)
+    station: EnsoSnowStation
+    model: EnsoSnowModel
+    min_winters: int = Field(ge=1)
+    signal: EnsoSnowSignal
+    percentiles: tuple[float, float]
+    basis_labels: dict[Literal["snowfall", "snow_water", "model"], str]
+    method: str
+
+    @model_validator(mode="after")
+    def _check(self) -> "EnsoSnowDefs":
+        if not 0 <= self.percentiles[0] < self.percentiles[1] <= 100:
+            raise ValueError("enso_snow.percentiles: two values, low < high, within 0..100")
+        if set(self.signal.labels) != {"snowier", "leaner", "none"}:
+            raise ValueError("enso_snow.signal.labels: give snowier, leaner and none")
+        if len({g.id for g in self.groups}) != len(self.groups):
+            raise ValueError("enso_snow.groups: ids must be unique")
+        return self
+
+
 class SnowkiteLabel(StrictModel):
     id: Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]*$")]
     label: str = Field(min_length=1)
@@ -1060,6 +1113,7 @@ class Definitions(StrictModel):
     jetstream: Optional[JetstreamDefs] = None   # Jet stream layer (docs/map/JETSTREAM.md)
     snowkite: Optional[SnowkiteDefs] = None   # Snowkite layer (docs/map/SNOWKITE.md)
     freestyle: Optional[FreestyleDefs] = None   # Freestyle layer (docs/map/FREESTYLE.md)
+    enso_snow: Optional[EnsoSnowDefs] = None   # El Niño and La Niña snow block (docs/map/ENSO_SNOW.md)
     # Phase 3 climate ETL block; validated by pipeline/climate/definitions.py.
     climate: Optional[dict[str, Any]] = None
 

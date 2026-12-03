@@ -43,3 +43,6 @@ data/raw/climate/isd_wind/download/
 
 # Agent worktrees (local only)
 .claude/worktrees/
+# The El Niño and La Niña snow extracts (GHCN station winters, ERA5 resort cells) are committed; their downloads are not.
+!data/raw/climate/enso_snow/
+data/raw/climate/enso_snow/download/

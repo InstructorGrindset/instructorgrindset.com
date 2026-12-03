@@ -45,6 +45,7 @@ from pipeline.webcams import as_output as webcams_output, load_webcams  # noqa: 
 from pipeline import passes as passes_mod  # noqa: E402
 from pipeline import events as events_mod  # noqa: E402
 from pipeline import jetstream as jet_mod  # noqa: E402
+from pipeline import ensosnow as ensosnow_mod  # noqa: E402
 from pipeline import snowkite as snowkite_mod  # noqa: E402
 from pipeline import freestyle as freestyle_mod  # noqa: E402
 from pipeline.housing import assemble_detail, housing_summary, load_housing  # noqa: E402
@@ -403,6 +404,11 @@ def build(
         warnings += jet_mod.check_extract(jet_inputs.extract, jet_cfg)
         _add_source(registry, jet_inputs.era5_source["source"], rel(raw_dir / jet_mod.ERA5_DIR / "source.json"), errors)
         _add_source(registry, jet_inputs.enso_source["source"], rel(raw_dir / jet_mod.ENSO_DIR / "source.json"), errors)
+    # El Niño and La Niña snow block (docs/map/ENSO_SNOW.md): station and ERA5 winter series join the registry.
+    snow_cfg = cfg.definitions.enso_snow
+    snow_inputs = ensosnow_mod.load_inputs(raw_dir) if snow_cfg is not None and jet_cfg is not None else None
+    for src, path in (ensosnow_mod.source_files(snow_inputs, raw_dir) if snow_inputs is not None else []):
+        _add_source(registry, src, rel(path), errors)
 
     if errors:
         raise BuildError(errors)
@@ -575,6 +581,11 @@ def build(
         jet_data = jet_mod.compile_jetstream(jet_inputs, jet_cfg, jet_states, jet_resorts, header)
         warnings += jet_mod.band_warnings(jet_data, jet_cfg)
         jet_mod.write(out_dir, jet_data, _write_json)
+    if snow_inputs is not None:
+        snow_resorts = [d for d in resort_dicts if not _placeholder_location(d.get("location_source_id") or "", registry)]
+        snow_jet = jet_data if jet_inputs is not None else {"current": None, "layers": []}
+        ensosnow_mod.write(out_dir, ensosnow_mod.compile_enso_snow(snow_inputs, snow_cfg, jet_cfg.enso, snow_resorts, header,
+                           snow_jet["current"], [x["id"] for x in snow_jet["layers"]]), _write_json)
 
 
     result = BuildResult(out_dir, resorts, clusters, states, len(registry), warnings, inputs)

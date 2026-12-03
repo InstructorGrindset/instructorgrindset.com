@@ -1216,3 +1216,58 @@ freestyle:
   # source ties to the resort (serves_resorts). The report lists the nearest offsnow_max of them.
   offsnow_km: 80
   offsnow_max: 8
+
+enso_snow:
+  # El Niño and La Niña snow block on the resort panel and page (docs/map/ENSO_SNOW.md; pipeline/ensosnow.py, the
+  # station extract from pipeline/climate/ghcn_winters.py, the model extract from pipeline/climate/era5_snowfall.py).
+  # Winter classes copy jetstream.enso (NOAA CPC RONI), so the block and the jet stream layer agree on every winter.
+  # Past winters only: nothing here forecasts a winter.
+  first_season: 1979/80
+  # Winter rows, in display order. A winter joins a row when its phase matches and, for El Niño and La Niña, its
+  # strength is listed. `jet` is the jet stream layer the row links to (?jet=), resolved against jetstream.json.
+  groups:
+    - {id: el_nino_weak, label: "El Niño, weak", phase: el_nino, strengths: [weak], jet: el_nino_weak}
+    - {id: el_nino_moderate_strong, label: "El Niño, moderate and strong", phase: el_nino, strengths: [moderate, strong], jet: el_nino_moderate_strong}
+    - {id: la_nina, label: "La Niña", phase: la_nina, strengths: [weak, moderate, strong], jet: la_nina}
+    - {id: neutral, label: Neutral, phase: neutral, jet: neutral}
+  station:
+    # A GHCN Daily station stands for a resort when it lies within max_distance_km of the resort point, its
+    # elevation sits between the resort base minus below_base_ft and the summit plus above_summit_ft, and it holds
+    # min_winters complete winters since first_season. A winter is complete when each month November to April has
+    # min_day_share of its days with a value that carries no quality flag. Elements in order of preference: SNOW
+    # (daily snowfall, cooperative observers) and WESD (snow water equivalent; SNOTEL pillows), where a winter sums
+    # the daily gains of at least wesd_min_gain_mm (a pillow reports to 0.1 in, 2.5 mm, so single steps are noise).
+    # Among qualifying stations the nearest one wins.
+    max_distance_km: 15
+    below_base_ft: 1500
+    above_summit_ft: 500
+    min_day_share: 0.9
+    min_winters: 30
+    elements: [SNOW, WESD]
+    wesd_min_gain_mm: 5
+  model:
+    # ERA5 snowfall at the 0.25 degree grid point nearest the resort, every third hour times 3, November to April.
+    # A cell whose average winter holds less than min_mean_mm of water shows nothing: percent of a tiny average is
+    # noise.
+    min_mean_mm: 30
+  # A row shows figures only with at least min_winters winters of its group at that resort.
+  min_winters: 4
+  signal:
+    # "tends snowier" or "tends leaner" when a row has at least min_winters winters, its median lies at least
+    # median_pct points away from 100, and at least side_share of its winters fall on that side of the average;
+    # otherwise "no clear signal".
+    min_winters: 6
+    median_pct: 10
+    side_share: 0.7
+    labels: {snowier: tends snowier, leaner: tends leaner, none: no clear signal}
+  percentiles: [25, 75]
+  # The basis line under the rows names what each series measures.
+  basis_labels:
+    snowfall: daily snowfall from a weather observer
+    snow_water: snow water gained on a SNOTEL snow pillow
+    model: model snowfall at this location (ERA5), shown only as a percent of its own average
+  method: >-
+    Each winter's snowfall, November to April, as a percent of this place's own average winter since 1979/80.
+    Winters are grouped by NOAA's Relative Oceanic Niño Index. A row shows the median winter of its group, the middle
+    half of its winters as a range, and the share of winters above average. A row calls a tendency only when its
+    median sits 10 points or more from average and 70 percent or more of its winters fall on that side.

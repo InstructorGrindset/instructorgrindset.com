@@ -1,0 +1,16 @@
+{
+  "source": {
+    "id": "noaa-ghcn-daily-aws",
+    "url": "https://registry.opendata.aws/noaa-ghcn/",
+    "title": "NOAA Global Historical Climatology Network Daily (GHCN Daily), station files on the NOAA Open Data Dissemination bucket on AWS",
+    "accessed_date": "2026-12-03",
+    "note": "Daily SNOW (snowfall, mm) and WESD (snow water equivalent, tenths of a mm) read from https://noaa-ghcn-pds.s3.amazonaws.com/csv.gz/by_station/<station>.csv.gz and summed per winter, November to April. Values with a quality flag count as missing. Menne et al. (2012), doi:10.7289/V5D21VHZ. Public domain (US government work)."
+  },
+  "confidence": "published",
+  "license": "public domain",
+  "seasons": [
+    "1979/80",
+    "2025/26"
+  ],
+  "stations": 282
+}
