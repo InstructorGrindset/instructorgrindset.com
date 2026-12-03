@@ -1,0 +1,50 @@
+/* Ideal snowkite zones (docs/map/SNOWKITE.md "Ideal zones (phase 25)"; map/js/kiteidealui.js, map/js/kiteideal.js): the
+   group in the Snowkite box, the legend items and the zone panel. Loaded with the group, after kite.css. Each list color
+   comes from the file (config snowkite.ideal.lists) through --c. */
+
+/* The hollow mark of a list, as the map draws it: a ring, a square or a triangle. */
+.kite-ideal-swatch {
+  display: inline-block; flex-shrink: 0; width: 11px; height: 11px; box-sizing: border-box; position: relative;
+  border: 2.2px solid var(--c); background: rgba(10,10,10,.34);
+}
+.kite-ideal-swatch.is-ring { border-radius: 50%; }
+.kite-ideal-swatch.is-triangle { border: 0; background: var(--c); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.kite-ideal-swatch.is-triangle::after {
+  content: ""; position: absolute; inset: 0; background: #141414; clip-path: polygon(50% 34%, 80% 84%, 20% 84%);
+}
+.kite-ideal-swatch.is-second { width: 9px; height: 9px; border-width: 1.8px; margin: 1px; }
+
+/* ── The group in the box ── */
+.kite-ideal-group { margin-top: .5rem; padding-top: .2rem; border-top: 1px solid var(--wm-border); }
+.kite-ideal-tiers { margin-top: .15rem; }
+.kite-ideal-note, .kite-ideal-status { margin: .35rem 0 0; font-size: .7rem; line-height: 1.45; color: var(--wm-text-2); }
+.kite-ideal-status:empty { display: none; }
+.kite-ideal-list .kite-ideal-box { margin-top: .4rem; border-top: 1px solid var(--wm-border); }
+.kite-ideal-list .kite-zone { grid-template-columns: auto 1fr; }
+.kite-ideal-list .kite-zone .kite-ideal-swatch { align-self: center; }
+
+/* ── Legend ── */
+.ml-kite-ideal .kite-ideal-swatch { margin-right: .05rem; }
+
+/* ── The panel ── */
+.kite-ideal-caution { margin: .5rem 0; }
+.kite-ideal-established { margin: .4rem 0 .6rem; }
+.kite-ideal-ranks { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; gap: .3rem; }
+.kite-ideal-ranks li { display: flex; align-items: baseline; gap: .5rem; font-size: .88rem; }
+.kite-ideal-ranks .kite-ideal-swatch { align-self: center; }
+.kite-ideal-total { margin: .7rem 0 .3rem; font-size: .9rem; }
+.kite-ideal-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.kite-ideal-bar { display: grid; grid-template-columns: 1fr auto; row-gap: .2rem; font-size: .82rem; }
+.kite-ideal-bar-value { font-variant-numeric: tabular-nums; color: var(--wm-text-2); }
+.kite-ideal-meter { grid-column: 1 / -1; display: block; height: 6px; background: var(--wm-hover); border: 1px solid var(--wm-border-strong); border-radius: 2px; overflow: hidden; }
+.kite-ideal-meter > span { display: block; height: 100%; background: var(--wm-green); }
+.kite-ideal-freeride { margin: .5rem 0 0; }
+.kite-ideal-est { margin: .6rem 0 0; }
+.kite-ideal-months { width: 100%; margin: .6rem 0 0; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.kite-ideal-months caption { text-align: left; padding-bottom: .35rem; font-size: .78rem; color: var(--wm-text-2); }
+.kite-ideal-months th, .kite-ideal-months td { padding: .25rem .4rem .25rem 0; text-align: left; border-bottom: 1px solid var(--wm-border); vertical-align: top; }
+.kite-ideal-months thead th { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--wm-dim); font-weight: 600; }
+.kite-ideal-months tbody th { font-weight: 600; }
+.kite-ideal-months tr:not(.is-season) td, .kite-ideal-months tr:not(.is-season) th { color: var(--wm-dim); }
+.kite-ideal-off { font-weight: 400; font-size: .7rem; }
+.kite-ideal-months abbr { text-decoration: none; }

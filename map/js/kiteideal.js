@@ -13,7 +13,9 @@ import { drawOutlineSet, outlineFrame, pointInRings, ringsBounds, formatMonths, 
 
 const SRC = 'kite-ideal';
 const OUTLINES = 'kite-ideal-outlines';
-export const IDEAL_LAYERS = [`${OUTLINES}-fill`, `${OUTLINES}-line`, `${OUTLINES}-sel-fill`, `${OUTLINES}-sel-line`, 'kite-ideal-halo', 'kite-ideal'];
+export const IDEAL_LAYERS = [`${OUTLINES}-fill`, `${OUTLINES}-line`, `${OUTLINES}-sel-fill`, `${OUTLINES}-sel-line`, 'kite-ideal-halo', 'kite-ideal-2', 'kite-ideal'];
+/** The mark layers: the first tier always draws; the second gives way where marks crowd, so the national view stays light. */
+const MARKS = ['kite-ideal', 'kite-ideal-2'];
 /** The standing caution of every ideal zone panel. */
 export const CAUTION = 'A computed estimate from wind, snow, terrain and access data. Check ice thickness, avalanche conditions and land rules on site.';
 const COMPASS = { N: 'north', NE: 'northeast', E: 'east', SE: 'southeast', S: 'south', SW: 'southwest', W: 'west', NW: 'northwest' };
@@ -73,21 +75,22 @@ export function monthRows(zone, months) {
 }
 
 /**
- * The score block of a zone: { list, total, bars: [{ key, label, value, max }], freeride }. A zone in a flat list
- * shows that list's score and its five inputs; `freeride` then says what the Freeride list counts in place of
- * terrain. A zone in the Freeride list only shows that score, with the freeride face as its terrain input.
+ * The score block of a zone: { list, total, bars: [{ key, label, value, max }], freeride }. The list shown is the one
+ * where the zone ranks best (a list with a tier before one without, then the better tier, then the better rank).
+ * The Freeride list counts the freeride face in place of terrain, so its bars show the face; a zone shown under a
+ * flat list that also ranks in Freeride gets `freeride`, the Freeride score and its face input. tiers: ids, best first.
  */
-export function scoreBlock(zone, weights) {
-  const flat = Object.keys(zone.lists).find((k) => k !== 'freeride');
+export function scoreBlock(zone, weights, tiers = ['outstanding', 'good']) {
+  const order = (e) => (e.tier && tiers.includes(e.tier) ? tiers.indexOf(e.tier) : tiers.length);
+  const [list] = Object.entries(zone.lists).sort((a, b) => order(a[1]) - order(b[1]) || a[1].rank - b[1].rank)[0];
   const free = zone.lists.freeride || null;
   const face = zone.score.face;
-  const useFace = !flat && free && face != null;
+  const useFace = list === 'freeride' && face != null;
   const bars = INPUTS.map(([key, label]) => (key === 'terrain' && useFace
     ? { key: 'face', label: 'Terrain, freeride face', value: face, max: weights.terrain }
     : { key, label, value: zone.score[key], max: weights[key] }));
-  const list = flat || (free ? 'freeride' : Object.keys(zone.lists)[0]);
   return { list, total: zone.lists[list].score, bars,
-    freeride: flat && free && face != null ? { total: free.score, face, max: weights.terrain } : null };
+    freeride: list !== 'freeride' && free && face != null ? { total: free.score, face, max: weights.terrain } : null };
 }
 
 /** The wind basis in plain words. */
@@ -112,7 +115,7 @@ export function idealFeatures(shown, listLabel, tierLabel) {
     type: 'FeatureCollection',
     features: shown.map(({ zone, hit }) => ({
       type: 'Feature', geometry: { type: 'Point', coordinates: [zone.lon, zone.lat] },
-      properties: { id: zone.id, name: zone.name, icon: `ki-${hit.list}-${hit.t}`, sort: (hit.t ? 0 : 1000) + hit.score,
+      properties: { id: zone.id, name: zone.name, icon: `ki-${hit.list}-${hit.t}`, t: hit.t, sort: 1000 - hit.score,
         tip: `${zone.name}, ${zone.state}: ideal zone, ${listLabel(hit.list)}, ${tierLabel(hit.tier).toLowerCase()}. Computed estimate.` },
     })),
   };
@@ -265,10 +268,17 @@ export function createIdeal(ctx) {
       map.addLayer({ id: 'kite-ideal-halo', type: 'circle', source: SRC, filter: ['==', ['get', 'id'], ''],
         paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 11, 11, 17], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': config.basemap.colors.ring, 'circle-stroke-width': 2 } }, before);
     }
+    // Small at the national view, where hundreds of marks share the screen. The second tier draws first and hides
+    // where marks crowd (the best score is placed first); the first tier always draws, on top.
+    const size = ['interpolate', ['linear'], ['zoom'], 3, 0.6, 6, 0.9, 9, 1.15, 12, 1.3];
+    if (!map.getLayer('kite-ideal-2')) {
+      map.addLayer({ id: 'kite-ideal-2', type: 'symbol', source: SRC, filter: ['>', ['get', 't'], 0],
+        layout: { 'icon-image': ['get', 'icon'], 'icon-size': size, 'icon-allow-overlap': false, 'icon-ignore-placement': false,
+          'icon-padding': 1, 'symbol-sort-key': ['get', 'sort'] } }, before);
+    }
     if (!map.getLayer('kite-ideal')) {
-      // Small at the national view, where hundreds of marks share the screen; the best zones draw on top.
-      map.addLayer({ id: 'kite-ideal', type: 'symbol', source: SRC,
-        layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, 0.6, 6, 0.9, 9, 1.15, 12, 1.3], 'icon-allow-overlap': true,
+      map.addLayer({ id: 'kite-ideal', type: 'symbol', source: SRC, filter: ['==', ['get', 't'], 0],
+        layout: { 'icon-image': ['get', 'icon'], 'icon-size': size, 'icon-allow-overlap': true,
           'icon-ignore-placement': true, 'symbol-sort-key': ['get', 'sort'] } }, before);
     }
     refreshMap(false);
@@ -290,7 +300,7 @@ export function createIdeal(ctx) {
   /** The mark under the pointer. The kind is 'zone' (map.js hover and click plumbing) with `ideal` set. */
   function pick(boxPx) {
     if (!map || !shown.length || !map.getLayer('kite-ideal') || map.getLayoutProperty('kite-ideal', 'visibility') === 'none') return null;
-    const f = map.queryRenderedFeatures(boxPx, { layers: ['kite-ideal'] });
+    const f = map.queryRenderedFeatures(boxPx, { layers: MARKS });
     return f.length ? { kind: 'zone', ideal: true, id: f[0].properties.id, name: f[0].properties.name, tip: f[0].properties.tip } : null;
   }
   /** A point inside an outline: the smallest zone wins. */
@@ -362,7 +372,7 @@ export function createIdeal(ctx) {
   // ── The panel ──
   /** The line every block ends with: a computed estimate, its date and its sources. */
   function estimateLine(kit) {
-    return h('p', { class: 'fact-meta kite-ideal-est' }, kit.badge(meta.confidence), ' Computed estimate · ', `Last verified ${formatIsoDate(meta.as_of)} · `,
+    return h('p', { class: 'fact-meta kite-ideal-est' }, kit.badge(meta.confidence), ` Computed estimate, ${formatIsoDate(meta.as_of)} · From `,
       meta.source_ids.flatMap((id, i) => [i ? ', ' : '', kit.sourceLink(id)]));
   }
   const row = (label, ...value) => h('div', { class: 'fact' }, h('dt', null, label), h('dd', null, h('span', { class: 'fact-value' }, ...value)));
@@ -372,7 +382,7 @@ export function createIdeal(ctx) {
 
   function panel(z, kit) {
     const est = z.established_zone_id ? ctx.zoneById.get(z.established_zone_id) : null;
-    const sb = scoreBlock(z, meta.weights);
+    const sb = scoreBlock(z, meta.weights, tierIds);
     const entries = Object.entries(z.lists).sort((a, b) => (tierIds.indexOf(a[1].tier) + 9) % 9 - (tierIds.indexOf(b[1].tier) + 9) % 9 || a[1].rank - b[1].rank);
     const rows = monthRows(z, meta.months);
     const hasFace = rows.some((r) => r.kiteFace != null);

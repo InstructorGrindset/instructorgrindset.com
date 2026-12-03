@@ -522,6 +522,7 @@ async function main() {
       index, box: kiteBox, legend: els.legend, announce, initialOn: true, tone,
       current: () => router.current, setOn: setKiteOn,
       onChange: () => { router.syncUrl(); onViewChange(); },
+      showView: (view) => showKiteView(view, { initial: true }),   // an ideal zone link, once its file is in
     });
     return kiteApi.ready;
   }).then((api) => {
@@ -999,6 +1000,7 @@ async function main() {
           if (target.kind === 'zone') { router.go({ level: 'kite', zoneId: target.id }); return; }
           if (target.kind === 'kevent') { router.go({ level: 'kite', kiteEventId: target.id }); return; }
           if (target.kind === 'kpin') { router.go({ level: 'kite', pinId: target.id }); return; }
+          if (target.kind === 'izone') { router.go({ level: 'kite', idealId: target.id }); return; }
           if (target.kind === 'park') { router.go({ level: 'park', parkResortId: target.id }); return; }
           if (target.kind === 'offsnow') { router.go({ level: 'park', offsnowId: target.id }); return; }
           if (target.kind === 'club') { router.go({ level: 'park', clubId: target.id }); return; }

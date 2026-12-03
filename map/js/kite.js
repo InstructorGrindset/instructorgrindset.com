@@ -13,6 +13,7 @@ import { hrefFor } from './router.js';
 import { addPreviewOverlay } from './preview.js';
 import { dateSpan } from './eventshere.js';
 import { h, clear, plural, fmtInt, monthShort, safeUrl, formatIsoDate } from './ui.js';
+import { createIdealGroup } from './kiteidealui.js';
 
 const ZONES = 'kite-zones';
 const EVENTS = 'kite-events';
@@ -170,6 +171,7 @@ export const OUTLINE_STYLE = {
   fill: 0.16, selectedFill: 0.3,
   line: [[5, 0.8], [10, 1.7]], lineOpacity: 0.85, selectedLine: [[5, 2], [10, 3]],
   before: undefined,
+  dash: null,               // a dash pattern for the line (the computed ideal zones), or null for a solid line
 };
 
 /**
@@ -186,7 +188,8 @@ export function drawOutlineSet(map, id, fc, style = OUTLINE_STYLE) {
   if (!map.getSource(id)) map.addSource(id, { type: 'geojson', data: fc, promoteId: 'id' });
   const add = (layer) => { if (!map.getLayer(layer.id)) map.addLayer({ source: id, minzoom: st.minzoom, ...layer }, st.before); };
   add({ id: `${id}-fill`, type: 'fill', paint: { 'fill-color': color, 'fill-opacity': fillFade(st.fill), 'fill-antialias': false } });
-  add({ id: `${id}-line`, type: 'line', layout: { 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': width(st.line), 'line-opacity': st.lineOpacity } });
+  add({ id: `${id}-line`, type: 'line', layout: { 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': width(st.line), 'line-opacity': st.lineOpacity,
+    ...(st.dash ? { 'line-dasharray': st.dash } : {}) } });
   add({ id: `${id}-sel-fill`, type: 'fill', filter: none, paint: { 'fill-color': color, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], st.fade[0] + 2, st.selectedFill, st.fade[1] + 2, st.selectedFill * 0.4], 'fill-antialias': false } });
   add({ id: `${id}-sel-line`, type: 'line', filter: none, layout: { 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': width(st.selectedLine), 'line-opacity': 1 } });
   const ids = [`${id}-fill`, `${id}-line`, `${id}-sel-fill`, `${id}-sel-line`];
@@ -380,6 +383,7 @@ export function createKite(opts) {
   const filters = { surfaces: null, months: new Set(), query: '' };   // surfaces null: all on
   let videosOn = true;     // the Videos checkbox: pins draw while the layer is on
   let outlineSet = null;   // drawOutlineSet's handle for the zone outlines
+  let idealUi = null;      // the "Ideal zones (computed)" group (kiteidealui.js), when the file names ideal zones
   const onBadge = h('span', { class: 'kite-on', hidden: true }, 'ON');
   if (summaryEl) summaryEl.append(onBadge);
   const stateName = (code) => (model && model.file.states[code]) || (index.states.get(code) || {}).name || code;
@@ -552,6 +556,15 @@ export function createKite(opts) {
     }
     body.querySelector('.kite-note')?.remove();
     buildControls();
+    if (model.file.ideal && !idealUi) {
+      idealUi = createIdealGroup({
+        head: model.file.ideal, monthOrder: model.file.month_order, stateName, zoneById: model.zoneById, zoneHref, layerHref, crumbs,
+        current: () => (opts.current ? opts.current() : null), announce: opts.announce,
+        onChange: () => { renderLegend(); opts.onChange(); }, showView: (view) => (opts.showView ? opts.showView(view) : null),
+        shown: () => on && !document.body.classList.contains('events-mode'), map: () => (mapReady ? mapCtl.map : null),
+      });
+      videoToggleSlot.after(idealUi.el);
+    }
     renderEvents();
     renderVideos();
     status.textContent = summaryLine();
@@ -698,12 +711,13 @@ export function createKite(opts) {
 
   function renderPanel(view, kit) {
     if (!model || model.error) return null;
+    if (view.idealId && idealUi) return idealUi.renderPanel(view, kit);
     if (view.zoneId && model.zoneById.has(view.zoneId)) return zoneReport(model.zoneById.get(view.zoneId), kit);
     if (view.kiteEventId && model.eventById.has(view.kiteEventId)) return eventView(model.eventById.get(view.kiteEventId), kit);
     if (view.pinId && model.pinById.has(view.pinId)) return pinView(model.pinById.get(view.pinId), kit);
     return missingView(kit);
   }
-  const selected = (view) => (view && view.level === 'kite' ? (view.zoneId && model.zoneById.get(view.zoneId)) || (view.kiteEventId && model.eventById.get(view.kiteEventId))
+  const selected = (view) => (view && view.level === 'kite' ? (view.idealId && idealUi && idealUi.zone(view.idealId)) || (view.zoneId && model.zoneById.get(view.zoneId)) || (view.kiteEventId && model.eventById.get(view.kiteEventId))
     || (view.pinId && model.pinById.has(view.pinId) && { name: `Videos at ${pinPlace(model.pinById.get(view.pinId))}` }) || null : null);
   function select(view) {
     highlight(view);
@@ -715,6 +729,7 @@ export function createKite(opts) {
       mapCtl.map.setFilter('kite-videos-halo', ['==', ['get', 'id'], view && view.level === 'kite' && view.pinId ? view.pinId : '']);
       if (outlineSet) outlineSet.setSelected(z ? z.id : '');
     }
+    if (idealUi) idealUi.select(view);
     const s = selected(view);
     if (s) document.title = `${s.name} • Snowkite • Instructor Grindset`;
   }
@@ -733,7 +748,8 @@ export function createKite(opts) {
     legendItems.replaceChildren(h('li', { class: 'ml-kite-title' }, 'Snowkite'),
       ...used.map((s) => h('li', null, h('span', { class: 'kite-swatch', style: `--c:${s.color}`, 'aria-hidden': 'true' }), s.label)),
       model.events.length ? h('li', null, h('span', { class: 'kite-flag', 'aria-hidden': 'true' }), 'Event') : null,
-      model.pins.length && videosOn ? h('li', null, h('span', { class: 'kite-pin-swatch', style: `--c:${model.videoColor}`, 'aria-hidden': 'true' }), model.videoLabel) : null);
+      model.pins.length && videosOn ? h('li', null, h('span', { class: 'kite-pin-swatch', style: `--c:${model.videoColor}`, 'aria-hidden': 'true' }), model.videoLabel) : null,
+      ...(idealUi ? idealUi.legendItems() : []));
   }
 
   // ── WebGL map ──
@@ -770,6 +786,7 @@ export function createKite(opts) {
       paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 13, 11, 19], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': config.basemap.colors.ring, 'circle-stroke-width': 2, 'circle-translate': [0, -10] } }, before);
     map.addLayer({ id: 'kite-videos', type: 'symbol', source: VIDEOS,
       layout: { 'icon-image': 'kite-video', 'icon-size': SIZE, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-anchor': 'bottom' } }, before);
+    if (idealUi) idealUi.attachMap(`${OUTLINES}-fill`);   // the computed zones go under the established zones
     map.addLayer({ id: 'kite-videos-count', type: 'symbol', source: VIDEOS, minzoom: 4, filter: ['>=', ['get', 'count'], 2],
       layout: { 'icon-image': ['concat', 'kvc-', ['to-string', ['get', 'count']]], 'icon-anchor': 'bottom-left', 'icon-offset': [4, -14], 'icon-allow-overlap': true, 'icon-ignore-placement': true } }, before);
   }
@@ -785,6 +802,7 @@ export function createKite(opts) {
     map.getSource(VIDEOS).setData(pinFeatures(pins));
     outlineSet.setData(outlineFeatures(zs, colorOf));
     for (const id of LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', show ? 'visible' : 'none');
+    if (idealUi) idealUi.refreshMap();
     mapCtl.setExtraPick(show ? pick : null);
     mapCtl.setLowPick(show ? pickOutline : null);
     drawn = { zones: zs.filter((z) => z.location).map((z) => z.id).sort(), events: model.events.map((e) => e.id).sort(),
@@ -799,7 +817,7 @@ export function createKite(opts) {
     if (z.length) return { kind: 'zone', id: z[0].properties.id, name: z[0].properties.name, tip: z[0].properties.tip };
     const e = map.queryRenderedFeatures(boxPx, { layers: ['kite-events'] });
     if (e.length) return { kind: 'kevent', id: e[0].properties.id, name: e[0].properties.name, tip: e[0].properties.tip };
-    return null;
+    return idealUi ? idealUi.pick(boxPx) : null;
   }
   /** A click or hover inside a zone outline (after the resort dots and the marks): the smallest outline wins. */
   function pickOutline(point) {
@@ -813,7 +831,8 @@ export function createKite(opts) {
       if (ll.lng < w || ll.lng > e || ll.lat < s2 || ll.lat > n || !pointInRings(ll.lng, ll.lat, z.outline.rings)) continue;
       if (!best || z.outline.acres < best.outline.acres) best = z;
     }
-    return best ? { kind: 'zone', id: best.id, name: best.name, tip: `${best.name}: snowkite zone outline` } : null;
+    if (best) return { kind: 'zone', id: best.id, name: best.name, tip: `${best.name}: snowkite zone outline` };
+    return idealUi ? idealUi.pickOutline(ll.lng, ll.lat) : null;
   }
   function setupMap() {
     if (mapReady || !mapUp || !model || model.error) return;
@@ -831,6 +850,7 @@ export function createKite(opts) {
     addPreviewOverlay(svg, (px, cam) => {
       const over = cam.el('g', { fill: 'none' });
       const under = cam.el('g', { fill: 'none', 'stroke-linejoin': 'round' });
+      if (idealUi) { const cur = opts.current ? opts.current() : null; idealUi.drawPreview(cam, px, over, under, cur && cur.level === 'kite' ? cur.idealId : null); }
       if (cam.zoom >= OUTLINE_STYLE.minzoom) {
         const fade = cam.zoom <= OUTLINE_STYLE.fade[0] ? 1 : cam.zoom >= OUTLINE_STYLE.fade[1] ? 0 : (OUTLINE_STYLE.fade[1] - cam.zoom) / (OUTLINE_STYLE.fade[1] - OUTLINE_STYLE.fade[0]);
         const cur = opts.current ? opts.current() : null;
@@ -929,17 +949,19 @@ export function createKite(opts) {
     summary(view) {
       const s = model && !model.error ? selected(view) : null;
       if (!s) return 'Showing the snowkite layer.';
-      return view.zoneId ? `Showing the snowkite zone ${s.name}.` : view.pinId ? `Showing ${s.name}.` : `Showing the snowkite event ${s.name}.`;
+      return view.idealId ? `Showing the ideal snowkite zone ${s.name}, a computed estimate.` : view.zoneId ? `Showing the snowkite zone ${s.name}.` : view.pinId ? `Showing ${s.name}.` : `Showing the snowkite event ${s.name}.`;
     },
     /** For camera.js viewFrame: the point of a zone or event view, or null (a zone with no map point). */
     indexHook: {
       /** For camera.js viewFrame: a zone with an outline is framed by it. */
       boundsOf(view) {
+        if (view.idealId) return idealUi ? idealUi.frame(view) : null;
         const z = model && !model.error && view.zoneId ? model.zoneById.get(view.zoneId) : null;
         return z && z.outline ? outlineFrame(z.outline.rings) : null;
       },
       pointOf(view) {
         if (!model || model.error) return null;
+        if (view.idealId) return idealUi ? idealUi.point(view) : null;
         const pin = view.pinId && model.pinById.get(view.pinId);
         if (pin) return { lat: pin.lat, lon: pin.lon, precision: pin.precision };
         const z = view.zoneId && model.zoneById.get(view.zoneId);
@@ -950,6 +972,7 @@ export function createKite(opts) {
     },
     /** Events mode hides the layer with the resorts; leaving it brings it back. */
     syncMode() { refreshMap(); renderLegend(); },
+    get ideal() { return idealUi; },
     attachMap(ctl) {
       if (mapCtl === ctl) return;
       mapCtl = ctl;

@@ -23,9 +23,12 @@ const INK = '#0a0a0a';
 /** A state list opens by itself when the lists hold this many resorts or fewer. */
 const OPEN_ALL_MAX = 12;
 const KM_PER_MILE = 1.609344;
-/** The facts every park is asked for (the owner's list); the ones a park lacks are named as "Not yet verified". */
-const CORE = [['theme', 'theme'], ['difficulty', 'difficulty'], ['size', 'size'], ['uphill', 'uphill method'], ['jump_shape', 'jump shape'],
-  ['feature_style', 'feature style'], ['limits', 'limits'], ['insurance', 'insurance']];
+/**
+ * The facts every named park is asked for (the owner's list); the ones a park lacks are named as "Not yet verified".
+ * Limits and insurance appear only when an operator or a source states them, so a park without them lacks nothing.
+ */
+const CORE = [['theme', 'theme'], ['difficulty', 'feature sizes'], ['size', 'size'], ['uphill', 'uphill method'], ['jump_shape', 'jump shape'],
+  ['feature_style', 'feature style']];
 
 // ── Transforms (pure; tests/map/browser_test.mjs parkChecks imports them) ──
 
@@ -106,7 +109,7 @@ export function groupByState(resorts, stateName) {
 }
 
 /** "3 terrain parks", or "Terrain parks" for a resort whose sources describe its parks as a group. */
-export const parkCountText = (r) => (r.park_count ? plural(r.park_count, 'terrain park', 'terrain parks') : 'Terrain parks');
+export const parkCountText = (r) => (r.park_count ? plural(r.park_count, 'terrain park', 'terrain parks') : 'Terrain parks, count unknown');
 
 /** GeoJSON Points of the resorts with parks. labels.size(id) gives the size label; rank the order of sizes. */
 export function resortFeatures(resorts, labels, rank) {
@@ -405,9 +408,9 @@ export function createFreestyle(opts) {
     ].filter(Boolean));
   }
 
-  /** "3 parks, up to large", "Parks as a group". */
+  /** "3 parks, up to large", "Park count unknown". */
   function resortMeta(r) {
-    const bits = [r.park_count ? plural(r.park_count, 'park', 'parks') : 'Parks as a group'];
+    const bits = [r.park_count ? plural(r.park_count, 'park', 'parks') : 'Park count unknown'];
     if (r.traits.top) bits.push(`up to ${model.labels.size(r.traits.top).toLowerCase()}`);
     if (r.events.length) bits.push(plural(r.events.length, 'event', 'events'));
     return bits.join(', ');
@@ -493,7 +496,7 @@ export function createFreestyle(opts) {
   const text = (v) => v;
 
   /** One park (or the resort's park summary) as fact rows: every value with its badge, date and source. */
-  function parkFacts(p, kit) {
+  function parkFacts(p, kit, { summary = false } = {}) {
     const L = model.labels;
     const u = p.uphill;
     const rows = [
@@ -513,7 +516,7 @@ export function createFreestyle(opts) {
       p.night ? kit.fact('Night riding', p.night, (v) => (v ? 'Open at night' : 'Daytime only')) : null,
       p.website ? kit.fact('Website', p.website, link) : null,
     ];
-    const missing = CORE.filter(([key]) => !p[key]).map(([, word]) => word);
+    const missing = summary ? [] : CORE.filter(([key]) => !p[key]).map(([, word]) => word);
     if (missing.length) {
       rows.push(h('div', { class: 'fact park-missing' }, h('dt', null, 'Not yet verified'),
         h('dd', null, h('span', { class: 'not-verified' }, listWords(missing.map((w) => w.charAt(0).toUpperCase() + w.slice(1)))))));
@@ -579,17 +582,17 @@ export function createFreestyle(opts) {
       h('span', { class: 'eyebrow' }, 'Park report'),
       h('h2', { id: 'panel-heading', tabindex: '-1' }, `Terrain parks at ${r.name}`),
       h('p', { class: 'park-tags' },
-        h('span', { class: 'tier park-tag', style: `--c:${model.colors.park}` }, r.park_count ? plural(r.park_count, 'park', 'parks') : 'Parks as a group'),
+        h('span', { class: 'tier park-tag', style: `--c:${model.colors.park}` }, r.park_count ? plural(r.park_count, 'park', 'parks') : 'Park count unknown'),
         top ? h('span', { class: 'tier tier-facility' }, `Up to ${model.labels.size(top).toLowerCase()} features`) : null,
         h('span', { class: 'tier tier-b' }, stateName(r.state))),
       h('p', { class: 'park-resort' }, 'Resort page: ', page ? h('a', { href: page, 'data-nav': '' }, r.name) : r.name),
     ];
     if (!r.park_count) {
-      out.push(h('p', { class: 'notice park-group-note', role: 'note' }, 'Sources describe the parks here as a group. Park names join the report when a source lists them.'));
+      out.push(h('p', { class: 'notice park-group-note', role: 'note' }, 'The parks here are unnamed in the sources, so the count is unknown. The facts below cover all the parks together.'));
     }
     for (const s of r.summary) {
       out.push(h('section', { class: 'panel-section park-section park-summary-section', dataset: { park: s.id } },
-        h('h3', null, r.park_count ? 'All parks together' : 'The parks together'), parkFacts(s, kit), overview(s, kit)));
+        h('h3', null, r.park_count ? 'All parks together' : 'The parks together'), parkFacts(s, kit, { summary: true }), overview(s, kit)));
     }
     for (const p of r.parks) {
       out.push(h('section', { class: 'panel-section park-section', dataset: { park: p.id } }, h('h3', null, p.name), parkFacts(p, kit), overview(p, kit)));
@@ -665,7 +668,7 @@ export function createFreestyle(opts) {
       crumbs(baseCrumbs()),
       h('span', { class: 'eyebrow' }, 'Freestyle'),
       h('h2', { id: 'panel-heading', tabindex: '-1' }, 'Terrain parks, off snow venues and clubs'),
-      h('p', { class: 'notice', role: 'note' }, 'That park report, venue or club is not in this build. The layer is on, so every resort with a park record shows on the map.'),
+      h('p', { class: 'notice', role: 'note' }, 'That park report, venue or club is missing from this build. The layer is on, so every resort with a park record shows on the map.'),
       h('p', { class: 'intro' }, status.textContent || ''),
     ];
   }
@@ -731,18 +734,21 @@ export function createFreestyle(opts) {
         'circle-stroke-width': 2, 'circle-translate': translate } });
     // Above the resort dots: the sign floats over its resort's dot, so the dot still opens the resort page. A club
     // sits to the left of its point and an off snow venue to the right, so marks at one resort stay apart.
-    ring('park-halo', RESORTS, [0, -13]);
-    ring('park-offsnow-halo', VENUES, [14, 0]);
-    ring('park-clubs-halo', CLUBS, [-14, 0]);
+    // The resort dot grows with zoom, so the sign, its ring and its count tag climb with it; the club and venue marks
+    // step out to the sides the same way.
+    const zoomed = (stops) => ['interpolate', ['linear'], ['zoom'], ...stops.flatMap(([z, v]) => [z, ['literal', v]])];
+    ring('park-halo', RESORTS, zoomed([[3, [0, -12]], [7, [0, -22]], [11, [0, -34]]]));
+    ring('park-offsnow-halo', VENUES, zoomed([[3, [13, 0]], [7, [21, 0]], [11, [33, 0]]]));
+    ring('park-clubs-halo', CLUBS, zoomed([[3, [-13, 0]], [7, [-21, 0]], [11, [-33, 0]]]));
     const icon = { 'icon-allow-overlap': true, 'icon-ignore-placement': true };
-    map.addLayer({ id: CLUBS, type: 'symbol', source: CLUBS, layout: { ...icon, 'icon-image': 'park-club', 'icon-size': ZOOM_SIZE, 'icon-anchor': 'right', 'icon-offset': [-6, 0] } });
-    map.addLayer({ id: VENUES, type: 'symbol', source: VENUES, layout: { ...icon, 'icon-image': 'park-venue', 'icon-size': ZOOM_SIZE, 'icon-anchor': 'left', 'icon-offset': [6, 0] } });
+    map.addLayer({ id: CLUBS, type: 'symbol', source: CLUBS, layout: { ...icon, 'icon-image': 'park-club', 'icon-size': ZOOM_SIZE, 'icon-anchor': 'right', 'icon-offset': zoomed([[3, [-6, 0]], [7, [-12, 0]], [11, [-17, 0]]]) } });
+    map.addLayer({ id: VENUES, type: 'symbol', source: VENUES, layout: { ...icon, 'icon-image': 'park-venue', 'icon-size': ZOOM_SIZE, 'icon-anchor': 'left', 'icon-offset': zoomed([[3, [6, 0]], [7, [12, 0]], [11, [17, 0]]]) } });
     map.addLayer({ id: RESORTS, type: 'symbol', source: RESORTS,
-      layout: { ...icon, 'icon-image': ['concat', 'park-sign-', ['get', 'size']], 'icon-anchor': 'bottom', 'icon-offset': [0, -5],
+      layout: { ...icon, 'icon-image': ['concat', 'park-sign-', ['get', 'size']], 'icon-anchor': 'bottom', 'icon-offset': zoomed([[3, [0, -6]], [7, [0, -13]], [11, [0, -18]]]),
         'icon-size': ['interpolate', ['linear'], ['zoom'], 3, ['*', 0.9, ['get', 'scale']], 7, ['*', 1.1, ['get', 'scale']], 11, ['*', 1.35, ['get', 'scale']]],
         'symbol-sort-key': ['get', 'scale'] } });
     map.addLayer({ id: 'park-count', type: 'symbol', source: RESORTS, minzoom: 4.5, filter: ['>=', ['get', 'count'], 2],
-      layout: { ...icon, 'icon-image': ['concat', 'park-n-', ['to-string', ['get', 'count']]], 'icon-anchor': 'bottom-left', 'icon-offset': [9, -13] } });
+      layout: { ...icon, 'icon-image': ['concat', 'park-n-', ['to-string', ['get', 'count']]], 'icon-anchor': 'bottom-left', 'icon-offset': zoomed([[4.5, [9, -16]], [7, [10, -26]], [11, [13, -40]]]) } });
   }
   function refreshMap() {
     if (!mapReady) return;

@@ -879,7 +879,7 @@ export function createMap(container, index, maplibregl, { onPick, getPadding, on
 }
 
 function hoverKey(t) {
-  const source = { resort: 'resorts', cluster: 'clusters', state: 'states', housing: 'detail-housing', lift: 'detail-lifts', base: 'detail-base', stop: 'detail-transit-stops', venue: 'event-venues', zone: 'kite-zones', kevent: 'kite-events', kpin: 'kite-videos', park: 'park-resorts', offsnow: 'park-offsnow', club: 'park-clubs' }[t.kind];
+  const source = { resort: 'resorts', cluster: 'clusters', state: 'states', housing: 'detail-housing', lift: 'detail-lifts', base: 'detail-base', stop: 'detail-transit-stops', venue: 'event-venues', zone: 'kite-zones', kevent: 'kite-events', kpin: 'kite-videos', izone: 'kite-ideal', park: 'park-resorts', offsnow: 'park-offsnow', club: 'park-clubs' }[t.kind];
   return { source, id: t.id };
 }
 
