@@ -113,6 +113,14 @@
 .cab-photo.no-photo .cab-mono{position:absolute;inset:0;display:grid;place-items:center;
   font-weight:800;font-size:clamp(4rem,12vw,6.5rem);letter-spacing:.06em;color:rgba(255,255,255,.85);
   text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.cab-where{display:inline-flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:0 0 1rem;padding:.4rem .85rem .4rem .7rem;
+  background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.35);border-radius:999px;font-size:.88rem;color:var(--ink)}
+.cab-where svg{width:15px;height:15px;color:#4ade80;flex:0 0 auto}
+.cab-where strong{font-weight:800}
+.cab-where-dot{position:relative;width:8px;height:8px;border-radius:50%;background:#22c55e;flex:0 0 auto}
+.cab-where-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(34,197,94,.5);animation:cab-pulse 2s ease-out infinite}
+@keyframes cab-pulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.cab-where-time{color:var(--muted);padding-left:.5rem;border-left:1px solid rgba(34,197,94,.35)}
 .cab-eyebrow{margin:0 0 .4rem;color:var(--cta);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
 .cab-hero h1{text-align:left;margin:0 0 1rem;font-size:clamp(2.4rem,6vw,3.6rem)}
 .cab-chips{list-style:none;margin:0 0 1.5rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
@@ -169,11 +177,13 @@
   .cab-aurora{max-width:360px;width:100%;margin:0 auto}
 }
 @media(max-width:560px){
+  .cab-where{font-size:.8rem;gap:.4rem;padding:.35rem .7rem .35rem .6rem}
+  .cab-where-lt{display:none}
   .cab-links{grid-template-columns:minmax(0,1fr)}
   .cab-email{width:100%;justify-content:center}
   .cab-contact{padding:1.5rem 1rem}
 }
-@media(prefers-reduced-motion:reduce){.cab-link{transition:none}.cab-link:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.cab-where-dot::after{animation:none;opacity:0}.cab-link{transition:none}.cab-link:hover{transform:none}}
   </style>
 </head>
 <body>
@@ -194,6 +204,12 @@
           </figure>
 
           <div class="cab-intro">
+            <p class="cab-where" data-tz="America/Denver">
+              <span class="cab-where-dot" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              <span>Currently in <strong>Vail, Colorado</strong></span>
+              <span class="cab-where-time" hidden><span class="cab-where-clock"></span><span class="cab-where-lt"> local time</span></span>
+            </p>
             <p class="cab-eyebrow">Professional ski instructor and coach</p>
             <h1 id="cab-name">Coach Alex Boss</h1>
             <ul class="cab-chips" aria-label="Highlights">
@@ -246,6 +262,21 @@
       </div>
     </main>
   </div>
+
+  <script>
+  (function () {
+    var w = document.querySelector('.cab-where'), t = w && w.querySelector('.cab-where-time');
+    if (!t) return;
+    function tick() {
+      try {
+        t.querySelector('.cab-where-clock').textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: w.dataset.tz }).format(new Date());
+        t.hidden = false;
+      } catch (e) { t.hidden = true; }
+    }
+    tick();
+    setInterval(tick, 30000);
+  })();
+  </script>
 
   <div class="footer-wrap"><p class="footer">© Instructor Grindset · <a href="/coach-alex-boss/">Coach Alex Boss</a></p></div>
 </body>
