@@ -1,0 +1,77 @@
+/* Shared styles for Coach Alex Boss lesson pages */
+.content{width:100%;max-width:960px;margin:0 auto;padding:2rem 0 4rem}
+@media(max-width:960px){.content{padding-top:3.25rem}}
+
+.cl-crumbs{font-size:.85rem;color:var(--muted);margin:0 0 1.2rem}
+.cl-crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.cl-crumbs li+li::before{content:"›";margin-right:.4rem;color:var(--muted)}
+.cl-crumbs a{color:var(--muted);text-decoration:underline}
+
+.cl-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:2rem;align-items:center}
+.cl-hero-photo{margin:0;aspect-ratio:4/5;border-radius:1rem;overflow:hidden;box-shadow:0 0 18px rgba(var(--glow),.24),0 0 48px rgba(var(--glow),.12)}
+.cl-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 65%;display:block}
+.cl-eyebrow{margin:0 0 .4rem;color:var(--cta);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.cl-hero h1{text-align:left;margin:0 0 .9rem;font-size:clamp(2rem,5vw,3rem);line-height:1.1}
+.cl-lede{font-size:clamp(1.02rem,1.2vw,1.12rem);line-height:1.75;color:var(--ink);margin:0 0 1.3rem;max-width:62ch}
+.cl-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.cl-actions .cta{padding:.9rem 1.3rem}
+.cl-ghost{display:inline-flex;align-items:center;padding:.85rem 1.2rem;border:1.5px solid var(--cta);border-radius:.4rem;color:var(--cta);font-weight:800;text-decoration:none}
+.cl-ghost:hover{background:rgba(196,137,42,.1);text-decoration:none}
+
+.cab-where{display:inline-flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:0 0 1rem;padding:.4rem .85rem .4rem .7rem;
+  background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.35);border-radius:999px;font-size:.88rem;color:var(--ink)}
+.cab-where svg{width:15px;height:15px;color:#4ade80;flex:0 0 auto}
+.cab-where strong{font-weight:800}
+.cab-where-dot{position:relative;width:8px;height:8px;border-radius:50%;background:#22c55e;flex:0 0 auto}
+.cab-where-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(34,197,94,.5);animation:cab-pulse 2s ease-out infinite}
+@keyframes cab-pulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.cab-where-time{color:var(--muted);padding-left:.5rem;border-left:1px solid rgba(34,197,94,.35)}
+
+.cl-section{margin-top:3rem}
+.cl-section h2{font-size:clamp(1.35rem,2.5vw,1.7rem);margin:0 0 .9rem}
+.cl-section h3{font-size:1.05rem;margin:1.2rem 0 .4rem;color:var(--ink)}
+.cl-section p,.cl-section li{line-height:1.75;color:var(--ink)}
+.cl-section p{margin:0 0 .9rem;max-width:68ch}
+.cl-list{margin:0 0 .9rem;padding-left:1.2rem;max-width:68ch}
+.cl-list li{margin:.3rem 0}
+
+.cl-quote{margin:0;padding:2.4rem 1.5rem 1.3rem;background:var(--panel-bg);border:1px solid var(--line);border-left:3px solid var(--cta);border-radius:.85rem;position:relative;max-width:760px}
+.cl-quote::before{content:"\201C";position:absolute;top:.1rem;left:1.3rem;font-size:4rem;line-height:1;color:rgba(196,137,42,.25);font-family:Georgia,serif}
+.cl-quote blockquote{margin:0}
+.cl-quote p{margin:0 0 .9rem;line-height:1.75}
+.cl-quote figcaption{color:var(--cta);font-weight:700;font-size:.9rem}
+
+.cl-book{padding:1.75rem 2rem;background:rgba(196,137,42,.07);border:1px solid rgba(196,137,42,.28);border-radius:1rem}
+.cl-book p{color:var(--muted)}
+.cl-steps{list-style:none;margin:0 0 1.1rem;padding:0;display:grid;gap:.75rem}
+.cl-steps li{display:flex;gap:.85rem;align-items:flex-start;line-height:1.6}
+.cl-step-n{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--cta);color:var(--cta);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.cl-book a{color:var(--cta);font-weight:700;text-decoration:underline}
+
+.cl-faq details{border:1px solid var(--line);border-radius:.7rem;background:var(--panel-bg);margin:0 0 .6rem;max-width:760px}
+.cl-faq summary{cursor:pointer;padding:.9rem 1.1rem;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.cl-faq summary::-webkit-details-marker{display:none}
+.cl-faq summary::after{content:"+";color:var(--cta);font-weight:800}
+.cl-faq details[open] summary::after{content:"−"}
+.cl-faq details > div{padding:0 1.1rem 1rem}
+.cl-faq details p{margin:0 0 .6rem}
+
+.cl-more{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:.7rem;list-style:none;margin:0;padding:0}
+.cl-more a{display:block;height:100%;padding:.9rem 1rem;background:var(--surface-1);border:1px solid var(--line);border-radius:.75rem;color:var(--ink);text-decoration:none;
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.cl-more a:hover{border-color:rgba(var(--glow),.4);box-shadow:0 0 14px rgba(var(--glow),.1);transform:translateY(-2px);text-decoration:none}
+.cl-more strong{display:block;font-size:.98rem;margin-bottom:.2rem}
+.cl-more span{color:var(--muted);font-size:.85rem;line-height:1.45}
+.cl-more a[aria-current="page"]{border-color:rgba(196,137,42,.5)}
+
+@media(max-width:760px){
+  .cl-hero{grid-template-columns:minmax(0,1fr)}
+  .cl-hero-photo{max-width:300px;width:100%;margin:0 auto;order:-1}
+}
+@media(max-width:560px){
+  .cab-where{font-size:.8rem;gap:.4rem;padding:.35rem .7rem .35rem .6rem}
+  .cab-where-lt{display:none}
+  .cl-book{padding:1.4rem 1rem}
+  .cl-actions .cta,.cl-ghost{width:100%;justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.cab-where-dot::after{animation:none;opacity:0}.cl-more a{transition:none}.cl-more a:hover{transform:none}}
