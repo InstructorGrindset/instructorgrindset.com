@@ -75,3 +75,4 @@
   .cl-actions .cta,.cl-ghost{width:100%;justify-content:center;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.cab-where-dot::after{animation:none;opacity:0}.cl-more a{transition:none}.cl-more a:hover{transform:none}}
+picture{display:contents}

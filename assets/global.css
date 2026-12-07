@@ -62,7 +62,7 @@ body {
   color: var(--ink);
   font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.65;
-  background: var(--bg) url("/images/web-background.png") center/cover no-repeat fixed;
+  background: var(--bg) url("/images/web-background.jpg") center/cover no-repeat fixed;
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -274,3 +274,20 @@ h4 { font-weight: 600; font-size: var(--text-lg); color: var(--muted); margin-to
 
 /* ── Utility ── */
 @media (max-width: 400px) { .main { padding: .75rem .75rem 2.5rem; } }
+
+/* ── Email address with copy button (replaces mailto links) ── */
+.email-copy { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .45rem; vertical-align: middle; }
+.email-addr { font-weight: 700; color: var(--ink); user-select: all; overflow-wrap: anywhere; }
+.email-copy-btn {
+  font: inherit; font-size: .78rem; font-weight: 700; line-height: 1;
+  padding: .35rem .6rem; min-height: 30px; border-radius: .35rem; cursor: pointer;
+  background: transparent; color: var(--cta); border: 1.5px solid var(--cta);
+}
+.email-copy-btn:hover { background: rgba(196,137,42,.12); }
+.email-copy-btn.is-done { background: var(--cta); color: var(--cta-ink); }
+.email-ico { width: 18px; height: 18px; color: var(--cta); flex: 0 0 auto; }
+.email-copy--box, .email-copy--cta {
+  padding: .6rem .75rem .6rem .85rem; border-radius: .5rem;
+  border: 1.5px solid var(--cta); background: rgba(196,137,42,.08);
+}
+.email-copy--cta { padding: .75rem .9rem; font-size: 1.02rem; }
