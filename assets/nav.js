@@ -3,7 +3,7 @@
   var t = document.getElementById('sidebar-placeholder');
   if (!t) return;
 
-  fetch('/partials/sidebar.html?v=18')
+  fetch('/partials/sidebar.html?v=19')
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(function (html) {
       // data-defer-images on the placeholder holds drawer images until the drawer first opens.

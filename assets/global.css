@@ -62,7 +62,7 @@ body {
   color: var(--ink);
   font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.65;
-  background: var(--bg) url("/images/web-background.png") center/cover no-repeat fixed;
+  background: var(--bg) url("/images/web-background.jpg") center/cover no-repeat fixed;
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
