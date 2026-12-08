@@ -76,3 +76,8 @@
 }
 @media(prefers-reduced-motion:reduce){.cab-where-dot::after{animation:none;opacity:0}.cl-more a{transition:none}.cl-more a:hover{transform:none}}
 picture{display:contents}
+
+/* In-body photo */
+.cl-photo{margin:2.5rem auto 0;max-width:560px;border-radius:1rem;overflow:hidden;box-shadow:0 0 18px rgba(var(--glow),.2)}
+.cl-photo img{width:100%;height:auto;display:block}
+.fr-more-grid .cl-photo{margin:0;max-width:none}
