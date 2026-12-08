@@ -291,3 +291,5 @@ h4 { font-weight: 600; font-size: var(--text-lg); color: var(--muted); margin-to
   border: 1.5px solid var(--cta); background: rgba(196,137,42,.08);
 }
 .email-copy--cta { padding: .75rem .9rem; font-size: 1.02rem; }
+
+.footer a { text-decoration: underline; text-underline-offset: .15em; }
