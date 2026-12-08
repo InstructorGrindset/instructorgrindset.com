@@ -55,7 +55,10 @@
   .fr-about{grid-template-columns:minmax(0,1fr);gap:1.25rem}
   .fr-aurora{max-width:280px;width:100%;margin:0 auto}
 }
-.fr-more-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:1.75rem;align-items:center}
+.fr-more-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:1.75rem;align-items:center}
+.fr-more-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.fr-more-photos .cl-photo{margin:0;aspect-ratio:3/4}
+.fr-more-photos img{width:100%;height:100%;object-fit:cover}
 .fr-more-grid p{font-size:1.08rem;margin:0}
 @media(max-width:760px){.fr-more-grid{grid-template-columns:minmax(0,1fr)}}
   </style>
@@ -155,7 +158,10 @@
           <h2 id="fr-more">Plus que du ski</h2>
           <div class="fr-more-grid">
             <p>Coach Alex peut vous recommander des expériences locales uniques et vous mettre en contact avec les bonnes personnes. Le ski n'est qu'une des nombreuses choses à faire en montagne&nbsp;!</p>
-            <figure class="cl-photo"><picture><source type="image/webp" srcset="/images/coach/horse-ranch.webp"><img src="/images/coach/horse-ranch.jpg" alt="Des cavaliers et leurs chevaux réunis dans un ranch par une journée ensoleillée" width="944" height="900" loading="lazy"></picture></figure>
+            <div class="fr-more-photos">
+              <figure class="cl-photo"><picture><source type="image/webp" srcset="/images/coach/horse-ranch.webp"><img src="/images/coach/horse-ranch.jpg" alt="Des cavaliers et leurs chevaux réunis dans un ranch par une journée ensoleillée" width="944" height="900" loading="lazy"></picture></figure>
+              <figure class="cl-photo"><picture><source type="image/webp" srcset="/images/coach/night-touring-moon.webp"><img src="/images/coach/night-touring-moon.jpg" alt="Des randonneurs à ski montent une piste éclairée par la lune, au dessus des lumières d’une ville de montagne" width="900" height="1200" loading="lazy"></picture></figure>
+            </div>
           </div>
         </section>
 
