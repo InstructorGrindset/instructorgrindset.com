@@ -294,18 +294,19 @@
 @media(prefers-reduced-motion:reduce){.cab-where-dot::after{animation:none;opacity:0}.cab-link{transition:none}.cab-link:hover{transform:none}}
 
 /* Photo mosaic and more than skiing */
-.cab-mosaic{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.cab-mosaic{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
 .cab-mosaic a{position:relative;display:block;aspect-ratio:3/4;border-radius:.8rem;overflow:hidden;border:1px solid var(--line);text-decoration:none;
   transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .cab-mosaic a:hover{transform:translateY(-3px);border-color:rgba(var(--glow),.45);box-shadow:0 0 16px rgba(var(--glow),.15)}
 .cab-mosaic img{width:100%;height:100%;object-fit:cover;display:block}
 .cab-mosaic span{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .8rem .7rem;font-weight:800;font-size:.92rem;color:#fff;
   background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,0))}
-.cab-more-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:2rem;align-items:center}
+.cab-more-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:2rem;align-items:center}
+.cab-more-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
 .cab-more-grid .cab-section-lede{font-size:clamp(1.05rem,1.3vw,1.18rem);color:var(--ink);margin:0}
-.cab-more-photo{margin:0;border-radius:1rem;overflow:hidden;aspect-ratio:1/1;box-shadow:0 0 18px rgba(var(--glow),.2)}
+.cab-more-photo{margin:0;border-radius:1rem;overflow:hidden;aspect-ratio:3/4;box-shadow:0 0 18px rgba(var(--glow),.2)}
 .cab-more-photo img{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:860px){.cab-mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.cab-more-grid{grid-template-columns:minmax(0,1fr)}.cab-more-photo{max-width:420px;width:100%;margin:0 auto}}
+@media(max-width:860px){.cab-mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.cab-more-grid{grid-template-columns:minmax(0,1fr)}.cab-more-photos{max-width:520px;width:100%;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.cab-mosaic a{transition:none}.cab-mosaic a:hover{transform:none}}
   </style>
 </head>
@@ -363,7 +364,9 @@
           <h2 id="cab-range">From the bunny hill to big lines</h2>
           <p class="cab-section-lede">Whether you're making your first turns on the bunny hill, enjoying a day with the family or learning to frontflip an 80 foot cliff, Coach Alex is your guy.</p>
           <ul class="cab-mosaic">
+            <li><a href="/coach-alex-boss/vail-beginner-ski-lessons/"><picture><source type="image/webp" srcset="/images/coach/bunny-hill-kids-lesson.webp"><img src="/images/coach/bunny-hill-kids-lesson.jpg" alt="A ski instructor in a blue uniform coaching three young skiers on the bunny hill" width="900" height="1200" loading="lazy" style="object-position:45% 55%"></picture><span>Beginner lessons</span></a></li>
             <li><a href="/coach-alex-boss/vail-kids-ski-lessons/"><picture><source type="image/webp" srcset="/images/coach/kids-ski-lesson-goggles.webp"><img src="/images/coach/kids-ski-lesson-goggles.jpg" alt="Three young skiers in helmets and goggles smiling on a groomed run" width="900" height="1125" loading="lazy"></picture><span>Kids lessons</span></a></li>
+            <li><a href="/coach-alex-boss/vail-family-ski-lessons/"><picture><source type="image/webp" srcset="/images/coach/bluebird-groomer-skiers.webp"><img src="/images/coach/bluebird-groomer-skiers.jpg" alt="Skiers on a sunny groomed run high above a sea of clouds" width="900" height="1200" loading="lazy"></picture><span>Family lessons</span></a></li>
             <li><a href="/coach-alex-boss/vail-private-ski-lessons/"><picture><source type="image/webp" srcset="/images/coach/sunset-ridge-skier.webp"><img src="/images/coach/sunset-ridge-skier.jpg" alt="A skier with both arms raised on a snowy ridge at sunset" width="900" height="1087" loading="lazy"></picture><span>Private lessons</span></a></li>
             <li><a href="/coach-alex-boss/vail-back-bowls-ski-lessons/"><picture><source type="image/webp" srcset="/images/coach-alex-boss.webp"><img src="/images/coach-alex-boss.jpg" alt="Coach Alex Boss smiling in a steep snowy couloir" width="900" height="1200" loading="lazy"></picture><span>Expert and Back Bowls</span></a></li>
             <li><a href="/coach-alex-boss/vail-freestyle-ski-lessons/"><picture><source type="image/webp" srcset="/images/coach/cliff-frontflip-close.webp"><img src="/images/coach/cliff-frontflip-close.jpg" alt="A skier frontflipping off a snowy cliff above a steep, forested slope" width="900" height="1200" loading="lazy"></picture><span>Freestyle</span></a></li>
@@ -427,7 +430,10 @@
           <h2 id="cab-more">More than skiing</h2>
           <div class="cab-more-grid">
             <p class="cab-section-lede">Coach Alex can recommend unique local experiences and point you to the right people. Skiing is only one of many things to do in the mountains!</p>
-            <figure class="cab-more-photo"><picture><source type="image/webp" srcset="/images/coach/horse-ranch.webp"><img src="/images/coach/horse-ranch.jpg" alt="Riders on horseback and friends gathered at a ranch on a sunny day" width="944" height="900" loading="lazy"></picture></figure>
+            <div class="cab-more-photos">
+              <figure class="cab-more-photo"><picture><source type="image/webp" srcset="/images/coach/horse-ranch.webp"><img src="/images/coach/horse-ranch.jpg" alt="Riders on horseback and friends gathered at a ranch on a sunny day" width="944" height="900" loading="lazy"></picture></figure>
+              <figure class="cab-more-photo"><picture><source type="image/webp" srcset="/images/coach/night-touring-moon.webp"><img src="/images/coach/night-touring-moon.jpg" alt="Ski tourers climbing a moonlit slope above the lights of a mountain town" width="900" height="1200" loading="lazy"></picture></figure>
+            </div>
           </div>
         </section>
 
