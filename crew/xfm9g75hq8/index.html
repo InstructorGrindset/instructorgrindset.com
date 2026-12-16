@@ -108,6 +108,18 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
 .check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
 .check input{width:20px;height:20px}
 .addr{font-size:14px;color:var(--muted)}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.who button,.acts button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px;font-weight:600}
+.who button[aria-pressed=true]{background:var(--accent);color:#0b0e13;border-color:var(--accent)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.acts .ok{background:var(--ok);color:#0b0e13;border-color:var(--ok)}
+.acts .no{color:var(--warn);border-color:var(--warn)}
+.mailbox{background:#0b0e13;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px}
+.mailbox .hdr{font-size:13px;color:var(--muted);margin-bottom:8px}
+details.ed textarea{width:100%;min-height:160px;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0b0e13}
+details.ed input{width:100%;min-height:44px;margin-top:8px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13}
+.dec{font-size:14px;color:var(--ok)}
+.pill{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--s2);color:var(--muted)}
 </style>
 </head>
 <body class="locked">
@@ -127,7 +139,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
   <div class="wrap">
     <strong>Heli Ski Intel Monitor</strong>
     <nav class="scroll" aria-label="Sections">
-      <a href="#moves">Next moves</a><a href="#map">Resource map</a><a href="#inbox">Email replies</a><a href="#contact">Contact PM</a>
+      <a href="#approve">Approvals</a><a href="#moves">Next moves</a><a href="#map">Resource map</a><a href="#inbox">Email replies</a><a href="#contact">Contact PM</a>
     </nav>
   </div>
 </header>
@@ -171,6 +183,15 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
     </div>
   </div>
 
+  <section class="band" id="approve" aria-labelledby="approve-h">
+    <div class="wrap">
+      <div class="head"><h2 id="approve-h">Approvals</h2><p>Outreach the PM has drafted. Nothing goes out until Alex approves the exact text. Vaughn is copied on every email.</p></div>
+      <div class="who" role="group" aria-label="Who is deciding">I am <button type="button" data-me="Alex" aria-pressed="false">Alex</button><button type="button" data-me="Vaughn" aria-pressed="false">Vaughn</button><span id="who-note"></span></div>
+      <p class="status" id="ap-status" role="status"></p>
+      <div class="mail" id="ap-list" style="margin-top:12px"></div>
+    </div>
+  </section>
+
   <section class="band" id="moves" aria-labelledby="moves-h">
     <div class="wrap">
       <div class="head"><h2 id="moves-h">Next moves</h2><p id="moves-upd">Simple, high leverage actions with how to steps</p></div>
@@ -213,7 +234,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
             <button class="btn" type="button" id="msg-send">Open in email</button>
             <button class="btn ghost" type="button" id="msg-copy">Copy message</button>
           </div>
-          <p class="addr">Sends to instructorgrindset@gmail.com with the subject tag [Heli PM]. If no email app opens, copy the message and send it there yourself.</p>
+          <p class="addr">Sends to instructorgrindset@gmail.com, copying Vaughn, with the subject tag [Heli PM]. If no email app opens, copy the message and send it there yourself.</p>
           <p class="status" id="msg-status" role="status"></p>
         </form>
         <div>
@@ -230,7 +251,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
 
 <script>
 {
-const KEY='hsim-key',TO='instructorgrindset@gmail.com';
+const KEY='hsim-key',TO='instructorgrindset@gmail.com',CC='Vstoufflet@gmail.com';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
@@ -262,6 +283,58 @@ $('lock').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e
   if(!saved){$('gate-pass').focus();return}
   try{const v=await getVault();show(await open(b64(saved),v))}catch(e){try{localStorage.removeItem(KEY)}catch(x){}$('gate-pass').focus()}})();
 
+let ME='';try{ME=localStorage.getItem('hsim-me')||''}catch(e){}
+const DONE={};try{Object.assign(DONE,JSON.parse(localStorage.getItem('hsim-dec')||'{}'))}catch(e){}
+function paintMe(){document.querySelectorAll('[data-me]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.me===ME)));$('who-note').textContent=ME==='Vaughn'?'Your approvals count as a recommendation; Alex gives the final OK.':ME?'':'Pick who you are to decide.'}
+document.querySelector('.who').addEventListener('click',e=>{const b=e.target.closest('[data-me]');if(!b)return;ME=b.dataset.me;try{localStorage.setItem('hsim-me',ME)}catch(x){}paintMe()});
+paintMe();
+async function fp(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return'none'}}
+let OUT=[],ACTS=[];
+async function decide(kind,id,decision){
+  if(!ME){$('ap-status').textContent='Pick Alex or Vaughn first.';$('approve').scrollIntoView();return}
+  const item=(kind==='email'?OUT:ACTS).find(x=>x.id===id);if(!item)return;
+  const box=document.querySelector(`[data-item="${kind}-${CSS.escape(id)}"]`);
+  const note=box?.querySelector('.note-in')?.value.trim()||'';
+  let lines=[`decision: ${decision}`,`item: ${id}`,`type: ${kind}`,`by: ${ME}`];
+  if(kind==='email'){lines.push(`to: ${item.to||''}`,`text-id: ${await fp((item.subject||'')+'\n'+(item.body||''))}`);
+    if(decision==='changes'){const ns=box?.querySelector('.subj-in')?.value??item.subject,nb=box?.querySelector('.body-in')?.value??item.body;
+      if(ns!==item.subject)lines.push('','new subject:',ns);if(nb!==item.body)lines.push('','new body:',nb)}}
+  if(note)lines.push('','note:',note);
+  const subject=`[Heli PM] ${decision.toUpperCase()} ${id} from ${ME}`;
+  location.href=`mailto:${TO}?cc=${CC}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  DONE[kind+':'+id]={decision,by:ME,at:new Date().toISOString()};try{localStorage.setItem('hsim-dec',JSON.stringify(DONE))}catch(e){}
+  renderApprovals();
+  $('ap-status').textContent=`Your email app should open with the ${decision} for ${id}. Press send there. If nothing opens, email ${TO} with the subject: ${subject}`;
+}
+function decLine(kind,id,status){
+  const st={approved:'Approved',rejected:'Rejected',changes:'Changes requested',sent:'Sent',done:'Done'}[status];
+  if(st)return`<p class="dec">${esc(st)}</p>`;
+  const d=DONE[kind+':'+id];return d?`<p class="dec">You sent: ${esc(d.decision)} as ${esc(d.by)}, ${when(d.at)}. Waiting for the PM sweep.</p>`:'';
+}
+function renderApprovals(){
+  const el=$('ap-list');const pend=OUT.filter(e=>e.status!=='sent');
+  const acts=ACTS.filter(a=>a.status!=='done');
+  if(!pend.length&&!acts.length)return emptyBox(el,'<strong>Nothing waiting for approval.</strong>');
+  const emails=pend.map(e=>`<article data-item="email-${esc(e.id)}">
+    <div class="row"><span><b>${esc(e.id)}</b> · Email to ${esc(e.toName||e.to)} <span class="pill">${esc(e.status||'pending')}</span></span><span>Sender: ${esc(e.sender||'Alex')}</span></div>
+    ${e.why?`<p class="small muted">${esc(e.why)}</p>`:''}
+    <div class="mailbox"><div class="hdr">To: ${esc(e.to)}<br>Subject: ${esc(e.subject)}</div><div class="pre">${esc(e.body)}</div></div>
+    <details class="ed"><summary class="small">Edit before deciding</summary>
+      <input class="subj-in" aria-label="Subject for ${esc(e.id)}" value="${esc(e.subject)}">
+      <textarea class="body-in" aria-label="Body for ${esc(e.id)}">${esc(e.body)}</textarea></details>
+    <input class="note-in" aria-label="Note for ${esc(e.id)}" placeholder="Note to the PM (optional)" style="min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13">
+    <div class="acts"><button type="button" class="ok" data-k="email" data-id="${esc(e.id)}" data-d="approve">Approve and send</button><button type="button" data-k="email" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="email" data-id="${esc(e.id)}" data-d="reject">Reject</button></div>
+    ${decLine('email',e.id,e.status)}</article>`).join('');
+  const actsHtml=acts.map(a=>`<article data-item="action-${esc(a.id)}">
+    <div class="row"><span><b>${esc(a.id)}</b> · Action <span class="pill">${esc(a.status||'todo')}</span></span><span>${esc(a.owner||'')}</span></div>
+    <h3>${esc(a.title)}</h3>${a.why?`<p class="small muted">${esc(a.why)}</p>`:''}
+    <input class="note-in" aria-label="Note for ${esc(a.id)}" placeholder="Note to the PM (optional)" style="min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13">
+    <div class="acts"><button type="button" class="ok" data-k="action" data-id="${esc(a.id)}" data-d="go">Go</button><button type="button" data-k="action" data-id="${esc(a.id)}" data-d="changes">Change it</button><button type="button" data-k="action" data-id="${esc(a.id)}" data-d="done">Mark done</button><button type="button" class="no" data-k="action" data-id="${esc(a.id)}" data-d="drop">Drop</button></div>
+    ${decLine('action',a.id,a.status==='done'?'done':'')}</article>`).join('');
+  el.innerHTML=(pend.length?`<h3>Emails</h3>${emails}`:`<p class="muted small">No outreach emails waiting.</p>`)+(acts.length?`<h3 style="margin-top:18px">Actions</h3>${actsHtml}`:'');
+}
+$('ap-list').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;decide(b.dataset.k,b.dataset.id,b.dataset.d)});
+
 function emptyBox(el,html){el.innerHTML='<div class="empty">'+html+'</div>'}
 let mapItems=[],mapFilter='All';
 function renderMap(){
@@ -276,6 +349,7 @@ $('map-filters').addEventListener('click',e=>{const b=e.target.closest('button[d
 
 function render(d){
   const acts=Array.isArray(d.actions)?d.actions:[],msgs=Array.isArray(d.messages)?d.messages:[],inbox=Array.isArray(d.inbox)?d.inbox:[];
+  OUT=Array.isArray(d.outbox)?d.outbox:[];ACTS=acts;renderApprovals();
   $('st-moves').textContent=acts.filter(a=>a.status!=='done').length;
   $('st-msgs').textContent=msgs.filter(m=>m.status!=='answered'&&m.status!=='closed').length;
   $('st-mail').textContent=inbox.length;$('st-sweep').textContent=ago(d.generatedAt);
@@ -303,7 +377,7 @@ function compose(){const who=$('msg-who').value,topic=$('msg-topic').value,body=
   if(!who||!body){$('msg-status').textContent='Pick who you are and write a message.';return null}
   return{subject:`[Heli PM] ${topic} from ${who}`,body}}
 $('msg-send').addEventListener('click',()=>{const m=compose();if(!m)return;
-  location.href=`mailto:${TO}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+  location.href=`mailto:${TO}?cc=${CC}&subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
   $('msg-status').textContent='Your email app should open with the message ready. Press send there. The PM answers in the log above after the next sweep.'});
 $('msg-copy').addEventListener('click',async()=>{const m=compose();if(!m)return;
   try{await navigator.clipboard.writeText(`To: ${TO}\nSubject: ${m.subject}\n\n${m.body}`);$('msg-status').textContent='Copied. Paste it into an email to '+TO+'.'}
