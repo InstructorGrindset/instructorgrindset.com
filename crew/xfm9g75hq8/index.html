@@ -119,6 +119,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
 details.ed textarea{width:100%;min-height:160px;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0b0e13}
 details.ed input{width:100%;min-height:44px;margin-top:8px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13}
 .dec{font-size:14px;color:var(--ok)}
+.nl{width:100%;height:70vh;border:1px solid var(--line);border-radius:10px;background:#fff}
 .pill{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--s2);color:var(--muted)}
 </style>
 </head>
@@ -139,7 +140,7 @@ details.ed input{width:100%;min-height:44px;margin-top:8px;padding:8px 12px;bord
   <div class="wrap">
     <strong>Heli Ski Intel Monitor</strong>
     <nav class="scroll" aria-label="Sections">
-      <a href="#approve">Approvals</a><a href="#moves">Next moves</a><a href="#map">Resource map</a><a href="#inbox">Email replies</a><a href="#contact">Contact PM</a>
+      <a href="#approve">Approvals</a><a href="#moves">Next moves</a><a href="#map">Resource map</a><a href="#reports">Reports</a><a href="#inbox">Email replies</a><a href="#contact">Contact PM</a>
     </nav>
   </div>
 </header>
@@ -204,6 +205,14 @@ details.ed input{width:100%;min-height:44px;margin-top:8px;padding:8px 12px;bord
       <div class="head"><h2 id="map-h">Resource map</h2><p id="map-upd">Operators, needs, programs and pathways</p></div>
       <div class="filters" id="map-filters" role="group" aria-label="Filter resources"></div>
       <div class="grid" id="map-list"></div>
+    </div>
+  </section>
+
+  <section class="band" id="reports" aria-labelledby="reports-h">
+    <div class="wrap">
+      <div class="head"><h2 id="reports-h">Reports</h2><p>Weekly reports and newsletters from the PM</p></div>
+      <div class="mail" id="rep-list"></div>
+      <p class="small" id="rep-links" style="margin-top:14px"></p>
     </div>
   </section>
 
@@ -363,6 +372,15 @@ function render(d){
     ${steps.length?`<ol>${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}
     <p class="meta">${[i.owner?'Owner: '+esc(i.owner):'',i.effort?esc(i.effort):''].filter(Boolean).join(' · ')}</p></article>`}).join('');
   mapItems=Array.isArray(d.resources)?d.resources:[];renderMap();
+  const reps=Array.isArray(d.reports)?d.reports:[],nls=Array.isArray(d.newsletters)?d.newsletters:[],rl=$('rep-list');
+  const items=[...nls.map(n=>({k:'Newsletter',name:n.name,text:n.text})),...reps.map(r=>({k:'Report',name:r.name,text:r.text}))].sort((a,b)=>String(b.name).localeCompare(String(a.name)));
+  if(!items.length)emptyBox(rl,'<strong>No reports yet.</strong> The weekly report lands here after each Monday scan.');
+  else{rl.innerHTML=items.map((it,i)=>`<article><details${i===0?' open':''}><summary><b>${esc(it.k)}</b> · ${esc(it.name)}</summary><div data-i="${i}" style="margin-top:10px"></div></details></article>`).join('');
+    items.forEach((it,i)=>{const host=rl.querySelector(`[data-i="${i}"]`);
+      if(it.k==='Newsletter'){const f=document.createElement('iframe');f.className='nl';f.setAttribute('sandbox','');f.setAttribute('referrerpolicy','no-referrer');f.title=it.k+' '+it.name;f.srcdoc=String(it.text||'');host.appendChild(f)}
+      else{const p=document.createElement('div');p.className='pre';p.textContent=String(it.text||'');host.appendChild(p)}})}
+  const links=Array.isArray(d.links)?d.links.filter(l=>safeUrl(l.url)):[];
+  $('rep-links').innerHTML=links.length?'Working docs (claude.ai): '+links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)}</a>`).join(' · '):'';
   const il=$('mail-list');
   if(!inbox.length)emptyBox(il,'<strong>No replies logged yet.</strong> When Vaughn or Alex reply to a report email, the PM logs a summary here.');
   else il.innerHTML=inbox.map(m=>`<article><div class="row"><span><b>${esc(m.from)}</b> · ${esc(m.subject)}</span><span>${when(m.receivedAt)}</span></div>${m.summary?`<p class="pre">${esc(m.summary)}</p>`:''}${m.action?`<p class="small"><b>PM action:</b> ${esc(m.action)}</p>`:''}</article>`).join('');
