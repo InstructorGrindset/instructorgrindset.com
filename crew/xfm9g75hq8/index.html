@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Crew</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1217;--bg2:#141922;--ink:#e7e9ee;--muted:#b6c0cf;--line:#2a3140;--accent:#a6c8ff;--cta:#c4892a;--cta-ink:#1a1208;--s1:rgba(255,255,255,.05);--s2:rgba(255,255,255,.08);--ok:#7fd8a6;--warn:#f2b45a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:18px;line-height:1.3}
+p{margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{min-height:44px;padding:10px 20px;border:0;border-radius:10px;background:var(--cta);color:var(--cta-ink);font-weight:800;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:default}
+.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 30%,#1b2433,#0b0e13);padding:20px}
+#gate .gate-box{width:min(420px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;gap:14px}
+#gate h1{font-size:30px}
+#gate input{min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#0b0e13}
+#gate[hidden]{display:none!important}
+#gate .err{color:var(--warn);min-height:1.4em;font-size:14px}
+body.locked main,body.locked header.top,body.locked footer{display:none}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:10;background:rgba(15,18,23,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap}
+header.top strong{font-weight:800}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav.scroll a{flex:none;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px}
+nav.scroll a:hover{color:var(--ink);background:var(--s1)}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#0c1119 0%,#132033 100%);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-block:36px}
+.hero p.lead{margin-top:14px;color:var(--muted);max-width:56ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.hot b{color:var(--cta)}
+svg.ridge{width:100%;height:auto;display:block;border-radius:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* sections */
+section.band{padding:40px 0;border-bottom:1px solid var(--line)}
+section.band:nth-of-type(even){background:var(--bg2)}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head p{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start}
+.card .tag{justify-self:start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--s2);color:var(--accent)}
+.card .tag.pri{background:rgba(196,137,42,.18);color:var(--cta)}
+.card ol{margin:4px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+.card ol li{margin:3px 0}
+.card .meta{font-size:13px;color:var(--muted)}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;color:var(--muted)}
+.empty strong{color:var(--ink)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--accent);color:#0b0e13;border-color:var(--accent);font-weight:600}
+
+/* inbox */
+.mail{display:grid;gap:10px}
+.mail article{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.mail .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.mail .row b{color:var(--ink)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+form.msg{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+form.msg label{display:grid;gap:6px;font-weight:600;font-size:14px}
+form.msg select,form.msg textarea{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13}
+form.msg textarea{min-height:140px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.thread{display:grid;gap:10px}
+.thread article{border-left:3px solid var(--line);padding:10px 14px;background:var(--s1);border-radius:0 12px 12px 0;display:grid;gap:6px}
+.thread article.new{border-left-color:var(--cta)}
+.thread article.answered{border-left-color:var(--ok)}
+.thread .reply{margin-top:4px;padding:10px 12px;border-radius:10px;background:rgba(166,200,255,.08);font-size:15px}
+.thread .reply b{color:var(--accent)}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.status{font-size:14px;min-height:1.4em;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pulse{animation:p 2.4s ease-in-out infinite}
+@keyframes p{50%{opacity:.35}}
+
+.check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.check input{width:20px;height:20px}
+.addr{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate">
+  <div class="gate-box" role="form" aria-label="Unlock">
+    <h1>Heli Ski Intel Monitor</h1>
+    <p class="muted small">Crew access only. Enter the passphrase.</p>
+    <input id="gate-pass" type="password" aria-label="Passphrase" placeholder="Passphrase" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <label class="check"><input type="checkbox" id="gate-keep" checked> Remember on this device</label>
+    <button class="btn" type="button" id="gate-go">Unlock</button>
+    <p class="err" id="gate-err" role="alert"></p>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <strong>Heli Ski Intel Monitor</strong>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#moves">Next moves</a><a href="#map">Resource map</a><a href="#inbox">Email replies</a><a href="#contact">Contact PM</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Get on the heli. Get paid to be there.</h1>
+        <p class="lead">Alex and Vaughn's mission control for Alaska heli skiing at near zero cost: paid guide and program roles first, trades and comps second, flights to the helibase as the only spend.</p>
+        <div class="stats">
+          <div class="stat hot"><b id="st-moves">–</b><span>Open moves</span></div>
+          <div class="stat"><b id="st-msgs">–</b><span>Messages waiting on PM</span></div>
+          <div class="stat"><b id="st-mail">–</b><span>Email replies logged</span></div>
+          <div class="stat"><b id="st-sweep">–</b><span>Last PM sweep</span></div>
+        </div>
+      </div>
+      <svg class="ridge" viewBox="0 0 640 380" role="img" aria-label="Illustration of a Chugach-style ridgeline at dusk with a helicopter flight path from Anchorage to helibases at Girdwood, Valdez and Haines">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243a"/><stop offset=".7" stop-color="#3a3a52"/><stop offset="1" stop-color="#c4892a" stop-opacity=".55"/></linearGradient>
+          <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3fb"/><stop offset="1" stop-color="#8ea3c0"/></linearGradient>
+        </defs>
+        <rect width="640" height="380" fill="url(#sky)"/>
+        <circle cx="520" cy="70" r="3" fill="#fff" opacity=".8"/><circle cx="110" cy="50" r="2" fill="#fff" opacity=".6"/><circle cx="380" cy="34" r="2" fill="#fff" opacity=".7"/>
+        <path d="M0 300 L60 220 L95 250 L150 150 L190 205 L240 120 L285 190 L330 95 L372 170 L420 110 L470 200 L520 140 L575 215 L640 170 L640 380 L0 380Z" fill="#26324a"/>
+        <path d="M0 300 L60 220 L95 250 L150 150 L190 205 L240 120 L285 190 L330 95 L372 170 L420 110 L470 200 L520 140 L575 215 L640 170 L640 230 L590 250 L540 205 L470 255 L420 175 L372 230 L330 160 L285 245 L240 190 L190 255 L150 210 L95 290 L60 270 L0 330Z" fill="url(#snow)" opacity=".92"/>
+        <path d="M0 330 L80 300 L170 320 L260 290 L360 318 L460 292 L560 316 L640 300 L640 380 L0 380Z" fill="#0f1620"/>
+        <path id="route" d="M40 340 C140 260 200 170 330 120 S520 150 600 120" fill="none" stroke="#c4892a" stroke-width="2.5" stroke-dasharray="7 7"/>
+        <g font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#e7e9ee">
+          <circle cx="40" cy="340" r="6" fill="#a6c8ff"/><text x="52" y="345">Anchorage</text>
+          <circle cx="185" cy="218" r="5" fill="#c4892a"/><text x="120" y="210">Girdwood</text>
+          <circle cx="330" cy="120" r="5" fill="#c4892a"/><text x="300" y="108">Valdez</text>
+          <circle cx="600" cy="120" r="5" fill="#c4892a"/><text x="560" y="108">Haines</text>
+        </g>
+        <g transform="translate(440 128) rotate(-6)" fill="#0b0e13" stroke="#e7e9ee" stroke-width="1.2">
+          <ellipse cx="0" cy="0" rx="18" ry="8"/><rect x="14" y="-2" width="30" height="4" rx="2"/><path d="M44 -6 L48 -6 L48 6 L44 6Z"/>
+          <line x1="-26" y1="-13" x2="26" y2="-13" stroke-width="2"/><line x1="0" y1="-8" x2="0" y2="-13"/>
+          <line x1="-12" y1="10" x2="10" y2="10"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <section class="band" id="moves" aria-labelledby="moves-h">
+    <div class="wrap">
+      <div class="head"><h2 id="moves-h">Next moves</h2><p id="moves-upd">Simple, high leverage actions with how to steps</p></div>
+      <div class="grid" id="moves-list"></div>
+    </div>
+  </section>
+
+  <section class="band" id="map" aria-labelledby="map-h">
+    <div class="wrap">
+      <div class="head"><h2 id="map-h">Resource map</h2><p id="map-upd">Operators, needs, programs and pathways</p></div>
+      <div class="filters" id="map-filters" role="group" aria-label="Filter resources"></div>
+      <div class="grid" id="map-list"></div>
+    </div>
+  </section>
+
+  <section class="band" id="inbox" aria-labelledby="inbox-h">
+    <div class="wrap">
+      <div class="head"><h2 id="inbox-h">Email replies</h2><p>Replies to report emails, read and summarized by the PM</p></div>
+      <div class="mail" id="mail-list"></div>
+    </div>
+  </section>
+
+  <section class="band" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="head"><h2 id="contact-h">Contact project manager</h2><p>Your message goes to the project inbox; the PM answers here</p></div>
+      <div class="contact">
+        <form class="msg" id="msg-form">
+          <div class="two">
+            <label for="msg-who">From
+              <select id="msg-who"><option value="">Choose</option><option>Alex</option><option>Vaughn</option></select>
+            </label>
+            <label for="msg-topic">Type
+              <select id="msg-topic"><option>Question</option><option>Lead or tip</option><option>Status update</option><option>Request</option><option>Decision</option></select>
+            </label>
+          </div>
+          <label for="msg-body">Message
+            <textarea id="msg-body" placeholder="What do you need, what did you find, or what happened?"></textarea>
+          </label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" type="button" id="msg-send">Open in email</button>
+            <button class="btn ghost" type="button" id="msg-copy">Copy message</button>
+          </div>
+          <p class="addr">Sends to instructorgrindset@gmail.com with the subject tag [Heli PM]. If no email app opens, copy the message and send it there yourself.</p>
+          <p class="status" id="msg-status" role="status"></p>
+        </form>
+        <div>
+          <h3 style="margin-bottom:10px">Message log</h3>
+          <div class="thread" id="msg-list"></div>
+        </div>
+      </div>
+      <p class="note">The PM checks the project inbox on each sweep and posts answers in this log. Nothing is emailed on your behalf without Alex's OK.</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Private crew page. <button class="btn ghost" id="lock" type="button" style="margin-left:8px">Lock</button></div></footer>
+
+<script>
+{
+const KEY='hsim-key',TO='instructorgrindset@gmail.com';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
+const when=v=>{if(!v)return'';const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+const ago=v=>{if(!v)return'–';const m=Math.round((Date.now()-new Date(v))/60000);if(isNaN(m))return'–';if(m<60)return m+'m ago';if(m<1440)return Math.round(m/60)+'h ago';return Math.round(m/1440)+'d ago'};
+const norm=v=>v.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'');
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ub64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+let vault=null;
+async function getVault(){if(vault)return vault;const r=await fetch('vault.json',{cache:'no-store'});if(!r.ok)throw new Error('fetch');return vault=await r.json()}
+async function rawKey(pass,v){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(pass)),'PBKDF2',false,['deriveBits']);return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(v.salt),iterations:v.iter},base,256)}
+async function open(raw,v){const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(v.iv)},k,b64(v.ct));return JSON.parse(new TextDecoder().decode(pt))}
+
+function show(data){document.body.classList.remove('locked');$('gate').style.display='none';render(data)}
+async function tryUnlock(){
+  const p=$('gate-pass').value;if(!p.trim()){$('gate-err').textContent='Enter the passphrase.';return}
+  $('gate-err').textContent='Checking';$('gate-go').disabled=true;
+  try{const v=await getVault();const raw=await rawKey(p,v);let data;
+    try{data=await open(raw,v)}catch(e){$('gate-err').textContent='That passphrase is not right.';return}
+    if($('gate-keep').checked){try{localStorage.setItem(KEY,ub64(raw))}catch(e){}}
+    $('gate-pass').value='';$('gate-err').textContent='';show(data);
+  }catch(e){$('gate-err').textContent='Could not load the hub. Check your connection and try again.'}
+  finally{$('gate-go').disabled=false}
+}
+$('gate-go').addEventListener('click',tryUnlock);
+$('gate-pass').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryUnlock()}});
+$('lock').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+(async()=>{let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(!saved){$('gate-pass').focus();return}
+  try{const v=await getVault();show(await open(b64(saved),v))}catch(e){try{localStorage.removeItem(KEY)}catch(x){}$('gate-pass').focus()}})();
+
+function emptyBox(el,html){el.innerHTML='<div class="empty">'+html+'</div>'}
+let mapItems=[],mapFilter='All';
+function renderMap(){
+  const el=$('map-list');const types=['All',...new Set(mapItems.map(i=>i.type).filter(Boolean))];
+  $('map-filters').innerHTML=mapItems.length?types.map(t=>`<button type="button" data-f="${esc(t)}" aria-pressed="${t===mapFilter}">${esc(t)}</button>`).join(''):'';
+  if(!mapItems.length)return emptyBox(el,'<strong>No resources posted yet.</strong>');
+  el.innerHTML=mapItems.filter(i=>mapFilter==='All'||i.type===mapFilter).map(i=>{const u=safeUrl(i.url);return`<article class="card"><span class="tag">${esc(i.type||'Resource')}</span><h3>${esc(i.name)}</h3>
+    ${i.region?`<p class="meta">${esc(i.region)}</p>`:''}${i.note?`<p class="muted small">${esc(i.note)}</p>`:''}
+    ${i.angle?`<p class="small"><b>Our angle:</b> ${esc(i.angle)}</p>`:''}${u?`<p class="small"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Source</a></p>`:''}</article>`}).join('');
+}
+$('map-filters').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;mapFilter=b.dataset.f;renderMap()});
+
+function render(d){
+  const acts=Array.isArray(d.actions)?d.actions:[],msgs=Array.isArray(d.messages)?d.messages:[],inbox=Array.isArray(d.inbox)?d.inbox:[];
+  $('st-moves').textContent=acts.filter(a=>a.status!=='done').length;
+  $('st-msgs').textContent=msgs.filter(m=>m.status!=='answered'&&m.status!=='closed').length;
+  $('st-mail').textContent=inbox.length;$('st-sweep').textContent=ago(d.generatedAt);
+  if(d.actionsUpdated)$('moves-upd').textContent='Updated '+esc(d.actionsUpdated);
+  if(d.resourcesUpdated)$('map-upd').textContent='Updated '+esc(d.resourcesUpdated);
+  const ml=$('moves-list');
+  if(!acts.length)emptyBox(ml,'<strong>No moves posted yet.</strong>');
+  else ml.innerHTML=acts.map(i=>{const steps=Array.isArray(i.how)?i.how:[];const hi=Number(i.priority)<=2;return`<article class="card">
+    <span class="tag ${hi?'pri':''}">${hi?'High leverage':'Priority '+esc(i.priority??'')}${i.status==='done'?' · done':''}</span>
+    <h3>${esc(i.title)}</h3>${i.why?`<p class="muted small">${esc(i.why)}</p>`:''}
+    ${steps.length?`<ol>${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}
+    <p class="meta">${[i.owner?'Owner: '+esc(i.owner):'',i.effort?esc(i.effort):''].filter(Boolean).join(' · ')}</p></article>`}).join('');
+  mapItems=Array.isArray(d.resources)?d.resources:[];renderMap();
+  const il=$('mail-list');
+  if(!inbox.length)emptyBox(il,'<strong>No replies logged yet.</strong> When Vaughn or Alex reply to a report email, the PM logs a summary here.');
+  else il.innerHTML=inbox.map(m=>`<article><div class="row"><span><b>${esc(m.from)}</b> · ${esc(m.subject)}</span><span>${when(m.receivedAt)}</span></div>${m.summary?`<p class="pre">${esc(m.summary)}</p>`:''}${m.action?`<p class="small"><b>PM action:</b> ${esc(m.action)}</p>`:''}</article>`).join('');
+  const tl=$('msg-list');
+  if(!msgs.length)emptyBox(tl,'<strong>No messages yet.</strong> Send the PM a question, lead or update.');
+  else tl.innerHTML=msgs.map(m=>`<article class="${m.status==='answered'?'answered':m.status==='read'?'':'new'}">
+    <div class="row small muted"><b style="color:var(--ink)">${esc(m.who)}</b> · ${esc(m.topic)} · ${when(m.createdAt)} · ${esc(m.status==='answered'?'answered':m.status==='read'?'seen by PM':'waiting')}</div>
+    <p class="pre">${esc(m.body)}</p>${m.reply?`<div class="reply"><b>PM:</b> <span class="pre">${esc(m.reply)}</span></div>`:''}</article>`).join('');
+}
+
+function compose(){const who=$('msg-who').value,topic=$('msg-topic').value,body=$('msg-body').value.trim();
+  if(!who||!body){$('msg-status').textContent='Pick who you are and write a message.';return null}
+  return{subject:`[Heli PM] ${topic} from ${who}`,body}}
+$('msg-send').addEventListener('click',()=>{const m=compose();if(!m)return;
+  location.href=`mailto:${TO}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+  $('msg-status').textContent='Your email app should open with the message ready. Press send there. The PM answers in the log above after the next sweep.'});
+$('msg-copy').addEventListener('click',async()=>{const m=compose();if(!m)return;
+  try{await navigator.clipboard.writeText(`To: ${TO}\nSubject: ${m.subject}\n\n${m.body}`);$('msg-status').textContent='Copied. Paste it into an email to '+TO+'.'}
+  catch(e){$('msg-status').textContent='Copy did not work here. Email '+TO+' with the subject '+m.subject+'.'}});
+}
+</script>
+</body>
+</html>
