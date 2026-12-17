@@ -167,8 +167,8 @@
         </section>
 
         <section class="panel" aria-labelledby="dates-h">
-          <h2 id="dates-h">Dates: MLK weekend Jan 16 to 18, Presidents' Day Feb 13 to 15, spring break Mar 13 to 15, or Saturdays Jan 23, Feb 20 and Mar 20</h2>
-          <p>Want a taste first? Join the holiday taster day on Wed Dec 30.</p>
+          <h2 id="dates-h">Three 4 day camps: Presidents' Day Feb 12 to 15, spring break Mar 12 to 15, and a final tune up Apr 8 to 11</h2>
+          <p>Each camp has 2 optional extra days right after it. The April dates may move earlier if Vail sets an early closing date.</p>
           <p>Don't see dates that work for you? <a href="mailto:coachalexboss@gmail.com?subject=Alaska%20Heli%20Prep%20custom%20dates&amp;body=Group%20size%3A%20%0ASki%20level%3A%20%0ADates%20that%20work%3A%20">Contact us for custom bookings</a>.</p>
           <form class="signup" id="signup" novalidate>
             <h3>Join the waitlist</h3>
@@ -176,7 +176,7 @@
               <label>Name<input name="name" autocomplete="name" maxlength="120"></label>
               <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
               <label>Group size<select name="group"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Not sure</option></select></label>
-              <label>Dates that might work<input name="when" maxlength="300" placeholder="MLK weekend, any Saturday, flexible"></label>
+              <label>Dates that might work<input name="when" maxlength="300" placeholder="Presidents Day camp, spring break, flexible"></label>
             </div>
             <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
             <label class="consent"><input type="checkbox" name="consent" value="yes" required> Email me about Alaska Heli Prep. I can ask to be removed any time.</label>
@@ -194,12 +194,13 @@
   {
     const $=i=>document.getElementById(i);
     const days=[
-      ['mlk','MLK weekend: Sat Jan 16 to Mon Jan 18',[1695,1695,1695]],
-      ['pd',"Presidents' Day: Sat Feb 13 to Mon Feb 15",[1820,1820,1820]],
-      ['sb','Spring break: Sat Mar 13 to Mon Mar 15',[1820,1820,1820]],
-      ['sat','Saturdays: Jan 23, Feb 20, Mar 20',[1695,1820,1820]],
-      ['dec','Holiday taster: Wed Dec 30',[1820]]];
-    let g=6,d='mlk';
+      ['pd4',"Camp 1, Presidents' Day: Fri Feb 12 to Mon Feb 15 (4 days)",[1820,1820,1820,1820]],
+      ['pd6',"Camp 1 plus 2 optional days: Feb 12 to 17 (6 days)",[1820,1820,1820,1820,1820,1820]],
+      ['sb4','Camp 2, spring break: Fri Mar 12 to Mon Mar 15 (4 days)',[1820,1820,1820,1820]],
+      ['sb6','Camp 2 plus 2 optional days: Mar 12 to 17 (6 days)',[1820,1820,1820,1820,1820,1820]],
+      ['ap4','Camp 3, final tune up: Thu Apr 8 to Sun Apr 11 (4 days)',[1475,1475,1475,1475]],
+      ['ap6','Camp 3 plus 2 optional days: Apr 8 to 13 (6 days)',[1475,1475,1475,1475,1475,1475]]];
+    let g=6,d='pd4';
     const f=n=>'$'+Math.round(n).toLocaleString('en-US');
     $('g').innerHTML=[1,2,3,4,5,6].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
     $('d').innerHTML=days.map(([n,t])=>`<button type="button" data-n="${n}">${t}</button>`).join('');
