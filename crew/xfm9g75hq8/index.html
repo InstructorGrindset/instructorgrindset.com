@@ -333,7 +333,7 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
             <button class="btn" type="button" id="msg-send">Open in email</button>
             <button class="btn ghost" type="button" id="msg-copy">Copy message</button>
           </div>
-          <p class="addr">Sends to instructorgrindset@gmail.com, copying Vaughn, with the subject tag [Heli PM]. If no email app opens, copy the message and send it yourself.</p>
+          <p class="addr">Sends to instructorgrindset@gmail.com, copying Vaughn, with the subject tag [Heli PM]. It opens Gmail in a new tab. If it does not, copy the message and send it yourself.</p>
           <p class="status" id="msg-status" role="status"></p>
         </form>
         <h3>Message log</h3>
@@ -389,7 +389,11 @@ const fd=x=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(x||'');return m?['Jan','Feb',
 let TODO=[],LOG=[],tdOwner='';
 const MGP={};try{Object.assign(MGP,JSON.parse(localStorage.getItem('hsim-mg')||'{}'))}catch(e){}
 function saveMG(){try{localStorage.setItem('hsim-mg',JSON.stringify(MGP))}catch(e){}}
-function mgMail(subject,body,msg){location.href=`mailto:${TO}?cc=${CC}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;$('mg-status').textContent=msg+` If nothing opens, email ${TO} with the subject: ${subject}`}
+function gmailTo(subject,body){
+  const u='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to='+encodeURIComponent(TO)+'&cc='+encodeURIComponent(CC)+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  const w=window.open(u,'_blank','noopener');if(!w)location.href=u;
+}
+function mgMail(subject,body,msg){gmailTo(subject,body);$('mg-status').textContent=msg+` If nothing opens, email ${TO} with the subject: ${subject}`}
 function renderManage(){
   const today=new Date().toISOString().slice(0,10);
   const open=TODO.filter(t=>t.status!=='done'&&t.status!=='dropped');
@@ -410,11 +414,11 @@ function renderManage(){
 $('mg-who').addEventListener('click',e=>{const b=e.target.closest('[data-me]');if(!b)return;ME=b.dataset.me;try{localStorage.setItem('hsim-me',ME)}catch(x){}paintMe()});
 $('mg-form').addEventListener('submit',e=>{e.preventDefault();const t=$('mg-text').value.trim();if(!ME){$('mg-status').textContent='Pick Alex or Vaughn first.';return}if(!t){$('mg-status').textContent='Write what happened first.';return}
   MGP.log=(MGP.log||[]).concat({text:t,by:ME,at:new Date().toISOString()}).slice(-20);saveMG();$('mg-text').value='';renderManage();
-  mgMail(`[Heli PM] LOG from ${ME}`,`type: log\nby: ${ME}\n\n${t}`,'Your email app should open with the log entry. Press send there.')});
+  mgMail(`[Heli PM] LOG from ${ME}`,`type: log\nby: ${ME}\n\n${t}`,'Gmail should open in a new tab with the log entry. Press send there.')});
 $('td-owners').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;tdOwner=b.dataset.o;renderManage()});
 $('td-list').addEventListener('click',e=>{const b=e.target.closest('[data-td]');if(!b)return;if(!ME){$('mg-status').textContent='Pick Alex or Vaughn first.';$('mg-who').scrollIntoView({block:'center'});return}
   const id=b.dataset.td;MGP['done:'+id]=new Date().toISOString();saveMG();renderManage();
-  mgMail(`[Heli PM] DONE ${id} from ${ME}`,`decision: done\nitem: ${id}\ntype: todo\nby: ${ME}`,`Your email app should open to mark ${id} done. Press send there.`)});
+  mgMail(`[Heli PM] DONE ${id} from ${ME}`,`decision: done\nitem: ${id}\ntype: todo\nby: ${ME}`,`Gmail should open in a new tab to mark ${id} done. Press send there.`)});
 const STAGES=['not started','draft','approved','scheduled','sent','replied','call booked','won','lost'];let trStage='';
 function renderTracker(){
   const ty=$('tr-type').value,ow=$('tr-owner').value,od=$('tr-over').checked,q=$('tr-q').value.trim().toLowerCase();
@@ -447,10 +451,10 @@ async function decide(kind,id,decision,btn){
       if(ns!==item.subject)lines.push('','new subject:',ns);if(nb!==item.body)lines.push('','new body:',nb)}}
   if(note)lines.push('','note:',note);
   const subject=`[Heli PM] ${decision.toUpperCase()} ${id} from ${ME}`;
-  location.href=`mailto:${TO}?cc=${CC}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  gmailTo(subject,lines.join('\n'));
   DONE[kind+':'+id]={decision,by:ME,at:new Date().toISOString()};try{localStorage.setItem('hsim-dec',JSON.stringify(DONE))}catch(e){}
   renderApprovals();if(OPEN)openMove(OPEN);
-  const msg=`Your email app should open with the ${decision} for ${id}. Press send there. If nothing opens, email ${TO} with the subject: ${subject}`;
+  const msg=`Gmail should open in a new tab with the ${decision} for ${id}. Press send there. If nothing opens, email ${TO} with the subject: ${subject}`;
   $('ap-status').textContent=msg;if($('md-status'))$('md-status').textContent=msg;
 }
 function schedLine(kind,id){
@@ -500,9 +504,9 @@ async function approveBatch(){
   const lines=['decision: approve-batch','by: Alex',''];
   for(const x of its)lines.push(`item: ${x.id} | text-id: ${await fp((x.subject||'')+'\n'+(x.body||''))}`);
   const subject='[Heli PM] APPROVE BATCH from Alex';
-  location.href=`mailto:${TO}?cc=${CC}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  gmailTo(subject,lines.join('\n'));
   const at=new Date().toISOString();its.forEach(x=>{DONE['script:'+x.id]={decision:'approve',by:ME,at}});try{localStorage.setItem('hsim-dec',JSON.stringify(DONE))}catch(e){}
-  renderApprovals();$('ap-status').textContent=`Your email app should open with the batch approval for ${its.length} drafts. Press send there. If nothing opens, email ${TO} with the subject: ${subject}`;
+  renderApprovals();$('ap-status').textContent=`Gmail should open in a new tab with the batch approval for ${its.length} drafts. Press send there. If nothing opens, email ${TO} with the subject: ${subject}`;
 }
 function renderApprovals(){
   const el=$('ap-list');const pend=OUT.filter(e=>e.status!=='sent');
@@ -595,8 +599,8 @@ function compose(){const who=$('msg-who').value,topic=$('msg-topic').value,body=
   if(!who||!body){$('msg-status').textContent='Pick who you are and write a message.';return null}
   return{subject:`[Heli PM] ${topic} from ${who}`,body}}
 $('msg-send').addEventListener('click',()=>{const m=compose();if(!m)return;
-  location.href=`mailto:${TO}?cc=${CC}&subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
-  $('msg-status').textContent='Your email app should open with the message ready. Press send there. The PM answers in the log above after the next sweep.'});
+  gmailTo(m.subject,m.body);
+  $('msg-status').textContent='Gmail should open in a new tab with the message ready. Press send there. The PM answers in the log above after the next sweep.'});
 $('msg-copy').addEventListener('click',async()=>{const m=compose();if(!m)return;
   try{await navigator.clipboard.writeText(`To: ${TO}\nSubject: ${m.subject}\n\n${m.body}`);$('msg-status').textContent='Copied. Paste it into an email to '+TO+'.'}
   catch(e){$('msg-status').textContent='Copy did not work here. Email '+TO+' with the subject '+m.subject+'.'}});
