@@ -69,9 +69,6 @@
     .bar.on i{background:var(--cta)}
     .bar.on{font-weight:700}
     .bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-    .pay{margin-top:24px;border-top:2px solid var(--line);padding-top:16px}
-    .pay h3{margin-bottom:8px}
-    .splitnote{background:#0b0e13;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;font-size:15px}
     .mail{font-weight:800;font-size:clamp(20px,3vw,28px);word-break:break-all}
     @media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
   </style>
@@ -120,7 +117,7 @@
             <div><h2>How to book</h2><ol>
               <li>Email <a href="mailto:coachalexboss@gmail.com">coachalexboss@gmail.com</a> with your name, group size, ski level and dates</li>
               <li>Get a reply within 24 hours with your pod, coach and booking details</li>
-              <li>The lead booker books a full day private on vail.com for each day, at least 48 hours ahead, requests Alex or Vaughn by name and pays Vail. Everyone else pays the lead booker their share</li>
+              <li>One person books a full day private on vail.com for each day and requests Alex or Vaughn by name</li>
               <li>Join the kickoff call (Tue Jan 12 for the first series) for your fitness plan, gear list and beacon drill sheet</li>
               <li>Alaska is optional. Decide by Sat Mar 20 and book the heli operator directly</li></ol></div>
           </div>
@@ -158,17 +155,6 @@
               </div>
               <p class="note">Cost per person by group size. Tap a row.</p>
               <div class="bars" id="bars"></div>
-              <div class="pay">
-                <h3>How to pay</h3>
-                <ol>
-                  <li>One lead booker books the private on vail.com at least 48 hours ahead and pays Vail by card.</li>
-                  <li>Everyone else sends the lead booker their share the same day (Venmo, Zelle or Splitwise).</li>
-                  <li>Each guest brings their own lift ticket or pass. Alex never collects lesson money.</li>
-                </ol>
-                <p id="note" class="splitnote"></p>
-                <button type="button" class="btn" id="copy">Copy split note</button> <span id="copied" class="note" role="status"></span>
-                <p class="note">Cancel 48 or more hours ahead for a full refund to the booker's card. Inside 48 hours Vail keeps 50% of a one day lesson, or 50% of the first day of a multi day booking. Lessons run in any weather while the resort is open. If someone drops out, the others split the same price, so agree on a rule up front.</p>
-              </div>
             </div>
           </div>
         </section>
@@ -204,13 +190,12 @@
       $('pp').textContent=f(full/g);
       $('pps').textContent='per person, '+day[1]+(g===1?', paying alone':', splitting with '+(g-1)+(g===2?' other':' others'));
       $('pd').textContent=f(full/g/n);
-      $('note').textContent=`Alaska Heli Prep, ${day[1]}: Vail's price is ${f(full)} for the group. Split ${g} ways, your share is ${f(full/g)}. Please send it to the lead booker today.`;$('sv').textContent=f(full-full/g);$('tot').textContent=f(full);
+      $('sv').textContent=f(full-full/g);$('tot').textContent=f(full);
       $('bars').innerHTML=[1,2,3,4,5,6].map(n=>`<button type="button" class="bar${n===g?' on':''}" data-n="${n}"><span>${n} ${n===1?'person':'people'}</span><i style="width:${100/n}%"></i><span>${f(full/n)}</span></button>`).join('');
     }
     $('g').addEventListener('click',e=>{const b=e.target.closest('button');if(b){g=+b.dataset.n;draw()}});
     $('d').addEventListener('click',e=>{const b=e.target.closest('button');if(b){d=b.dataset.n;draw()}});
     $('bars').addEventListener('click',e=>{const b=e.target.closest('button');if(b){g=+b.dataset.n;draw()}});
-    $('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('note').textContent).then(()=>{$('copied').textContent='Copied'},()=>{$('copied').textContent='Select the note and copy it'})});
     draw();
   }
   </script>
