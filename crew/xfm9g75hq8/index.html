@@ -328,7 +328,7 @@ function paintMe(){document.querySelectorAll('[data-me]').forEach(b=>b.setAttrib
 document.querySelector('.who').addEventListener('click',e=>{const b=e.target.closest('[data-me]');if(!b)return;ME=b.dataset.me;try{localStorage.setItem('hsim-me',ME)}catch(x){}paintMe()});
 paintMe();
 async function fp(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return'none'}}
-let OUT=[],ACTS=[],SCR=[];
+let OUT=[],ACTS=[],SCR=[],SCHED={};
 async function decide(kind,id,decision,btn){
   if(!ME){$('ap-status').textContent='Pick Alex or Vaughn first.';if($('md-status'))$('md-status').textContent='Pick Alex or Vaughn first. Use the buttons above.';if(!OPEN)selectTab('approve');return}
   const item=(kind==='email'?OUT:kind==='script'?SCR:ACTS).find(x=>x.id===id);if(!item)return;
@@ -346,21 +346,28 @@ async function decide(kind,id,decision,btn){
   const msg=`Your email app should open with the ${decision} for ${id}. Press send there. If nothing opens, email ${TO} with the subject: ${subject}`;
   $('ap-status').textContent=msg;if($('md-status'))$('md-status').textContent=msg;
 }
+function schedLine(kind,id){
+  const x=SCHED[id];if(!x)return'';
+  if(x.status==='scheduled')return`<div class="sched"><p class="dec">${x.kind==='reminder'?'Reminder to you':'Scheduled to send'}: ${esc(x.label||x.sendAt)}${x.labelMT?` (${esc(x.labelMT)})`:''}${x.kind==='reminder'?'':', from coachalexboss, Vaughn on CC'}</p><div class="acts"><button type="button" class="no" data-k="${esc(kind)}" data-id="${esc(id)}" data-d="cancel">Cancel ${x.kind==='reminder'?'reminder':'send'}</button></div></div>`;
+  const t={sent:'Sent',cancelled:'Cancelled',held:'Approved. Waiting for the coachalexboss inbox to be connected'}[x.status];
+  return t?`<p class="dec">${esc(t)}${x.status==='sent'&&x.sentAt?' '+when(x.sentAt):''}</p>`:'';
+}
 function decLine(kind,id,status){
+  if(SCHED[id])return schedLine(kind,id);
   const st={approved:'Approved',rejected:'Rejected',changes:'Changes requested',sent:'Sent',done:'Done'}[status];
   if(st)return`<p class="dec">${esc(st)}</p>`;
   const d=DONE[kind+':'+id];return d?`<p class="dec">You sent: ${esc(d.decision)} as ${esc(d.by)}, ${when(d.at)}. Waiting for the PM sweep.</p>`:'';
 }
 const NOTE=id=>`<input class="note-in" aria-label="Note for ${esc(id)}" placeholder="Note to the PM (optional)">`;
 function emailCard(e){return`<article data-item="email-${esc(e.id)}">
-    <div class="row"><span><b>${esc(e.id)}</b> · Email to ${esc(e.toName||e.to)} <span class="pill">${esc(e.status||'pending')}</span></span><span>Sender: ${esc(e.sender||'Alex')}</span></div>
+    <div class="row"><span><b>${esc(e.id)}</b> · Email to ${esc(e.toName||e.to)} <span class="pill">${esc(e.status||'pending')}</span></span><span>From coachalexboss</span></div>
     ${e.why?`<p class="small muted">${esc(e.why)}</p>`:''}
     <div class="mailbox"><div class="hdr">To: ${esc(e.to)}${Array.isArray(e.cc)&&e.cc.length?"<br>Cc: "+esc(e.cc.join(", ")):""}<br>Subject: ${esc(e.subject)}</div><div class="pre">${esc(e.body)}</div></div>
     <details class="ed"><summary class="small">Edit before deciding</summary>
       <input class="subj-in" aria-label="Subject for ${esc(e.id)}" value="${esc(e.subject)}">
       <textarea class="body-in" aria-label="Body for ${esc(e.id)}">${esc(e.body)}</textarea></details>
     ${NOTE(e.id)}
-    <div class="acts"><button type="button" class="ok" data-k="email" data-id="${esc(e.id)}" data-d="approve">Approve and send</button><button type="button" data-k="email" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="email" data-id="${esc(e.id)}" data-d="reject">Decline</button></div>
+    <div class="acts"><button type="button" class="ok" data-k="email" data-id="${esc(e.id)}" data-d="approve">Approve and schedule</button><button type="button" data-k="email" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="email" data-id="${esc(e.id)}" data-d="reject">Decline</button></div>
     ${decLine('email',e.id,e.status)}</article>`}
 function scriptCard(e){return`<article data-item="script-${esc(e.id)}">
     <div class="row"><span><b>${esc(e.id)}</b> · ${esc(e.channel||'Script')} <span class="pill">${esc(e.status||'pending')}</span></span><span>${esc(e.held||'Alex sends it himself')}</span></div>
@@ -370,7 +377,7 @@ function scriptCard(e){return`<article data-item="script-${esc(e.id)}">
       <input class="subj-in" aria-label="Title for ${esc(e.id)}" value="${esc(e.subject)}">
       <textarea class="body-in" aria-label="Text for ${esc(e.id)}">${esc(e.body)}</textarea></details>
     ${NOTE(e.id)}
-    <div class="acts"><button type="button" class="ok" data-k="script" data-id="${esc(e.id)}" data-d="approve">Approve wording</button><button type="button" data-k="script" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="script" data-id="${esc(e.id)}" data-d="reject">Decline</button></div>
+    <div class="acts"><button type="button" class="ok" data-k="script" data-id="${esc(e.id)}" data-d="approve">${e.held?'Approve and schedule':'Approve, remind me when to send'}</button><button type="button" data-k="script" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="script" data-id="${esc(e.id)}" data-d="reject">Decline</button></div>
     ${decLine('script',e.id,e.status)}</article>`}
 function actionCard(a,full){const steps=Array.isArray(a.how)?a.how:[];return`<article data-item="action-${esc(a.id)}">
     <div class="row"><span><b>${esc(a.id)}</b> · Action <span class="pill">${esc(a.status||'todo')}</span></span><span>${esc(a.owner||'')}</span></div>
@@ -426,7 +433,7 @@ $('map-filters').addEventListener('click',e=>{const b=e.target.closest('button[d
 
 function render(d){
   const acts=Array.isArray(d.actions)?d.actions:[],msgs=Array.isArray(d.messages)?d.messages:[],inbox=Array.isArray(d.inbox)?d.inbox:[];
-  OUT=Array.isArray(d.outbox)?d.outbox:[];ACTS=acts;SCR=Array.isArray(d.scripts)?d.scripts:[];renderApprovals();
+  OUT=Array.isArray(d.outbox)?d.outbox:[];SCHED={};(Array.isArray(d.schedule)?d.schedule:[]).forEach(x=>{if(x&&x.id)SCHED[x.id]=x});ACTS=acts;SCR=Array.isArray(d.scripts)?d.scripts:[];renderApprovals();
   $('st-moves').textContent=acts.filter(a=>a.status!=='done').length;
   $('st-msgs').textContent=msgs.filter(m=>m.status!=='answered'&&m.status!=='closed').length;
   $('st-mail').textContent=inbox.length;$('st-sweep').textContent=ago(d.generatedAt);
