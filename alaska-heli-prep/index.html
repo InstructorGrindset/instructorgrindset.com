@@ -60,7 +60,7 @@
     :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     input[type=number]{width:100%;max-width:220px;min-height:48px;font:600 18px Inter,sans-serif;padding:8px 12px;border-radius:var(--r-md);border:1.5px solid var(--line);background:#0b0e13;color:var(--ink)}
     .note{font-size:var(--text-sm);color:var(--muted);margin-top:6px}
-    .big{font-weight:800;font-size:clamp(44px,7vw,68px);line-height:1;color:var(--cta)}
+    .big{font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.1;color:var(--cta)}
     .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:22px 0}
     .stats div{border-top:2px solid var(--line);padding-top:10px;color:var(--muted);font-size:var(--text-sm)}
     .stats b{display:block;font-size:24px;color:var(--ink)}
@@ -125,7 +125,7 @@
             <div><h2>What you get</h2><ul>
               <li><b>You arrive ready.</b> Your heli days go to skiing</li>
               <li><b>You get a season's progress</b> in four focused days</li>
-              <li><b>You pick your dates.</b> A holiday camp, or private dates for your group</li>
+              <li><b>You pick your dates.</b> We schedule your camp around your pod</li>
               <li><b>You book with one email.</b> Your coach handles the plan</li></ul></div>
             <div><h2>What you'll do in Alaska</h2><ul>
               <li>You ski long, steep, open faces one at a time, on the guide's call</li>
@@ -163,18 +163,18 @@
         </section>
 
         <section class="panel" aria-labelledby="dates-h">
-          <h2 id="dates-h">Pick your camp: Presidents' Day Feb 12 to 15, spring break Mar 12 to 15, final tune up Apr 8 to 11</h2>
-          <p>You choose 4 days, or the full 6 day program with 2 days straight after (Feb 16 to 17, Mar 16 to 17, Apr 12 to 13). The April dates may move earlier if Vail sets an early closing date.</p>
-          <p>You pay about $1,200 for 4 days in a full pod of six (about $1,000 in April).</p>
-          <p>Don't see dates that work for you? <a href="mailto:coachalexboss@gmail.com?subject=Alaska%20Heli%20Prep%20custom%20dates&amp;body=Group%20size%3A%20%0ASki%20level%3A%20%0ADates%20that%20work%3A%20">Contact us for custom bookings</a>.</p>
+          <h2 id="dates-h">Camps run January through April, scheduled around your pod</h2>
+          <p>You choose 4 days, or the full 6 day program.</p>
+          <p>You pay about $1,000 to $1,200 for 4 days in a full pod of six.</p>
+          <p>Ready to plan? <a href="mailto:coachalexboss@gmail.com?subject=Alaska%20Heli%20Prep%20dates&amp;body=Group%20size%3A%20%0ASki%20level%3A%20%0ADays%20that%20work%3A%20">Contact us to set your dates</a>.</p>
           <div class="pricing">
-            <h3 id="calc-h">Your price by pod size and camp</h3>
-            <p class="note">Your pod shares the camp price, so your price depends on pod size and camp.</p>
+            <h3 id="calc-h">Your price by pod size</h3>
+            <p class="note">Your pod shares the camp price, so your price depends on pod size and the days you ski.</p>
             <div class="calc">
               <div>
                 <span class="lbl" id="g-l">How many people in your pod?</span>
                 <div class="seg" id="g" role="group" aria-labelledby="g-l"></div>
-                <span class="lbl" id="d-l">Which camp?</span>
+                <span class="lbl" id="d-l">How many days?</span>
                 <div class="seg" id="d" role="group" aria-labelledby="d-l"></div>
                 <p class="note">Prices as of Dec 17, 2026. Your exact price is confirmed when you book. Lift tickets or a pass and tips are extra.</p>
               </div>
@@ -196,7 +196,7 @@
               <label>Name<input name="name" autocomplete="name" maxlength="120"></label>
               <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
               <label>Group size<select name="group"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Not sure</option></select></label>
-              <label>Dates that might work<input name="when" maxlength="300" placeholder="Presidents Day camp, spring break, flexible"></label>
+              <label>Dates that might work<input name="when" maxlength="300" placeholder="January to April, or flexible"></label>
             </div>
             <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
             <label class="consent"><input type="checkbox" name="consent" value="yes" required> Email me about Alaska Heli Prep. I can ask to be removed any time.</label>
@@ -214,26 +214,22 @@
   <script>
   {
     const $=i=>document.getElementById(i);
-    const days=[
-      ['pd4',"Camp 1, 4 days (Feb 12 to 15)",[1820,1820,1820,1820]],
-      ['pd6',"Camp 1, 6 days (Feb 12 to 17)",[1820,1820,1820,1820,1820,1820]],
-      ['sb4','Camp 2, 4 days (Mar 12 to 15)',[1820,1820,1820,1820]],
-      ['sb6','Camp 2, 6 days (Mar 12 to 17)',[1820,1820,1820,1820,1820,1820]],
-      ['ap4','Camp 3, 4 days (Apr 8 to 11)',[1475,1475,1475,1475]],
-      ['ap6','Camp 3, 6 days (Apr 8 to 13)',[1475,1475,1475,1475,1475,1475]]];
-    let g=6,d='pd6';
-    const f=n=>'$'+Math.round(n).toLocaleString('en-US');
+    // Daily camp rate range for the 2027 season (lowest and highest), shared by the pod.
+    const LO=1475,HI=1820;
+    const days=[['4','4 days',4],['6','6 days',6]];
+    let g=6,d='6';
+    const f=n=>'$'+Math.round(n).toLocaleString('en-US'),r=(a,b)=>Math.round(a)===Math.round(b)?f(a):f(a)+' to '+f(b);
     $('g').innerHTML=[1,2,3,4,5,6].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
     $('d').innerHTML=days.map(([n,t])=>`<button type="button" data-n="${n}">${t}</button>`).join('');
     function draw(){
-      const day=days.find(x=>x[0]===d),full=day[2].reduce((a,b)=>a+b,0),n=day[2].length;
+      const day=days.find(x=>x[0]===d),n=day[2],lo=LO*n,hi=HI*n;
       for(const b of $('g').children)b.setAttribute('aria-pressed',String(+b.dataset.n===g));
       for(const b of $('d').children)b.setAttribute('aria-pressed',String(b.dataset.n===d));
-      $('pp').textContent=f(full/g);
-      $('pps').textContent='your price per person, '+day[1]+', pod of '+g;
-      $('pd').textContent=f(full/g/n);
-      $('tot').textContent=f(full);
-      $('bars').innerHTML=[1,2,3,4,5,6].map(n=>`<button type="button" class="bar${n===g?' on':''}" data-n="${n}"><span>${n} ${n===1?'person':'people'}</span><i style="width:${100/n}%"></i><span>${f(full/n)}</span></button>`).join('');
+      $('pp').textContent=r(lo/g,hi/g);
+      $('pps').textContent='your price per person, '+day[1]+', pod of '+g+'. The exact price depends on the dates you pick.';
+      $('pd').textContent=r(LO/g,HI/g);
+      $('tot').textContent=r(lo,hi);
+      $('bars').innerHTML=[1,2,3,4,5,6].map(k=>`<button type="button" class="bar${k===g?' on':''}" data-n="${k}"><span>${k} ${k===1?'person':'people'}</span><i style="width:${100/k}%"></i><span>${r(lo/k,hi/k)}</span></button>`).join('');
     }
     $('g').addEventListener('click',e=>{const b=e.target.closest('button');if(b){g=+b.dataset.n;draw()}});
     $('d').addEventListener('click',e=>{const b=e.target.closest('button');if(b){d=b.dataset.n;draw()}});
