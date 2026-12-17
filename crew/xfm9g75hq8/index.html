@@ -363,9 +363,9 @@ function emailCard(e){return`<article data-item="email-${esc(e.id)}">
     <div class="acts"><button type="button" class="ok" data-k="email" data-id="${esc(e.id)}" data-d="approve">Approve and send</button><button type="button" data-k="email" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="email" data-id="${esc(e.id)}" data-d="reject">Decline</button></div>
     ${decLine('email',e.id,e.status)}</article>`}
 function scriptCard(e){return`<article data-item="script-${esc(e.id)}">
-    <div class="row"><span><b>${esc(e.id)}</b> · ${esc(e.channel||'Script')} <span class="pill">${esc(e.status||'pending')}</span></span><span>Alex sends it himself</span></div>
+    <div class="row"><span><b>${esc(e.id)}</b> · ${esc(e.channel||'Script')} <span class="pill">${esc(e.status||'pending')}</span></span><span>${esc(e.held||'Alex sends it himself')}</span></div>
     ${e.why?`<p class="small muted">${esc(e.why)}</p>`:''}
-    <div class="mailbox"><div class="hdr">For: ${esc(e.to)}<br>${esc(e.subject)}</div><div class="pre">${esc(e.body)}</div></div>
+    <div class="mailbox"><div class="hdr">${/@/.test(e.to||'')?'To':'For'}: ${esc(e.to)}${e.held?'<br>Cc: '+esc(CC):''}<br>${esc(e.subject)}</div><div class="pre">${esc(e.body)}</div></div>
     <details class="ed"><summary class="small">Edit before deciding</summary>
       <input class="subj-in" aria-label="Title for ${esc(e.id)}" value="${esc(e.subject)}">
       <textarea class="body-in" aria-label="Text for ${esc(e.id)}">${esc(e.body)}</textarea></details>
@@ -554,7 +554,7 @@ function renderPrep(p){
   const left=p.deadline?Math.ceil((new Date(p.deadline+'T23:59:59')-Date.now())/864e5):null;
   const lab={network_text:'Alex texts',referral:'Referrals',lesson_pitch:'Lesson pitch',social_dm:'Social DMs',club_group:'Clubs',community:'Communities',vaughn_network:'Vaughn',waitlist_email:'Waitlist'};
   const pct=Math.min(100,100*n/goal);
-  $('ov-prep').innerHTML=`<article class="card"><span class="tag pri">Heli prep camp sprint</span><h3>${n} of ${goal} opted in prospects</h3>
+  $('ov-prep').innerHTML=`<article class="card"><span class="tag pri">Heli prep camp sprint</span><h3>${n} of ${goal} opted in prospects</h3>${p.targets?`<p class="meta">${esc(p.targets)} clubs and groups mapped as targets. They count only once people opt in.</p>`:''}
     <div style="height:12px;background:var(--s2);border-radius:99px;overflow:hidden" role="img" aria-label="${n} of ${goal}"><div style="height:100%;width:${pct}%;background:var(--cta)"></div></div>
     <p class="meta">Goal date ${esc(p.deadline||'')}${left!==null?` · ${left>0?left+' days left':'deadline reached'}`:''}</p>
     <p class="small">${Object.entries(p.by||{}).map(([k,v])=>`${esc(lab[k]||k)} ${esc(v)}`).join(' · ')}</p>
