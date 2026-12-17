@@ -6,11 +6,11 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>Instructor Grindset &bull; Alaska Heli Prep at Vail</title>
+  <title>Instructor Grindset &bull; Alaska Heli Ski Prep at Vail</title>
   <meta name="description" content="Don't spend your Alaska heli ski days on the learning curve. Private heli prep coaching on Vail's steepest terrain, in pods of six at most." />
   <link rel="canonical" href="https://instructorgrindset.com/alaska-heli-prep/" />
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Alaska Heli Prep at Vail">
+  <meta property="og:title" content="Alaska Heli Ski Prep at Vail">
   <meta property="og:description" content="Don't spend your Alaska heli ski days on the learning curve. Make every run count.">
   <meta property="og:url" content="https://instructorgrindset.com/alaska-heli-prep/">
   <meta property="og:image" content="https://instructorgrindset.com/images/share/coach-vail-back-bowls-ski-lessons.jpg">
@@ -95,7 +95,7 @@
       <div class="wrap">
         <header class="hero">
           <div class="copy">
-          <span class="kicker">Alaska Heli Prep · Vail, winter 2026 to 27</span>
+          <span class="kicker">Alaska Heli Ski Prep · Vail, winter 2026 to 27</span>
           <h1>Don't spend your Alaska heli ski days on the learning curve.</h1>
           <p class="tag">Make every run count.</p>
           <p>A rigorous off-piste efficiency camp. You get four days of structured coaching in variable terrain, off-piste and steeps, in a pod of six at most. You arrive in the Chugach ready.</p>
@@ -200,7 +200,7 @@
               <label>Dates that might work<input name="when" maxlength="300" placeholder="January to April, or flexible"></label>
             </div>
             <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-            <label class="consent"><input type="checkbox" name="consent" value="yes" required> Email me about Alaska Heli Prep. I can ask to be removed any time.</label>
+            <label class="consent"><input type="checkbox" name="consent" value="yes" required> Email me about Alaska Heli Ski Prep. I can ask to be removed any time.</label>
             <button class="btn" type="submit">Join the waitlist</button>
             <p class="note" id="signup-msg" role="status"></p>
           </form>
@@ -248,7 +248,7 @@
       if(d.get('consent')!=='yes'){msg.textContent='Tick the box so Alex can email you.';return}
       if(!ENDPOINT){
         const body=`Name: ${d.get('name')||''}\nGroup size: ${d.get('group')||''}\nDates: ${d.get('when')||''}`;
-        location.href='mailto:coachalexboss@gmail.com?subject='+encodeURIComponent('Alaska Heli Prep waitlist')+'&body='+encodeURIComponent(body);
+        location.href='mailto:coachalexboss@gmail.com?subject='+encodeURIComponent('Alaska Heli Ski Prep waitlist')+'&body='+encodeURIComponent(body);
         msg.textContent='Your email app should open. Press send to join.';return}
       const btn=f.querySelector('button');btn.disabled=true;msg.textContent='Sending';
       try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});f.reset();msg.textContent="You're on the list. Alex will be in touch."}
