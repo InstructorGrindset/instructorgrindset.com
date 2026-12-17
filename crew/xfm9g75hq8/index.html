@@ -74,7 +74,11 @@ body.locked .app{display:none}
 .tick b{color:var(--ink)}
 
 /* panel */
-.panel{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;background:var(--bg)}
+.panel{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;background:var(--bg);position:relative}
+.resizer{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:20;touch-action:none;background:transparent}
+.resizer::after{content:'';position:absolute;left:4px;top:0;bottom:0;width:2px;background:var(--line);transition:background .15s}
+.resizer:hover::after,.resizer:focus-visible::after,.resizer.drag::after{background:var(--accent)}
+body.resizing{cursor:col-resize;user-select:none}
 .tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 8px;background:#0b0e13}
 .tabs button{flex:none;min-height:44px;padding:8px 12px;border:0;background:none;color:var(--muted);font-weight:600;font-size:14px;cursor:pointer;border-bottom:2px solid transparent}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--cta)}
@@ -146,6 +150,7 @@ details.ed input,.note-in{width:100%;min-height:44px;margin-top:4px;padding:8px 
   .stage{grid-template-columns:1fr}
   .left{grid-template-rows:56vh auto;border-right:0}
   .panel{min-height:70vh}
+  .resizer{display:none}
   .pane{overflow:visible}
   .tabs{position:sticky;top:0;z-index:5}
   #top-sub,.legend{display:none}
@@ -210,6 +215,7 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
     </div>
 
     <aside class="panel" aria-label="Details">
+      <div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="Resize the panel. Drag, or use the arrow keys. Double click to reset." tabindex="0"></div>
       <div class="tabs" role="tablist" aria-label="Sections">
         <button type="button" role="tab" data-tab="over" aria-selected="true">Overview</button>
         <button type="button" role="tab" data-tab="place" aria-selected="false">Place</button>
@@ -718,6 +724,26 @@ function renderOffers(d){
     +(stacks?`<p class="sec">Per operator game plans</p>${stacks}`:'')+(norms?`<p class="sec">Industry norms</p>${norms}`:'');
 }
 }
+</script>
+<script>
+(function(){
+  const R=document.getElementById('resizer'),root=document.documentElement,DEF=440,MIN=320;
+  const max=()=>Math.max(MIN,Math.round(window.innerWidth*0.75));
+  const set=(w,save)=>{w=Math.round(Math.min(max(),Math.max(MIN,w)));root.style.setProperty('--panel',w+'px');R.setAttribute('aria-valuenow',w);R.setAttribute('aria-valuemin',MIN);R.setAttribute('aria-valuemax',max());
+    if(save){try{localStorage.setItem('hsim-panel',String(w))}catch(e){}}
+    try{if(typeof MAP!=='undefined'&&MAP&&MAP.resize)MAP.resize()}catch(e){}};
+  let saved=DEF;try{saved=+localStorage.getItem('hsim-panel')||DEF}catch(e){}
+  set(saved,false);
+  let drag=false;
+  R.addEventListener('pointerdown',e=>{drag=true;R.setPointerCapture(e.pointerId);R.classList.add('drag');document.body.classList.add('resizing');e.preventDefault()});
+  R.addEventListener('pointermove',e=>{if(drag)set(window.innerWidth-e.clientX,false)});
+  const end=e=>{if(!drag)return;drag=false;R.classList.remove('drag');document.body.classList.remove('resizing');set(window.innerWidth-e.clientX,true)};
+  R.addEventListener('pointerup',end);R.addEventListener('pointercancel',end);
+  R.addEventListener('dblclick',()=>set(DEF,true));
+  R.addEventListener('keydown',e=>{const cur=parseInt(getComputedStyle(root).getPropertyValue('--panel'))||DEF,step=e.shiftKey?80:20;
+    if(e.key==='ArrowLeft'){set(cur+step,true);e.preventDefault()}else if(e.key==='ArrowRight'){set(cur-step,true);e.preventDefault()}else if(e.key==='Home'){set(DEF,true);e.preventDefault()}});
+  window.addEventListener('resize',()=>{const cur=parseInt(getComputedStyle(root).getPropertyValue('--panel'))||DEF;if(cur>max())set(max(),false)});
+})();
 </script>
 </body>
 </html>
