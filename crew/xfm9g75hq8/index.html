@@ -9,21 +9,20 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/map/vendor/maplibre-gl/maplibre-gl.css">
 <style>
-:root{color-scheme:dark;--bg:#0f1217;--bg2:#141922;--ink:#e7e9ee;--muted:#b6c0cf;--line:#2a3140;--accent:#a6c8ff;--cta:#c4892a;--cta-ink:#1a1208;--s1:rgba(255,255,255,.05);--s2:rgba(255,255,255,.08);--ok:#7fd8a6;--warn:#f2b45a}
+:root{color-scheme:dark;--bg:#0f1217;--bg2:#141922;--ink:#e7e9ee;--muted:#b6c0cf;--line:#2a3140;--accent:#a6c8ff;--cta:#c4892a;--cta-ink:#1a1208;--s1:rgba(255,255,255,.05);--s2:rgba(255,255,255,.08);--ok:#7fd8a6;--warn:#f2b45a;--panel:440px;--top:56px;--bar:64px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
 a{color:var(--accent)}
-h1,h2,h3{font-weight:800;line-height:1.08;margin:0}
-h1{font-size:clamp(32px,5vw,52px)}
-h2{font-size:clamp(24px,3vw,32px)}
-h3{font-size:18px;line-height:1.3}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0}
+h2{font-size:22px}
+h3{font-size:16px;line-height:1.3}
 p{margin:0}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:2px solid var(--cta);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{min-height:44px;padding:10px 20px;border:0;border-radius:10px;background:var(--cta);color:var(--cta-ink);font-weight:800;cursor:pointer}
+.btn{min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--cta);color:var(--cta-ink);font-weight:800;cursor:pointer}
 .btn:hover{filter:brightness(1.08)}
 .btn:disabled{opacity:.5;cursor:default}
 .ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
@@ -32,82 +31,123 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 
 /* gate */
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 30%,#1b2433,#0b0e13);padding:20px}
+#gate[hidden]{display:none!important}
 #gate .gate-box{width:min(420px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;gap:14px}
 #gate h1{font-size:30px}
-#gate input{min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#0b0e13}
-#gate[hidden]{display:none!important}
+#gate input[type=password]{min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#0b0e13}
 #gate .err{color:var(--warn);min-height:1.4em;font-size:14px}
-body.locked main,body.locked header.top,body.locked footer{display:none}
-
-/* top bar */
-header.top{position:sticky;top:0;z-index:10;background:rgba(15,18,23,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap}
-header.top strong{font-weight:800}
-nav.scroll{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
-nav.scroll a{flex:none;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px}
-nav.scroll a:hover{color:var(--ink);background:var(--s1)}
-
-/* hero */
-.hero{background:linear-gradient(180deg,#0c1119 0%,#132033 100%);border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-block:36px}
-.hero p.lead{margin-top:14px;color:var(--muted);max-width:56ch}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
-.stat{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px}
-.stat b{display:block;font-size:30px;line-height:1.1;font-weight:800}
-.stat span{font-size:13px;color:var(--muted)}
-.stat.hot b{color:var(--cta)}
-svg.ridge{width:100%;height:auto;display:block;border-radius:14px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* sections */
-section.band{padding:40px 0;border-bottom:1px solid var(--line)}
-section.band:nth-of-type(even){background:var(--bg2)}
-.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.head p{color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
-.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start}
-.card .tag{justify-self:start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--s2);color:var(--accent)}
-.card .tag.pri{background:rgba(196,137,42,.18);color:var(--cta)}
-.card ol{margin:4px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
-.card ol li{margin:3px 0}
-.card .meta{font-size:13px;color:var(--muted)}
-.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;color:var(--muted)}
-.empty strong{color:var(--ink)}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.filters button{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
-.filters button[aria-pressed=true]{background:var(--accent);color:#0b0e13;border-color:var(--accent);font-weight:600}
-
-/* inbox */
-.mail{display:grid;gap:10px}
-.mail article{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
-.mail .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.mail .row b{color:var(--ink)}
-
-/* contact */
-.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
-@media(max-width:860px){.contact{grid-template-columns:1fr}}
-form.msg{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
-form.msg label{display:grid;gap:6px;font-weight:600;font-size:14px}
-form.msg select,form.msg textarea{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13}
-form.msg textarea{min-height:140px;resize:vertical}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.thread{display:grid;gap:10px}
-.thread article{border-left:3px solid var(--line);padding:10px 14px;background:var(--s1);border-radius:0 12px 12px 0;display:grid;gap:6px}
-.thread article.new{border-left-color:var(--cta)}
-.thread article.answered{border-left-color:var(--ok)}
-.thread .reply{margin-top:4px;padding:10px 12px;border-radius:10px;background:rgba(166,200,255,.08);font-size:15px}
-.thread .reply b{color:var(--accent)}
-.pre{white-space:pre-wrap;overflow-wrap:anywhere}
-.status{font-size:14px;min-height:1.4em;color:var(--muted)}
-.note{font-size:13px;color:var(--muted);margin-top:18px}
-footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.pulse{animation:p 2.4s ease-in-out infinite}
-@keyframes p{50%{opacity:.35}}
-
 .check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
 .check input{width:20px;height:20px}
-.addr{font-size:14px;color:var(--muted)}
+body.locked .app{display:none}
+
+/* app shell */
+.app{display:grid;grid-template-rows:var(--top) minmax(0,1fr);height:100vh;height:100dvh}
+.top{display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:#0b0e13}
+.top h1{font-size:17px}
+.top .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.top .btn{min-height:38px;padding:6px 14px;font-size:14px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) var(--panel);min-height:0}
+.left{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;border-right:1px solid var(--line)}
+#geo{position:relative;min-height:0;background:#0a0e14}
+.maplibregl-ctrl-attrib{font-size:11px}
+
+/* pins */
+.pin{display:flex;align-items:center;gap:6px;cursor:pointer;background:none;border:0;padding:0;color:var(--ink)}
+.pin .dot{width:16px;height:16px;border-radius:50%;background:var(--cta);border:2px solid #0b0e13;box-shadow:0 0 0 2px rgba(196,137,42,.45)}
+.pin .lbl{font-size:13px;font-weight:700;background:rgba(11,14,19,.82);border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap}
+.pin .n{font-size:11px;font-weight:800;color:#0b0e13;background:var(--accent);border-radius:99px;padding:0 6px;margin-left:4px}
+.pin.gate .dot{background:var(--accent);box-shadow:0 0 0 2px rgba(166,200,255,.4)}
+.pin.flip{flex-direction:column-reverse;gap:3px}
+.pin[aria-pressed=true] .dot{background:#fff;box-shadow:0 0 0 4px var(--cta)}
+.pin[aria-pressed=true] .lbl{border-color:var(--cta)}
+.legend{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(11,14,19,.85);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* bottom bar */
+.bar{display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);background:var(--bg2);overflow-x:auto}
+.stat{flex:none;background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:6px 12px;display:grid;cursor:pointer;text-align:left;color:inherit}
+.stat b{font-size:20px;line-height:1.1;font-weight:800}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.hot b{color:var(--cta)}
+.tick{flex:1 1 260px;display:grid;gap:2px;font-size:13px;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;overflow:hidden}
+.tick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tick b{color:var(--ink)}
+
+/* panel */
+.panel{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;background:var(--bg)}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 8px;background:#0b0e13}
+.tabs button{flex:none;min-height:44px;padding:8px 12px;border:0;background:none;color:var(--muted);font-weight:600;font-size:14px;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--cta)}
+.tabs .c{font-size:11px;font-weight:800;background:var(--cta);color:var(--cta-ink);border-radius:99px;padding:0 6px;margin-left:4px}
+.pane{overflow-y:auto;padding:16px;display:grid;gap:12px;align-content:start}
+.pane[hidden]{display:none}
+.phead{display:grid;gap:4px}
+.phead p{color:var(--muted);font-size:14px}
+
+.card{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start}
+.card .tag{justify-self:start;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--s2);color:var(--accent)}
+.card .tag.pri{background:rgba(196,137,42,.18);color:var(--cta)}
+.card ol{margin:4px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+.card .meta{font-size:13px;color:var(--muted)}
+.grid{display:grid;gap:10px}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:18px;color:var(--muted)}
+.empty strong{color:var(--ink)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{min-height:36px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px}
+.filters button[aria-pressed=true]{background:var(--accent);color:#0b0e13;border-color:var(--accent);font-weight:600}
+.mail{display:grid;gap:10px}
+.mail article{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.mail .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.mail .row b{color:var(--ink)}
+form.msg{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:12px}
+form.msg label{display:grid;gap:6px;font-weight:600;font-size:14px}
+form.msg select,form.msg textarea{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13}
+form.msg textarea{min-height:130px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.thread{display:grid;gap:10px}
+.thread article{border-left:3px solid var(--line);padding:10px 12px;background:var(--s1);border-radius:0 12px 12px 0;display:grid;gap:6px}
+.thread article.new{border-left-color:var(--cta)}
+.thread article.answered{border-left-color:var(--ok)}
+.thread .reply{padding:8px 10px;border-radius:10px;background:rgba(166,200,255,.08);font-size:14px}
+.thread .reply b{color:var(--accent)}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.status{font-size:14px;min-height:1.2em;color:var(--muted)}
+.addr{font-size:13px;color:var(--muted)}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.who button,.acts button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px;font-weight:600}
+.who button[aria-pressed=true]{background:var(--accent);color:#0b0e13;border-color:var(--accent)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.acts .ok{background:var(--ok);color:#0b0e13;border-color:var(--ok)}
+.acts .no{color:var(--warn);border-color:var(--warn)}
+.mailbox{background:#0b0e13;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+.mailbox .hdr{font-size:12px;color:var(--muted);margin-bottom:6px}
+details.ed textarea{width:100%;min-height:160px;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0b0e13}
+details.ed input,.note-in{width:100%;min-height:44px;margin-top:4px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13}
+.dec{font-size:13px;color:var(--ok)}
+.pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--s2);color:var(--muted)}
+.nl{width:100%;height:60vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kv div{background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.kv b{display:block;font-size:20px}
+.kv span{font-size:12px;color:var(--muted)}
+.placelist{display:grid;gap:6px}
+.placelist button{display:flex;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--s1);cursor:pointer;text-align:left}
+.placelist button span{color:var(--muted);font-size:13px}
+.sec{font-size:13px;font-weight:700;color:var(--muted);margin-top:6px}
+
+@media(max-width:900px){
+  body{overflow:auto}
+  .app{height:auto;grid-template-rows:var(--top) auto}
+  .stage{grid-template-columns:1fr}
+  .left{grid-template-rows:56vh auto;border-right:0}
+  .panel{min-height:70vh}
+  .pane{overflow:visible}
+  .tabs{position:sticky;top:0;z-index:5}
+  #top-sub,.legend{display:none}
+  .bar{flex-wrap:wrap}
+  .tick{flex-basis:100%;border-left:0;padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="locked">
@@ -123,80 +163,98 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
   </div>
 </div>
 
-<header class="top">
-  <div class="wrap">
-    <strong>Heli Ski Intel Monitor</strong>
-    <nav class="scroll" aria-label="Sections">
-      <a href="#moves">Next moves</a><a href="#map">Resource map</a><a href="#inbox">Email replies</a><a href="#contact">Contact PM</a>
-    </nav>
-  </div>
-</header>
+<div class="app">
+  <header class="top">
+    <h1>Heli Ski Intel Monitor</h1>
+    <span class="muted small" id="top-sub">Alaska</span>
+    <div class="sp"><button class="btn ghost" id="lock" type="button">Lock</button></div>
+  </header>
 
-<main>
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Get on the heli. Get paid to be there.</h1>
-        <p class="lead">Alex and Vaughn's mission control for Alaska heli skiing at near zero cost: paid guide and program roles first, trades and comps second, flights to the helibase as the only spend.</p>
-        <div class="stats">
-          <div class="stat hot"><b id="st-moves">–</b><span>Open moves</span></div>
-          <div class="stat"><b id="st-msgs">–</b><span>Messages waiting on PM</span></div>
-          <div class="stat"><b id="st-mail">–</b><span>Email replies logged</span></div>
-          <div class="stat"><b id="st-sweep">–</b><span>Last PM sweep</span></div>
-        </div>
+  <div class="stage">
+    <div class="left">
+      <div id="geo" role="region" aria-label="Map of Alaska heli ski locations">
+        <div class="legend" aria-hidden="true"><span><i style="background:var(--cta)"></i>Heli base, lodge or town</span><span><i style="background:var(--accent)"></i>Gateway</span><span>Number = items here</span></div>
       </div>
-      <svg class="ridge" viewBox="0 0 640 380" role="img" aria-label="Illustration of a Chugach-style ridgeline at dusk with a helicopter flight path from Anchorage to helibases at Girdwood, Valdez and Haines">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243a"/><stop offset=".7" stop-color="#3a3a52"/><stop offset="1" stop-color="#c4892a" stop-opacity=".55"/></linearGradient>
-          <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3fb"/><stop offset="1" stop-color="#8ea3c0"/></linearGradient>
-        </defs>
-        <rect width="640" height="380" fill="url(#sky)"/>
-        <circle cx="520" cy="70" r="3" fill="#fff" opacity=".8"/><circle cx="110" cy="50" r="2" fill="#fff" opacity=".6"/><circle cx="380" cy="34" r="2" fill="#fff" opacity=".7"/>
-        <path d="M0 300 L60 220 L95 250 L150 150 L190 205 L240 120 L285 190 L330 95 L372 170 L420 110 L470 200 L520 140 L575 215 L640 170 L640 380 L0 380Z" fill="#26324a"/>
-        <path d="M0 300 L60 220 L95 250 L150 150 L190 205 L240 120 L285 190 L330 95 L372 170 L420 110 L470 200 L520 140 L575 215 L640 170 L640 230 L590 250 L540 205 L470 255 L420 175 L372 230 L330 160 L285 245 L240 190 L190 255 L150 210 L95 290 L60 270 L0 330Z" fill="url(#snow)" opacity=".92"/>
-        <path d="M0 330 L80 300 L170 320 L260 290 L360 318 L460 292 L560 316 L640 300 L640 380 L0 380Z" fill="#0f1620"/>
-        <path id="route" d="M40 340 C140 260 200 170 330 120 S520 150 600 120" fill="none" stroke="#c4892a" stroke-width="2.5" stroke-dasharray="7 7"/>
-        <g font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#e7e9ee">
-          <circle cx="40" cy="340" r="6" fill="#a6c8ff"/><text x="52" y="345">Anchorage</text>
-          <circle cx="185" cy="218" r="5" fill="#c4892a"/><text x="120" y="210">Girdwood</text>
-          <circle cx="330" cy="120" r="5" fill="#c4892a"/><text x="300" y="108">Valdez</text>
-          <circle cx="600" cy="120" r="5" fill="#c4892a"/><text x="560" y="108">Haines</text>
-        </g>
-        <g transform="translate(440 128) rotate(-6)" fill="#0b0e13" stroke="#e7e9ee" stroke-width="1.2">
-          <ellipse cx="0" cy="0" rx="18" ry="8"/><rect x="14" y="-2" width="30" height="4" rx="2"/><path d="M44 -6 L48 -6 L48 6 L44 6Z"/>
-          <line x1="-26" y1="-13" x2="26" y2="-13" stroke-width="2"/><line x1="0" y1="-8" x2="0" y2="-13"/>
-          <line x1="-12" y1="10" x2="10" y2="10"/>
-        </g>
-      </svg>
+      <div class="bar">
+        <button type="button" class="stat hot" data-go="approve"><b id="st-ap">–</b><span>Waiting for approval</span></button>
+        <button type="button" class="stat" data-go="over"><b id="st-prep">–</b><span>Prospects to goal</span></button>
+        <button type="button" class="stat" data-go="moves"><b id="st-moves">–</b><span>Open moves</span></button>
+        <button type="button" class="stat" data-go="contact"><b id="st-msgs">–</b><span>Messages to PM</span></button>
+        <button type="button" class="stat" data-go="mail"><b id="st-mail">–</b><span>Email replies</span></button>
+        <div class="stat" style="cursor:default"><b id="st-sweep">–</b><span>Last PM sweep</span></div>
+        <div class="tick" id="tick" aria-live="off"></div>
+      </div>
     </div>
-  </div>
 
-  <section class="band" id="moves" aria-labelledby="moves-h">
-    <div class="wrap">
-      <div class="head"><h2 id="moves-h">Next moves</h2><p id="moves-upd">Simple, high leverage actions with how to steps</p></div>
-      <div class="grid" id="moves-list"></div>
-    </div>
-  </section>
+    <aside class="panel" aria-label="Details">
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" data-tab="over" aria-selected="true">Overview</button>
+        <button type="button" role="tab" data-tab="place" aria-selected="false">Place</button>
+        <button type="button" role="tab" data-tab="approve" aria-selected="false">Approvals<span class="c" id="tc-ap" hidden></span></button>
+        <button type="button" role="tab" data-tab="moves" aria-selected="false">Moves</button>
+        <button type="button" role="tab" data-tab="offers" aria-selected="false">Offers</button>
+        <button type="button" role="tab" data-tab="guests" aria-selected="false">Guests</button>
+        <button type="button" role="tab" data-tab="map" aria-selected="false">Resources</button>
+        <button type="button" role="tab" data-tab="reports" aria-selected="false">Reports</button>
+        <button type="button" role="tab" data-tab="mail" aria-selected="false">Replies</button>
+        <button type="button" role="tab" data-tab="contact" aria-selected="false">Contact PM</button>
+      </div>
 
-  <section class="band" id="map" aria-labelledby="map-h">
-    <div class="wrap">
-      <div class="head"><h2 id="map-h">Resource map</h2><p id="map-upd">Operators, needs, programs and pathways</p></div>
-      <div class="filters" id="map-filters" role="group" aria-label="Filter resources"></div>
-      <div class="grid" id="map-list"></div>
-    </div>
-  </section>
+      <section class="pane" id="p-over" role="tabpanel" aria-label="Overview">
+        <div class="phead"><h2>Get on the heli. Get paid to be there.</h2><p>Alex and Vaughn's mission control for Alaska heli skiing at near zero cost. Paid guide and program roles come first, trades and comps second. Flights to the helibase are the only spend.</p></div>
+        <div class="kv" id="ov-kv"></div>
+        <div id="ov-prep"></div>
+        <p class="sec">Places on the map</p>
+        <div class="placelist" id="ov-places"></div>
+        <p class="sec">Across Alaska</p>
+        <div class="grid" id="ov-wide"></div>
+      </section>
 
-  <section class="band" id="inbox" aria-labelledby="inbox-h">
-    <div class="wrap">
-      <div class="head"><h2 id="inbox-h">Email replies</h2><p>Replies to report emails, read and summarized by the PM</p></div>
-      <div class="mail" id="mail-list"></div>
-    </div>
-  </section>
+      <section class="pane" id="p-place" role="tabpanel" aria-label="Place" hidden>
+        <div id="place-body"><div class="empty"><strong>Pick a pin on the map.</strong> Each place shows its opportunities, insider info, news, outreach and offers.</div></div>
+      </section>
 
-  <section class="band" id="contact" aria-labelledby="contact-h">
-    <div class="wrap">
-      <div class="head"><h2 id="contact-h">Contact project manager</h2><p>Your message goes to the project inbox; the PM answers here</p></div>
-      <div class="contact">
+      <section class="pane" id="p-approve" role="tabpanel" aria-label="Approvals" hidden>
+        <div class="phead"><h2>Approvals</h2><p>Outreach the PM has drafted. Nothing goes out until Alex approves the exact text. Vaughn is copied on every email.</p></div>
+        <div class="who" role="group" aria-label="Who is deciding">I am <button type="button" data-me="Alex" aria-pressed="false">Alex</button><button type="button" data-me="Vaughn" aria-pressed="false">Vaughn</button><span id="who-note"></span></div>
+        <p class="status" id="ap-status" role="status"></p>
+        <div class="mail" id="ap-list"></div>
+      </section>
+
+      <section class="pane" id="p-moves" role="tabpanel" aria-label="Next moves" hidden>
+        <div class="phead"><h2>Next moves</h2><p id="moves-upd">Simple, high leverage actions with how to steps</p></div>
+        <div class="grid" id="moves-list"></div>
+      </section>
+
+      <section class="pane" id="p-offers" role="tabpanel" aria-label="Offers" hidden>
+        <div class="phead"><h2>Offers</h2><p id="offers-upd">What we can trade operators for seats, pay and comps</p></div>
+        <div class="grid" id="offers-list"></div>
+      </section>
+
+      <section class="pane" id="p-guests" role="tabpanel" aria-label="Guest pipeline" hidden>
+        <div class="phead"><h2>Guest pipeline</h2><p id="guests-upd">Heli ready contacts for a hosted coached week</p></div>
+        <div id="guests-list" class="grid"></div>
+      </section>
+
+      <section class="pane" id="p-map" role="tabpanel" aria-label="Resource map" hidden>
+        <div class="phead"><h2>Resource map</h2><p id="map-upd">Operators, needs, programs and pathways</p></div>
+        <div class="filters" id="map-filters" role="group" aria-label="Filter resources"></div>
+        <div class="grid" id="map-list"></div>
+      </section>
+
+      <section class="pane" id="p-reports" role="tabpanel" aria-label="Reports" hidden>
+        <div class="phead"><h2>Reports</h2><p>Weekly reports and newsletters from the PM</p></div>
+        <div class="mail" id="rep-list"></div>
+        <p class="small" id="rep-links"></p>
+      </section>
+
+      <section class="pane" id="p-mail" role="tabpanel" aria-label="Email replies" hidden>
+        <div class="phead"><h2>Email replies</h2><p>Replies to report emails, read and summarized by the PM</p></div>
+        <div class="mail" id="mail-list"></div>
+      </section>
+
+      <section class="pane" id="p-contact" role="tabpanel" aria-label="Contact project manager" hidden>
+        <div class="phead"><h2>Contact project manager</h2><p>Your message goes to the project inbox and copies Vaughn. The PM answers here.</p></div>
         <form class="msg" id="msg-form">
           <div class="two">
             <label for="msg-who">From
@@ -213,24 +271,20 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px}
             <button class="btn" type="button" id="msg-send">Open in email</button>
             <button class="btn ghost" type="button" id="msg-copy">Copy message</button>
           </div>
-          <p class="addr">Sends to instructorgrindset@gmail.com with the subject tag [Heli PM]. If no email app opens, copy the message and send it there yourself.</p>
+          <p class="addr">Sends to instructorgrindset@gmail.com, copying Vaughn, with the subject tag [Heli PM]. If no email app opens, copy the message and send it yourself.</p>
           <p class="status" id="msg-status" role="status"></p>
         </form>
-        <div>
-          <h3 style="margin-bottom:10px">Message log</h3>
-          <div class="thread" id="msg-list"></div>
-        </div>
-      </div>
-      <p class="note">The PM checks the project inbox on each sweep and posts answers in this log. Nothing is emailed on your behalf without Alex's OK.</p>
-    </div>
-  </section>
-</main>
+        <h3>Message log</h3>
+        <div class="thread" id="msg-list"></div>
+      </section>
+    </aside>
+  </div>
+</div>
 
-<footer><div class="wrap">Private crew page. <button class="btn ghost" id="lock" type="button" style="margin-left:8px">Lock</button></div></footer>
-
+<script src="/map/vendor/maplibre-gl/maplibre-gl.js"></script>
 <script>
 {
-const KEY='hsim-key',TO='instructorgrindset@gmail.com';
+const KEY='hsim-key',TO='instructorgrindset@gmail.com',CC='Vstoufflet@gmail.com';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
@@ -262,6 +316,69 @@ $('lock').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e
   if(!saved){$('gate-pass').focus();return}
   try{const v=await getVault();show(await open(b64(saved),v))}catch(e){try{localStorage.removeItem(KEY)}catch(x){}$('gate-pass').focus()}})();
 
+let ME='';try{ME=localStorage.getItem('hsim-me')||''}catch(e){}
+const DONE={};try{Object.assign(DONE,JSON.parse(localStorage.getItem('hsim-dec')||'{}'))}catch(e){}
+function paintMe(){document.querySelectorAll('[data-me]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.me===ME)));$('who-note').textContent=ME==='Vaughn'?'Your approvals count as a recommendation; Alex gives the final OK.':ME?'':'Pick who you are to decide.'}
+document.querySelector('.who').addEventListener('click',e=>{const b=e.target.closest('[data-me]');if(!b)return;ME=b.dataset.me;try{localStorage.setItem('hsim-me',ME)}catch(x){}paintMe()});
+paintMe();
+async function fp(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return'none'}}
+let OUT=[],ACTS=[],SCR=[];
+async function decide(kind,id,decision){
+  if(!ME){$('ap-status').textContent='Pick Alex or Vaughn first.';selectTab('approve');return}
+  const item=(kind==='email'?OUT:kind==='script'?SCR:ACTS).find(x=>x.id===id);if(!item)return;
+  const box=document.querySelector(`[data-item="${kind}-${CSS.escape(id)}"]`);
+  const note=box?.querySelector('.note-in')?.value.trim()||'';
+  let lines=[`decision: ${decision}`,`item: ${id}`,`type: ${kind}`,`by: ${ME}`];
+  if(kind==='email'||kind==='script'){lines.push(`to: ${item.to||''}`,`text-id: ${await fp((item.subject||'')+'\n'+(item.body||''))}`);
+    if(decision==='changes'){const ns=box?.querySelector('.subj-in')?.value??item.subject,nb=box?.querySelector('.body-in')?.value??item.body;
+      if(ns!==item.subject)lines.push('','new subject:',ns);if(nb!==item.body)lines.push('','new body:',nb)}}
+  if(note)lines.push('','note:',note);
+  const subject=`[Heli PM] ${decision.toUpperCase()} ${id} from ${ME}`;
+  location.href=`mailto:${TO}?cc=${CC}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  DONE[kind+':'+id]={decision,by:ME,at:new Date().toISOString()};try{localStorage.setItem('hsim-dec',JSON.stringify(DONE))}catch(e){}
+  renderApprovals();
+  $('ap-status').textContent=`Your email app should open with the ${decision} for ${id}. Press send there. If nothing opens, email ${TO} with the subject: ${subject}`;
+}
+function decLine(kind,id,status){
+  const st={approved:'Approved',rejected:'Rejected',changes:'Changes requested',sent:'Sent',done:'Done'}[status];
+  if(st)return`<p class="dec">${esc(st)}</p>`;
+  const d=DONE[kind+':'+id];return d?`<p class="dec">You sent: ${esc(d.decision)} as ${esc(d.by)}, ${when(d.at)}. Waiting for the PM sweep.</p>`:'';
+}
+function renderApprovals(){
+  const el=$('ap-list');const pend=OUT.filter(e=>e.status!=='sent');
+  const acts=ACTS.filter(a=>a.status!=='done');
+  const scr=SCR.filter(x=>x.status!=='approved'&&x.status!=='rejected');
+  if(!pend.length&&!acts.length&&!scr.length)return emptyBox(el,'<strong>Nothing waiting for approval.</strong>');
+  const emails=pend.map(e=>`<article data-item="email-${esc(e.id)}">
+    <div class="row"><span><b>${esc(e.id)}</b> · Email to ${esc(e.toName||e.to)} <span class="pill">${esc(e.status||'pending')}</span></span><span>Sender: ${esc(e.sender||'Alex')}</span></div>
+    ${e.why?`<p class="small muted">${esc(e.why)}</p>`:''}
+    <div class="mailbox"><div class="hdr">To: ${esc(e.to)}${Array.isArray(e.cc)&&e.cc.length?"<br>Cc: "+esc(e.cc.join(", ")):""}<br>Subject: ${esc(e.subject)}</div><div class="pre">${esc(e.body)}</div></div>
+    <details class="ed"><summary class="small">Edit before deciding</summary>
+      <input class="subj-in" aria-label="Subject for ${esc(e.id)}" value="${esc(e.subject)}">
+      <textarea class="body-in" aria-label="Body for ${esc(e.id)}">${esc(e.body)}</textarea></details>
+    <input class="note-in" aria-label="Note for ${esc(e.id)}" placeholder="Note to the PM (optional)" style="min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13">
+    <div class="acts"><button type="button" class="ok" data-k="email" data-id="${esc(e.id)}" data-d="approve">Approve and send</button><button type="button" data-k="email" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="email" data-id="${esc(e.id)}" data-d="reject">Reject</button></div>
+    ${decLine('email',e.id,e.status)}</article>`).join('');
+  const actsHtml=acts.map(a=>`<article data-item="action-${esc(a.id)}">
+    <div class="row"><span><b>${esc(a.id)}</b> · Action <span class="pill">${esc(a.status||'todo')}</span></span><span>${esc(a.owner||'')}</span></div>
+    <h3>${esc(a.title)}</h3>${a.why?`<p class="small muted">${esc(a.why)}</p>`:''}
+    <input class="note-in" aria-label="Note for ${esc(a.id)}" placeholder="Note to the PM (optional)" style="min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13">
+    <div class="acts"><button type="button" class="ok" data-k="action" data-id="${esc(a.id)}" data-d="go">Go</button><button type="button" data-k="action" data-id="${esc(a.id)}" data-d="changes">Change it</button><button type="button" data-k="action" data-id="${esc(a.id)}" data-d="done">Mark done</button><button type="button" class="no" data-k="action" data-id="${esc(a.id)}" data-d="drop">Drop</button></div>
+    ${decLine('action',a.id,a.status==='done'?'done':'')}</article>`).join('');
+  const scrHtml=scr.map(e=>`<article data-item="script-${esc(e.id)}">
+    <div class="row"><span><b>${esc(e.id)}</b> · ${esc(e.channel||'Script')} <span class="pill">${esc(e.status||'pending')}</span></span><span>Alex sends it himself</span></div>
+    ${e.why?`<p class="small muted">${esc(e.why)}</p>`:''}
+    <div class="mailbox"><div class="hdr">For: ${esc(e.to)}<br>${esc(e.subject)}</div><div class="pre">${esc(e.body)}</div></div>
+    <details class="ed"><summary class="small">Edit before deciding</summary>
+      <input class="subj-in" aria-label="Title for ${esc(e.id)}" value="${esc(e.subject)}">
+      <textarea class="body-in" aria-label="Text for ${esc(e.id)}">${esc(e.body)}</textarea></details>
+    <input class="note-in" aria-label="Note for ${esc(e.id)}" placeholder="Note to the PM (optional)">
+    <div class="acts"><button type="button" class="ok" data-k="script" data-id="${esc(e.id)}" data-d="approve">Approve wording</button><button type="button" data-k="script" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="script" data-id="${esc(e.id)}" data-d="reject">Reject</button></div>
+    ${decLine('script',e.id,e.status)}</article>`).join('');
+  el.innerHTML=(scr.length?`<h3>Sprint scripts</h3><p class="small muted">Approving a script approves its wording. You send these yourself; the PM never does.</p>${scrHtml}<h3 style="margin-top:18px">Emails</h3>`:'')+(pend.length?`${scr.length?'':'<h3>Emails</h3>'}${emails}`:`<p class="muted small">No outreach emails waiting.</p>`)+(acts.length?`<h3 style="margin-top:18px">Actions</h3>${actsHtml}`:'');
+}
+$('ap-list').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;decide(b.dataset.k,b.dataset.id,b.dataset.d)});
+
 function emptyBox(el,html){el.innerHTML='<div class="empty">'+html+'</div>'}
 let mapItems=[],mapFilter='All';
 function renderMap(){
@@ -276,6 +393,7 @@ $('map-filters').addEventListener('click',e=>{const b=e.target.closest('button[d
 
 function render(d){
   const acts=Array.isArray(d.actions)?d.actions:[],msgs=Array.isArray(d.messages)?d.messages:[],inbox=Array.isArray(d.inbox)?d.inbox:[];
+  OUT=Array.isArray(d.outbox)?d.outbox:[];ACTS=acts;SCR=Array.isArray(d.scripts)?d.scripts:[];renderApprovals();
   $('st-moves').textContent=acts.filter(a=>a.status!=='done').length;
   $('st-msgs').textContent=msgs.filter(m=>m.status!=='answered'&&m.status!=='closed').length;
   $('st-mail').textContent=inbox.length;$('st-sweep').textContent=ago(d.generatedAt);
@@ -289,6 +407,15 @@ function render(d){
     ${steps.length?`<ol>${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}
     <p class="meta">${[i.owner?'Owner: '+esc(i.owner):'',i.effort?esc(i.effort):''].filter(Boolean).join(' · ')}</p></article>`}).join('');
   mapItems=Array.isArray(d.resources)?d.resources:[];renderMap();
+  const reps=Array.isArray(d.reports)?d.reports:[],nls=Array.isArray(d.newsletters)?d.newsletters:[],rl=$('rep-list');
+  const items=[...nls.map(n=>({k:'Newsletter',name:n.name,text:n.text})),...reps.map(r=>({k:'Report',name:r.name,text:r.text}))].sort((a,b)=>String(b.name).localeCompare(String(a.name)));
+  if(!items.length)emptyBox(rl,'<strong>No reports yet.</strong> The weekly report lands here after each Monday scan.');
+  else{rl.innerHTML=items.map((it,i)=>`<article><details${i===0?' open':''}><summary><b>${esc(it.k)}</b> · ${esc(it.name)}</summary><div data-i="${i}" style="margin-top:10px"></div></details></article>`).join('');
+    items.forEach((it,i)=>{const host=rl.querySelector(`[data-i="${i}"]`);
+      if(it.k==='Newsletter'){const f=document.createElement('iframe');f.className='nl';f.setAttribute('sandbox','');f.setAttribute('referrerpolicy','no-referrer');f.title=it.k+' '+it.name;f.srcdoc=String(it.text||'');host.appendChild(f)}
+      else{const p=document.createElement('div');p.className='pre';p.textContent=String(it.text||'');host.appendChild(p)}})}
+  const links=Array.isArray(d.links)?d.links.filter(l=>safeUrl(l.url)):[];
+  $('rep-links').innerHTML=links.length?'Working docs (claude.ai): '+links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)}</a>`).join(' · '):'';
   const il=$('mail-list');
   if(!inbox.length)emptyBox(il,'<strong>No replies logged yet.</strong> When Vaughn or Alex reply to a report email, the PM logs a summary here.');
   else il.innerHTML=inbox.map(m=>`<article><div class="row"><span><b>${esc(m.from)}</b> · ${esc(m.subject)}</span><span>${when(m.receivedAt)}</span></div>${m.summary?`<p class="pre">${esc(m.summary)}</p>`:''}${m.action?`<p class="small"><b>PM action:</b> ${esc(m.action)}</p>`:''}</article>`).join('');
@@ -297,17 +424,140 @@ function render(d){
   else tl.innerHTML=msgs.map(m=>`<article class="${m.status==='answered'?'answered':m.status==='read'?'':'new'}">
     <div class="row small muted"><b style="color:var(--ink)">${esc(m.who)}</b> · ${esc(m.topic)} · ${when(m.createdAt)} · ${esc(m.status==='answered'?'answered':m.status==='read'?'seen by PM':'waiting')}</div>
     <p class="pre">${esc(m.body)}</p>${m.reply?`<div class="reply"><b>PM:</b> <span class="pre">${esc(m.reply)}</span></div>`:''}</article>`).join('');
+  renderGeo(d);
 }
 
 function compose(){const who=$('msg-who').value,topic=$('msg-topic').value,body=$('msg-body').value.trim();
   if(!who||!body){$('msg-status').textContent='Pick who you are and write a message.';return null}
   return{subject:`[Heli PM] ${topic} from ${who}`,body}}
 $('msg-send').addEventListener('click',()=>{const m=compose();if(!m)return;
-  location.href=`mailto:${TO}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+  location.href=`mailto:${TO}?cc=${CC}&subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
   $('msg-status').textContent='Your email app should open with the message ready. Press send there. The PM answers in the log above after the next sweep.'});
 $('msg-copy').addEventListener('click',async()=>{const m=compose();if(!m)return;
   try{await navigator.clipboard.writeText(`To: ${TO}\nSubject: ${m.subject}\n\n${m.body}`);$('msg-status').textContent='Copied. Paste it into an email to '+TO+'.'}
   catch(e){$('msg-status').textContent='Copy did not work here. Email '+TO+' with the subject '+m.subject+'.'}});
+
+/* tabs */
+const TABS=[...document.querySelectorAll('[data-tab]')];
+function selectTab(t){TABS.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t);const p=$('p-'+t);if(p)p.scrollTop=0}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)selectTab(b.dataset.tab)});
+document.querySelector('.bar').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)selectTab(b.dataset.go)});
+
+/* places */
+const OPP=t=>/^Need:|Program|Guide training|Volunteer|Discount|Travel agent|Heli operator/.test(t||'');
+const NEWS=t=>/Event|Media/.test(t||'');
+let D={},LOCS=[],PIN={},MAP=null,SEL='';
+const byLoc=(arr,id)=>(arr||[]).filter(x=>(x.loc||'')===id);
+function offersFor(id){const ops=Object.entries(OPLOC).filter(([,l])=>l===id).map(([o])=>o);
+  return(D.offers||[]).map(o=>({o,f:Math.max(0,...ops.map(k=>Number((o.fits||{})[k])||0))})).filter(x=>x.f>=4).sort((a,b)=>b.f-a.f)}
+let OPLOC={};
+function resCard(i){const u=safeUrl(i.url);return`<article class="card"><span class="tag">${esc(i.type||'Resource')}</span><h3>${esc(i.name)}</h3>${i.note?`<p class="muted small">${esc(i.note)}</p>`:''}${i.angle?`<p class="small"><b>Our angle:</b> ${esc(i.angle)}</p>`:''}${u?`<p class="small"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Source</a></p>`:''}</article>`}
+function showPlace(id,fly){
+  const L=LOCS.find(l=>l.id===id);if(!L)return;SEL=id;
+  Object.entries(PIN).forEach(([k,el])=>el.setAttribute('aria-pressed',String(k===id)));
+  const res=byLoc(D.resources,id),ins=res.filter(r=>r.type==='Operator profile'),opp=res.filter(r=>OPP(r.type)),news=res.filter(r=>NEWS(r.type)),
+    rest=res.filter(r=>!ins.includes(r)&&!opp.includes(r)&&!news.includes(r)),mail=byLoc(D.outbox,id),offs=offersFor(id),stk=(D.stacks||[]).filter(s=>s.loc===id);
+  const sec=(t,h)=>h?`<p class="sec">${t}</p>${h}`:'';
+  $('place-body').innerHTML=`<div class="phead"><h2>${esc(L.name)}</h2><p>${esc(L.kind||'')} · ${res.length} ${res.length===1?'resource':'resources'} · ${mail.length} outreach ${mail.length===1?'email':'emails'}</p></div>
+   ${sec('Insider info',ins.map(i=>`<article class="card"><span class="tag pri">Operator profile</span><h3>${esc(i.name)}</h3>${i.note?`<p class="small pre">${esc(i.note)}</p>`:''}${i.angle?`<p class="small"><b>Our angle:</b> ${esc(i.angle)}</p>`:''}${safeUrl(i.url)?`<p class="small"><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">Source</a></p>`:''}</article>`).join(''))}
+   ${sec('Game plan',stk.map(s=>`<article class="card"><span class="tag pri">Offer stack</span><h3>${esc(s.name)}</h3>${s.who?`<p class="meta">Contact: ${esc(s.who)}</p>`:''}<p class="small">${(s.seq||[]).map(esc).join(' then ')}</p>${s.why?`<p class="muted small">${esc(s.why)}</p>`:''}</article>`).join(''))}
+   ${sec('Opportunities',opp.map(resCard).join(''))}
+   ${sec('Outreach waiting',mail.map(e=>`<article class="card"><span class="tag">${esc(e.id)} · ${esc(e.status||'pending')}</span><h3>${esc(e.subject)}</h3><p class="meta">To ${esc(e.toName||e.to)}</p><button type="button" class="btn ghost" data-open="${esc(e.id)}">Review in Approvals</button></article>`).join(''))}
+   ${sec('Offers that fit',offs.map(({o,f})=>`<article class="card"><span class="tag">${esc(o.id)} · fit ${f} of 5</span><h3>${esc(o.name)}</h3><p class="muted small">${esc(o.line||'')}</p></article>`).join(''))}
+   ${sec('News and events',news.map(resCard).join(''))}
+   ${sec('More here',rest.map(resCard).join(''))}
+   <p class="small muted">Location: <a href="https://${esc(L.src)}" target="_blank" rel="noopener noreferrer">${esc(L.src)}</a></p>`;
+  selectTab('place');
+  if(fly&&MAP)MAP.flyTo({center:[L.lon,L.lat],zoom:Math.max(MAP.getZoom(),6.2),essential:true});
+}
+$('place-body').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;selectTab('approve');const a=document.querySelector(`[data-item="email-${CSS.escape(b.dataset.open)}"]`);if(a)a.scrollIntoView({block:'start'})});
+$('ov-places').addEventListener('click',e=>{const b=e.target.closest('[data-loc]');if(b)showPlace(b.dataset.loc,true)});
+
+function renderGeo(d){
+  D=d;LOCS=Array.isArray(d.locations)?d.locations:[];OPLOC={};(d.stacks||[]).forEach(s=>{if(s.op&&s.loc)OPLOC[s.op]=s.loc});
+  const cnt=id=>byLoc(d.resources,id).length+byLoc(d.outbox,id).filter(e=>e.status!=='sent').length;
+  const pend=(d.outbox||[]).filter(e=>e.status!=='sent').length+(d.actions||[]).filter(a=>a.status!=='done').length+(d.scripts||[]).filter(x=>x.status!=='approved'&&x.status!=='rejected').length;
+  renderPrep(d.prep||{});
+  $('st-ap').textContent=pend;$('tc-ap').textContent=pend;$('tc-ap').hidden=!pend;
+  $('ov-kv').innerHTML=[[LOCS.length,'Places'],[(d.resources||[]).length,'Resources'],[(d.outbox||[]).filter(e=>e.status!=='sent').length,'Emails to approve'],[(d.offers||[]).length,'Offers']].map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+  $('ov-places').innerHTML=LOCS.map(l=>`<button type="button" data-loc="${esc(l.id)}"><b>${esc(l.name)}</b><span>${esc(l.kind||'')} · ${cnt(l.id)}</span></button>`).join('');
+  const wide=(d.resources||[]).filter(r=>!r.loc);
+  $('ov-wide').innerHTML=wide.length?wide.slice(0,8).map(resCard).join('')+(wide.length>8?`<button type="button" class="btn ghost" data-go2="map">See all ${wide.length} in Resources</button>`:''):'';
+  const tk=[...(d.inbox||[]).slice(0,1).map(m=>['Reply',m.subject]),...(d.resources||[]).filter(r=>NEWS(r.type)).slice(0,2).map(r=>['News',r.name]),...(d.actions||[]).filter(a=>a.status!=='done'&&Number(a.priority)<=2).slice(0,2).map(a=>['Move',a.title])];
+  $('tick').innerHTML=tk.length?tk.slice(0,4).map(([k,t])=>`<span title="${esc(t)}"><b>${esc(k)}</b> ${esc(t)}</span>`).join(''):'Nothing new since the last sweep.';
+  $('top-sub').textContent='Alaska · updated '+ago(d.generatedAt);
+  renderOffers(d);renderGuests(d.guests||{});
+  initMap(cnt);
+}
+$('ov-wide').addEventListener('click',e=>{if(e.target.closest('[data-go2]'))selectTab('map')});
+
+function initMap(cnt){
+  const el=$('geo');
+  if(typeof maplibregl==='undefined'){const n=document.createElement('div');n.className='empty';n.style.margin='16px';n.innerHTML='<strong>The map could not load.</strong> Use the place list in Overview.';el.appendChild(n);return}
+  if(MAP)return;
+  try{
+    MAP=new maplibregl.Map({container:'geo',attributionControl:{compact:true},
+      style:{version:8,sources:{
+        ak:{type:'image',url:'/images/basemap/underlay-alaska.webp',coordinates:[[-180,73],[-128,73],[-128,49.5],[-180,49.5]]},
+        img:{type:'raster',tiles:['https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16,
+          attribution:'Imagery: <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map" target="_blank" rel="noopener">USGS The National Map</a>. Relief: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>'}},
+        layers:[{id:'bg',type:'background',paint:{'background-color':'#0a0e14'}},{id:'ak',type:'raster',source:'ak'},{id:'img',type:'raster',source:'img',minzoom:6,paint:{'raster-opacity':.9}}]},
+      center:[-146.5,61.1],zoom:4.9,minZoom:3,maxZoom:12,maxBounds:[[-180,48],[-120,73]]});
+    MAP.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+    LOCS.forEach(l=>{const b=document.createElement('button');b.type='button';const flip=l.id==='val';b.className='pin'+(l.id==='anc'?' gate':'')+(flip?' flip':'');b.setAttribute('aria-pressed','false');
+      const n=cnt(l.id);b.setAttribute('aria-label',`${l.name}, ${n} items`);
+      b.innerHTML=`<span class="dot"></span><span class="lbl">${esc(l.name)}${n?`<span class="n">${n}</span>`:''}</span>`;
+      b.addEventListener('click',ev=>{ev.stopPropagation();showPlace(l.id,true)});PIN[l.id]=b;
+      new maplibregl.Marker({element:b,anchor:flip?'bottom':'left',offset:flip?[0,8]:[-8,0]}).setLngLat([l.lon,l.lat]).addTo(MAP)});
+    MAP.once('load',()=>{try{MAP.fitBounds([[Math.min(...LOCS.map(l=>l.lon))-1.2,Math.min(...LOCS.map(l=>l.lat))-.8],[Math.max(...LOCS.map(l=>l.lon))+2.5,Math.max(...LOCS.map(l=>l.lat))+.8]],{padding:40,duration:0})}catch(e){}});
+  }catch(e){const n=document.createElement('div');n.className='empty';n.style.margin='16px';n.innerHTML='<strong>The map needs WebGL.</strong> Use the place list in Overview.';el.appendChild(n)}
+}
+
+function renderPrep(p){
+  const goal=Number(p.goal)||0,n=Number(p.total)||0;
+  $('st-prep').textContent=goal?`${n} of ${goal}`:'–';
+  if(!goal){$('ov-prep').innerHTML='';return}
+  const left=p.deadline?Math.ceil((new Date(p.deadline+'T23:59:59')-Date.now())/864e5):null;
+  const lab={network_text:'Alex texts',referral:'Referrals',lesson_pitch:'Lesson pitch',social_dm:'Social DMs',club_group:'Clubs',community:'Communities',vaughn_network:'Vaughn',waitlist_email:'Waitlist'};
+  const pct=Math.min(100,100*n/goal);
+  $('ov-prep').innerHTML=`<article class="card"><span class="tag pri">Heli prep camp sprint</span><h3>${n} of ${goal} opted in prospects</h3>
+    <div style="height:12px;background:var(--s2);border-radius:99px;overflow:hidden" role="img" aria-label="${n} of ${goal}"><div style="height:100%;width:${pct}%;background:var(--cta)"></div></div>
+    <p class="meta">Goal date ${esc(p.deadline||'')}${left!==null?` · ${left>0?left+' days left':'deadline reached'}`:''}</p>
+    <p class="small">${Object.entries(p.by||{}).map(([k,v])=>`${esc(lab[k]||k)} ${esc(v)}`).join(' · ')}</p>
+    <p class="small">${(p.links||[]).filter(l=>safeUrl(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)}</a>`).join(' · ')}</p></article>`;
+}
+function renderGuests(g){
+  const el=$('guests-list'),gs=Array.isArray(g.guests)?g.guests:[],t=g.targets||{};
+  if(g.updated)$('guests-upd').textContent='Updated '+esc(g.updated);
+  if(!gs.length)return emptyBox(el,'<strong>No guests listed yet.</strong>');
+  const lo=gs.reduce((a,x)=>a+(Number(x.est_low)||0),0),hi=gs.reduce((a,x)=>a+(Number(x.est_high)||0),0),c1=Number(t.comp1)||8,c2=Number(t.comp2)||12,max=Math.max(hi,c2+2);
+  const pc=v=>(100*v/max).toFixed(1)+'%';
+  const stages={};gs.forEach(x=>{const k=x.stage||'Not contacted';stages[k]=(stages[k]||0)+1});
+  el.innerHTML=`<article class="card"><h3>${lo} to ${hi} possible skiers</h3>
+    <div style="position:relative;height:26px;margin:18px 0 22px;background:var(--s1);border:1px solid var(--line);border-radius:8px">
+      <div style="position:absolute;top:0;bottom:0;left:${pc(lo)};width:calc(${pc(hi)} - ${pc(lo)});background:rgba(166,200,255,.35);border-radius:6px"></div>
+      ${[[c1,'1 comp','right:4px'],[c2,'2 comps','left:4px']].map(([v,l,side])=>`<div style="position:absolute;top:-6px;bottom:-6px;left:${pc(v)};border-left:2px solid var(--cta)"><span style="position:absolute;top:30px;${side};font-size:12px;color:var(--cta);white-space:nowrap">${v} = ${l}</span></div>`).join('')}
+    </div>
+    ${g.summary?`<p class="small">${esc(g.summary)}</p>`:''}${g.note?`<p class="muted small">${esc(g.note)}</p>`:''}
+    <p class="meta">${Object.entries(stages).map(([k,v])=>`${esc(k)}: ${v}`).join(' · ')}</p>
+    ${safeUrl(g.doc)?`<p class="small"><a href="${esc(g.doc)}" target="_blank" rel="noopener noreferrer">Plan doc</a></p>`:''}</article>`
+  +gs.map(x=>`<article class="card"><span class="tag">${esc(x.id)} · ${esc(x.stage||'Not contacted')}</span><h3>${esc(x.name)}</h3>
+    <p class="meta">${esc(x.segment||'')} · ${esc(x.est_low)} to ${esc(x.est_high)} skiers</p>
+    ${x.fit?`<p class="small"><b>Fit:</b> ${esc(x.fit)}</p>`:''}${x.next?`<p class="small"><b>Next:</b> ${esc(x.next)}</p>`:''}${x.unknown?`<p class="muted small">Still unknown: ${esc(x.unknown)}</p>`:''}</article>`).join('');
+}
+function renderOffers(d){
+  const el=$('offers-list'),offs=Array.isArray(d.offers)?d.offers:[],ops=d.ops||{};
+  if(d.offersUpdated)$('offers-upd').textContent='Updated '+esc(d.offersUpdated);
+  if(!offs.length)return emptyBox(el,'<strong>No offers yet.</strong>');
+  const stacks=(d.stacks||[]).map(s=>`<article class="card"><span class="tag pri">${esc(s.name)}</span>${s.who?`<p class="meta">${esc(s.who)}</p>`:''}<p class="small">${(s.seq||[]).map(esc).join(' then ')}</p>${s.why?`<p class="muted small">${esc(s.why)}</p>`:''}</article>`).join('');
+  const norms=(d.norms||[]).map(n=>`<article class="card"><h3>${esc(n.k)}</h3><p class="small">${esc(n.v)}</p>${n.so?`<p class="muted small">${esc(n.so)}</p>`:''}${(n.src||[]).filter(s=>safeUrl(s.u)).map(s=>`<a class="small" href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t).slice(0,80)}</a>`).join('<br>')}</article>`).join('');
+  el.innerHTML=offs.map(o=>{const fits=Object.entries(o.fits||{}).sort((a,b)=>b[1]-a[1]).filter(([,v])=>v>=4).map(([k,v])=>`${esc(ops[k]||k)} ${esc(v)}`).join(', ');
+    return`<article class="card"><span class="tag">${esc(o.id)} · ${esc(o.kind||'')}</span><h3>${esc(o.name)}</h3>${o.line?`<p class="small">${esc(o.line)}</p>`:''}
+    ${Array.isArray(o.tiers)&&o.tiers.length?`<ol>${o.tiers.map(t=>`<li><b>${esc(t[0])}</b>: ${esc(t[1])}. ${esc(t[2])}</li>`).join('')}</ol>`:''}
+    ${fits?`<p class="meta">Best fits: ${fits}</p>`:''}${o.first?`<p class="small"><b>First move:</b> ${esc(o.first)}</p>`:''}
+    <details><summary class="small">What we deliver and get</summary>${Array.isArray(o.deliver)?`<p class="sec">We deliver</p><ol>${o.deliver.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${Array.isArray(o.get)?`<p class="sec">We get</p><ol>${o.get.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}</details></article>`}).join('')
+    +(stacks?`<p class="sec">Per operator game plans</p>${stacks}`:'')+(norms?`<p class="sec">Industry norms</p>${norms}`:'');
+}
 }
 </script>
 </body>
