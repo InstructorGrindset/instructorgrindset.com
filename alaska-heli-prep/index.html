@@ -69,6 +69,14 @@
     .bar.on i{background:var(--cta)}
     .bar.on{font-weight:700}
     .bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+    .signup{display:grid;gap:var(--sp-3);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-6);margin:var(--sp-4) 0}
+    .signup h3{margin:0}
+    .signup .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--sp-3)}
+    .signup label{display:grid;gap:6px;font-weight:600;font-size:var(--text-sm)}
+    .signup input,.signup select{width:100%;min-height:46px;padding:8px 12px;border-radius:var(--r-md);border:1.5px solid var(--line);background:#0b0e13;color:var(--ink);font:inherit;font-size:16px}
+    .signup .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted)}
+    .signup .consent input{min-height:auto;width:20px;height:20px;margin-top:2px}
+    .signup .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
     .mail{font-weight:800;font-size:clamp(20px,3vw,28px);word-break:break-all}
     @media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
   </style>
@@ -86,7 +94,7 @@
           <span class="kicker">Vail, winter 2026 to 27</span>
           <h1>Alaska Heli Prep. Bring your crew. Split the private.</h1>
           <p>A 4 day coached camp on Vail's biggest terrain to get you ready for heli skiing, with 2 optional extra days. It books as one private lesson for up to 6 people. The private costs the same for 1 or 6, so every friend you add cuts everyone's price.</p>
-          <a class="btn" href="mailto:coachalexboss@gmail.com?subject=Alaska%20Heli%20Prep%20waitlist&amp;body=Group%20size%3A%20%0ASki%20level%3A%20%0AWhen%20you%20could%20ski%3A%20">Join the waitlist</a>
+          <a class="btn" href="#signup">Join the waitlist</a>
           </div>
           <figure>
             <img src="/images/coach/cliff-frontflip-close.webp" width="900" height="1200" alt="A skier airs off a rock band above a steep, treed snow face" fetchpriority="high">
@@ -162,7 +170,20 @@
           <h2 id="dates-h">Dates: MLK weekend Jan 16 to 18, Presidents' Day Feb 13 to 15, spring break Mar 13 to 15, or Saturdays Jan 23, Feb 20 and Mar 20</h2>
           <p>Want a taste first? Join the holiday taster day on Wed Dec 30.</p>
           <p>Don't see dates that work for you? <a href="mailto:coachalexboss@gmail.com?subject=Alaska%20Heli%20Prep%20custom%20dates&amp;body=Group%20size%3A%20%0ASki%20level%3A%20%0ADates%20that%20work%3A%20">Contact us for custom bookings</a>.</p>
-          <p>Hold a spot or ask a question. Email Alex and he will reply personally.</p>
+          <form class="signup" id="signup" novalidate>
+            <h3>Join the waitlist</h3>
+            <div class="fields">
+              <label>Name<input name="name" autocomplete="name" maxlength="120"></label>
+              <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+              <label>Group size<select name="group"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Not sure</option></select></label>
+              <label>Dates that might work<input name="when" maxlength="300" placeholder="MLK weekend, any Saturday, flexible"></label>
+            </div>
+            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+            <label class="consent"><input type="checkbox" name="consent" value="yes" required> Email me about Alaska Heli Prep. I can ask to be removed any time.</label>
+            <button class="btn" type="submit">Join the waitlist</button>
+            <p class="note" id="signup-msg" role="status"></p>
+          </form>
+          <p>Or ask a question by email. Alex replies personally.</p>
           <p><a class="mail" href="mailto:coachalexboss@gmail.com?subject=Alaska%20Heli%20Prep%20waitlist&amp;body=Group%20size%3A%20%0ASki%20level%3A%20%0AWhen%20you%20could%20ski%3A%20">coachalexboss@gmail.com</a></p>
           <p class="note">Coached by Alex and Vaughn, Vail ski instructors. Any heli trip is booked directly with the heli operator, whose guides lead every run.</p>
         </section>
@@ -196,6 +217,25 @@
     $('d').addEventListener('click',e=>{const b=e.target.closest('button');if(b){d=b.dataset.n;draw()}});
     $('bars').addEventListener('click',e=>{const b=e.target.closest('button');if(b){g=+b.dataset.n;draw()}});
     draw();
+  }
+  {
+    // Google Apps Script web app URL (see the PR). Empty means the form falls back to email.
+    const ENDPOINT='';
+    const f=document.getElementById('signup'),msg=document.getElementById('signup-msg');
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const d=new FormData(f);
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.get('email')||'').trim())){msg.textContent='Enter a valid email.';return}
+      if(d.get('consent')!=='yes'){msg.textContent='Tick the box so Alex can email you.';return}
+      if(!ENDPOINT){
+        const body=`Name: ${d.get('name')||''}\nGroup size: ${d.get('group')||''}\nDates: ${d.get('when')||''}`;
+        location.href='mailto:coachalexboss@gmail.com?subject='+encodeURIComponent('Alaska Heli Prep waitlist')+'&body='+encodeURIComponent(body);
+        msg.textContent='Your email app should open. Press send to join.';return}
+      const btn=f.querySelector('button');btn.disabled=true;msg.textContent='Sending';
+      try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});f.reset();msg.textContent="You're on the list. Alex will be in touch."}
+      catch(err){msg.textContent='That did not go through. Email coachalexboss@gmail.com instead.'}
+      finally{btn.disabled=false}
+    });
   }
   </script>
 </body>
