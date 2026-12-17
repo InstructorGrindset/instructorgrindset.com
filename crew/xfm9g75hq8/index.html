@@ -398,7 +398,7 @@ function renderManage(){
    +(done.length?`<p class="small muted">Recently done: ${done.map(t=>esc(t.id)+' '+esc(t.title)).join(' · ')}</p>`:'');
   const pend=(MGP.log||[]).filter(x=>!LOG.some(l=>l.text===x.text));
   const all=[...pend.map(x=>({...x,pending:true})),...LOG.slice().reverse()];
-  $('lg-list').innerHTML=all.length?all.slice(0,50).map(l=>`<article class="card"><p class="meta">${esc(l.by||'')} · ${when(l.at)}${l.pending?' · waiting for the PM sweep':''}</p><p>${esc(l.text)}</p>${l.reply?`<p class="small muted">PM: ${esc(l.reply)}</p>`:''}</article>`).join(''):'<div class="empty"><strong>No entries yet.</strong> Log your first update above.</div>';
+  $('lg-list').innerHTML=all.length?all.slice(0,50).map(l=>`<article class="card"><p class="meta">${l.auto?'<span class="pill">auto</span> ':''}${esc(l.by||'')} · ${when(l.at)}${l.source?' · '+esc(l.source):''}${l.todo?' · ticked '+esc(l.todo):''}${l.pending?' · waiting for the PM sweep':''}</p><p>${esc(l.text)}</p>${l.reply?`<p class="small muted">PM: ${esc(l.reply)}</p>`:''}</article>`).join(''):'<div class="empty"><strong>No entries yet.</strong> Log your first update above.</div>';
 }
 $('mg-who').addEventListener('click',e=>{const b=e.target.closest('[data-me]');if(!b)return;ME=b.dataset.me;try{localStorage.setItem('hsim-me',ME)}catch(x){}paintMe()});
 $('mg-form').addEventListener('submit',e=>{e.preventDefault();const t=$('mg-text').value.trim();if(!ME){$('mg-status').textContent='Pick Alex or Vaughn first.';return}if(!t){$('mg-status').textContent='Write what happened first.';return}
