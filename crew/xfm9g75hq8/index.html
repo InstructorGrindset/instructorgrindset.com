@@ -153,6 +153,20 @@ details.ed input,.note-in{width:100%;min-height:44px;margin-top:4px;padding:8px 
   .tick{flex-basis:100%;border-left:0;padding-left:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.stages{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.stages button{min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--s1);color:var(--ink);font-size:13px;cursor:pointer}
+.stages button[aria-pressed=true]{background:var(--accent);color:#0b1020;border-color:var(--accent)}
+.trf{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.trf label{display:grid;gap:4px}.trf .check{display:flex}.trf .grow{flex:1 1 140px}
+.trf select,.trf input[type=search]{min-height:36px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit}
+.trwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.tr{width:100%;border-collapse:collapse;font-size:13px;}
+table.tr th,table.tr td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
+table.tr thead th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--bg2)}
+table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inset 3px 0 var(--warn)}
+.odl{color:var(--warn);font-size:12px}.btn.sm{min-height:32px;padding:2px 10px;font-size:12px}
+.st-replied,.st-callbooked,.st-won{color:var(--ok)}.st-lost{color:var(--muted)}.st-scheduled,.st-sent{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body class="locked">
@@ -198,6 +212,7 @@ details.ed input,.note-in{width:100%;min-height:44px;margin-top:4px;padding:8px 
         <button type="button" role="tab" data-tab="approve" aria-selected="false">Approvals<span class="c" id="tc-ap" hidden></span></button>
         <button type="button" role="tab" data-tab="moves" aria-selected="false">Moves</button>
         <button type="button" role="tab" data-tab="offers" aria-selected="false">Offers</button>
+        <button type="button" role="tab" data-tab="track" aria-selected="false">Tracker<span class="c" id="tc-track" hidden></span></button>
         <button type="button" role="tab" data-tab="guests" aria-selected="false">Guests</button>
         <button type="button" role="tab" data-tab="map" aria-selected="false">Resources</button>
         <button type="button" role="tab" data-tab="reports" aria-selected="false">Reports</button>
@@ -235,6 +250,19 @@ details.ed input,.note-in{width:100%;min-height:44px;margin-top:4px;padding:8px 
       <section class="pane" id="p-offers" role="tabpanel" aria-label="Offers" hidden>
         <div class="phead"><h2>Offers</h2><p id="offers-upd">What we can trade operators for seats, pay and comps</p></div>
         <div class="grid" id="offers-list"></div>
+      </section>
+
+      <section class="pane" id="p-track" role="tabpanel" aria-label="Outreach tracker" hidden>
+        <div class="phead"><h2>Outreach tracker</h2><p>One row per contact. It updates on every PM sweep from sends, replies and drafts.</p></div>
+        <div class="stages" id="tr-stages" role="group" aria-label="Filter by stage"></div>
+        <div class="trf">
+          <label>Type<select id="tr-type"><option value="">All</option></select></label>
+          <label>Owner<select id="tr-owner"><option value="">All</option></select></label>
+          <label class="check"><input type="checkbox" id="tr-over"> Overdue only</label>
+          <label class="grow">Search<input id="tr-q" type="search" placeholder="Name, note"></label>
+        </div>
+        <p class="small muted" id="tr-count"></p>
+        <div class="trwrap"><table class="tr"><thead><tr><th scope="col">Contact</th><th scope="col">Stage</th><th scope="col">Next touch</th></tr></thead><tbody id="tr-body"></tbody></table></div>
       </section>
 
       <section class="pane" id="p-guests" role="tabpanel" aria-label="Guest pipeline" hidden>
@@ -328,7 +356,29 @@ function paintMe(){document.querySelectorAll('[data-me]').forEach(b=>b.setAttrib
 document.querySelector('.who').addEventListener('click',e=>{const b=e.target.closest('[data-me]');if(!b)return;ME=b.dataset.me;try{localStorage.setItem('hsim-me',ME)}catch(x){}paintMe()});
 paintMe();
 async function fp(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return'none'}}
-let OUT=[],ACTS=[],SCR=[],SCHED={};
+let OUT=[],ACTS=[],SCR=[],SCHED={},TRK=[];
+const fd=x=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(x||'');return m?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+(+m[3]):(x||'')};
+const STAGES=['not started','draft','approved','scheduled','sent','replied','call booked','won','lost'];let trStage='';
+function renderTracker(){
+  const ty=$('tr-type').value,ow=$('tr-owner').value,od=$('tr-over').checked,q=$('tr-q').value.trim().toLowerCase();
+  const base=TRK.filter(r=>(!ty||r.type===ty)&&(!ow||r.owner===ow)&&(!od||r.overdue)&&(!q||((r.name||'')+' '+(r.note||'')+' '+r.id).toLowerCase().includes(q)));
+  const cnt={};base.forEach(r=>cnt[r.stage]=(cnt[r.stage]||0)+1);
+  $('tr-stages').innerHTML=`<button type="button" data-st="" aria-pressed="${!trStage}">All <b>${base.length}</b></button>`+STAGES.filter(s=>cnt[s]||trStage===s).map(s=>`<button type="button" data-st="${esc(s)}" aria-pressed="${trStage===s}">${esc(s[0].toUpperCase()+s.slice(1))} <b>${cnt[s]||0}</b></button>`).join('');
+  const rows=base.filter(r=>!trStage||r.stage===trStage).sort((a,b)=>(b.overdue-a.overdue)||STAGES.indexOf(b.stage)-STAGES.indexOf(a.stage)||(a.nextTouch||'9').localeCompare(b.nextTouch||'9'));
+  const over=TRK.filter(r=>r.overdue).length;$('tc-track').hidden=!over;$('tc-track').textContent=over;
+  $('tr-count').textContent=`${rows.length} of ${TRK.length} contacts${over?` · ${over} overdue`:''}`;
+  $('tr-body').innerHTML=rows.length?rows.map(r=>`<tr class="${r.overdue?'od':''}"><th scope="row"><b>${esc(r.name)}</b><br><span class="small muted">${esc(r.type)} · ${esc(r.id)} · ${esc(r.channel||'')} · ${esc(r.owner||'')}</span>${r.note?`<br><span class="small muted">${esc(r.note)}</span>`:''}${r.link?`<br><button type="button" class="btn ghost sm" data-tr="${esc(r.link)}">Open draft</button>`:''}</th>
+    <td><span class="pill st-${esc(r.stage.replace(/\s/g,''))}">${esc(r.stage)}</span>${r.lastTouch?`<br><span class="small muted">last ${esc(fd(r.lastTouch))}</span>`:''}</td>
+    <td>${esc(fd(r.nextTouch)||'–')}${r.overdue?'<br><b class="odl">overdue</b>':''}</td></tr>`).join(''):`<tr><td colspan="3" class="muted">No contacts match.</td></tr>`;
+}
+function initTracker(rows){
+  TRK=Array.isArray(rows)?rows:[];
+  const fill=(id,k)=>{const el=$(id),v=[...new Set(TRK.map(r=>r[k]).filter(Boolean))].sort();el.innerHTML='<option value="">All</option>'+v.map(x=>`<option>${esc(x)}</option>`).join('')};
+  fill('tr-type','type');fill('tr-owner','owner');renderTracker();
+}
+['tr-type','tr-owner','tr-over'].forEach(i=>$(i).addEventListener('change',renderTracker));$('tr-q').addEventListener('input',renderTracker);
+$('tr-stages').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;trStage=b.dataset.st;renderTracker()});
+$('tr-body').addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(!b)return;const [k,id]=b.dataset.tr.split(':');selectTab('approve');const a=document.querySelector(`[data-item="${k}-${CSS.escape(id)}"]`);if(a)a.scrollIntoView({block:'start'})});
 async function decide(kind,id,decision,btn){
   if(!ME){$('ap-status').textContent='Pick Alex or Vaughn first.';if($('md-status'))$('md-status').textContent='Pick Alex or Vaughn first. Use the buttons above.';if(!OPEN)selectTab('approve');return}
   const item=(kind==='email'?OUT:kind==='script'?SCR:ACTS).find(x=>x.id===id);if(!item)return;
@@ -527,7 +577,7 @@ function renderGeo(d){
   const tk=[...(d.inbox||[]).slice(0,1).map(m=>['Reply',m.subject]),...(d.resources||[]).filter(r=>NEWS(r.type)).slice(0,2).map(r=>['News',r.name]),...(d.actions||[]).filter(a=>a.status!=='done'&&Number(a.priority)<=2).slice(0,2).map(a=>['Move',a.title])];
   $('tick').innerHTML=tk.length?tk.slice(0,4).map(([k,t])=>`<span title="${esc(t)}"><b>${esc(k)}</b> ${esc(t)}</span>`).join(''):'Nothing new since the last sweep.';
   $('top-sub').textContent='Alaska · updated '+ago(d.generatedAt);
-  renderOffers(d);renderGuests(d.guests||{});
+  renderOffers(d);renderGuests(d.guests||{});initTracker(d.tracker);
   initMap(cnt);
 }
 $('ov-wide').addEventListener('click',e=>{if(e.target.closest('[data-go2]'))selectTab('map')});
