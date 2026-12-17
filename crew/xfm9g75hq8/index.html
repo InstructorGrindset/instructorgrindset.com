@@ -57,7 +57,7 @@ body.locked .app{display:none}
 .pin .lbl{font-size:13px;font-weight:700;background:rgba(11,14,19,.82);border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap}
 .pin .n{font-size:11px;font-weight:800;color:#0b0e13;background:var(--accent);border-radius:99px;padding:0 6px;margin-left:4px}
 .pin.gate .dot{background:var(--accent);box-shadow:0 0 0 2px rgba(166,200,255,.4)}
-.pin.flip{flex-direction:row-reverse}
+.pin.flip{flex-direction:column-reverse;gap:3px}
 .pin[aria-pressed=true] .dot{background:#fff;box-shadow:0 0 0 4px var(--cta)}
 .pin[aria-pressed=true] .lbl{border-color:var(--cta)}
 .legend{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(11,14,19,.85);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
@@ -192,6 +192,7 @@ details.ed input,.note-in{width:100%;min-height:44px;margin-top:4px;padding:8px 
         <button type="button" role="tab" data-tab="approve" aria-selected="false">Approvals<span class="c" id="tc-ap" hidden></span></button>
         <button type="button" role="tab" data-tab="moves" aria-selected="false">Moves</button>
         <button type="button" role="tab" data-tab="offers" aria-selected="false">Offers</button>
+        <button type="button" role="tab" data-tab="guests" aria-selected="false">Guests</button>
         <button type="button" role="tab" data-tab="map" aria-selected="false">Resources</button>
         <button type="button" role="tab" data-tab="reports" aria-selected="false">Reports</button>
         <button type="button" role="tab" data-tab="mail" aria-selected="false">Replies</button>
@@ -226,6 +227,11 @@ details.ed input,.note-in{width:100%;min-height:44px;margin-top:4px;padding:8px 
       <section class="pane" id="p-offers" role="tabpanel" aria-label="Offers" hidden>
         <div class="phead"><h2>Offers</h2><p id="offers-upd">What we can trade operators for seats, pay and comps</p></div>
         <div class="grid" id="offers-list"></div>
+      </section>
+
+      <section class="pane" id="p-guests" role="tabpanel" aria-label="Guest pipeline" hidden>
+        <div class="phead"><h2>Guest pipeline</h2><p id="guests-upd">Heli ready contacts for a hosted coached week</p></div>
+        <div id="guests-list" class="grid"></div>
       </section>
 
       <section class="pane" id="p-map" role="tabpanel" aria-label="Resource map" hidden>
@@ -466,7 +472,7 @@ function renderGeo(d){
   const tk=[...(d.inbox||[]).slice(0,1).map(m=>['Reply',m.subject]),...(d.resources||[]).filter(r=>NEWS(r.type)).slice(0,2).map(r=>['News',r.name]),...(d.actions||[]).filter(a=>a.status!=='done'&&Number(a.priority)<=2).slice(0,2).map(a=>['Move',a.title])];
   $('tick').innerHTML=tk.length?tk.slice(0,4).map(([k,t])=>`<span title="${esc(t)}"><b>${esc(k)}</b> ${esc(t)}</span>`).join(''):'Nothing new since the last sweep.';
   $('top-sub').textContent='Alaska · updated '+ago(d.generatedAt);
-  renderOffers(d);
+  renderOffers(d);renderGuests(d.guests||{});
   initMap(cnt);
 }
 $('ov-wide').addEventListener('click',e=>{if(e.target.closest('[data-go2]'))selectTab('map')});
@@ -488,11 +494,30 @@ function initMap(cnt){
       const n=cnt(l.id);b.setAttribute('aria-label',`${l.name}, ${n} items`);
       b.innerHTML=`<span class="dot"></span><span class="lbl">${esc(l.name)}${n?`<span class="n">${n}</span>`:''}</span>`;
       b.addEventListener('click',ev=>{ev.stopPropagation();showPlace(l.id,true)});PIN[l.id]=b;
-      new maplibregl.Marker({element:b,anchor:flip?'right':'left',offset:[flip?8:-8,0]}).setLngLat([l.lon,l.lat]).addTo(MAP)});
+      new maplibregl.Marker({element:b,anchor:flip?'bottom':'left',offset:flip?[0,8]:[-8,0]}).setLngLat([l.lon,l.lat]).addTo(MAP)});
     MAP.once('load',()=>{try{MAP.fitBounds([[Math.min(...LOCS.map(l=>l.lon))-1.2,Math.min(...LOCS.map(l=>l.lat))-.8],[Math.max(...LOCS.map(l=>l.lon))+2.5,Math.max(...LOCS.map(l=>l.lat))+.8]],{padding:40,duration:0})}catch(e){}});
   }catch(e){const n=document.createElement('div');n.className='empty';n.style.margin='16px';n.innerHTML='<strong>The map needs WebGL.</strong> Use the place list in Overview.';el.appendChild(n)}
 }
 
+function renderGuests(g){
+  const el=$('guests-list'),gs=Array.isArray(g.guests)?g.guests:[],t=g.targets||{};
+  if(g.updated)$('guests-upd').textContent='Updated '+esc(g.updated);
+  if(!gs.length)return emptyBox(el,'<strong>No guests listed yet.</strong>');
+  const lo=gs.reduce((a,x)=>a+(Number(x.est_low)||0),0),hi=gs.reduce((a,x)=>a+(Number(x.est_high)||0),0),c1=Number(t.comp1)||8,c2=Number(t.comp2)||12,max=Math.max(hi,c2+2);
+  const pc=v=>(100*v/max).toFixed(1)+'%';
+  const stages={};gs.forEach(x=>{const k=x.stage||'Not contacted';stages[k]=(stages[k]||0)+1});
+  el.innerHTML=`<article class="card"><h3>${lo} to ${hi} possible skiers</h3>
+    <div style="position:relative;height:26px;margin:18px 0 22px;background:var(--s1);border:1px solid var(--line);border-radius:8px">
+      <div style="position:absolute;top:0;bottom:0;left:${pc(lo)};width:calc(${pc(hi)} - ${pc(lo)});background:rgba(166,200,255,.35);border-radius:6px"></div>
+      ${[[c1,'1 comp','right:4px'],[c2,'2 comps','left:4px']].map(([v,l,side])=>`<div style="position:absolute;top:-6px;bottom:-6px;left:${pc(v)};border-left:2px solid var(--cta)"><span style="position:absolute;top:30px;${side};font-size:12px;color:var(--cta);white-space:nowrap">${v} = ${l}</span></div>`).join('')}
+    </div>
+    ${g.summary?`<p class="small">${esc(g.summary)}</p>`:''}${g.note?`<p class="muted small">${esc(g.note)}</p>`:''}
+    <p class="meta">${Object.entries(stages).map(([k,v])=>`${esc(k)}: ${v}`).join(' · ')}</p>
+    ${safeUrl(g.doc)?`<p class="small"><a href="${esc(g.doc)}" target="_blank" rel="noopener noreferrer">Plan doc</a></p>`:''}</article>`
+  +gs.map(x=>`<article class="card"><span class="tag">${esc(x.id)} · ${esc(x.stage||'Not contacted')}</span><h3>${esc(x.name)}</h3>
+    <p class="meta">${esc(x.segment||'')} · ${esc(x.est_low)} to ${esc(x.est_high)} skiers</p>
+    ${x.fit?`<p class="small"><b>Fit:</b> ${esc(x.fit)}</p>`:''}${x.next?`<p class="small"><b>Next:</b> ${esc(x.next)}</p>`:''}${x.unknown?`<p class="muted small">Still unknown: ${esc(x.unknown)}</p>`:''}</article>`).join('');
+}
 function renderOffers(d){
   const el=$('offers-list'),offs=Array.isArray(d.offers)?d.offers:[],ops=d.ops||{};
   if(d.offersUpdated)$('offers-upd').textContent='Updated '+esc(d.offersUpdated);
