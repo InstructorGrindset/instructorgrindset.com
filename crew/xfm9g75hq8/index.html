@@ -558,6 +558,7 @@ function renderPrep(p){
     <div style="height:12px;background:var(--s2);border-radius:99px;overflow:hidden" role="img" aria-label="${n} of ${goal}"><div style="height:100%;width:${pct}%;background:var(--cta)"></div></div>
     <p class="meta">Goal date ${esc(p.deadline||'')}${left!==null?` · ${left>0?left+' days left':'deadline reached'}`:''}</p>
     <p class="small">${Object.entries(p.by||{}).map(([k,v])=>`${esc(lab[k]||k)} ${esc(v)}`).join(' · ')}</p>
+    ${p.kpi?`<p class="small"><b>Week of ${esc(p.kpi.week||'')}:</b> ${[['sent','sent'],['replies','replies'],['briefings','briefings'],['signups','signups'],['pods','pods reserved'],['paid','guests paid']].map(([f,l])=>`${p.kpi[f]==null?'?':esc(p.kpi[f])} ${l}`).join(' · ')}</p>`:''}
     <p class="small">${(p.links||[]).filter(l=>safeUrl(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)}</a>`).join(' · ')}</p></article>`;
 }
 function renderGuests(g){
