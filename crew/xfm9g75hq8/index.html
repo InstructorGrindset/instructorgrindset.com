@@ -167,6 +167,9 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
 .odl{color:var(--warn);font-size:12px}.btn.sm{min-height:32px;padding:2px 10px;font-size:12px}
 .st-replied,.st-callbooked,.st-won{color:var(--ok)}.st-lost{color:var(--muted)}.st-scheduled,.st-sent{color:var(--accent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card.late{box-shadow:inset 3px 0 var(--warn)}
+[data-todo] .row{gap:6px 12px;flex-wrap:wrap}
+#mg-form textarea{width:100%;min-height:80px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;margin:6px 0}
 </style>
 </head>
 <body class="locked">
@@ -212,6 +215,7 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
         <button type="button" role="tab" data-tab="approve" aria-selected="false">Approvals<span class="c" id="tc-ap" hidden></span></button>
         <button type="button" role="tab" data-tab="moves" aria-selected="false">Moves</button>
         <button type="button" role="tab" data-tab="offers" aria-selected="false">Offers</button>
+        <button type="button" role="tab" data-tab="manage" aria-selected="false">Management<span class="c" id="tc-manage" hidden></span></button>
         <button type="button" role="tab" data-tab="track" aria-selected="false">Tracker<span class="c" id="tc-track" hidden></span></button>
         <button type="button" role="tab" data-tab="guests" aria-selected="false">Guests</button>
         <button type="button" role="tab" data-tab="map" aria-selected="false">Resources</button>
@@ -250,6 +254,23 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
       <section class="pane" id="p-offers" role="tabpanel" aria-label="Offers" hidden>
         <div class="phead"><h2>Offers</h2><p id="offers-upd">What we can trade operators for seats, pay and comps</p></div>
         <div class="grid" id="offers-list"></div>
+      </section>
+
+      <section class="pane" id="p-manage" role="tabpanel" aria-label="Management" hidden>
+        <div class="phead"><h2>Management</h2><p>Your task list, kept current by the PM each sweep, and a log of what you have done.</p></div>
+        <div class="who" id="mg-who" role="group" aria-label="Who is posting">I am <button type="button" data-me="Alex" aria-pressed="false">Alex</button><button type="button" data-me="Vaughn" aria-pressed="false">Vaughn</button></div>
+        <p class="sec">Log progress</p>
+        <form id="mg-form" class="card">
+          <label class="small muted" for="mg-text">What happened? For example: texted 10 people, talked to the ski school desk.</label>
+          <textarea id="mg-text" rows="3" maxlength="2000"></textarea>
+          <div class="acts"><button type="submit" class="ok">Log it</button></div>
+          <p class="status" id="mg-status" role="status"></p>
+        </form>
+        <p class="sec">To do</p>
+        <div class="stages" id="td-owners" role="group" aria-label="Filter by owner"></div>
+        <div id="td-list" class="grid"></div>
+        <p class="sec">Progress log</p>
+        <div id="lg-list" class="grid"></div>
       </section>
 
       <section class="pane" id="p-track" role="tabpanel" aria-label="Outreach tracker" hidden>
@@ -358,6 +379,35 @@ paintMe();
 async function fp(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return'none'}}
 let OUT=[],ACTS=[],SCR=[],SCHED={},TRK=[];
 const fd=x=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(x||'');return m?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+(+m[3]):(x||'')};
+let TODO=[],LOG=[],tdOwner='';
+const MGP={};try{Object.assign(MGP,JSON.parse(localStorage.getItem('hsim-mg')||'{}'))}catch(e){}
+function saveMG(){try{localStorage.setItem('hsim-mg',JSON.stringify(MGP))}catch(e){}}
+function mgMail(subject,body,msg){location.href=`mailto:${TO}?cc=${CC}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;$('mg-status').textContent=msg+` If nothing opens, email ${TO} with the subject: ${subject}`}
+function renderManage(){
+  const today=new Date().toISOString().slice(0,10);
+  const open=TODO.filter(t=>t.status!=='done'&&t.status!=='dropped');
+  const owners=[...new Set(open.map(t=>t.owner).filter(Boolean))];
+  $('td-owners').innerHTML=`<button type="button" data-o="" aria-pressed="${!tdOwner}">All <b>${open.length}</b></button>`+owners.map(o=>`<button type="button" data-o="${esc(o)}" aria-pressed="${tdOwner===o}">${esc(o)} <b>${open.filter(t=>t.owner===o).length}</b></button>`).join('');
+  const due=open.filter(t=>t.due&&t.due<today).length;$('tc-manage').hidden=!due;$('tc-manage').textContent=due;
+  const list=open.filter(t=>!tdOwner||t.owner===tdOwner).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+  const done=TODO.filter(t=>t.status==='done').slice(-5).reverse();
+  $('td-list').innerHTML=(list.length?list.map(t=>{const late=t.due&&t.due<today,p=MGP['done:'+t.id];return`<article class="card${late?' late':''}" data-todo="${esc(t.id)}">
+    <div class="row"><span><b>${esc(t.id)}</b> · ${esc(t.owner||'')}${t.area?' · '+esc(t.area):''}</span><span>${t.due?(late?'<b class="odl">Overdue</b> ':'Due ')+esc(fd(t.due)):''}</span></div>
+    <h3>${esc(t.title)}</h3>${t.note?`<p class="small muted">${esc(t.note)}</p>`:''}
+    ${t.owner==='AI'?'<p class="meta">The PM handles this.</p>':p?`<p class="dec">You marked it done ${when(p)}. Waiting for the PM sweep.</p>`:`<div class="acts"><button type="button" class="ok" data-td="${esc(t.id)}">Mark done</button></div>`}</article>`}).join(''):'<div class="empty"><strong>Nothing open.</strong></div>')
+   +(done.length?`<p class="small muted">Recently done: ${done.map(t=>esc(t.id)+' '+esc(t.title)).join(' · ')}</p>`:'');
+  const pend=(MGP.log||[]).filter(x=>!LOG.some(l=>l.text===x.text));
+  const all=[...pend.map(x=>({...x,pending:true})),...LOG.slice().reverse()];
+  $('lg-list').innerHTML=all.length?all.slice(0,50).map(l=>`<article class="card"><p class="meta">${esc(l.by||'')} · ${when(l.at)}${l.pending?' · waiting for the PM sweep':''}</p><p>${esc(l.text)}</p>${l.reply?`<p class="small muted">PM: ${esc(l.reply)}</p>`:''}</article>`).join(''):'<div class="empty"><strong>No entries yet.</strong> Log your first update above.</div>';
+}
+$('mg-who').addEventListener('click',e=>{const b=e.target.closest('[data-me]');if(!b)return;ME=b.dataset.me;try{localStorage.setItem('hsim-me',ME)}catch(x){}paintMe()});
+$('mg-form').addEventListener('submit',e=>{e.preventDefault();const t=$('mg-text').value.trim();if(!ME){$('mg-status').textContent='Pick Alex or Vaughn first.';return}if(!t){$('mg-status').textContent='Write what happened first.';return}
+  MGP.log=(MGP.log||[]).concat({text:t,by:ME,at:new Date().toISOString()}).slice(-20);saveMG();$('mg-text').value='';renderManage();
+  mgMail(`[Heli PM] LOG from ${ME}`,`type: log\nby: ${ME}\n\n${t}`,'Your email app should open with the log entry. Press send there.')});
+$('td-owners').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;tdOwner=b.dataset.o;renderManage()});
+$('td-list').addEventListener('click',e=>{const b=e.target.closest('[data-td]');if(!b)return;if(!ME){$('mg-status').textContent='Pick Alex or Vaughn first.';$('mg-who').scrollIntoView({block:'center'});return}
+  const id=b.dataset.td;MGP['done:'+id]=new Date().toISOString();saveMG();renderManage();
+  mgMail(`[Heli PM] DONE ${id} from ${ME}`,`decision: done\nitem: ${id}\ntype: todo\nby: ${ME}`,`Your email app should open to mark ${id} done. Press send there.`)});
 const STAGES=['not started','draft','approved','scheduled','sent','replied','call booked','won','lost'];let trStage='';
 function renderTracker(){
   const ty=$('tr-type').value,ow=$('tr-owner').value,od=$('tr-over').checked,q=$('tr-q').value.trim().toLowerCase();
@@ -577,7 +627,7 @@ function renderGeo(d){
   const tk=[...(d.inbox||[]).slice(0,1).map(m=>['Reply',m.subject]),...(d.resources||[]).filter(r=>NEWS(r.type)).slice(0,2).map(r=>['News',r.name]),...(d.actions||[]).filter(a=>a.status!=='done'&&Number(a.priority)<=2).slice(0,2).map(a=>['Move',a.title])];
   $('tick').innerHTML=tk.length?tk.slice(0,4).map(([k,t])=>`<span title="${esc(t)}"><b>${esc(k)}</b> ${esc(t)}</span>`).join(''):'Nothing new since the last sweep.';
   $('top-sub').textContent='Alaska · updated '+ago(d.generatedAt);
-  renderOffers(d);renderGuests(d.guests||{});initTracker(d.tracker);
+  renderOffers(d);renderGuests(d.guests||{});initTracker(d.tracker);TODO=Array.isArray(d.todos)?d.todos:[];LOG=Array.isArray(d.log)?d.log:[];renderManage();
   initMap(cnt);
 }
 $('ov-wide').addEventListener('click',e=>{if(e.target.closest('[data-go2]'))selectTab('map')});
