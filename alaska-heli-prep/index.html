@@ -13,7 +13,7 @@
   <meta property="og:title" content="Alaska Heli Prep at Vail">
   <meta property="og:description" content="Three coached days to get ready for heli skiing. Bring your crew and split the private.">
   <meta property="og:url" content="https://instructorgrindset.com/alaska-heli-prep/">
-  <meta property="og:image" content="https://instructorgrindset.com/images/og-cover.jpg">
+  <meta property="og:image" content="https://instructorgrindset.com/images/share/coach-vail-back-bowls-ski-lessons.jpg">
   <meta property="og:site_name" content="Instructor Grindset">
   <meta name="twitter:card" content="summary_large_image">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -24,7 +24,22 @@
     a{color:var(--accent)}
     .main{padding:1.25rem 1.25rem 3rem;min-width:0}
     .wrap{max-width:1080px;margin:0 auto;display:grid;gap:var(--sp-8)}
-    .hero{padding:var(--sp-8) 0 var(--sp-4);display:grid;gap:var(--sp-4)}
+    .hero{padding:var(--sp-8) 0 var(--sp-4);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--sp-8);align-items:center}
+    .hero .copy{display:grid;gap:var(--sp-4)}
+    .hero h1{text-align:left}
+    @media(max-width:820px){.hero{padding-top:3.5rem}}
+    .hero figure{margin:0;position:relative}
+    .hero figure img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-xl);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+    .hero figcaption,.strip figcaption{font-size:var(--text-xs);color:var(--muted);margin-top:6px}
+    @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero figure img{aspect-ratio:4/3}}
+    .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-4)}
+    @media(max-width:820px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .strip figure{margin:0}
+    .strip img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-lg);border:1px solid var(--line)}
+    .coach{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--sp-6);align-items:center}
+    @media(max-width:620px){.coach{grid-template-columns:minmax(0,1fr)}}
+    .coach img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:3px solid var(--cta)}
+    .coach p{color:var(--muted);margin:0 0 var(--sp-3)}
     .hero h1{font-weight:800;font-size:var(--text-3xl);line-height:1.05;margin:0}
     .hero p{margin:0;max-width:62ch;font-size:var(--text-lg);color:var(--muted)}
     .kicker{font-size:var(--text-sm);font-weight:600;color:var(--cta);letter-spacing:.04em;text-transform:uppercase}
@@ -67,11 +82,24 @@
     <main class="main" id="main">
       <div class="wrap">
         <header class="hero">
+          <div class="copy">
           <span class="kicker">Vail, winter 2026 to 27</span>
           <h1>Alaska Heli Prep. Bring your crew. Split the private.</h1>
           <p>Three coached days on Vail's biggest terrain to get you ready for heli skiing. It books as one private lesson for up to 6 people. The private costs the same for 1 or 6, so every friend you add cuts everyone's price.</p>
           <a class="btn" href="mailto:coachalexboss@gmail.com?subject=LIST&amp;body=Add%20me%20to%20the%20Alaska%20Heli%20Prep%20list.%0AGroup%20size%3A%20%0ASki%20level%3A%20%0ADates%3A%20">Join the waitlist</a>
+          </div>
+          <figure>
+            <img src="/images/coach/cliff-frontflip-close.webp" width="900" height="1200" alt="A skier airs off a rock band above a steep, treed snow face" fetchpriority="high">
+            <figcaption>Steep terrain is the curriculum. Photo: Coach Alex Boss</figcaption>
+          </figure>
         </header>
+
+        <section class="strip" aria-label="Photos from the hill">
+          <figure><img src="/images/coach-alex-boss.webp" width="900" height="1200" alt="Coach Alex Boss in goggles at the base of a rocky couloir" loading="lazy"><figcaption>Couloir day</figcaption></figure>
+          <figure><img src="/images/coach/sunset-ridge-skier.webp" width="900" height="1087" alt="A skier with arms raised on a snowy ridge at sunset" loading="lazy"><figcaption>Last light on the ridge</figcaption></figure>
+          <figure><img src="/images/coach/ski-tips-summit-view.webp" width="900" height="1200" alt="Red ski tips on a summit looking out over mountain ranges" loading="lazy"><figcaption>Summit view</figcaption></figure>
+          <figure><img src="/images/coach/night-touring-moon.webp" width="900" height="1200" alt="Skiers with headlamps touring under a full moon" loading="lazy"><figcaption>Fitness laps under the moon</figcaption></figure>
+        </section>
 
         <section class="panel" aria-labelledby="who-h">
           <div class="cols">
@@ -92,6 +120,18 @@
               <li>One person books a full day private through Vail Ski and Ride School and requests Alex or Vaughn by name</li>
               <li>Join the Jan 7 kickoff call for your fitness plan, gear list and beacon drill sheet</li>
               <li>Alaska is optional. Decide after Day 2 and book the heli operator directly</li></ol></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="coach-h">
+          <div class="coach">
+            <img src="/images/coach/coach-alex-boss-portrait.webp" width="900" height="1092" alt="Portrait of Coach Alex Boss smiling in a helmet and goggles" loading="lazy">
+            <div>
+              <h2 id="coach-h">Your coaches</h2>
+              <p>Alex Boss and Vaughn Stoufflet are full time ski instructors at Vail. Their job is getting strong skiers ready for harder terrain.</p>
+              <p>Alex coaches Pod A and Vaughn coaches Pod B, 6 guests each. Both coach the group again on the Alaska week.</p>
+              <a href="/">More from Coach Alex Boss</a>
+            </div>
           </div>
         </section>
 
