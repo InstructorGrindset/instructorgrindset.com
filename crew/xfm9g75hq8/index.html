@@ -89,7 +89,12 @@ body.locked .app{display:none}
 .card .tag.pri{background:rgba(196,137,42,.18);color:var(--cta)}
 .card ol{margin:4px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
 .card .meta{font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
 .grid{display:grid;gap:10px}
+.tile{text-align:left;color:inherit;font:inherit;cursor:pointer;width:100%}
+.tile:hover{border-color:var(--cta)}
+.tile .open{justify-self:end;font-size:13px;font-weight:700;color:var(--cta)}
+.pane .note-in{min-height:44px}
 .empty{border:1.5px dashed var(--line);border-radius:12px;padding:18px;color:var(--muted)}
 .empty strong{color:var(--ink)}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
@@ -224,6 +229,7 @@ details.ed input,.note-in{width:100%;min-height:44px;margin-top:4px;padding:8px 
       <section class="pane" id="p-moves" role="tabpanel" aria-label="Next moves" hidden>
         <div class="phead"><h2>Next moves</h2><p id="moves-upd">Simple, high leverage actions with how to steps</p></div>
         <div class="grid" id="moves-list"></div>
+        <div id="move-detail" class="grid" hidden></div>
       </section>
 
       <section class="pane" id="p-offers" role="tabpanel" aria-label="Offers" hidden>
@@ -323,10 +329,10 @@ document.querySelector('.who').addEventListener('click',e=>{const b=e.target.clo
 paintMe();
 async function fp(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return'none'}}
 let OUT=[],ACTS=[],SCR=[];
-async function decide(kind,id,decision){
-  if(!ME){$('ap-status').textContent='Pick Alex or Vaughn first.';selectTab('approve');return}
+async function decide(kind,id,decision,btn){
+  if(!ME){$('ap-status').textContent='Pick Alex or Vaughn first.';if($('md-status'))$('md-status').textContent='Pick Alex or Vaughn first. Use the buttons above.';if(!OPEN)selectTab('approve');return}
   const item=(kind==='email'?OUT:kind==='script'?SCR:ACTS).find(x=>x.id===id);if(!item)return;
-  const box=document.querySelector(`[data-item="${kind}-${CSS.escape(id)}"]`);
+  const box=btn?.closest('[data-item]')||document.querySelector(`[data-item="${kind}-${CSS.escape(id)}"]`);
   const note=box?.querySelector('.note-in')?.value.trim()||'';
   let lines=[`decision: ${decision}`,`item: ${id}`,`type: ${kind}`,`by: ${ME}`];
   if(kind==='email'||kind==='script'){lines.push(`to: ${item.to||''}`,`text-id: ${await fp((item.subject||'')+'\n'+(item.body||''))}`);
@@ -336,48 +342,75 @@ async function decide(kind,id,decision){
   const subject=`[Heli PM] ${decision.toUpperCase()} ${id} from ${ME}`;
   location.href=`mailto:${TO}?cc=${CC}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
   DONE[kind+':'+id]={decision,by:ME,at:new Date().toISOString()};try{localStorage.setItem('hsim-dec',JSON.stringify(DONE))}catch(e){}
-  renderApprovals();
-  $('ap-status').textContent=`Your email app should open with the ${decision} for ${id}. Press send there. If nothing opens, email ${TO} with the subject: ${subject}`;
+  renderApprovals();if(OPEN)openMove(OPEN);
+  const msg=`Your email app should open with the ${decision} for ${id}. Press send there. If nothing opens, email ${TO} with the subject: ${subject}`;
+  $('ap-status').textContent=msg;if($('md-status'))$('md-status').textContent=msg;
 }
 function decLine(kind,id,status){
   const st={approved:'Approved',rejected:'Rejected',changes:'Changes requested',sent:'Sent',done:'Done'}[status];
   if(st)return`<p class="dec">${esc(st)}</p>`;
   const d=DONE[kind+':'+id];return d?`<p class="dec">You sent: ${esc(d.decision)} as ${esc(d.by)}, ${when(d.at)}. Waiting for the PM sweep.</p>`:'';
 }
-function renderApprovals(){
-  const el=$('ap-list');const pend=OUT.filter(e=>e.status!=='sent');
-  const acts=ACTS.filter(a=>a.status!=='done');
-  const scr=SCR.filter(x=>x.status!=='approved'&&x.status!=='rejected');
-  if(!pend.length&&!acts.length&&!scr.length)return emptyBox(el,'<strong>Nothing waiting for approval.</strong>');
-  const emails=pend.map(e=>`<article data-item="email-${esc(e.id)}">
+const NOTE=id=>`<input class="note-in" aria-label="Note for ${esc(id)}" placeholder="Note to the PM (optional)">`;
+function emailCard(e){return`<article data-item="email-${esc(e.id)}">
     <div class="row"><span><b>${esc(e.id)}</b> · Email to ${esc(e.toName||e.to)} <span class="pill">${esc(e.status||'pending')}</span></span><span>Sender: ${esc(e.sender||'Alex')}</span></div>
     ${e.why?`<p class="small muted">${esc(e.why)}</p>`:''}
     <div class="mailbox"><div class="hdr">To: ${esc(e.to)}${Array.isArray(e.cc)&&e.cc.length?"<br>Cc: "+esc(e.cc.join(", ")):""}<br>Subject: ${esc(e.subject)}</div><div class="pre">${esc(e.body)}</div></div>
     <details class="ed"><summary class="small">Edit before deciding</summary>
       <input class="subj-in" aria-label="Subject for ${esc(e.id)}" value="${esc(e.subject)}">
       <textarea class="body-in" aria-label="Body for ${esc(e.id)}">${esc(e.body)}</textarea></details>
-    <input class="note-in" aria-label="Note for ${esc(e.id)}" placeholder="Note to the PM (optional)" style="min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13">
-    <div class="acts"><button type="button" class="ok" data-k="email" data-id="${esc(e.id)}" data-d="approve">Approve and send</button><button type="button" data-k="email" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="email" data-id="${esc(e.id)}" data-d="reject">Reject</button></div>
-    ${decLine('email',e.id,e.status)}</article>`).join('');
-  const actsHtml=acts.map(a=>`<article data-item="action-${esc(a.id)}">
-    <div class="row"><span><b>${esc(a.id)}</b> · Action <span class="pill">${esc(a.status||'todo')}</span></span><span>${esc(a.owner||'')}</span></div>
-    <h3>${esc(a.title)}</h3>${a.why?`<p class="small muted">${esc(a.why)}</p>`:''}
-    <input class="note-in" aria-label="Note for ${esc(a.id)}" placeholder="Note to the PM (optional)" style="min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0e13">
-    <div class="acts"><button type="button" class="ok" data-k="action" data-id="${esc(a.id)}" data-d="go">Go</button><button type="button" data-k="action" data-id="${esc(a.id)}" data-d="changes">Change it</button><button type="button" data-k="action" data-id="${esc(a.id)}" data-d="done">Mark done</button><button type="button" class="no" data-k="action" data-id="${esc(a.id)}" data-d="drop">Drop</button></div>
-    ${decLine('action',a.id,a.status==='done'?'done':'')}</article>`).join('');
-  const scrHtml=scr.map(e=>`<article data-item="script-${esc(e.id)}">
+    ${NOTE(e.id)}
+    <div class="acts"><button type="button" class="ok" data-k="email" data-id="${esc(e.id)}" data-d="approve">Approve and send</button><button type="button" data-k="email" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="email" data-id="${esc(e.id)}" data-d="reject">Decline</button></div>
+    ${decLine('email',e.id,e.status)}</article>`}
+function scriptCard(e){return`<article data-item="script-${esc(e.id)}">
     <div class="row"><span><b>${esc(e.id)}</b> · ${esc(e.channel||'Script')} <span class="pill">${esc(e.status||'pending')}</span></span><span>Alex sends it himself</span></div>
     ${e.why?`<p class="small muted">${esc(e.why)}</p>`:''}
     <div class="mailbox"><div class="hdr">For: ${esc(e.to)}<br>${esc(e.subject)}</div><div class="pre">${esc(e.body)}</div></div>
     <details class="ed"><summary class="small">Edit before deciding</summary>
       <input class="subj-in" aria-label="Title for ${esc(e.id)}" value="${esc(e.subject)}">
       <textarea class="body-in" aria-label="Text for ${esc(e.id)}">${esc(e.body)}</textarea></details>
-    <input class="note-in" aria-label="Note for ${esc(e.id)}" placeholder="Note to the PM (optional)">
-    <div class="acts"><button type="button" class="ok" data-k="script" data-id="${esc(e.id)}" data-d="approve">Approve wording</button><button type="button" data-k="script" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="script" data-id="${esc(e.id)}" data-d="reject">Reject</button></div>
-    ${decLine('script',e.id,e.status)}</article>`).join('');
+    ${NOTE(e.id)}
+    <div class="acts"><button type="button" class="ok" data-k="script" data-id="${esc(e.id)}" data-d="approve">Approve wording</button><button type="button" data-k="script" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="script" data-id="${esc(e.id)}" data-d="reject">Decline</button></div>
+    ${decLine('script',e.id,e.status)}</article>`}
+function actionCard(a,full){const steps=Array.isArray(a.how)?a.how:[];return`<article data-item="action-${esc(a.id)}">
+    <div class="row"><span><b>${esc(a.id)}</b> · Action <span class="pill">${esc(a.status||'todo')}</span></span><span>${esc(a.owner||'')}</span></div>
+    <h3>${esc(a.title)}</h3>${a.why?`<p class="small muted">${esc(a.why)}</p>`:''}
+    ${full&&steps.length?`<p class="sec">How</p><ol class="small">${steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+    ${full&&a.effort?`<p class="meta">${esc(a.effort)}</p>`:''}
+    ${NOTE(a.id)}
+    <div class="acts"><button type="button" class="ok" data-k="action" data-id="${esc(a.id)}" data-d="go">Go</button><button type="button" data-k="action" data-id="${esc(a.id)}" data-d="changes">Change it</button><button type="button" data-k="action" data-id="${esc(a.id)}" data-d="done">Mark done</button><button type="button" class="no" data-k="action" data-id="${esc(a.id)}" data-d="drop">Decline</button></div>
+    ${decLine('action',a.id,a.status==='done'?'done':'')}</article>`}
+function renderApprovals(){
+  const el=$('ap-list');const pend=OUT.filter(e=>e.status!=='sent');
+  const acts=ACTS.filter(a=>a.status!=='done');
+  const scr=SCR.filter(x=>x.status!=='approved'&&x.status!=='rejected');
+  if(!pend.length&&!acts.length&&!scr.length)return emptyBox(el,'<strong>Nothing waiting for approval.</strong>');
+  const emails=pend.map(emailCard).join('');
+  const actsHtml=acts.map(a=>actionCard(a,false)).join('');
+  const scrHtml=scr.map(scriptCard).join('');
   el.innerHTML=(scr.length?`<h3>Sprint scripts</h3><p class="small muted">Approving a script approves its wording. You send these yourself; the PM never does.</p>${scrHtml}<h3 style="margin-top:18px">Emails</h3>`:'')+(pend.length?`${scr.length?'':'<h3>Emails</h3>'}${emails}`:`<p class="muted small">No outreach emails waiting.</p>`)+(acts.length?`<h3 style="margin-top:18px">Actions</h3>${actsHtml}`:'');
 }
-$('ap-list').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;decide(b.dataset.k,b.dataset.id,b.dataset.d)});
+$('ap-list').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;decide(b.dataset.k,b.dataset.id,b.dataset.d,b)});
+let OPEN='';
+function openMove(id){
+  const a=ACTS.find(x=>x.id===id);if(!a)return;OPEN=id;
+  const em=OUT.filter(e=>e.actionId===id),sc=SCR.filter(x=>x.actionId===id);
+  $('moves-list').hidden=true;const el=$('move-detail');el.hidden=false;
+  el.innerHTML=`<button type="button" class="btn ghost" id="md-back">Back to all moves</button>
+    <div class="who" role="group" aria-label="Who is deciding">I am <button type="button" data-me2="Alex" aria-pressed="${ME==='Alex'}">Alex</button><button type="button" data-me2="Vaughn" aria-pressed="${ME==='Vaughn'}">Vaughn</button></div>
+    <p class="status" id="md-status" role="status"></p>
+    <div class="mail">${actionCard(a,true)}</div>
+    ${sc.length?`<p class="sec">Scripts for this move (${sc.length})</p><p class="small muted">Approving a script approves its wording. You send these yourself.</p><div class="mail">${sc.map(scriptCard).join('')}</div>`:''}
+    ${em.length?`<p class="sec">Email drafts for this move (${em.length})</p><div class="mail">${em.map(emailCard).join('')}</div>`:''}
+    ${!sc.length&&!em.length?'<div class="empty"><strong>No written draft for this move yet.</strong> The steps above are the plan. Say Go, Change it or Decline.</div>':''}`;
+  $('p-moves').scrollTop=0;
+}
+function closeMove(){OPEN='';$('move-detail').hidden=true;$('move-detail').innerHTML='';$('moves-list').hidden=false}
+$('move-detail').addEventListener('click',e=>{
+  if(e.target.closest('#md-back'))return closeMove();
+  const m=e.target.closest('[data-me2]');if(m){ME=m.dataset.me2;try{localStorage.setItem('hsim-me',ME)}catch(x){}paintMe();document.querySelectorAll('[data-me2]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.me2===ME)));return}
+  const b=e.target.closest('button[data-d]');if(b)decide(b.dataset.k,b.dataset.id,b.dataset.d,b)});
+$('moves-list').addEventListener('click',e=>{const t=e.target.closest('[data-move]');if(t)openMove(t.dataset.move)});
 
 function emptyBox(el,html){el.innerHTML='<div class="empty">'+html+'</div>'}
 let mapItems=[],mapFilter='All';
@@ -401,11 +434,12 @@ function render(d){
   if(d.resourcesUpdated)$('map-upd').textContent='Updated '+esc(d.resourcesUpdated);
   const ml=$('moves-list');
   if(!acts.length)emptyBox(ml,'<strong>No moves posted yet.</strong>');
-  else ml.innerHTML=acts.map(i=>{const steps=Array.isArray(i.how)?i.how:[];const hi=Number(i.priority)<=2;return`<article class="card">
+  else ml.innerHTML=acts.map(i=>{const steps=Array.isArray(i.how)?i.how:[];const hi=Number(i.priority)<=2;const nd=OUT.filter(e=>e.actionId===i.id&&e.status!=='sent').length+SCR.filter(x=>x.actionId===i.id&&x.status!=='approved'&&x.status!=='rejected').length;return`<button type="button" class="card tile" data-move="${esc(i.id)}" aria-label="Open ${esc(i.id)}: ${esc(i.title)}">
     <span class="tag ${hi?'pri':''}">${hi?'High leverage':'Priority '+esc(i.priority??'')}${i.status==='done'?' · done':''}</span>
     <h3>${esc(i.title)}</h3>${i.why?`<p class="muted small">${esc(i.why)}</p>`:''}
     ${steps.length?`<ol>${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}
-    <p class="meta">${[i.owner?'Owner: '+esc(i.owner):'',i.effort?esc(i.effort):''].filter(Boolean).join(' · ')}</p></article>`}).join('');
+    <p class="meta">${[i.owner?'Owner: '+esc(i.owner):'',i.effort?esc(i.effort):''].filter(Boolean).join(' · ')}</p>
+    <span class="open">${nd?`${nd} ${nd===1?'draft':'drafts'} to review`:'Open'} ›</span></button>`}).join('');
   mapItems=Array.isArray(d.resources)?d.resources:[];renderMap();
   const reps=Array.isArray(d.reports)?d.reports:[],nls=Array.isArray(d.newsletters)?d.newsletters:[],rl=$('rep-list');
   const items=[...nls.map(n=>({k:'Newsletter',name:n.name,text:n.text})),...reps.map(r=>({k:'Report',name:r.name,text:r.text}))].sort((a,b)=>String(b.name).localeCompare(String(a.name)));
