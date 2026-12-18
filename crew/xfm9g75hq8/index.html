@@ -143,6 +143,26 @@ details.ed input,.note-in{width:100%;min-height:44px;margin-top:4px;padding:8px 
 .placelist button{display:flex;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--s1);cursor:pointer;text-align:left}
 .placelist button span{color:var(--muted);font-size:13px}
 .sec{font-size:13px;font-weight:700;color:var(--muted);margin-top:6px}
+.cal-ms{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cal-m h3{font-size:14px;margin:0 0 6px}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-g .h{font-size:10px;color:var(--muted);text-align:center}
+.cal-d{min-height:44px;border:1px solid var(--line);border-radius:6px;padding:3px;font-size:11px;color:var(--muted);background:transparent;text-align:left;display:grid;align-content:start;gap:2px}
+.cal-d.on{background:var(--s1);color:var(--ink);cursor:pointer}
+.cal-d.on:hover,.cal-d.on:focus-visible{border-color:var(--accent)}
+.cal-d.today{outline:2px solid var(--accent);outline-offset:-2px}
+.cal-d.past{opacity:.6}
+.cal-d .ds{display:flex;flex-wrap:wrap;gap:2px}
+.tch{font-size:10px;font-weight:800;border-radius:4px;padding:0 4px;color:#0b0e13}
+.t1{background:var(--ok)}.t2{background:var(--accent)}.t3{background:var(--cta)}.t4{background:var(--warn)}
+.cal-key{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
+.cal-day{display:grid;gap:8px;scroll-margin-top:8px}
+.cal-day>h3{font-size:14px;margin:8px 0 0;display:flex;gap:8px;align-items:center}
+.cal-e{display:grid;gap:4px}
+.cal-e.done{opacity:.75}
+.cal-f{display:flex;gap:6px;flex-wrap:wrap}
+.cal-f button{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.cal-f button[aria-pressed=true]{background:var(--accent);color:#0b0e13;border-color:var(--accent)}
 
 @media(max-width:900px){
   body{overflow:auto}
@@ -223,7 +243,7 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
         <button type="button" role="tab" data-tab="moves" aria-selected="false">Moves</button>
         <button type="button" role="tab" data-tab="offers" aria-selected="false">Offers</button>
         <button type="button" role="tab" data-tab="manage" aria-selected="false">To-dos<span class="c" id="tc-manage" hidden></span></button>
-        <button type="button" role="tab" data-tab="sent" aria-selected="false">Sent and held</button>
+        <button type="button" role="tab" data-tab="sent" aria-selected="false">Outreach calendar</button>
         <button type="button" role="tab" data-tab="track" aria-selected="false">Tracker<span class="c" id="tc-track" hidden></span></button>
         <button type="button" role="tab" data-tab="guests" aria-selected="false">Guests</button>
         <button type="button" role="tab" data-tab="map" aria-selected="false">Resources</button>
@@ -281,8 +301,8 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
         <div id="lg-list" class="grid"></div>
       </section>
 
-      <section class="pane" id="p-sent" role="tabpanel" aria-label="Sent and held" hidden>
-        <div class="phead"><h2>Sent and held</h2><p>Everything already sent, and the pitches on hold for you to write yourself.</p></div>
+      <section class="pane" id="p-sent" role="tabpanel" aria-label="Outreach calendar" hidden>
+        <div class="phead"><h2>Outreach calendar</h2><p>Four touches per pitch: two emails 7 days apart, then two calls with voicemail at the time they most likely pick up.</p></div>
         <div id="sh-list"></div>
       </section>
 
@@ -424,18 +444,48 @@ function renderManage(){
   const all=[...pend.map(x=>({...x,pending:true})),...LOG.slice().reverse()];
   $('lg-list').innerHTML=all.length?all.slice(0,50).map(l=>`<article class="card"><p class="meta">${l.auto?'<span class="pill">auto</span> ':''}${esc(l.by||'')} · ${when(l.at)}${l.source?' · '+esc(l.source):''}${l.todo?' · ticked '+esc(l.todo):''}${l.pending?' · waiting for the PM sweep':''}</p><p>${esc(l.text)}</p>${l.reply?`<p class="small muted">PM: ${esc(l.reply)}</p>`:''}</article>`).join(''):'<div class="empty"><strong>No entries yet.</strong> Log your first update above.</div>';
 }
+let CAD={items:[]},CADF='all';
 function renderSent(d){
-  const gl=t=>t?` · <a href="https://mail.google.com/mail/u/?authuser=coachalexboss@gmail.com#all/${encodeURIComponent(t)}" target="_blank" rel="noopener noreferrer">Open thread</a>`:'';
-  const SC={};(d.schedule||[]).forEach(x=>{if(x&&x.id)SC[x.id]=x});
+  CAD=d.cadence&&Array.isArray(d.cadence.items)?d.cadence:{items:[]};
   const held=[...(d.outbox||[]).filter(e=>e.status==='held_by_alex').map(e=>({id:e.id,to:e.toName||e.to,subject:e.subject,body:e.body,kind:'Operator email'})),
     ...(d.scripts||[]).filter(x=>x.status==='held_by_alex').map(x=>({id:x.id,to:x.to,subject:x.subject,body:x.body,kind:x.channel||''}))];
-  const sent=[...(d.outbox||[]).filter(e=>e.status==='sent').map(e=>({id:e.id,to:e.toName||e.to,subject:e.subject,at:e.sentAt||(SC[e.id]||{}).sentAt,th:e.gmailThreadId||(SC[e.id]||{}).threadId})),
-    ...(d.scripts||[]).filter(x=>x.status==='sent'||x.status==='reminded').map(x=>({id:x.id,to:x.to,subject:x.subject,at:x.sentAt||(SC[x.id]||{}).sentAt,th:x.gmailThreadId||(SC[x.id]||{}).threadId,form:!/@/.test(x.to||'')})),
-    ...(d.schedule||[]).filter(x=>x.status==='sent'&&/-FU7$/.test(x.id)).map(x=>({id:x.id,to:x.to||'',subject:'Follow-up',at:x.sentAt,th:x.threadId}))]
-    .sort((a,b)=>(b.at||'').localeCompare(a.at||''));
-  $('sh-list').innerHTML=`<p class="sec">On hold for you to write · ${held.length}</p><p class="small muted">You asked to write pitches yourself. Nothing here is scheduled. Use the draft as notes if it helps.</p><div class="grid">${held.length?held.map(h=>`<article class="card"><div class="row"><span><b>${esc(h.id)}</b> · ${esc(h.kind)}</span><span class="pill">on hold</span></div><h3>${esc(h.to||'')}</h3><details><summary class="small">Draft notes: ${esc(h.subject||'')}</summary><div class="pre small">${esc(h.body||'')}</div></details></article>`).join(''):'<div class="empty"><strong>Nothing on hold.</strong></div>'}</div>
-  <p class="sec">Sent · ${sent.length}</p><div class="grid">${sent.length?sent.map(x=>`<article class="card"><div class="row"><span><b>${esc(x.id)}</b>${x.form?' · contact form':''}</span><span>${x.at?esc(when(x.at)):''}</span></div><h3>${esc(x.to||'')}</h3><p class="small muted">${esc(x.subject||'')}${gl(x.th)}</p></article>`).join(''):'<div class="empty"><strong>Nothing sent yet.</strong></div>'}</div>`;
+  CAD.held=held;paintCal();
 }
+function paintCal(){
+  const gl=t=>t?` · <a href="https://mail.google.com/mail/u/?authuser=coachalexboss@gmail.com#all/${encodeURIComponent(t)}" target="_blank" rel="noopener noreferrer">Open thread</a>`:'';
+  const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Denver'});
+  const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const KIND={email:'email',form:'contact form',call:'call with voicemail'};
+  const all=CAD.items||[];
+  const it=all.filter(x=>CADF==='all'||(CADF==='calls'?x.kind==='call':CADF==='emails'?x.kind!=='call':x.status==='due'));
+  const by={};it.forEach(x=>{const k=(x.at||'').slice(0,10);(by[k]=by[k]||[]).push(x)});
+  const days=Object.keys(by).sort();
+  const months=[...new Set(all.map(x=>(x.at||'').slice(0,7)))].sort();
+  const grid=months.map(m=>{const [y,mo]=m.split('-').map(Number);const first=new Date(Date.UTC(y,mo-1,1));const n=new Date(Date.UTC(y,mo,0)).getUTCDate();const lead=(first.getUTCDay()+6)%7;
+    let c=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(h=>`<span class="h">${h}</span>`).join('')+'<span></span>'.repeat(lead);
+    for(let i=1;i<=n;i++){const k=`${m}-${String(i).padStart(2,'0')}`;const xs=by[k]||[];const cnt=[1,2,3,4].map(t=>[t,xs.filter(x=>x.touch===t).length]).filter(z=>z[1]);
+      c+=xs.length?`<button type="button" class="cal-d on${k===today?' today':''}${k<today?' past':''}" data-day="${k}" aria-label="${esc(fd(k))}: ${xs.length} touches"><span>${i}</span><span class="ds">${cnt.map(([t,v])=>`<span class="tch t${t}">${t}${v>1?'×'+v:''}</span>`).join('')}</span></button>`
+        :`<span class="cal-d${k===today?' today':''}">${i}</span>`}
+    return `<div class="cal-m"><h3>${MN[mo-1]} ${y}</h3><div class="cal-g">${c}</div></div>`}).join('');
+  const ent=x=>{const done=x.status==='sent';const pill=done?'<span class="pill" style="color:var(--ok)">done</span>':x.status==='skip'?'<span class="pill">skip, they replied</span>':x.kind==='call'?'<span class="pill" style="color:var(--warn)">you call</span>':'<span class="pill" style="color:var(--warn)">you write it</span>';
+    const tel=x.phone?`<a href="tel:${esc(x.phone.replace(/[^\d+x]/g,'').replace(/x.*/,''))}">${esc(x.phone)}</a>`:'';
+    return `<article class="card cal-e${done?' done':''}"><div class="row"><span><span class="tch t${x.touch}">${x.touch}</span> Touch ${x.touch} · ${esc(KIND[x.kind]||x.kind)}</span>${pill}</div>
+      <h3>${esc(x.org)}</h3><p class="small">${esc(x.label||'')}${x.touch>2&&tel?' · '+tel:''}${x.askFor&&x.touch>2?' · ask for '+esc(x.askFor):''}${gl(x.threadId)}</p>
+      ${x.note?`<p class="small muted">${esc(x.note)}</p>`:''}
+      ${x.voicemail?`<details><summary class="small">Voicemail script</summary><p class="small">${esc(x.voicemail)}</p></details>`:''}</article>`};
+  const ag=days.map(k=>{const dt=new Date(k+'T12:00:00Z');return `<section class="cal-day" id="cd-${k}"><h3>${DN[dt.getUTCDay()]} ${esc(fd(k))}${k===today?' <span class="pill">today</span>':''}</h3><div class="grid">${by[k].map(ent).join('')}</div></section>`}).join('');
+  const nDue=all.filter(x=>x.status==='due').length,nCall=all.filter(x=>x.kind==='call'&&x.status==='due'&&x.phone).length;
+  const held=CAD.held||[];
+  $('sh-list').innerHTML=`<p class="small muted">${esc(CAD.rule||'')}</p>
+  <div class="cal-key"><span><span class="tch t1">1</span> pitch</span><span><span class="tch t2">2</span> follow-up email</span><span><span class="tch t3">3</span> first call</span><span><span class="tch t4">4</span> second call</span><span>· ${nDue} touches ahead, ${nCall} calls with a number</span></div>
+  <div class="cal-ms">${grid||'<div class="empty"><strong>Nothing sent yet.</strong></div>'}</div>
+  <div class="cal-f" role="group" aria-label="Filter">${[['all','All'],['due','Ahead'],['emails','Emails'],['calls','Calls']].map(([k,l])=>`<button type="button" data-cf="${k}" aria-pressed="${CADF===k}">${l}</button>`).join('')}</div>
+  ${ag||'<div class="empty"><strong>Nothing in this view.</strong></div>'}
+  <details class="card"><summary class="small">On hold for you to write · ${held.length}</summary><p class="small muted">You asked to write pitches yourself. Nothing here is scheduled. Use the draft as notes if it helps.</p><div class="grid">${held.map(h=>`<article class="card"><div class="row"><span><b>${esc(h.id)}</b> · ${esc(h.kind)}</span><span class="pill">on hold</span></div><h3>${esc(h.to||'')}</h3><details><summary class="small">Draft notes: ${esc(h.subject||'')}</summary><div class="pre small">${esc(h.body||'')}</div></details></article>`).join('')}</div></details>`;
+}
+$('sh-list').addEventListener('click',e=>{const f=e.target.closest('[data-cf]');if(f){CADF=f.dataset.cf;paintCal();return}
+  const b=e.target.closest('[data-day]');if(!b)return;if(CADF!=='all'&&!document.getElementById('cd-'+b.dataset.day)){CADF='all';paintCal()}const t=document.getElementById('cd-'+b.dataset.day);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 $('mg-who').addEventListener('click',e=>{const b=e.target.closest('[data-me]');if(!b)return;ME=b.dataset.me;try{localStorage.setItem('hsim-me',ME)}catch(x){}paintMe()});
 $('mg-form').addEventListener('submit',e=>{e.preventDefault();const t=$('mg-text').value.trim();if(!ME){$('mg-status').textContent='Pick Alex or Vaughn first.';return}if(!t){$('mg-status').textContent='Write what happened first.';return}
   MGP.log=(MGP.log||[]).concat({text:t,by:ME,at:new Date().toISOString()}).slice(-20);saveMG();$('mg-text').value='';renderManage();
