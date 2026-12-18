@@ -333,7 +333,7 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
             <button class="btn" type="button" id="msg-send">Open in email</button>
             <button class="btn ghost" type="button" id="msg-copy">Copy message</button>
           </div>
-          <p class="addr">Sends to instructorgrindset@gmail.com, copying Vaughn, with the subject tag [Heli PM]. It opens Gmail in a new tab. If it does not, copy the message and send it yourself.</p>
+          <p class="addr">Sends to instructorgrindset@gmail.com with the subject tag [Heli PM]. It opens Gmail in a new tab. If it does not, copy the message and send it yourself.</p>
           <p class="status" id="msg-status" role="status"></p>
         </form>
         <h3>Message log</h3>
@@ -390,7 +390,7 @@ let TODO=[],LOG=[],tdOwner='';
 const MGP={};try{Object.assign(MGP,JSON.parse(localStorage.getItem('hsim-mg')||'{}'))}catch(e){}
 function saveMG(){try{localStorage.setItem('hsim-mg',JSON.stringify(MGP))}catch(e){}}
 function gmailTo(subject,body){
-  const u='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to='+encodeURIComponent(TO)+'&cc='+encodeURIComponent(CC)+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  const u='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to='+encodeURIComponent(TO)+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   const w=window.open(u,'_blank','noopener');if(!w)location.href=u;
 }
 function mgMail(subject,body,msg){gmailTo(subject,body);$('mg-status').textContent=msg+` If nothing opens, email ${TO} with the subject: ${subject}`}
