@@ -268,6 +268,7 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
         <div class="phead"><h2>To-dos</h2><p>One next action each, soonest first. The PM keeps these current every sweep.</p></div>
         <div class="who" id="mg-who" role="group" aria-label="Who is posting">I am <button type="button" data-me="Alex" aria-pressed="false">Alex</button><button type="button" data-me="Vaughn" aria-pressed="false">Vaughn</button></div>
         <div class="stages" id="td-owners" hidden></div>
+        <div id="ev-list"></div>
         <div id="td-list"></div>
         <p class="sec">Log progress</p>
         <form id="mg-form" class="card">
@@ -391,7 +392,7 @@ paintMe();
 async function fp(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return'none'}}
 let OUT=[],ACTS=[],SCR=[],SCHED={},TRK=[],BATCH=null;
 const fd=x=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(x||'');return m?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+(+m[3]):(x||'')};
-let TODO=[],LOG=[],tdOwner='';
+let TODO=[],LOG=[],tdOwner='',EVENTS=[];
 const OFF=st=>['sent','reminded','held_by_alex','withdrawn','cancelled','rejected'].includes(st||'');
 const MGP={};try{Object.assign(MGP,JSON.parse(localStorage.getItem('hsim-mg')||'{}'))}catch(e){}
 function saveMG(){try{localStorage.setItem('hsim-mg',JSON.stringify(MGP))}catch(e){}}
@@ -401,6 +402,9 @@ function gmailTo(subject,body){
 }
 function mgMail(subject,body,msg){gmailTo(subject,body);$('mg-status').textContent=msg+` If nothing opens, email ${TO} with the subject: ${subject}`}
 function renderManage(){
+  const nowMs=Date.now()-6*3600e3,fmt=x=>new Date(x).toLocaleString('en-US',{timeZone:'America/Denver',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  const ev=EVENTS.filter(e=>Date.parse(e.end||e.start)>=nowMs).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+  $('ev-list').innerHTML=ev.length?`<p class="sec">Meetings and events · ${ev.length}</p><div class="grid">${ev.map(e=>`<article class="card"><div class="row"><span><b>${esc(fmt(e.start))}${e.end?' to '+esc(new Date(e.end).toLocaleTimeString('en-US',{timeZone:'America/Denver',hour:'numeric',minute:'2-digit'})):''}</b> Denver</span><span>${esc(e.who||'')}</span></div><h3>${esc(e.title)}</h3>${e.where?`<p class="meta">${esc(e.where)}</p>`:''}${e.note?`<p class="small muted">${esc(e.note)}</p>`:''}</article>`).join('')}</div>`:'';
   const today=new Date().toISOString().slice(0,10);
   const open=TODO.filter(t=>t.status!=='done'&&t.status!=='dropped');
   const due=open.filter(t=>t.owner!=='AI'&&t.due&&t.due<=today).length;$('tc-manage').hidden=!due;$('tc-manage').textContent=due;
@@ -679,7 +683,7 @@ function renderGeo(d){
   const tk=[...(d.inbox||[]).slice(0,1).map(m=>['Reply',m.subject]),...(d.resources||[]).filter(r=>NEWS(r.type)).slice(0,2).map(r=>['News',r.name]),...(d.actions||[]).filter(a=>a.status!=='done'&&Number(a.priority)<=2).slice(0,2).map(a=>['Move',a.title])];
   $('tick').innerHTML=tk.length?tk.slice(0,4).map(([k,t])=>`<span title="${esc(t)}"><b>${esc(k)}</b> ${esc(t)}</span>`).join(''):'Nothing new since the last sweep.';
   $('top-sub').textContent='Alaska · updated '+ago(d.generatedAt);
-  renderOffers(d);renderGuests(d.guests||{});initTracker(d.tracker);TODO=Array.isArray(d.todos)?d.todos:[];LOG=Array.isArray(d.log)?d.log:[];renderManage();renderSent(d);
+  renderOffers(d);renderGuests(d.guests||{});initTracker(d.tracker);TODO=Array.isArray(d.todos)?d.todos:[];EVENTS=Array.isArray(d.events)?d.events:[];LOG=Array.isArray(d.log)?d.log:[];renderManage();renderSent(d);
   initMap(cnt);
 }
 $('ov-wide').addEventListener('click',e=>{if(e.target.closest('[data-go2]'))selectTab('map')});
