@@ -469,26 +469,28 @@ function decLine(kind,id,status){
   if(st)return`<p class="dec">${esc(st)}</p>`;
   const d=DONE[kind+':'+id];return d?`<p class="dec">You sent: ${esc(d.decision)} as ${esc(d.by)}, ${when(d.at)}. Waiting for the PM sweep.</p>`:'';
 }
+const AUTOTXT='Auto-sending. Alex gave standing approval on Dec 18, so we send this at the best time. Hold or stop it here if you want to.';
+const AUTOACTS=(k,id)=>`<div class="acts"><button type="button" data-k="${k}" data-id="${esc(id)}" data-d="changes">Hold for changes</button><button type="button" class="no" data-k="${k}" data-id="${esc(id)}" data-d="reject">Stop, don't send</button></div>`;
 const NOTE=id=>`<input class="note-in" aria-label="Note for ${esc(id)}" placeholder="Note to the PM (optional)">`;
 function emailCard(e){return`<article data-item="email-${esc(e.id)}">
-    <div class="row"><span><b>${esc(e.id)}</b> · Email to ${esc(e.toName||e.to)} <span class="pill">${esc(e.status||'pending')}</span></span><span>From coachalexboss</span></div>
+    <div class="row"><span><b>${esc(e.id)}</b> · Email to ${esc(e.toName||e.to)} <span class="pill">${e.auto?'auto-sending':esc(e.status||'pending')}</span></span><span>From coachalexboss</span></div>${e.auto?`<p class="small muted">${AUTOTXT}</p>`:''}
     ${e.why?`<p class="small muted">${esc(e.why)}</p>`:''}
     <div class="mailbox"><div class="hdr">To: ${esc(e.to)}${Array.isArray(e.cc)&&e.cc.length?"<br>Cc: "+esc(e.cc.join(", ")):""}<br>Subject: ${esc(e.subject)}</div><div class="pre">${esc(e.body)}</div></div>
     <details class="ed"><summary class="small">Edit before deciding</summary>
       <input class="subj-in" aria-label="Subject for ${esc(e.id)}" value="${esc(e.subject)}">
       <textarea class="body-in" aria-label="Body for ${esc(e.id)}">${esc(e.body)}</textarea></details>
     ${NOTE(e.id)}
-    <div class="acts"><button type="button" class="ok" data-k="email" data-id="${esc(e.id)}" data-d="approve">Approve and schedule</button><button type="button" data-k="email" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="email" data-id="${esc(e.id)}" data-d="reject">Decline</button></div>
+    ${e.auto?AUTOACTS('email',e.id):`<div class="acts"><button type="button" class="ok" data-k="email" data-id="${esc(e.id)}" data-d="approve">Approve and schedule</button><button type="button" data-k="email" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="email" data-id="${esc(e.id)}" data-d="reject">Decline</button></div>`}
     ${decLine('email',e.id,e.status)}</article>`}
 function scriptCard(e){return`<article data-item="script-${esc(e.id)}">
-    <div class="row"><span><b>${esc(e.id)}</b> · ${esc(e.channel||'Script')} <span class="pill">${esc(e.status||'pending')}</span></span><span>${esc(e.held||'Alex sends it himself')}</span></div>
+    <div class="row"><span><b>${esc(e.id)}</b> · ${esc(e.channel||'Script')} <span class="pill">${e.auto?'auto-sending':esc(e.status||'pending')}</span></span><span>${esc(e.held||'Alex sends it himself')}</span></div>
     ${e.why?`<p class="small muted">${esc(e.why)}</p>`:''}
-    <div class="mailbox"><div class="hdr">${/@/.test(e.to||'')?'To':'For'}: ${esc(e.to)}${/^Sends from/.test(e.held||'')?'<br>Cc: '+esc(CC):''}<br>${esc(e.subject)}</div><div class="pre">${esc(e.body)}</div></div>
+    <div class="mailbox"><div class="hdr">${/@/.test(e.to||'')?'To':'For'}: ${esc(e.to)}${/^(Sends from|Auto-sending from)/.test(e.held||'')?'<br>Cc: '+esc(CC):''}<br>${esc(e.subject)}</div><div class="pre">${esc(e.body)}</div></div>
     <details class="ed"><summary class="small">Edit before deciding</summary>
       <input class="subj-in" aria-label="Title for ${esc(e.id)}" value="${esc(e.subject)}">
       <textarea class="body-in" aria-label="Text for ${esc(e.id)}">${esc(e.body)}</textarea></details>
     ${NOTE(e.id)}
-    <div class="acts"><button type="button" class="ok" data-k="script" data-id="${esc(e.id)}" data-d="approve">${/^Sends from/.test(e.held||'')?'Approve and schedule':/^Wording only/.test(e.held||'')?'Approve wording':'Approve, remind me when to send'}</button><button type="button" data-k="script" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="script" data-id="${esc(e.id)}" data-d="reject">Decline</button></div>
+    ${e.auto?AUTOACTS('script',e.id):`<div class="acts"><button type="button" class="ok" data-k="script" data-id="${esc(e.id)}" data-d="approve">${/^Sends from/.test(e.held||'')?'Approve and schedule':/^Wording only/.test(e.held||'')?'Approve wording':'Approve, remind me when to send'}</button><button type="button" data-k="script" data-id="${esc(e.id)}" data-d="changes">Request changes</button><button type="button" class="no" data-k="script" data-id="${esc(e.id)}" data-d="reject">Decline</button></div>`}
     ${decLine('script',e.id,e.status)}</article>`}
 function actionCard(a,full){const steps=Array.isArray(a.how)?a.how:[];return`<article data-item="action-${esc(a.id)}">
     <div class="row"><span><b>${esc(a.id)}</b> · Action <span class="pill">${esc(a.status||'todo')}</span></span><span>${esc(a.owner||'')}</span></div>
@@ -509,20 +511,22 @@ async function approveBatch(){
   renderApprovals();$('ap-status').textContent=`Gmail should open in a new tab with the batch approval for ${its.length} drafts. Press send there. If nothing opens, email ${TO} with the subject: ${subject}`;
 }
 function renderApprovals(){
-  const el=$('ap-list');const pend=OUT.filter(e=>e.status!=='sent');
+  const el=$('ap-list');const autoE=OUT.filter(e=>e.auto),autoS=SCR.filter(x=>x.auto);
+  const pend=OUT.filter(e=>e.status!=='sent'&&!e.auto);
   const acts=ACTS.filter(a=>a.status!=='done');
-  const scr=SCR.filter(x=>x.status!=='approved'&&x.status!=='rejected');
-  if(!pend.length&&!acts.length&&!scr.length)return emptyBox(el,'<strong>Nothing waiting for approval.</strong>');
+  const scr=SCR.filter(x=>x.status!=='approved'&&x.status!=='rejected'&&!x.auto);
+  const autoHtml=(autoE.length||autoS.length)?`<h3 style="margin-top:18px">Auto-sending</h3><p class="small muted">Alex gave standing approval for club, partner and operator outreach and follow-ups on Dec 18. These send from coachalexboss at the best time with Vaughn on CC. Nothing here needs you; hold or stop any of them.</p>${autoE.map(emailCard).join('')}${autoS.map(scriptCard).join('')}`:'';
+  if(!pend.length&&!acts.length&&!scr.length)return autoHtml?(el.innerHTML='<p class="muted small">Nothing waiting for your approval.</p>'+autoHtml):emptyBox(el,'<strong>Nothing waiting for approval.</strong>');
   const emails=pend.map(emailCard).join('');
   const actsHtml=acts.map(a=>actionCard(a,false)).join('');
   const scrHtml=scr.map(scriptCard).join('');
-  const bIt=BATCH&&Array.isArray(BATCH.ids)?BATCH.ids.map(id=>SCR.find(x=>x.id===id)).filter(x=>x&&x.status!=='approved'&&x.status!=='rejected'&&!DONE['script:'+x.id]):[];
+  const bIt=BATCH&&Array.isArray(BATCH.ids)?BATCH.ids.map(id=>SCR.find(x=>x.id===id)).filter(x=>x&&!x.auto&&x.status!=='approved'&&x.status!=='rejected'&&!DONE['script:'+x.id]):[];
   const bHtml=bIt.length?`<article class="card batch"><div class="row"><span><b>${esc(BATCH.title||'Approve all')}</b></span><span>${bIt.length} drafts</span></div>
     ${BATCH.note?`<p class="small muted">${esc(BATCH.note)}</p>`:''}
     <ul class="small">${bIt.map(x=>`<li><b>${esc(x.id)}</b> · ${esc(x.channel||'')}: ${esc(x.held||'Alex sends it himself')}</li>`).join('')}</ul>
     <p class="small muted">Read each draft below first. One tap approves all of them exactly as written.</p>
     <div class="acts"><button type="button" class="ok" data-batch="1">Approve all ${bIt.length}</button></div></article>`:'';
-  el.innerHTML=bHtml+(scr.length?`<h3>Sprint scripts</h3><p class="small muted">Approving a script approves its wording. You send these yourself; the PM never does.</p>${scrHtml}<h3 style="margin-top:18px">Emails</h3>`:'')+(pend.length?`${scr.length?'':'<h3>Emails</h3>'}${emails}`:`<p class="muted small">No outreach emails waiting.</p>`)+(acts.length?`<h3 style="margin-top:18px">Actions</h3>${actsHtml}`:'');
+  el.innerHTML=bHtml+(scr.length?`<h3>Sprint scripts</h3><p class="small muted">Approving a script approves its wording. You send these yourself; the PM never does.</p>${scrHtml}<h3 style="margin-top:18px">Emails</h3>`:'')+(pend.length?`${scr.length?'':'<h3>Emails</h3>'}${emails}`:`<p class="muted small">No outreach emails waiting.</p>`)+(acts.length?`<h3 style="margin-top:18px">Actions</h3>${actsHtml}`:'')+autoHtml;
 }
 $('ap-list').addEventListener('click',e=>{if(e.target.closest('button[data-batch]')){approveBatch();return}const b=e.target.closest('button[data-d]');if(!b)return;decide(b.dataset.k,b.dataset.id,b.dataset.d,b)});
 let OPEN='';
