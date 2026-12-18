@@ -82,6 +82,11 @@ body.resizing{cursor:col-resize;user-select:none}
 .tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 8px;background:#0b0e13}
 .tabs button{flex:none;min-height:44px;padding:8px 12px;border:0;background:none;color:var(--muted);font-weight:600;font-size:14px;cursor:pointer;border-bottom:2px solid transparent}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--cta)}
+.navwrap{display:grid}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.subtabs[hidden]{display:none}
+.subtabs button{min-height:32px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);font-size:13px;cursor:pointer}
+.subtabs button[aria-pressed=true]{background:var(--accent);color:#0b1020;border-color:var(--accent)}
 .tabs .c{font-size:11px;font-weight:800;background:var(--cta);color:var(--cta-ink);border-radius:99px;padding:0 6px;margin-left:4px}
 .pane{overflow-y:auto;padding:16px;display:grid;gap:12px;align-content:start}
 .pane[hidden]{display:none}
@@ -224,11 +229,11 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
         <div class="legend" aria-hidden="true"><span><i style="background:var(--cta)"></i>Heli base, lodge or town</span><span><i style="background:var(--accent)"></i>Gateway</span><span>Number = items here</span></div>
       </div>
       <div class="bar">
-        <button type="button" class="stat hot" data-go="approve"><b id="st-ap">–</b><span>Waiting for approval</span></button>
+        <button type="button" class="stat hot" data-go="manage"><b id="st-wk">–</b><span>Due this week</span></button><b id="st-ap" hidden></b>
         <button type="button" class="stat" data-go="over"><b id="st-prep">–</b><span>Prospects to goal</span></button>
         <button type="button" class="stat" data-go="moves"><b id="st-moves">–</b><span>Open moves</span></button>
-        <button type="button" class="stat" data-go="contact"><b id="st-msgs">–</b><span>Messages to PM</span></button>
-        <button type="button" class="stat" data-go="mail"><b id="st-mail">–</b><span>Email replies</span></button>
+        <b id="st-msgs" hidden></b>
+        <button type="button" class="stat" data-go="mail"><b id="st-mail">–</b><span>Report replies</span></button>
         <div class="stat" style="cursor:default"><b id="st-sweep">–</b><span>Last PM sweep</span></div>
         <div class="tick" id="tick" aria-live="off"></div>
       </div>
@@ -236,23 +241,18 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
 
     <aside class="panel" aria-label="Details">
       <div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="Resize the panel. Drag, or use the arrow keys. Double click to reset." tabindex="0"></div>
+      <div class="navwrap">
       <div class="tabs" role="tablist" aria-label="Sections">
-        <button type="button" role="tab" data-tab="over" aria-selected="true">Overview</button>
-        <button type="button" role="tab" data-tab="place" aria-selected="false">Place</button>
-        <button type="button" role="tab" data-tab="approve" aria-selected="false">Approvals<span class="c" id="tc-ap" hidden></span></button>
-        <button type="button" role="tab" data-tab="moves" aria-selected="false">Moves</button>
-        <button type="button" role="tab" data-tab="offers" aria-selected="false">Offers</button>
-        <button type="button" role="tab" data-tab="manage" aria-selected="false">To-dos<span class="c" id="tc-manage" hidden></span></button>
-        <button type="button" role="tab" data-tab="sent" aria-selected="false">Outreach calendar</button>
-        <button type="button" role="tab" data-tab="track" aria-selected="false">Tracker<span class="c" id="tc-track" hidden></span></button>
-        <button type="button" role="tab" data-tab="guests" aria-selected="false">Guests</button>
-        <button type="button" role="tab" data-tab="map" aria-selected="false">Resources</button>
-        <button type="button" role="tab" data-tab="reports" aria-selected="false">Reports</button>
-        <button type="button" role="tab" data-tab="mail" aria-selected="false">Replies</button>
-        <button type="button" role="tab" data-tab="contact" aria-selected="false">Contact PM</button>
+        <button type="button" role="tab" data-grp="today" aria-selected="true">Today<span class="c" id="tc-manage" hidden></span></button>
+        <button type="button" role="tab" data-grp="outreach" aria-selected="false">Outreach<span class="c" id="tc-track" hidden></span></button>
+        <button type="button" role="tab" data-grp="people" aria-selected="false">People and operators</button>
+        <button type="button" role="tab" data-grp="library" aria-selected="false">Library</button>
+        <span id="tc-ap" style="display:none"></span>
+      </div>
+      <div class="subtabs" id="subtabs" role="group" aria-label="Views" hidden></div>
       </div>
 
-      <section class="pane" id="p-over" role="tabpanel" aria-label="Overview">
+      <section class="pane" id="p-over" role="tabpanel" aria-label="Overview" hidden>
         <div class="phead"><h2>Get on the heli. Get paid to be there.</h2><p>Alex and Vaughn's mission control for Alaska heli skiing at near zero cost. Paid guide and program roles come first, trades and comps second. Flights to the helibase are the only spend.</p></div>
         <div class="kv" id="ov-kv"></div>
         <div id="ov-prep"></div>
@@ -284,11 +284,12 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
         <div class="grid" id="offers-list"></div>
       </section>
 
-      <section class="pane" id="p-manage" role="tabpanel" aria-label="To-dos" hidden>
-        <div class="phead"><h2>To-dos</h2><p>One next action each, soonest first. The PM keeps these current every sweep.</p></div>
+      <section class="pane" id="p-manage" role="tabpanel" aria-label="Today">
+        <div class="phead"><h2>Today</h2><p>What needs you this week: calls, follow-ups, meetings and your to-dos.</p></div>
+        <div id="ev-list"></div>
+        <div id="wk-list"></div>
         <div class="who" id="mg-who" role="group" aria-label="Who is posting">I am <button type="button" data-me="Alex" aria-pressed="false">Alex</button><button type="button" data-me="Vaughn" aria-pressed="false">Vaughn</button></div>
         <div class="stages" id="td-owners" hidden></div>
-        <div id="ev-list"></div>
         <div id="td-list"></div>
         <p class="sec">Log progress</p>
         <form id="mg-form" class="card">
@@ -424,7 +425,7 @@ function mgMail(subject,body,msg){gmailTo(subject,body);$('mg-status').textConte
 function renderManage(){
   const nowMs=Date.now()-6*3600e3,fmt=x=>new Date(x).toLocaleString('en-US',{timeZone:'America/Denver',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
   const ev=EVENTS.filter(e=>Date.parse(e.end||e.start)>=nowMs).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
-  $('ev-list').innerHTML=ev.length?`<p class="sec">Meetings and events · ${ev.length}</p><div class="grid">${ev.map(e=>`<article class="card"><div class="row"><span><b>${esc(fmt(e.start))}${e.end?' to '+esc(new Date(e.end).toLocaleTimeString('en-US',{timeZone:'America/Denver',hour:'numeric',minute:'2-digit'})):''}</b> Denver</span><span>${esc(e.who||'')}</span></div><h3>${esc(e.title)}</h3>${e.where?`<p class="meta">${esc(e.where)}</p>`:''}${e.note?`<p class="small muted">${esc(e.note)}</p>`:''}</article>`).join('')}</div>`:'';
+  $('ev-list').innerHTML=ev.length?`<p class="sec">Meetings and events · ${ev.length}</p><div class="grid">${ev.map(e=>`<article class="card"><div class="row"><span><b>${esc(fmt(e.start))}${e.end?' to '+esc(new Date(e.end).toLocaleTimeString('en-US',{timeZone:'America/Denver',hour:'numeric',minute:'2-digit'})):''}</b> Denver</span><span class="pill">${esc(e.who||'')}</span></div><h3>${esc(e.title)}</h3>${e.where?`<p class="meta">${esc(e.where)}</p>`:''}${e.note?`<p class="small muted">${esc(e.note)}</p>`:''}</article>`).join('')}</div>`:'';
   const today=new Date().toISOString().slice(0,10);
   const open=TODO.filter(t=>t.status!=='done'&&t.status!=='dropped');
   const due=open.filter(t=>t.owner!=='AI'&&t.due&&t.due<=today).length;$('tc-manage').hidden=!due;$('tc-manage').textContent=due;
@@ -449,7 +450,17 @@ function renderSent(d){
   CAD=d.cadence&&Array.isArray(d.cadence.items)?d.cadence:{items:[]};
   const held=[...(d.outbox||[]).filter(e=>e.status==='held_by_alex').map(e=>({id:e.id,to:e.toName||e.to,subject:e.subject,body:e.body,kind:'Operator email'})),
     ...(d.scripts||[]).filter(x=>x.status==='held_by_alex').map(x=>({id:x.id,to:x.to,subject:x.subject,body:x.body,kind:x.channel||''}))];
-  CAD.held=held;paintCal();
+  CAD.held=held;paintCal();paintWeek();
+}
+function paintWeek(){
+  const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Denver'});
+  const end=new Date(Date.now()+7*864e5).toLocaleDateString('en-CA',{timeZone:'America/Denver'});
+  const xs=(CAD.items||[]).filter(x=>x.status==='due'&&(x.at||'').slice(0,10)<=end);
+  $('st-wk').textContent=xs.length;
+  const by={};xs.forEach(x=>{const k=(x.at||'').slice(0,10);(by[k]=by[k]||[]).push(x)});
+  const li=x=>{const tel=x.phone?` · <a href="tel:${esc(x.phone.replace(/[^\d+x]/g,'').replace(/x.*/,''))}">${esc(x.phone)}</a>`:'';
+    return `<li><span class="tch t${x.touch}">${x.touch}</span> <b>${esc(x.org)}</b>: ${x.kind==='call'?'call':'write the follow-up'}, ${esc(x.label||'')}${x.kind==='call'?(tel||' · no number yet'):''}</li>`};
+  $('wk-list').innerHTML=`<p class="sec">Outreach due in the next 7 days · ${xs.length}</p>`+(xs.length?Object.keys(by).sort().map(k=>`<article class="card"><div class="row"><b>${esc(fd(k))}</b>${k<today?'<span class="pill" style="color:var(--warn)">overdue</span>':''}</div><ul class="small" style="margin:0;padding-left:18px;display:grid;gap:4px">${by[k].map(li).join('')}</ul></article>`).join('')+'<p class="small muted">Voicemail scripts and the full plan: Outreach, Calendar.</p>':'<p class="small muted">Nothing due this week. The full plan is in Outreach, Calendar.</p>');
 }
 function paintCal(){
   const gl=t=>t?` · <a href="https://mail.google.com/mail/u/?authuser=coachalexboss@gmail.com#all/${encodeURIComponent(t)}" target="_blank" rel="noopener noreferrer">Open thread</a>`:'';
@@ -471,7 +482,7 @@ function paintCal(){
   const ent=x=>{const done=x.status==='sent';const pill=done?'<span class="pill" style="color:var(--ok)">done</span>':x.status==='skip'?'<span class="pill">skip, they replied</span>':x.kind==='call'?'<span class="pill" style="color:var(--warn)">you call</span>':'<span class="pill" style="color:var(--warn)">you write it</span>';
     const tel=x.phone?`<a href="tel:${esc(x.phone.replace(/[^\d+x]/g,'').replace(/x.*/,''))}">${esc(x.phone)}</a>`:'';
     return `<article class="card cal-e${done?' done':''}"><div class="row"><span><span class="tch t${x.touch}">${x.touch}</span> Touch ${x.touch} · ${esc(KIND[x.kind]||x.kind)}</span>${pill}</div>
-      <h3>${esc(x.org)}</h3><p class="small">${esc(x.label||'')}${x.touch>2&&tel?' · '+tel:''}${x.askFor&&x.touch>2?' · ask for '+esc(x.askFor):''}${gl(x.threadId)}</p>
+      <h3>${esc(x.org)}</h3>${x.touch===1&&x.reply?`<p class="small" style="color:var(--ok)">Reply: ${esc(x.reply)}</p>`:x.touch===1&&x.stage?`<p class="small muted">${esc(x.stage)}${/auto/.test(x.stage)?' (does not count as a reply)':''}</p>`:''}<p class="small">${esc(x.label||'')}${x.touch>2&&tel?' · '+tel:''}${x.askFor&&x.touch>2?' · ask for '+esc(x.askFor):''}${gl(x.threadId)}</p>
       ${x.note?`<p class="small muted">${esc(x.note)}</p>`:''}
       ${x.voicemail?`<details><summary class="small">Voicemail script</summary><p class="small">${esc(x.voicemail)}</p></details>`:''}</article>`};
   const ag=days.map(k=>{const dt=new Date(k+'T12:00:00Z');return `<section class="cal-day" id="cd-${k}"><h3>${DN[dt.getUTCDay()]} ${esc(fd(k))}${k===today?' <span class="pill">today</span>':''}</h3><div class="grid">${by[k].map(ent).join('')}</div></section>`}).join('');
@@ -685,9 +696,15 @@ $('msg-copy').addEventListener('click',async()=>{const m=compose();if(!m)return;
   catch(e){$('msg-status').textContent='Copy did not work here. Email '+TO+' with the subject '+m.subject+'.'}});
 
 /* tabs */
-const TABS=[...document.querySelectorAll('[data-tab]')];
-function selectTab(t){TABS.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t);const p=$('p-'+t);if(p)p.scrollTop=0}
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)selectTab(b.dataset.tab)});
+const GROUPS={today:[['manage','Today']],outreach:[['sent','Calendar'],['track','Tracker']],people:[['over','Overview'],['place','Place'],['map','Operators and resources'],['offers','Offers'],['guests','Guests']],library:[['reports','Reports'],['moves','Ideas and moves'],['mail','Report replies']]};
+const GOF={approve:'sent',contact:'manage'};const LASTSUB={};
+const TABS=[...document.querySelectorAll('[data-grp]')];
+function selectTab(t){t=GOF[t]||t;const g=Object.keys(GROUPS).find(k=>GROUPS[k].some(x=>x[0]===t))||'today';if(!GROUPS[g].some(x=>x[0]===t))t=GROUPS[g][0][0];LASTSUB[g]=t;
+  TABS.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.grp===g)));
+  const st=$('subtabs');st.hidden=GROUPS[g].length<2;st.innerHTML=GROUPS[g].map(([k,l])=>`<button type="button" data-sub="${k}" aria-pressed="${k===t}">${l}</button>`).join('');
+  document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t);const p=$('p-'+t);if(p)p.scrollTop=0}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(b)selectTab(LASTSUB[b.dataset.grp]||GROUPS[b.dataset.grp][0][0])});
+$('subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)selectTab(b.dataset.sub)});
 document.querySelector('.bar').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)selectTab(b.dataset.go)});
 
 /* places */
