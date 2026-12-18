@@ -222,7 +222,8 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
         <button type="button" role="tab" data-tab="approve" aria-selected="false">Approvals<span class="c" id="tc-ap" hidden></span></button>
         <button type="button" role="tab" data-tab="moves" aria-selected="false">Moves</button>
         <button type="button" role="tab" data-tab="offers" aria-selected="false">Offers</button>
-        <button type="button" role="tab" data-tab="manage" aria-selected="false">Management<span class="c" id="tc-manage" hidden></span></button>
+        <button type="button" role="tab" data-tab="manage" aria-selected="false">To-dos<span class="c" id="tc-manage" hidden></span></button>
+        <button type="button" role="tab" data-tab="sent" aria-selected="false">Sent and held</button>
         <button type="button" role="tab" data-tab="track" aria-selected="false">Tracker<span class="c" id="tc-track" hidden></span></button>
         <button type="button" role="tab" data-tab="guests" aria-selected="false">Guests</button>
         <button type="button" role="tab" data-tab="map" aria-selected="false">Resources</button>
@@ -263,21 +264,25 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
         <div class="grid" id="offers-list"></div>
       </section>
 
-      <section class="pane" id="p-manage" role="tabpanel" aria-label="Management" hidden>
-        <div class="phead"><h2>Management</h2><p>Your task list, kept current by the PM each sweep, and a log of what you have done.</p></div>
+      <section class="pane" id="p-manage" role="tabpanel" aria-label="To-dos" hidden>
+        <div class="phead"><h2>To-dos</h2><p>One next action each, soonest first. The PM keeps these current every sweep.</p></div>
         <div class="who" id="mg-who" role="group" aria-label="Who is posting">I am <button type="button" data-me="Alex" aria-pressed="false">Alex</button><button type="button" data-me="Vaughn" aria-pressed="false">Vaughn</button></div>
+        <div class="stages" id="td-owners" hidden></div>
+        <div id="td-list"></div>
         <p class="sec">Log progress</p>
         <form id="mg-form" class="card">
-          <label class="small muted" for="mg-text">What happened? For example: texted 10 people, talked to the ski school desk.</label>
+          <label class="small muted" for="mg-text">What happened? For example: called Dallas Ski Club, talked to the ski school desk.</label>
           <textarea id="mg-text" rows="3" maxlength="2000"></textarea>
           <div class="acts"><button type="submit" class="ok">Log it</button></div>
           <p class="status" id="mg-status" role="status"></p>
         </form>
-        <p class="sec">To do</p>
-        <div class="stages" id="td-owners" role="group" aria-label="Filter by owner"></div>
-        <div id="td-list" class="grid"></div>
         <p class="sec">Progress log</p>
         <div id="lg-list" class="grid"></div>
+      </section>
+
+      <section class="pane" id="p-sent" role="tabpanel" aria-label="Sent and held" hidden>
+        <div class="phead"><h2>Sent and held</h2><p>Everything already sent, and the pitches on hold for you to write yourself.</p></div>
+        <div id="sh-list"></div>
       </section>
 
       <section class="pane" id="p-track" role="tabpanel" aria-label="Outreach tracker" hidden>
@@ -387,6 +392,7 @@ async function fp(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEn
 let OUT=[],ACTS=[],SCR=[],SCHED={},TRK=[],BATCH=null;
 const fd=x=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(x||'');return m?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+(+m[3]):(x||'')};
 let TODO=[],LOG=[],tdOwner='';
+const OFF=st=>['sent','reminded','held_by_alex','withdrawn','cancelled','rejected'].includes(st||'');
 const MGP={};try{Object.assign(MGP,JSON.parse(localStorage.getItem('hsim-mg')||'{}'))}catch(e){}
 function saveMG(){try{localStorage.setItem('hsim-mg',JSON.stringify(MGP))}catch(e){}}
 function gmailTo(subject,body){
@@ -397,19 +403,34 @@ function mgMail(subject,body,msg){gmailTo(subject,body);$('mg-status').textConte
 function renderManage(){
   const today=new Date().toISOString().slice(0,10);
   const open=TODO.filter(t=>t.status!=='done'&&t.status!=='dropped');
-  const owners=[...new Set(open.map(t=>t.owner).filter(Boolean))];
-  $('td-owners').innerHTML=`<button type="button" data-o="" aria-pressed="${!tdOwner}">All <b>${open.length}</b></button>`+owners.map(o=>`<button type="button" data-o="${esc(o)}" aria-pressed="${tdOwner===o}">${esc(o)} <b>${open.filter(t=>t.owner===o).length}</b></button>`).join('');
-  const due=open.filter(t=>t.due&&t.due<today).length;$('tc-manage').hidden=!due;$('tc-manage').textContent=due;
-  const list=open.filter(t=>!tdOwner||t.owner===tdOwner).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
-  const done=TODO.filter(t=>t.status==='done').slice(-5).reverse();
-  $('td-list').innerHTML=(list.length?list.map(t=>{const late=t.due&&t.due<today,p=MGP['done:'+t.id];return`<article class="card${late?' late':''}" data-todo="${esc(t.id)}">
-    <div class="row"><span><b>${esc(t.id)}</b> · ${esc(t.owner||'')}${t.area?' · '+esc(t.area):''}</span><span>${t.due?(late?'<b class="odl">Overdue</b> ':'Due ')+esc(fd(t.due)):''}</span></div>
+  const due=open.filter(t=>t.owner!=='AI'&&t.due&&t.due<=today).length;$('tc-manage').hidden=!due;$('tc-manage').textContent=due;
+  const byDue=(a,b)=>(a.due||'9').localeCompare(b.due||'9');
+  const card=(t,who)=>{const late=t.due&&t.due<today,now=t.due===today,p=MGP['done:'+t.id],shared=/and/.test(t.owner||'');return`<article class="card${late?' late':''}" data-todo="${esc(t.id)}">
+    <div class="row"><span><b>${esc(t.id)}</b>${t.area?' · '+esc(t.area):''}${shared?` · with ${who==='Alex'?'Vaughn':'Alex'}`:''}</span><span>${t.due?(late?'<b class="odl">Overdue</b> ':now?'<b>Today</b> ':'Due ')+esc(fd(t.due)):'No date'}</span></div>
     <h3>${esc(t.title)}</h3>${t.note?`<p class="small muted">${esc(t.note)}</p>`:''}
-    ${t.owner==='AI'?'<p class="meta">The PM handles this.</p>':p?`<p class="dec">You marked it done ${when(p)}. Waiting for the PM sweep.</p>`:`<div class="acts"><button type="button" class="ok" data-td="${esc(t.id)}">Mark done</button></div>`}</article>`}).join(''):'<div class="empty"><strong>Nothing open.</strong></div>')
+    ${p?`<p class="dec">Marked done ${when(p)}. Waiting for the PM sweep.</p>`:`<div class="acts"><button type="button" class="ok" data-td="${esc(t.id)}">Mark done</button></div>`}</article>`};
+  const list=who=>open.filter(t=>t.owner===who||t.owner==='Alex and Vaughn').sort(byDue);
+  const sec=who=>{const l=list(who);return`<p class="sec">${who} · ${l.length} open</p><div class="grid">${l.length?l.map(t=>card(t,who)).join(''):'<div class="empty"><strong>Nothing open.</strong></div>'}</div>`};
+  const ai=open.filter(t=>t.owner==='AI').sort(byDue);
+  const done=TODO.filter(t=>t.status==='done').slice(-5).reverse();
+  $('td-list').innerHTML=sec('Alex')+sec('Vaughn')
+   +(ai.length?`<details class="card"><summary class="small">The PM is handling ${ai.length}</summary><ul class="small">${ai.map(t=>`<li><b>${esc(t.id)}</b> ${esc(t.title)}${t.due?' · '+esc(fd(t.due)):''}</li>`).join('')}</ul></details>`:'')
    +(done.length?`<p class="small muted">Recently done: ${done.map(t=>esc(t.id)+' '+esc(t.title)).join(' · ')}</p>`:'');
   const pend=(MGP.log||[]).filter(x=>!LOG.some(l=>l.text===x.text));
   const all=[...pend.map(x=>({...x,pending:true})),...LOG.slice().reverse()];
   $('lg-list').innerHTML=all.length?all.slice(0,50).map(l=>`<article class="card"><p class="meta">${l.auto?'<span class="pill">auto</span> ':''}${esc(l.by||'')} · ${when(l.at)}${l.source?' · '+esc(l.source):''}${l.todo?' · ticked '+esc(l.todo):''}${l.pending?' · waiting for the PM sweep':''}</p><p>${esc(l.text)}</p>${l.reply?`<p class="small muted">PM: ${esc(l.reply)}</p>`:''}</article>`).join(''):'<div class="empty"><strong>No entries yet.</strong> Log your first update above.</div>';
+}
+function renderSent(d){
+  const gl=t=>t?` · <a href="https://mail.google.com/mail/u/?authuser=coachalexboss@gmail.com#all/${encodeURIComponent(t)}" target="_blank" rel="noopener noreferrer">Open thread</a>`:'';
+  const SC={};(d.schedule||[]).forEach(x=>{if(x&&x.id)SC[x.id]=x});
+  const held=[...(d.outbox||[]).filter(e=>e.status==='held_by_alex').map(e=>({id:e.id,to:e.toName||e.to,subject:e.subject,body:e.body,kind:'Operator email'})),
+    ...(d.scripts||[]).filter(x=>x.status==='held_by_alex').map(x=>({id:x.id,to:x.to,subject:x.subject,body:x.body,kind:x.channel||''}))];
+  const sent=[...(d.outbox||[]).filter(e=>e.status==='sent').map(e=>({id:e.id,to:e.toName||e.to,subject:e.subject,at:e.sentAt||(SC[e.id]||{}).sentAt,th:e.gmailThreadId||(SC[e.id]||{}).threadId})),
+    ...(d.scripts||[]).filter(x=>x.status==='sent'||x.status==='reminded').map(x=>({id:x.id,to:x.to,subject:x.subject,at:x.sentAt||(SC[x.id]||{}).sentAt,th:x.gmailThreadId||(SC[x.id]||{}).threadId,form:!/@/.test(x.to||'')})),
+    ...(d.schedule||[]).filter(x=>x.status==='sent'&&/-FU7$/.test(x.id)).map(x=>({id:x.id,to:x.to||'',subject:'Follow-up',at:x.sentAt,th:x.threadId}))]
+    .sort((a,b)=>(b.at||'').localeCompare(a.at||''));
+  $('sh-list').innerHTML=`<p class="sec">On hold for you to write · ${held.length}</p><p class="small muted">You asked to write pitches yourself. Nothing here is scheduled. Use the draft as notes if it helps.</p><div class="grid">${held.length?held.map(h=>`<article class="card"><div class="row"><span><b>${esc(h.id)}</b> · ${esc(h.kind)}</span><span class="pill">on hold</span></div><h3>${esc(h.to||'')}</h3><details><summary class="small">Draft notes: ${esc(h.subject||'')}</summary><div class="pre small">${esc(h.body||'')}</div></details></article>`).join(''):'<div class="empty"><strong>Nothing on hold.</strong></div>'}</div>
+  <p class="sec">Sent · ${sent.length}</p><div class="grid">${sent.length?sent.map(x=>`<article class="card"><div class="row"><span><b>${esc(x.id)}</b>${x.form?' · contact form':''}</span><span>${x.at?esc(when(x.at)):''}</span></div><h3>${esc(x.to||'')}</h3><p class="small muted">${esc(x.subject||'')}${gl(x.th)}</p></article>`).join(''):'<div class="empty"><strong>Nothing sent yet.</strong></div>'}</div>`;
 }
 $('mg-who').addEventListener('click',e=>{const b=e.target.closest('[data-me]');if(!b)return;ME=b.dataset.me;try{localStorage.setItem('hsim-me',ME)}catch(x){}paintMe()});
 $('mg-form').addEventListener('submit',e=>{e.preventDefault();const t=$('mg-text').value.trim();if(!ME){$('mg-status').textContent='Pick Alex or Vaughn first.';return}if(!t){$('mg-status').textContent='Write what happened first.';return}
@@ -512,15 +533,15 @@ async function approveBatch(){
 }
 function renderApprovals(){
   const el=$('ap-list');const autoE=OUT.filter(e=>e.auto),autoS=SCR.filter(x=>x.auto);
-  const pend=OUT.filter(e=>e.status!=='sent'&&!e.auto);
+  const pend=OUT.filter(e=>!OFF(e.status)&&!e.auto);
   const acts=ACTS.filter(a=>a.status!=='done');
-  const scr=SCR.filter(x=>x.status!=='approved'&&x.status!=='rejected'&&!x.auto);
+  const scr=SCR.filter(x=>x.status!=='approved'&&!OFF(x.status)&&!x.auto);
   const autoHtml=(autoE.length||autoS.length)?`<h3 style="margin-top:18px">Auto-sending</h3><p class="small muted">Alex gave standing approval for club, partner and operator outreach and follow-ups on Dec 18. These send from coachalexboss at the best time with Vaughn on CC. Nothing here needs you; hold or stop any of them.</p>${autoE.map(emailCard).join('')}${autoS.map(scriptCard).join('')}`:'';
   if(!pend.length&&!acts.length&&!scr.length)return autoHtml?(el.innerHTML='<p class="muted small">Nothing waiting for your approval.</p>'+autoHtml):emptyBox(el,'<strong>Nothing waiting for approval.</strong>');
   const emails=pend.map(emailCard).join('');
   const actsHtml=acts.map(a=>actionCard(a,false)).join('');
   const scrHtml=scr.map(scriptCard).join('');
-  const bIt=BATCH&&Array.isArray(BATCH.ids)?BATCH.ids.map(id=>SCR.find(x=>x.id===id)).filter(x=>x&&!x.auto&&x.status!=='approved'&&x.status!=='rejected'&&!DONE['script:'+x.id]):[];
+  const bIt=BATCH&&Array.isArray(BATCH.ids)?BATCH.ids.map(id=>SCR.find(x=>x.id===id)).filter(x=>x&&!x.auto&&!OFF(x.status)&&x.status!=='approved'&&x.status!=='rejected'&&!DONE['script:'+x.id]):[];
   const bHtml=bIt.length?`<article class="card batch"><div class="row"><span><b>${esc(BATCH.title||'Approve all')}</b></span><span>${bIt.length} drafts</span></div>
     ${BATCH.note?`<p class="small muted">${esc(BATCH.note)}</p>`:''}
     <ul class="small">${bIt.map(x=>`<li><b>${esc(x.id)}</b> · ${esc(x.channel||'')}: ${esc(x.held||'Alex sends it himself')}</li>`).join('')}</ul>
@@ -648,17 +669,17 @@ $('ov-places').addEventListener('click',e=>{const b=e.target.closest('[data-loc]
 function renderGeo(d){
   D=d;LOCS=Array.isArray(d.locations)?d.locations:[];OPLOC={};(d.stacks||[]).forEach(s=>{if(s.op&&s.loc)OPLOC[s.op]=s.loc});
   const cnt=id=>byLoc(d.resources,id).length+byLoc(d.outbox,id).filter(e=>e.status!=='sent').length;
-  const pend=(d.outbox||[]).filter(e=>e.status!=='sent').length+(d.actions||[]).filter(a=>a.status!=='done').length+(d.scripts||[]).filter(x=>x.status!=='approved'&&x.status!=='rejected').length;
+  const pend=(d.outbox||[]).filter(e=>!OFF(e.status)&&!e.auto).length+(d.actions||[]).filter(a=>a.status!=='done').length+(d.scripts||[]).filter(x=>x.status!=='approved'&&!OFF(x.status)&&!x.auto).length;
   renderPrep(d.prep||{});
   $('st-ap').textContent=pend;$('tc-ap').textContent=pend;$('tc-ap').hidden=!pend;
-  $('ov-kv').innerHTML=[[LOCS.length,'Places'],[(d.resources||[]).length,'Resources'],[(d.outbox||[]).filter(e=>e.status!=='sent').length,'Emails to approve'],[(d.offers||[]).length,'Offers']].map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+  $('ov-kv').innerHTML=[[LOCS.length,'Places'],[(d.resources||[]).length,'Resources'],[(d.outbox||[]).filter(e=>!OFF(e.status)&&!e.auto).length,'Emails to approve'],[(d.offers||[]).length,'Offers']].map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
   $('ov-places').innerHTML=LOCS.map(l=>`<button type="button" data-loc="${esc(l.id)}"><b>${esc(l.name)}</b><span>${esc(l.kind||'')} · ${cnt(l.id)}</span></button>`).join('');
   const wide=(d.resources||[]).filter(r=>!r.loc);
   $('ov-wide').innerHTML=wide.length?wide.slice(0,8).map(resCard).join('')+(wide.length>8?`<button type="button" class="btn ghost" data-go2="map">See all ${wide.length} in Resources</button>`:''):'';
   const tk=[...(d.inbox||[]).slice(0,1).map(m=>['Reply',m.subject]),...(d.resources||[]).filter(r=>NEWS(r.type)).slice(0,2).map(r=>['News',r.name]),...(d.actions||[]).filter(a=>a.status!=='done'&&Number(a.priority)<=2).slice(0,2).map(a=>['Move',a.title])];
   $('tick').innerHTML=tk.length?tk.slice(0,4).map(([k,t])=>`<span title="${esc(t)}"><b>${esc(k)}</b> ${esc(t)}</span>`).join(''):'Nothing new since the last sweep.';
   $('top-sub').textContent='Alaska · updated '+ago(d.generatedAt);
-  renderOffers(d);renderGuests(d.guests||{});initTracker(d.tracker);TODO=Array.isArray(d.todos)?d.todos:[];LOG=Array.isArray(d.log)?d.log:[];renderManage();
+  renderOffers(d);renderGuests(d.guests||{});initTracker(d.tracker);TODO=Array.isArray(d.todos)?d.todos:[];LOG=Array.isArray(d.log)?d.log:[];renderManage();renderSent(d);
   initMap(cnt);
 }
 $('ov-wide').addEventListener('click',e=>{if(e.target.closest('[data-go2]'))selectTab('map')});
