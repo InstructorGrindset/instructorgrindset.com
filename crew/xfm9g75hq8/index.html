@@ -201,6 +201,45 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
 .card.batch{border:2px solid #c4892a;margin-bottom:14px}
 [data-todo] .row{gap:6px 12px;flex-wrap:wrap}
 #mg-form textarea{width:100%;min-height:80px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;margin:6px 0}
+
+/* one page dashboard (Alex 2026-12-21: everything on one page, less scrolling) */
+body{overflow:auto;font-size:13px;line-height:1.4}
+.app{height:auto;min-height:100vh;grid-template-rows:var(--top) auto}
+.stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:10px;align-items:start}
+.left,.panel{display:contents}
+.navwrap,.resizer{display:none!important}
+.bar{grid-column:1/-1;order:-10;border:1px solid var(--line);border-radius:10px;padding:6px 8px;gap:6px;flex-wrap:wrap}
+.stat{padding:4px 10px}.stat b{font-size:17px}.stat span{font-size:11px}
+.tick{flex:1 1 220px;font-size:12px}
+.pane{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;gap:8px;max-height:400px;overflow:auto;scroll-margin-top:8px}
+.pane.open{max-height:none}
+.pane.w2{grid-column:span 2}
+.pane.flash{outline:2px solid var(--cta)}
+.pane .phead{grid-template-columns:1fr auto;align-items:center;position:sticky;top:-10px;background:var(--bg2);padding:4px 0;z-index:2}
+.pane .phead p{display:none}
+.pane h2{font-size:14px;text-transform:none}
+.pane h3{font-size:13px}
+.pane .sec{font-size:11px;margin:4px 0 0}
+.pane .card{padding:8px;gap:3px;border-radius:8px}
+.pane .grid{gap:6px}
+.pane .small,.pane .meta{font-size:12px}
+.pane .btn{min-height:32px;padding:4px 10px;font-size:12px}
+.pane .acts button,.pane button.ok{min-height:26px;padding:1px 10px;font-size:12px}
+.more-btn{font-size:11px;padding:2px 8px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--muted);cursor:pointer;grid-row:1;grid-column:2}
+#geo{grid-column:span 2;order:5;height:400px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#p-pipe{order:1}#p-events{order:2}#p-week{order:3}#p-manage{order:4}#p-todov{order:4}#p-log{order:4}#p-ws{order:4}
+#p-sent{order:5}#p-track{order:6}#p-over{order:6}#p-place{order:6}
+#p-moves,#p-offers,#p-guests,#p-map,#p-reports,#p-mail{order:7}
+#p-approve,#p-contact{display:none}
+table.tr.dense th,table.tr.dense td{padding:4px 6px;font-size:12px}
+table.tr.dense tbody th{font-weight:400}
+.pane:not(.open) tr.more{display:none}
+.sc.ok{color:var(--ok)}.sc.bad{color:var(--warn)}.sc.mut{color:var(--muted)}
+.ws{list-style:none;margin:0;padding:0;display:grid;gap:6px}.ws li{display:grid;gap:1px;border-left:3px solid var(--accent);padding-left:8px}.ws span{color:var(--muted);font-size:12px}
+.pane .who{font-size:12px}.pane .who button{min-height:28px;padding:2px 8px;font-size:12px}
+@media(max-width:1400px){.stage{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.stage{grid-template-columns:1fr;padding:6px}.pane.w2,#geo{grid-column:auto}#geo{height:300px}.pane{max-height:340px}}
 </style>
 </head>
 <body class="locked">
@@ -229,11 +268,15 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
         <div class="legend" aria-hidden="true"><span><i style="background:var(--cta)"></i>Heli base, lodge or town</span><span><i style="background:var(--accent)"></i>Gateway</span><span>Number = items here</span></div>
       </div>
       <div class="bar">
-        <button type="button" class="stat hot" data-go="manage"><b id="st-wk">–</b><span>Due this week</span></button><b id="st-ap" hidden></b>
+        <div class="stat hot"><b id="st-today">–</b><span>Sent today</span></div>
+        <div class="stat"><b id="st-week">–</b><span>Sent this week</span></div>
+        <div class="stat"><b id="st-rep">–</b><span>Replies this week</span></div>
+        <button type="button" class="stat hot" data-go="week"><b id="st-wk">–</b><span>Due in 7 days</span></button><b id="st-ap" hidden></b>
+        <button type="button" class="stat" data-go="manage"><b id="st-todo">–</b><span>Alex to-dos open</span></button>
+        <div class="stat"><b id="st-pods">–</b><span>Pods booked</span></div>
         <button type="button" class="stat" data-go="over"><b id="st-prep">–</b><span>Prospects to goal</span></button>
         <button type="button" class="stat" data-go="moves"><b id="st-moves">–</b><span>Open moves</span></button>
-        <b id="st-msgs" hidden></b>
-        <button type="button" class="stat" data-go="mail"><b id="st-mail">–</b><span>Report replies</span></button>
+        <b id="st-msgs" hidden></b><b id="st-mail" hidden></b>
         <div class="stat" style="cursor:default"><b id="st-sweep">–</b><span>Last PM sweep</span></div>
         <div class="tick" id="tick" aria-live="off"></div>
       </div>
@@ -252,7 +295,7 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
       <div class="subtabs" id="subtabs" role="group" aria-label="Views" hidden></div>
       </div>
 
-      <section class="pane" id="p-over" role="tabpanel" aria-label="Overview" hidden>
+      <section class="pane" id="p-over" aria-label="Overview">
         <div class="phead"><h2>Get on the heli. Get paid to be there.</h2><p>Alex and Vaughn's mission control for Alaska heli skiing at near zero cost. Paid guide and program roles come first, trades and comps second. Flights to the helibase are the only spend.</p></div>
         <div class="kv" id="ov-kv"></div>
         <div id="ov-prep"></div>
@@ -262,7 +305,7 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
         <div class="grid" id="ov-wide"></div>
       </section>
 
-      <section class="pane" id="p-place" role="tabpanel" aria-label="Place" hidden>
+      <section class="pane" id="p-place" aria-label="Place">
         <div id="place-body"><div class="empty"><strong>Pick a pin on the map.</strong> Each place shows its opportunities, insider info, news, outreach and offers.</div></div>
       </section>
 
@@ -273,41 +316,67 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
         <div class="mail" id="ap-list"></div>
       </section>
 
-      <section class="pane" id="p-moves" role="tabpanel" aria-label="Next moves" hidden>
+      <section class="pane" id="p-moves" aria-label="Next moves">
         <div class="phead"><h2>Next moves</h2><p id="moves-upd">Simple, high leverage actions with how to steps</p></div>
         <div class="grid" id="moves-list"></div>
         <div id="move-detail" class="grid" hidden></div>
       </section>
 
-      <section class="pane" id="p-offers" role="tabpanel" aria-label="Offers" hidden>
+      <section class="pane" id="p-offers" aria-label="Offers">
         <div class="phead"><h2>Offers</h2><p id="offers-upd">What we can trade operators for seats, pay and comps</p></div>
         <div class="grid" id="offers-list"></div>
       </section>
 
-      <section class="pane" id="p-manage" role="tabpanel" aria-label="Today">
-        <div class="phead"><h2>Today</h2><p>What needs you this week: calls, follow-ups, meetings and your to-dos.</p></div>
+      <section class="pane w2" id="p-pipe" aria-label="Outreach status">
+        <div class="phead"><h2>Outreach status</h2></div>
+        <div id="pipe-list"></div>
+      </section>
+
+      <section class="pane" id="p-events" aria-label="Meetings and events">
+        <div class="phead"><h2>Meetings and events</h2></div>
         <div id="ev-list"></div>
+      </section>
+
+      <section class="pane" id="p-week" aria-label="Due in 7 days">
+        <div class="phead"><h2>Due in 7 days</h2></div>
         <div id="wk-list"></div>
+      </section>
+
+      <section class="pane" id="p-manage" aria-label="Alex to-dos">
+        <div class="phead"><h2>Alex to-dos</h2></div>
         <div class="who" id="mg-who" role="group" aria-label="Who is posting">I am <button type="button" data-me="Alex" aria-pressed="false">Alex</button><button type="button" data-me="Vaughn" aria-pressed="false">Vaughn</button></div>
         <div class="stages" id="td-owners" hidden></div>
         <div id="td-list"></div>
-        <p class="sec">Log progress</p>
-        <form id="mg-form" class="card">
+      </section>
+
+      <section class="pane" id="p-todov" aria-label="Vaughn to-dos">
+        <div class="phead"><h2>Vaughn to-dos</h2></div>
+        <div id="td-v"></div>
+      </section>
+
+      <section class="pane" id="p-ws" aria-label="Workstreams">
+        <div class="phead"><h2>Workstreams</h2></div>
+        <div id="ws-list"></div>
+      </section>
+
+      <section class="pane" id="p-log" aria-label="Latest activity">
+        <div class="phead"><h2>Latest activity</h2></div>
+        <details class="card"><summary class="small">Log progress</summary>
+        <form id="mg-form">
           <label class="small muted" for="mg-text">What happened? For example: called Dallas Ski Club, talked to the ski school desk.</label>
           <textarea id="mg-text" rows="3" maxlength="2000"></textarea>
           <div class="acts"><button type="submit" class="ok">Log it</button></div>
           <p class="status" id="mg-status" role="status"></p>
-        </form>
-        <p class="sec">Progress log</p>
+        </form></details>
         <div id="lg-list" class="grid"></div>
       </section>
 
-      <section class="pane" id="p-sent" role="tabpanel" aria-label="Outreach calendar" hidden>
+      <section class="pane w2" id="p-sent" aria-label="Outreach calendar">
         <div class="phead"><h2>Outreach calendar</h2><p>Four touches per pitch: two emails 7 days apart, then two calls with voicemail at the time they most likely pick up.</p></div>
         <div id="sh-list"></div>
       </section>
 
-      <section class="pane" id="p-track" role="tabpanel" aria-label="Outreach tracker" hidden>
+      <section class="pane w2" id="p-track" aria-label="Outreach tracker">
         <div class="phead"><h2>Outreach tracker</h2><p>One row per contact. It updates on every PM sweep from sends, replies and drafts.</p></div>
         <div class="stages" id="tr-stages" role="group" aria-label="Filter by stage"></div>
         <div class="trf">
@@ -320,24 +389,24 @@ table.tr tr.od{background:rgba(242,180,90,.08)}table.tr tr.od th{box-shadow:inse
         <div class="trwrap"><table class="tr"><thead><tr><th scope="col">Contact</th><th scope="col">Stage</th><th scope="col">Next touch</th></tr></thead><tbody id="tr-body"></tbody></table></div>
       </section>
 
-      <section class="pane" id="p-guests" role="tabpanel" aria-label="Guest pipeline" hidden>
+      <section class="pane" id="p-guests" aria-label="Guest pipeline">
         <div class="phead"><h2>Guest pipeline</h2><p id="guests-upd">Heli ready contacts for a hosted coached week</p></div>
         <div id="guests-list" class="grid"></div>
       </section>
 
-      <section class="pane" id="p-map" role="tabpanel" aria-label="Resource map" hidden>
+      <section class="pane" id="p-map" aria-label="Resource map">
         <div class="phead"><h2>Resource map</h2><p id="map-upd">Operators, needs, programs and pathways</p></div>
         <div class="filters" id="map-filters" role="group" aria-label="Filter resources"></div>
         <div class="grid" id="map-list"></div>
       </section>
 
-      <section class="pane" id="p-reports" role="tabpanel" aria-label="Reports" hidden>
+      <section class="pane" id="p-reports" aria-label="Reports">
         <div class="phead"><h2>Reports</h2><p>Weekly reports and newsletters from the PM</p></div>
         <div class="mail" id="rep-list"></div>
         <p class="small" id="rep-links"></p>
       </section>
 
-      <section class="pane" id="p-mail" role="tabpanel" aria-label="Email replies" hidden>
+      <section class="pane" id="p-mail" aria-label="Email replies">
         <div class="phead"><h2>Email replies</h2><p>Replies to report emails, read and summarized by the PM</p></div>
         <div class="mail" id="mail-list"></div>
       </section>
@@ -438,7 +507,7 @@ function renderManage(){
   const sec=who=>{const l=list(who);return`<p class="sec">${who} · ${l.length} open</p><div class="grid">${l.length?l.map(t=>card(t,who)).join(''):'<div class="empty"><strong>Nothing open.</strong></div>'}</div>`};
   const ai=open.filter(t=>t.owner==='AI').sort(byDue);
   const done=TODO.filter(t=>t.status==='done').slice(-5).reverse();
-  $('td-list').innerHTML=sec('Alex')+sec('Vaughn')
+  $('td-v').innerHTML=sec('Vaughn');$('td-list').innerHTML=sec('Alex')
    +(ai.length?`<details class="card"><summary class="small">The PM is handling ${ai.length}</summary><ul class="small">${ai.map(t=>`<li><b>${esc(t.id)}</b> ${esc(t.title)}${t.due?' · '+esc(fd(t.due)):''}</li>`).join('')}</ul></details>`:'')
    +(done.length?`<p class="small muted">Recently done: ${done.map(t=>esc(t.id)+' '+esc(t.title)).join(' · ')}</p>`:'');
   const pend=(MGP.log||[]).filter(x=>!LOG.some(l=>l.text===x.text));
@@ -682,7 +751,7 @@ function render(d){
   else tl.innerHTML=msgs.map(m=>`<article class="${m.status==='answered'?'answered':m.status==='read'?'':'new'}">
     <div class="row small muted"><b style="color:var(--ink)">${esc(m.who)}</b> · ${esc(m.topic)} · ${when(m.createdAt)} · ${esc(m.status==='answered'?'answered':m.status==='read'?'seen by PM':'waiting')}</div>
     <p class="pre">${esc(m.body)}</p>${m.reply?`<div class="reply"><b>PM:</b> <span class="pre">${esc(m.reply)}</span></div>`:''}</article>`).join('');
-  renderGeo(d);
+  renderGeo(d);renderDash(d);
 }
 
 function compose(){const who=$('msg-who').value,topic=$('msg-topic').value,body=$('msg-body').value.trim();
@@ -697,15 +766,51 @@ $('msg-copy').addEventListener('click',async()=>{const m=compose();if(!m)return;
 
 /* tabs */
 const GROUPS={today:[['manage','Today']],outreach:[['sent','Calendar'],['track','Tracker']],people:[['over','Overview'],['place','Place'],['map','Operators and resources'],['offers','Offers'],['guests','Guests']],library:[['reports','Reports'],['moves','Ideas and moves'],['mail','Report replies']]};
-const GOF={approve:'sent',contact:'manage'};const LASTSUB={};
+const GOF={approve:'sent',contact:'manage',today:'manage'};const LASTSUB={};
 const TABS=[...document.querySelectorAll('[data-grp]')];
-function selectTab(t){t=GOF[t]||t;const g=Object.keys(GROUPS).find(k=>GROUPS[k].some(x=>x[0]===t))||'today';if(!GROUPS[g].some(x=>x[0]===t))t=GROUPS[g][0][0];LASTSUB[g]=t;
-  TABS.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.grp===g)));
-  const st=$('subtabs');st.hidden=GROUPS[g].length<2;st.innerHTML=GROUPS[g].map(([k,l])=>`<button type="button" data-sub="${k}" aria-pressed="${k===t}">${l}</button>`).join('');
-  document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+t);const p=$('p-'+t);if(p)p.scrollTop=0}
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-grp]');if(b)selectTab(LASTSUB[b.dataset.grp]||GROUPS[b.dataset.grp][0][0])});
-$('subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)selectTab(b.dataset.sub)});
+function selectTab(t){t=GOF[t]||t;const p=$('p-'+t);if(!p)return;if(p.hidden)p.hidden=false;p.classList.add('flash');setTimeout(()=>p.classList.remove('flash'),1200);p.scrollIntoView({behavior:'smooth',block:'start'})}
 document.querySelector('.bar').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)selectTab(b.dataset.go)});
+
+/* one page dashboard */
+const DEN=x=>new Date(x).toLocaleDateString('en-CA',{timeZone:'America/Denver'});
+function weekStart(){const t=new Date(DEN(Date.now())+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-((t.getUTCDay()+6)%7));return t.toISOString().slice(0,10)}
+const STAGEC=s=>/repl|meeting|call held|won/i.test(s||'')?'ok':/bounce|lost|unsub/i.test(s||'')?'bad':/held|draft/i.test(s||'')?'mut':'';
+function renderDash(d){
+  const today=DEN(Date.now()),wk=weekStart(),sch=Array.isArray(d.schedule)?d.schedule:[];
+  const sent=sch.filter(x=>x.sentAt&&(x.status==='sent'||x.status==='bounced'));
+  $('st-today').textContent=sent.filter(x=>DEN(x.sentAt)===today).length;
+  const k=(d.prep&&d.prep.kpi)||{};
+  $('st-week').textContent=k.week===wk&&k.sent!=null?k.sent:sent.filter(x=>DEN(x.sentAt)>=wk).length;
+  $('st-rep').textContent=k.week===wk&&k.replies!=null?k.replies:'–';
+  $('st-pods').textContent=k.pods!=null?k.pods:'–';
+  const open=(d.todos||[]).filter(t=>t.status!=='done'&&t.status!=='dropped');
+  $('st-todo').textContent=open.filter(t=>t.owner==='Alex'||t.owner==='Alex and Vaughn').length;
+  /* outreach status: one row per pitch, newest first */
+  const items=(d.cadence&&d.cadence.items)||[],by={};
+  items.forEach(x=>{(by[x.id]=by[x.id]||[]).push(x)});
+  const nowIso=new Date().toISOString();
+  const rows=Object.values(by).map(xs=>{const t1=xs.find(x=>x.touch===1)||xs[0];const nx=xs.filter(x=>x.status==='due').sort((a,b)=>Date.parse(a.at)-Date.parse(b.at))[0];return{t1,nx}}).sort((a,b)=>Date.parse(b.t1.at)-Date.parse(a.t1.at));
+  sch.filter(x=>x.status==='bounced'||x.status==='scheduled').forEach(x=>{if(!by[x.id])rows.unshift({t1:{id:x.id,org:((d.tracker||[]).find(r=>r.id===x.id)||{}).name||x.to||x.id,threadId:x.threadId,at:x.sentAt||x.sendAt,stage:x.status==='bounced'?'bounced':'scheduled '+fd(DEN(x.sendAt))},nx:null})});
+  const th=id=>id?`https://mail.google.com/mail/u/?authuser=coachalexboss@gmail.com#all/${encodeURIComponent(id)}`:'';
+  $('pipe-list').innerHTML=rows.length?`<p class="small muted">${rows.length} pitches. Next touch is the earliest open touch.</p><div class="trwrap"><table class="tr dense"><thead><tr><th>Pitch</th><th>Sent or due</th><th>Stage</th><th>Next touch</th></tr></thead><tbody>${rows.map((r,i)=>{const st=r.t1.stage||(r.t1.status==='live'?'live':'sent');const u=th(r.t1.threadId);return`<tr${i>=12?' class="more"':''}><th scope="row"><b>${esc(r.t1.id)}</b> ${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(r.t1.org||'')}</a>`:esc(r.t1.org||'')}</th><td>${r.t1.at?esc(fd(DEN(r.t1.at))):''}</td><td class="sc ${STAGEC(st)}">${esc(st)}</td><td>${r.nx?`<span class="tch t${r.nx.touch}">${r.nx.touch}</span> ${esc(fd(DEN(r.nx.at)))}${r.nx.kind==='call'?' call':''}`:'<span class="muted">none</span>'}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty"><strong>No pitches sent yet.</strong></div>';
+  /* workstreams */
+  const ops=(d.tracker||[]).filter(r=>r.type==='Operator');
+  const opsLive=items.filter(x=>x.touch===1&&/^E/.test(x.id));
+  const held=(d.outbox||[]).filter(e=>e.status==='held_by_alex').length+(d.scripts||[]).filter(x=>x.status==='held_by_alex').length;
+  const ev=(d.events||[]).filter(e=>DEN(e.end||e.start)>=today).length;
+  const ws=[
+    ['Club and alumni outreach',`${items.filter(x=>x.touch===1&&!/^E/.test(x.id)).length} pitches sent, ${held} held for you to write. Follow-ups Dec 28.`],
+    ['Operators',opsLive.map(x=>`${esc(x.org)}: ${esc(x.stage||'sent')}`).join(' · ')||'None yet'],
+    ['Camp and pods',`${k.pods??0} pods booked, ${k.signups??0} signups, ${k.briefings??0} briefings this week. ${(d.prep&&d.prep.total)||0} prospects of ${(d.prep&&d.prep.goal)||100}.`],
+    ['Meetings',`${ev} upcoming`],
+    ['Ideas and moves',`${(d.actions||[]).filter(a=>a.status!=='done').length} open`]];
+  $('ws-list').innerHTML=`<ul class="ws">${ws.map(([a,b])=>`<li><b>${esc(a)}</b><span>${b}</span></li>`).join('')}</ul>`;
+  capLists();
+}
+/* every card: capped height, Show all toggles */
+function capLists(){document.querySelectorAll('.panel .pane').forEach(p=>{const h=p.querySelector('.phead');if(!h||h.querySelector('.more-btn'))return;
+  const b=document.createElement('button');b.type='button';b.className='more-btn';b.textContent='Show all';b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',()=>{const o=p.classList.toggle('open');b.textContent=o?'Show less':'Show all';b.setAttribute('aria-expanded',String(o))});h.appendChild(b)})}
 
 /* places */
 const OPP=t=>/^Need:|Program|Guide training|Volunteer|Discount|Travel agent|Heli operator/.test(t||'');
