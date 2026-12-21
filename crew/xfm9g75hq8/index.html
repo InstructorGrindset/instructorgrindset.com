@@ -784,7 +784,7 @@ function renderGoals(d){const g=d.goals||{},r=g.referral||{},pd=g.pods||{},k=(d.
   const money=n=>'$'+Number(n||0).toLocaleString('en-US');
   const bar=(cls,lab,n,goal,extra)=>{const pc=goal?Math.min(100,Math.round(100*n/goal)):0;return`<div class="gbar ${cls}"><div class="gl"><b>${esc(lab)}</b><span>${esc(String(n))} of ${esc(String(goal))}${extra||''}</span></div><div class="gt" role="progressbar" aria-label="${esc(lab)}" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${n}"><i style="width:${pc}%"></i></div></div>`};
   if(!r.goal){$('goals').hidden=true;return}
-  $('goals').innerHTML=bar('big','Majestic referrals: 20 booked guests earns each of you a heli trip',r.booked||0,r.goal,` booked · ${r.referred||0} referred · ${money(r.earned)} earned of about ${money(r.goal*(r.commissionPerTrip||0))} (${r.commissionPct||10}%, about ${money(r.commissionPerTrip)} a trip) · tail guide trips sold: ${r.tailGuideTrips||0}`)
+  $('goals').innerHTML=bar('big',r.label||'Your goal: 20 referrals',r.booked||0,r.goal,` booked · ${r.referred||0} referred · ${money(r.earned)} cash earned of about ${money(r.goal*(r.commissionPerTrip||0))} (${r.commissionPct||10}% cash, about ${money(r.commissionPerTrip)} a trip) · tail guide trips sold: ${r.tailGuideTrips||0}`)
    +bar('small','Camp pods booked',k.pods||0,pd.goal||20,'');}
 function renderDash(d){
   const today=DEN(Date.now()),wk=weekStart(),sch=Array.isArray(d.schedule)?d.schedule:[];
