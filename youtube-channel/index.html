@@ -106,7 +106,7 @@
     </main>
   </div>
 
-  <div class="footer-wrap"><p class="footer">© Instructor Grindset by <a href="https://coachalexboss.com/">Coach Alex Boss</a></p></div>
+  <div class="footer-wrap"><p class="footer">© Instructor Grindset by <a href="https://coachalexboss.com/">Coach Alex Boss</a> · <a href="/privacy/">Privacy</a></p></div>
 
   <!-- YouTube loader (hardcoded channelId; one fewer API call) -->
   <script>
@@ -154,7 +154,7 @@ const CHANNEL_ID = 'UCIa3wQYBROQwsR0bMJInDfw';
 
     function iframeHTML(videoId, title = 'YouTube video'){
       title = escAttr(title || 'YouTube video');
-      const src = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1`;
+      const src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1`;
       return `<iframe src="${src}" title="${title}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen></iframe>`;
