@@ -133,6 +133,8 @@ form.msg textarea{min-height:130px;resize:vertical}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .acts .ok{background:var(--ok);color:#0b0e13;border-color:var(--ok)}
 .acts .no{color:var(--warn);border-color:var(--warn)}
+.acts a.btn{background:none;min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid var(--accent);color:var(--accent);font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.cf-text{width:100%;min-height:120px;font:inherit;font-size:14px;background:var(--s2);color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px}
 .mailbox{background:#0b0e13;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
 .mailbox .hdr{font-size:12px;color:var(--muted);margin-bottom:6px}
 details.ed textarea{width:100%;min-height:160px;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0b0e13}
@@ -508,11 +510,20 @@ function renderManage(){
     <div class="row"><span><b>${esc(t.id)}</b>${t.area?' · '+esc(t.area):''}${shared?` · with ${who==='Alex'?'Vaughn':'Alex'}`:''}</span><span>${t.due?(late?'<b class="odl">Overdue</b> ':now?'<b>Today</b> ':'Due ')+esc(fd(t.due)):'No date'}</span></div>
     <h3>${esc(t.title)}</h3>${t.note?`<p class="small muted">${esc(t.note)}</p>`:''}
     ${p?`<p class="dec">Marked done ${when(p)}. Waiting for the PM sweep.</p>`:`<div class="acts"><button type="button" class="ok" data-td="${esc(t.id)}">Mark done</button></div>`}</article>`};
-  const list=who=>open.filter(t=>t.owner===who||t.owner==='Alex and Vaughn').sort(byDue);
+  const isF=t=>t.kind==='form';
+  const list=who=>open.filter(t=>!isF(t)&&(t.owner===who||t.owner==='Alex and Vaughn')).sort(byDue);
+  const forms=open.filter(isF).sort((a,b)=>(a.tripStart||'9').localeCompare(b.tripStart||'9')||a.id.localeCompare(b.id));
+  const fcard=t=>{const p=MGP['done:'+t.id];return`<article class="card" data-todo="${esc(t.id)}">
+    <div class="row"><span><b>${esc(t.id)}</b>${t.target?' · '+esc(t.target):''}</span><span>${t.tripStart?'Trip '+esc(fd(t.tripStart))+(t.tripEnd?' to '+esc(fd(t.tripEnd)):''):''}</span></div>
+    <h3>${esc(t.group||t.title)}</h3>${t.note?`<p class="small muted">${esc(t.note)}</p>`:''}
+    <textarea class="cf-text" readonly aria-label="Text to paste for ${esc(t.group||t.id)}">${esc(t.copyText||'')}</textarea>
+    ${p?`<p class="dec">Marked sent ${when(p)}. Waiting for the PM sweep.</p>`:`<div class="acts"><button type="button" data-cfcopy="${esc(t.id)}">Copy text</button>${t.formUrl?`<a class="btn" href="${esc(t.formUrl)}" target="_blank" rel="noopener">Open form</a>`:''}<button type="button" class="ok" data-td="${esc(t.id)}">Sent it</button></div>`}</article>`};
+  const today10=forms.slice(0,10),later=forms.slice(10);
+  const fsec=forms.length?`<p class="sec">Contact forms · today's ${today10.length} of ${forms.length} left</p><p class="small muted">About 10 a day, earliest trips first. Copy the text, open the form, paste, submit, then tap Sent it.</p><div class="grid">${today10.map(fcard).join('')}</div>${later.length?`<details class="card"><summary class="small">Later batches · ${later.length}</summary><div class="grid">${later.map(fcard).join('')}</div></details>`:''}`:'';
   const sec=who=>{const l=list(who);return`<p class="sec">${who} · ${l.length} open</p><div class="grid">${l.length?l.map(t=>card(t,who)).join(''):'<div class="empty"><strong>Nothing open.</strong></div>'}</div>`};
   const ai=open.filter(t=>t.owner==='AI').sort(byDue);
   const done=TODO.filter(t=>t.status==='done').slice(-5).reverse();
-  $('td-v').innerHTML=sec('Vaughn');$('td-list').innerHTML=sec('Alex')
+  $('td-v').innerHTML=sec('Vaughn');$('td-list').innerHTML=sec('Alex')+fsec
    +(ai.length?`<details class="card"><summary class="small">The PM is handling ${ai.length}</summary><ul class="small">${ai.map(t=>`<li><b>${esc(t.id)}</b> ${esc(t.title)}${t.due?' · '+esc(fd(t.due)):''}</li>`).join('')}</ul></details>`:'')
    +(done.length?`<p class="small muted">Recently done: ${done.map(t=>esc(t.id)+' '+esc(t.title)).join(' · ')}</p>`:'');
   const pend=(MGP.log||[]).filter(x=>!LOG.some(l=>l.text===x.text));
@@ -576,7 +587,8 @@ $('mg-form').addEventListener('submit',e=>{e.preventDefault();const t=$('mg-text
   MGP.log=(MGP.log||[]).concat({text:t,by:ME,at:new Date().toISOString()}).slice(-20);saveMG();$('mg-text').value='';renderManage();
   mgMail(`[Heli PM] LOG from ${ME}`,`type: log\nby: ${ME}\n\n${t}`,'Gmail should open in a new tab with the log entry. Press send there.')});
 $('td-owners').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;tdOwner=b.dataset.o;renderManage()});
-$('td-list').addEventListener('click',e=>{const b=e.target.closest('[data-td]');if(!b)return;if(!ME){$('mg-status').textContent='Pick Alex or Vaughn first.';$('mg-who').scrollIntoView({block:'center'});return}
+$('td-list').addEventListener('click',async e=>{const c=e.target.closest('[data-cfcopy]');if(c){const ta=c.closest('.card').querySelector('.cf-text');let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(x){ta.focus();ta.select();try{ok=document.execCommand('copy')}catch(y){}}c.textContent=ok?'Copied':'Select and copy';setTimeout(()=>{c.textContent='Copy text'},2000);return}
+  const b=e.target.closest('[data-td]');if(!b)return;if(!ME){$('mg-status').textContent='Pick Alex or Vaughn first.';$('mg-who').scrollIntoView({block:'center'});return}
   const id=b.dataset.td;MGP['done:'+id]=new Date().toISOString();saveMG();renderManage();
   mgMail(`[Heli PM] DONE ${id} from ${ME}`,`decision: done\nitem: ${id}\ntype: todo\nby: ${ME}`,`Gmail should open in a new tab to mark ${id} done. Press send there.`)});
 const STAGES=['not started','draft','approved','scheduled','sent','replied','call booked','won','lost'];let trStage='';
